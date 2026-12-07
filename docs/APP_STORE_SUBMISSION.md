@@ -27,7 +27,7 @@ Recursos:
 
 - Partidas rápidas, com palpite em poucas perguntas.
 - Errou uma resposta? Desfaça e corrija na hora.
-- Doze categorias temáticas e modo livre.
+- Quatorze categorias temáticas e modo livre.
 - Motor de descoberta que funciona totalmente offline.
 - Pontos, moedas, sequência e conquistas salvos no aparelho.
 - Princesa Detetive, coleção de descobertas e interface premium.

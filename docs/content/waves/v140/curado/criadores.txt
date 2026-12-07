@@ -1,0 +1,62 @@
+# Criadores digitais
+# Y=youtube_origin H=comedy_content B=beauty_content G=gaming_content S=sports_content E=education_content M=music_content C=commentary_content F=philanthropy_content T=twitch_origin P=creator_podcaster K=creator_tiktok_origin N=creator_engineer i=instagram_origin k=kids_content m=minecraft c=science_content a=actor s=singer r=reality_tv p=presenter
+Luccas Neto|Y k H M? a s?
+Átila Iamarino|Y E c p?
+Lilly Singh|Y H a p M?
+Jake Paul|Y H S M?
+Addison Rae|K M s a
+Markiplier|Y G H P a m?
+Casey Neistat|Y
+Zoella|Y B
+Dan Howell|Y H
+Jacksepticeye|Y G H m?
+Hank Green|Y E c P
+Tyler Oakley|Y H? P
+Jenna Marbles|Y H P
+Ibai Llanos|T G S C?
+Auronplay|Y G H T m?
+Kai Cenat|T H
+Lele Pons|H M s i? P
+Ludwig|T G Y? P?
+Technoblade|Y G m
+Linus Sebastian|Y E P
+Vsauce|Y E c
+Gaules|T G S
+Alanzoka|G T Y H
+Nobru|G T Y?
+Júlio Cocielo|Y H
+Nath Finanças|Y E
+Carlinhos Maia|i H
+Felipe Castanhari|Y E H? c
+Rafa Kalimann|i B r p a
+Joe Rogan|P C S? p a?
+Dream|Y G m
+= antigos
+Whindersson Nunes|s a
+Felipe Neto|a? 
+Virginia Fonseca|p i?
+Khaby Lame|
+MrBeast|m?
+Casimiro Miguel|
+Bianca Andrade|r
+Camila Loures|
+Lucas Rangel|
+Gkay|i a p?
+Luva de Pedreiro|i
+Juliette|r s p?
+Iberê Thenório|c
+Cellbit|m
+Nathalia Arcuri|p?
+PewDiePie|m
+Mark Rober|c
+Ninja|
+Pokimane|
+IShowSpeed|
+Marques Brownlee|
+Logan Paul|a?
+Charli D'Amelio|r
+Emma Chamberlain|
+Hasan Piker|
+Dhar Mann|
+Liza Koshy|a p
+*|

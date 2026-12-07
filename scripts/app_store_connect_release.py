@@ -23,7 +23,7 @@ APP_ID = "6810873964"
 BUNDLE_ID = "br.com.quemsoueu.adivinha"
 # The TestFlight workflow stamps the GitHub run number as the build number, so the
 # submit workflow passes both values explicitly; inspect falls back to the newest build.
-APP_VERSION = os.environ.get("APP_VERSION_STRING", "").strip() or "1.3.1"
+APP_VERSION = os.environ.get("APP_VERSION_STRING", "").strip() or "1.4.0"
 BUILD_NUMBER = os.environ.get("APP_BUILD_NUMBER", "").strip()
 LOCALE = "pt-BR"
 SCREENSHOT_DISPLAY_TYPE = "APP_IPHONE_65"
@@ -44,7 +44,7 @@ Recursos:
 
 - Partidas rápidas, com palpite em poucas perguntas.
 - Errou uma resposta? Desfaça e corrija na hora.
-- Doze categorias temáticas e modo livre.
+- Quatorze categorias temáticas e modo livre.
 - Motor de descoberta que funciona totalmente offline.
 - Pontos, moedas, sequência e conquistas salvos no aparelho.
 - Princesa Detetive, coleção de descobertas e interface premium.
@@ -54,7 +54,7 @@ Não é necessário criar uma conta. O jogo não exibe anúncios, não exige int
     "marketingUrl": "https://socialbot114-cell.github.io/quem-sou-eu-adivinha-site/",
     "promotionalText": "Pense em uma personalidade. Responda perguntas e veja o jogo descobrir quem você imaginou.",
     "supportUrl": "https://socialbot114-cell.github.io/quem-sou-eu-adivinha-site/",
-    "whatsNew": "Novidades da 1.3.1.\n\n- Funciona no modo escuro: perguntas e resultados ficam legíveis.\n- Mais contraste nos textos, cartões de categoria e ícones.\n- Respostas \"Provavelmente\" e \"Acho que não\" agora pesam mais: o jogo chega ao palpite com menos perguntas.\n- Botões de resposta com retorno ao toque.\n- Ajustes de desempenho e acabamento."
+    "whatsNew": "A maior atualização do jogo.\n\n- Mais de 1.500 novos personagens e animais.\n- Nova categoria: TV e novelas.\n- Novos animais: insetos, répteis, anfíbios e criaturas do mar.\n- Muito mais cinema, música, esportes, história e futebol.\n- Perguntas novas e mais precisas.\n- Dados do futebol atualizados com a Copa de 2026."
 }
 COPYRIGHT = "2026 Gustavo De Melo Ferreira"
 REVIEW_NOTES = """Olá,

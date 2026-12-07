@@ -15,6 +15,7 @@ SOURCES_PATH = ROOT / "docs/content/character-sources.json"
 JERV_FINAL_PATH = ROOT / "docs/content/jerv-character-review-final.json"
 CHARACTERS_PATH = ROOT / "iosApp/Resources/Characters"
 CATEGORIES = {
+    "TV e novelas",
     "Criadores digitais",
     "Futebol",
     "Artistas brasileiros",

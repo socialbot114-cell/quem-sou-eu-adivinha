@@ -1,0 +1,72 @@
+# Tecnologia e negócios
+# T=technology_company_founder S=software_company_founder N=social_network_founder E=ecommerce_founder H=hardware_company R=born_in_russia F=founded_outside_us L=luxury_goods_leader b=billionaire o=food_business g=games_business m=media_business s=shark_tank c=car_business f=finance_business a=ai_business w=writer
+Luiza Trajano|b E?
+Henry Ford|c b
+Walt Disney|m
+Richard Branson|b m?
+Howard Schultz|b o
+Carlos Slim|b
+Jorge Paulo Lemann|b f o
+Beto Sicupira|b f o
+Abílio Diniz|b
+Roberto Marinho|m b
+Eike Batista|b
+Eduardo Saverin|T S N b f
+Edir Macedo|m b w
+Barão de Mauá|f
+Amancio Ortega|b
+Larry Ellison|T S b
+Jack Dorsey|T S N b
+Reid Hoffman|T S N b w
+Brian Chesky|T S b
+Pavel Durov|T S N R F b
+Sundar Pichai|b? a
+Mary Barra|c
+Michael Bloomberg|T S b m f
+George Soros|b f w
+Kevin Systrom|T S N b
+Demis Hassabis|T S F a g?
+Andrew Ng|T a
+Gabe Newell|T S g b
+Markus Persson|T S g b F
+John Carmack|T S g
+Satoru Iwata|g H?
+Coronel Sanders|o
+Michele Ferrero|o b
+Phil Knight|b w
+Robert Kiyosaki|w f
+Mark Cuban|T S b s
+Li Ka-shing|b
+Melinda French Gates|b w
+Christina Koch|
+Roberto Justus|
+= antigos
+Elon Musk|b c a
+Mark Zuckerberg|b
+Jeff Bezos|b m
+Bill Gates|b w
+Warren Buffett|b f
+Larry Page|b
+Sergey Brin|b
+Jensen Huang|b a
+Sam Altman|b a
+Tim Cook|b
+Jack Ma|b
+Bernard Arnault|b
+Steve Jobs|b m?
+Sheryl Sandberg|b w
+Zhang Yiming|b
+Steve Wozniak|w?
+Tobias Lütke|b
+Melanie Perkins|b
+Whitney Wolfe Herd|b?
+Susan Wojcicki|
+Lisa Su|b a
+Masayoshi Son|b f
+Nandan Nilekani|b w
+Lei Jun|b c
+Evan Spiegel|b
+Palmer Luckey|b
+Paul Allen|b
+Daniel Ek|b
+*|

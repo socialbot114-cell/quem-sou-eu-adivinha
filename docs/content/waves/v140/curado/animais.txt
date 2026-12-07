@@ -1,0 +1,218 @@
+# Animais
+# m=animal_mamifero a=animal_classe_ave i=animal_classe_inseto r=animal_classe_reptil n=animal_classe_anfibio x=animal_classe_peixe k=animal_classe_aracnideo u=animal_classe_molusco_crustaceo I=animal_insetos V=animal_outros_vertebrados P=animal_peixes C=animal_carnica G=animal_vegetais F=animal_frutas S=animal_sementes L=animal_folhas N=animal_nectar t=animal_noturno h=animal_ameacado A=animal_africa D=animal_asia O=animal_australia B=animal_brasil M=animal_mar w=animal_voa f=animal_felino c=animal_canino p=animal_primata o=animal_roedor b=animal_marsupial l=animal_listras s=animal_manchas H=animal_chifres K=animal_casco_duro E=animal_extinto g=animal_gelo z=animal_fazenda d=animal_domestico q=animal_sem_patas j=animal_pula e=animal_espinhos v=animal_venenoso Y=animal_pescoco_comprido T=animal_sobe_arvores W=animal_vive_agua R=animal_dinossauro
+Hamster|2 1 m o G S d t D
+Burro|5 m G L z A?
+Tigre|5 m V f l h D
+Onça-pintada|4? m V f s B T t?
+Jaguatirica|3 m V f s l? B T t
+Lince|3 m V f s? D g? t?
+Puma|4 m V f B T t?
+Raposa|3 m V c t D A?
+Chacal|3 m V c A D t? C?
+Coiote|3 m V c t?
+Serval|3 m V f s A t?
+Urso-polar|5 m V g M? h W?
+Urso-pardo|5 m D g? 
+Panda-gigante|5 m G L D T h
+Panda-vermelho|3 m G L D T h t?
+Gorila|5 m p G L A h
+Girafa|5 m G L A Y s H? h
+Zebra|5 m G L A l
+Rinoceronte-branco|5 m G L A H
+Hipopótamo-pigmeu|5 m G L A W? h t
+Gnu|5 m G L A H
+Okapi|5 m G L A l h H?
+Búfalo-africano|5 m G L A H
+Veado-campeiro|4 m G L B H
+Corça|3 m G L H D?
+Íbex|5? m G L H
+Anta|5 m G L F? B h t
+Caititu|3 m G F? B
+Capivara|4 m o G L B W?
+Cutia|3 m o G S? F B
+Esquilo|2 m o G S B? D T
+Ratão-do-banhado|3 m o G L B W? t?
+Chinchila|2 m o G L d t h
+Preá|2 m o G L B
+Toupeira|1 m I t?
+Furão|2 m V d t?
+Guaxinim|3 m t T B?
+Suricata|2 m I A
+Ariranha|4 m P B W h
+Lontra-neotropical|3 m P B W
+Tatu-galinha|3 m I B K t
+Tamanduá-mirim|3 m I B T t
+Pangolim|3 m I A D K t h T?
+Morcego|1 m w t B A D I?
+Raposa-voadora|2 m w t F G D O
+Baleia-jubarte|5 m M W q B?
+Cachalote|5 m M W q h
+Peixe-boi|5 m G L B W q h M?
+Dugongo|5 m G L M W q h O D A
+Foca|4? m P M W g
+Gambá|2 m b t B T
+Lebre|3 m G L j
+Hipopótamo|5 m G L A W h
+Toxodonte|5 m G L E B
+Gliptodonte|5 m G L E K B
+Jacaré|5? r V B W t P?
+Iguana|3 r G L B T d
+Camaleão|1 r I A T d?
+Monstro-de-Gila|2 r V v s
+Cobra-de-duas-cabeças|1 r? I B q
+Tuatara|2 r I t
+Salamandra|1 n I t s?
+Axolote|1 n W h d
+Perereca-verde|0 n I B? T j t
+Rã-flecha|0 n I v B j s
+Rã-touro|2 n I? j W? t
+Sapo-de-chifre|2 n B j t
+Tubarão-branco|5 x P V M W q h A O
+Tubarão-baleia|5 x M W q h s A O D B?
+Arraia|4? x M W q B v?
+Megalodonte|5 x M W q E
+Pterodáctilo|3 r w E R?
+Abelha|0 i N w v z B A D O
+Formiga|0 i B A D O
+Joaninha|0 i I w s B D A O?
+Louva-a-deus|0 i I w? B A D O
+Cigarra|0 i w G B A D O T
+Mosquito|0 i w t B A D O
+Vaga-lume|0 i w t B D
+Mariposa|0 i w t B A D O
+Gafanhoto|0 i G L w j B A D O
+Pulga|0 i j B A D O
+Piolho|0 i B A D O
+Bicho-pau|0 i G L B D O t T
+Mamangaba|0 i N w v B D
+Percevejo-de-cama|0 i t B A D O
+Bicho-da-seda|0 i G L z D
+Mosca-tsé-tsé|0 i w A
+Besouro|0 i w G? B A D O
+Escaravelho-sagrado|0 i w A K?
+Viúva-negra|0 k I v t
+Caranguejeira|1 k I B t v?
+Aranha-armadeira|0 k I B t v
+Aranha-saltadora|0 k I j B A D O
+Escorpião|0 k I t v B A D O
+Carrapato|0 k B A D O
+Caranguejo|1? u M K B A D O W?
+Polvo|3 u M W B D O A
+Lula-gigante|5 u M W P
+Náutilo|2 u M W K O D
+Krill|0 u M W g G?
+Caranguejo-ermitão|1 u M K
+Amonite|2? u M W K E
+Lhama|5 m G L z Y
+Leopardo-das-neves|4 m f s g D V h
+Cupim|0 i G B A D O
+Saúva|0 i G L B
+Aranha-marrom|0 k I v t B
+= antigos
+Leão|f A D?
+Lobo-cinzento|c D g?
+Javali|D A?
+Avestruz|a A Y
+Hipopótamo-comum|A W
+Pardal-doméstico|a w D B A?
+Pega-rabuda|a w D
+Coala|b O T
+Texugo-europeu|l?
+Doninha-anã|D
+Rena|H g z? D
+Rato-doméstico|o A D O B
+Morsa|M W g
+Pombo-comum|a w B A D O
+Ornitorrinco|O W v
+Alvéola-branca|a w D A
+Garça-real-europeia|a w Y D A
+Baleia-azul|M W q
+Águia-real|a w D
+Bufo-real|a w D
+Porquinho-da-índia|o d
+Ganso-bravo|a w D Y?
+Aardvark|A
+Milhafre-preto|a w A D O
+Dom-fafe|a w D
+Urso-negro|T
+Emu|a O Y
+Mocho-galego|a w D
+Diabo-da-tasmânia|b O
+Garcinha-branca|a w A D O B?
+Rola-comum|a w A D
+Narval|M W q g
+Condor-dos-andes|a w
+Zarro-comum|a w D W?
+Leopardo-nebuloso|f s D T
+Pinguim-imperador|a g M W?
+Cegonha-bico-de-sapato|a w A
+Rato-castanho|o A D O B
+Lontra-marinha|M W D?
+Picoteiro|a w D g?
+Falcão-de-pés-vermelhos|a w D A
+Rinoceronte-de-sumatra|H D
+Urso-de-óculos|T
+Lémur-de-cauda-anelada|p A T l
+Glis|o D? T
+Gato-bravo-de-patas-negras|f s A
+Gaivota-tridáctila|a w M g?
+Mandril|p A
+Foca-monge-do-mediterrâneo|M W A
+Arganaz-castanho|o T
+Tamanduá-bandeira|B
+Calhandra-cornuda|a w D
+Mellisuga helenae|a w
+Rolieiro-indiano|a w D
+Buceros bicornis|a w D
+Macaca fascicularis|p D T
+Pássaro-do-petróleo|a w B
+Musaranho-pigmeu|D
+Gato-de-cabeça-chata|f D W?
+Marta-de-garganta-amarela|D T
+Albatroz-errante|a w M
+Leirão|o T
+Sagui-leãozinho|p B T
+Graxaim|c B
+Apodemus agrarius|o D
+Apteryx australis|a
+Urso-do-mar|M W
+Trinta-réis-ribeirinho|a w A D O
+Alcedo meninting|a w D
+Coelho-de-amami|D
+Rousettus aegyptiacus|w A D
+Sapayoa aenigma|a w
+Queixada|B
+Dendrolagus goodfellowi|b T j? 
+Tatupeba|B K
+Atlantoxerus|o A l
+Arctocephalus philippii|M W
+Lagostrophus fasciatus|b O l j
+Trepadeira-corsa|a w
+Tadorna-paraíso|a w
+Faisão-pavão-da-palawan|a w D
+Gymnobelideus leadbeateri|b O T
+Anathana ellioti|D T
+Oreophasis derbianus|a w
+Codorniz-da-califórnia|a w
+Morcego-pescador|w B
+Lophocebus albigena|p A T
+Salanoia concolor|A
+Miopithecus talapoin|p A T
+Corvus nasicus|a w
+Mutum-do-sudeste|a w B
+Arachnothera magna|a w D
+Lóris-gárrulo|a w D
+Setifer setosus|A e
+Coruja-vermelha-de-madagascar|a w A
+Saíra-pintor|a w B
+Ouriço-preto|o e B T
+Octodontomys gliroides|o
+Didelphis imperfecta|b B? T
+Funambulus sublineatus|o l D T
+Megaerops wetmorei|w D
+Sigmodon ochrognathus|o
+Macrotus waterhousii|w
+Delanymys brooksi|o A
+Makalata didelphoides|o B T
+Balaenoptera edeni|M W q B
+*|

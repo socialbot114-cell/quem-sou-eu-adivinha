@@ -1,0 +1,178 @@
+# TV e novelas
+# p=presenter a=actor k=comedian j=journalist n=soap_opera s=singer w=news_anchor e=sports_tv G=tv_globo S=tv_sbt B=tv_band y=comedy_show c=cooking_tv t=talent_judge b=band_member d=director l=writer x=bbb_participant C=child_star
+Faustão|p G B e
+Chacrinha|p G B k?
+Hebe Camargo|p S B s a?
+Silvio Santos|p S G? s?
+Flávio Cavalcanti|p B? S? j t
+Gugu Liberato|p S
+Ana Maria Braga|p c G j
+Fátima Bernardes|p j w G
+Regina Casé|p a k n G y
+Luciano Huck|p B G
+Pedro Bial|p j G w? l
+Marcos Mion|p G B? a?
+Angélica|p s S G C n? 
+Sabrina Sato|p y G k x B? 
+Ratinho|p S k?
+Carlos Alberto de Nóbrega|p S k y a l?
+Marcelo Tas|p y B j a? k
+Mônica Iozzi|p a y n G k B j?
+Datena|p j B e
+Clodovil Hernandes|p B?
+Tiago Leifert|p j G e
+Fernanda Gentil|p j G e
+Fernanda Lima|p a n G
+Rodrigo Faro|p a n G b s
+Patrícia Poeta|p j w G
+Luciana Gimenez|p
+Serginho Groisman|p j G S B?
+Ana Furtado|p a n G
+Celso Portiolli|p S
+Ana Hickmann|p
+Adriane Galisteu|p a n S B G? 
+Leda Nagle|p j w G
+Mara Maravilha|p s S a?
+Zeca Camargo|p j G B
+Marília Gabriela|p j a n s S B G
+Sonia Abrão|p j S?
+Rachel Sheherazade|p j w S
+Roberto Justus|p B? S? s?
+Andreia Sadi|p j G
+Maisa|p a n S C s? G?
+Ronnie Von|p s a?
+Boris Casoy|p j w B S 
+Joelmir Betting|j w p B G l
+Ana Paula Padrão|p j w G S B
+Sandra Annenberg|p j w G a
+Vladimir Herzog|j
+Cid Moreira|w p G j?
+Evaristo Costa|w p j G
+Arnaldo Cézar Coelho|e G
+Mauro Beting|e j S? B? l
+Silvio Luiz|e B S? p?
+Ana Thaís Matos|e j G
+Tiririca|k s y a?
+Dercy Gonçalves|k a n G y
+Ronald Golias|k a y S
+Bussunda|k y G a
+Fábio Porchat|k a y p l G?
+Gregório Duvivier|k a y p? l
+Dani Calabresa|k a y G B p?
+Heloísa Périssé|k a n y G l
+Cláudia Jimenez|k a n y G
+Sérgio Mallandro|k p S a s t
+Tom Cavalcante|k a y G p 
+Fabiana Karla|k a n y G
+Paulo Vieira|k y G p a
+Clarice Falcão|k a s y l? n
+Antônio Tabet|k a y l
+Luciano do Valle|e B G p?
+Mussum|k a y G s b
+Zacarias|k a y G
+Dedé Santana|k a y G S d
+Mazzaropi|k a d
+Miguel Falabella|k a n y G d p l
+Marisa Orth|k a n y G s b p?
+Aracy Balabanian|a n y G k?
+Luiz Fernando Guimarães|k a n y G
+Vera Holtz|a n G
+Bruno Mazzeo|k a n y G l
+Pedro Cardoso|k a n y G l
+Guta Stresser|a y G k?
+Cauã Reymond|a n G
+Paulo Gracindo|a n G y?
+Mário Lago|a n G s? l
+Eva Wilma|a n G
+Raul Cortez|a n G
+Cláudio Marzo|a n G
+Antônio Pitanga|a n G d
+Irene Ravache|a n G S
+Beatriz Segall|a n G
+Marília Pêra|a n G s d
+Sônia Braga|a n G
+Zezé Motta|a n G s
+Eliane Giardini|a n G
+Edson Celulari|a n G
+Maitê Proença|a n G p l
+Malu Mader|a n G d?
+Cristiana Oliveira|a n G
+Cláudia Ohana|a n G s?
+Patrícia Pillar|a n G d?
+Letícia Sabatella|a n G s d?
+Adriana Esteves|a n G y
+Cláudia Abreu|a n G
+Marco Nanini|a n G k y
+Eduardo Moscovis|a n G
+Matheus Nachtergaele|a n G d
+Murilo Benício|a n G d
+Fábio Assunção|a n G
+Alexandre Nero|a n G s b?
+Luana Piovani|a n G p
+Thiago Lacerda|a n G
+Fernanda Paes Leme|a n G p
+Mariana Ximenes|a n G
+Leandra Leal|a n G d
+Alinne Moraes|a n G
+Isis Valverde|a n G
+Sophie Charlotte|a n G
+Cléo Pires|a n G s
+Bianca Bin|a n G
+Larissa Manoela|a n S G s C l
+Chay Suede|a n G s b
+Rodrigo Simas|a n G
+Caio Castro|a n G
+Jesuíta Barbosa|a n G
+Johnny Massaro|a n G d
+Thiago Martins|a n G s b
+Sophia Abrahão|a n G s b p
+Rafael Vitti|a n G p?
+Bruna Linzmeyer|a n G
+Humberto Martins|a n G
+Stepan Nercessian|a n G
+Fábio Júnior|a n G s
+Joana Fomm|a n G
+Domingos Montagner|a n G
+Júlio Andrade|a n G
+Paulo Betti|a n G d
+Carlos Alberto Riccelli|a n G d
+Bárbara Paz|a n S G d
+Alice Wegmann|a n G
+Ary Fontoura|a n G
+Sérgio Mamberti|a n G
+Leticia Colin|a n G
+Klara Castanho|a n G C
+Jade Picon|a n G x
+Thiago Fragoso|a n G
+Maurício Mattar|a n G s
+Mariana Rios|a n G s p x?
+Érick Jacquin|c B t p
+Rita Lobo|c p l
+Ricardo Boechat|j w B p
+Casagrande|e G j? l
+Roberto Cabrini|j p w S G B?
+Milton Neves|e j B p
+Caio Ribeiro|e G
+Cléber Machado|e G S p?
+Leila Diniz|a n G
+Tony Tornado|a n G s
+Marcos Veras|k a n y G p
+Rodrigo Sant'Anna|k a y G
+Eduardo Sterblitch|k a n y G B?
+Mel Lisboa|a n G
+Evandro Mesquita|a n G s b y k
+Samantha Schmütz|k a n y G s
+Marco Luque|k y B G a
+Hélio de la Peña|k y G a l
+Lúcio Mauro|k a y G
+Paulo José|a n G d
+Cássia Kis|a n G
+Bruno Gagliasso|a n G
+Ana Paula Arósio|a n S G
+Flávia Alessandra|a n G
+Marcelo Serrado|a n G
+Marina Ruy Barbosa|a n G C
+Paulo Vilhena|a n G
+Daniel Dantas|a n G
+Denise Fraga|a n G
+Alexandre Rodrigues|a n G

@@ -1,0 +1,69 @@
+# Moda e reality
+# K=kardashian_family M=fashion_model R=reality_tv B=beauty_brand_founder F=fashion_brand_owner L=lifestyle_brand d=fashion_designer v=victorias_secret x=bbb_participant a=actor p=presenter s=singer
+Kate Moss|M B L
+Kléber Bambam|R x
+Giorgio Armani|F L d
+Karl Lagerfeld|F L d
+Adriana Lima|M v
+Alessandra Ambrósio|M v L a?
+Heidi Klum|M v p R L?
+Twiggy|M a s?
+Claudia Schiffer|M v?
+Miuccia Prada|F d
+Calvin Klein|F L d
+Ralph Lauren|F L d
+Gianni Versace|F L d
+Vivienne Westwood|F L d
+Alexander McQueen|F L d
+Tom Ford|F L d B
+Marc Jacobs|F L d B?
+Stella McCartney|F L d
+Jean Paul Gaultier|F L d
+Carolina Herrera|F L d
+Monica Bellucci|M a
+Jean Wyllys|R x
+Bobbi Brown|B L
+Charlotte Tilbury|B L
+Lais Ribeiro|M v
+Karlie Kloss|M v
+Candice Swanepoel|M v L
+Miranda Kerr|M v B L
+Carla Bruni|M s
+Christian Dior|F L d
+Virgil Abloh|F L d
+Alexandre Herchcovitch|F L d
+Ronaldo Fraga|F L d
+Thelma Assis|R x
+Davi Brito|R x
+Ana Paula Renault|R x
+Luiza Brunet|M a?
+Tommy Hilfiger|F L d
+Irina Shayk|M v?
+Rosie Huntington-Whiteley|M v a B L
+= antigos
+Kim Kardashian|a?
+Kylie Jenner|
+Kendall Jenner|v
+Khloé Kardashian|p
+Kourtney Kardashian|
+Kris Jenner|p
+Gigi Hadid|v
+Bella Hadid|v
+Gisele Bündchen|v
+Naomi Campbell|v a?
+Paris Hilton|a s
+Tyra Banks|v p a
+Hailey Bieber|p?
+Chrissy Teigen|p
+Cindy Crawford|p
+Martha Stewart|p
+Bethenny Frankel|p
+Victoria Beckham|s d
+Kimora Lee Simmons|d? p
+Ashley Graham|p
+Donatella Versace|d
+Cara Delevingne|v a
+Coco Chanel|d
+Alexa Chung|p d?
+Linda Evangelista|
+*|

@@ -1,0 +1,247 @@
+# Cinema e TV
+# O=oscar_winner S=superhero_film T=tv_series_lead D=cinema_director F=science_fiction_franchise A=action_franchise M=marvel C=dc_comics H=harry_potter W=star_wars B=bond_film I=sitcom K=comedian R=martial_arts L=latin_tv N=singer Y=disney_star P=actor Z=classic_cinema
+# todos: P
+Vin Diesel|S D F A M
+Chris Evans|S D A M
+Chris Pratt|S F A M I K?
+Ryan Reynolds|S A M C K?
+Morgan Freeman|O S D A C
+Samuel L. Jackson|O? S F A M W
+Rupert Grint|H
+Henry Cavill|S T A C
+Jet Li|A R
+Harrison Ford|S T F A M W
+Jack Nicholson|O S D C Z
+Marlon Brando|O S D C Z
+James Dean|Z
+Eddie Murphy|D A K
+Kevin Hart|A K
+Ben Stiller|S? D K
+Jack Black|A K N
+Christian Bale|O S F? A M C
+Jared Leto|O S M C N
+Mark Ruffalo|S D A M
+Jeremy Renner|S T A M N?
+Zac Efron|Y N?
+Ashton Kutcher|T I K?
+Austin Butler|F
+Paul Mescal|
+Glen Powell|S? C? A?
+David Schwimmer|T D I K?
+Bryan Cranston|T I?
+Aaron Paul|T W? 
+Giancarlo Esposito|S M W T? F
+Bob Odenkirk|T K
+Andrew Lincoln|T
+Norman Reedus|T S M
+Jeffrey Dean Morgan|S C T?
+Kit Harington|T S M
+Peter Dinklage|T S M F
+Sean Bean|B T?
+John Krasinski|T D I S M K?
+Rainn Wilson|T I K S?
+Ed Helms|I K T?
+Josh Radnor|T I D
+Jason Segel|T I K
+Jim Parsons|T I K?
+Johnny Galecki|T I
+Patrick Dempsey|T
+Matthew Fox|T
+Wentworth Miller|T S? C
+Paul Wesley|T F?
+Alfred Hitchcock|O? D P- Z
+George Lucas|D P- W? 
+Tim Burton|D P-
+Ridley Scott|D P-
+Fernando Meirelles|D P-
+Hayao Miyazaki|O D P-
+Christopher Nolan|O D P-
+James Cameron|O D P-
+Roberto Gómez Bolaños|D T I K L
+Carlos Villagrán|I K L T?
+Ramón Valdés|I K L T? Z
+Rubén Aguirre|I K L
+Lee Min-ho|T
+Gong Yoo|T
+Lee Jung-jae|T D F W
+Park Seo-joon|T S M
+Can Yaman|T
+Shah Rukh Khan|A?
+Julia Roberts|O T?
+Cameron Diaz|S A
+Kristen Stewart|D
+Reese Witherspoon|O T
+Drew Barrymore|T D A C S
+Halle Berry|O S D A M C B F?
+Salma Hayek|S M L?
+Sofía Vergara|T I
+Natalie Dormer|T? S M F
+Emilia Clarke|T F W S? M
+Sophie Turner|T S M A?
+Maisie Williams|T S M
+Brie Larson|O S D A M T?
+Karen Gillan|S D F A M T
+Keira Knightley|F A W
+Rachel McAdams|S A M
+Amy Adams|S C A?
+Saoirse Ronan|
+Hailee Steinfeld|S T M N F?
+Rachel Zegler|S C F N Y?
+Lindsay Lohan|Y N
+Jennifer Aniston|T I
+Courteney Cox|T I D
+Sarah Jessica Parker|T I?
+Whoopi Goldberg|O K F
+Octavia Spencer|O
+Jodie Foster|O D Y? T?
+Sigourney Weaver|F A S? M?
+Michelle Pfeiffer|S A M C
+Sharon Stone|S C
+Glenn Close|S M T
+Helen Mirren|O T A S C
+Judi Dench|O B A
+Maggie Smith|O H Z
+Emma Thompson|O H F
+Helena Bonham Carter|H F?
+Michelle Yeoh|O S M B R A? F?
+Lucy Liu|T A S C
+Audrey Hepburn|O Z
+Elizabeth Taylor|O Z
+Grace Kelly|O Z
+Sophia Loren|O Z N?
+Judy Garland|O? N Z
+Ingrid Bergman|O Z
+Greta Garbo|O? Z
+Julie Andrews|O N Z Y
+Jane Fonda|O T Z F?
+Florinda Meza|I K L
+Thalía|L N T?
+Anahí|L N T?
+Gabriela Spanic|L T?
+Adela Noriega|L T?
+Úrsula Corberó|T
+Audrey Tautou|
+Marion Cotillard|O S C
+Léa Seydoux|B A F
+Song Hye-kyo|T
+Jun Ji-hyun|T
+Jung Ho-yeon|T
+Miranda Cosgrove|T I N
+Ashley Tisdale|Y N
+Peyton List|T Y I
+Sofia Carson|Y N
+Greta Gerwig|D
+Kathryn Bigelow|O D P-
+Johnny Depp|D A H? 
+Will Smith|O S C T I A F N K?
+Robert De Niro|O D S? C
+Robert Redford|O D S M Z
+Arnold Schwarzenegger|S C A F
+Bruce Willis|A T
+Adam Sandler|K
+Robin Williams|O K T I
+Chris Hemsworth|S A M F
+Heath Ledger|O S C
+Nicole Kidman|O S C T
+Charlize Theron|O S A M
+Anne Hathaway|O S C Y?
+Kate Winslet|O D F T?
+Goldie Hawn|O K
+Susan Sarandon|O S? 
+Marilyn Monroe|Z N?
+Marlene Dietrich|Z N
+Brigitte Bardot|Z N?
+Catherine Deneuve|Z
+Penélope Cruz|O
+Kirsten Dunst|S A M
+Emma Watson|H
+Florence Pugh|S A M F
+Carey Mulligan|
+Gal Gadot|S A C
+Elizabeth Olsen|S A M T
+Kate Hudson|N?
+Gwyneth Paltrow|O S A M
+Uma Thurman|A S C R?
+Demi Moore|
+Winona Ryder|T
+Clint Eastwood|O D A Z
+Stanley Kubrick|O D P- Z
+Charlie Chaplin|O D K Z
+Akira Kurosawa|O D P- Z
+Pedro Almodóvar|O D P-
+Bong Joon-ho|O D P-
+Matthew Perry|T I K
+Millie Bobby Brown|T
+Patrick Stewart|S A M F T
+Carrie Fisher|F W A?
+Javier Bardem|O B F
+Mads Mikkelsen|S M B F W T H?
+Jude Law|S M A W H? 
+Daniel Radcliffe|H
+Eddie Redmayne|O T? H?
+Michael Fassbender|S A M F
+Jason Statham|A R
+Hugh Jackman|S A M N?
+Russell Crowe|O S D M C
+Colin Firth|O A
+Daniel Craig|B A
+Jason Momoa|S C A F T
+Jean-Claude Van Damme|A R
+Matt Damon|O A
+Benedict Cumberbatch|S M A T F?
+Julianne Moore|O F A?
+Mel Gibson|O D A
+Christoph Waltz|O B
+Anthony Hopkins|O S M A?
+Al Pacino|O D
+Dustin Hoffman|O D? Z
+Michael Caine|O S C A Z?
+Bruce Lee|R A? Z?
+Steve Carell|T I K
+Mark Hamill|F W A?
+Liam Neeson|A W S C F
+Jim Carrey|K S C
+Gerard Butler|A
+Ralph Fiennes|H B A? 
+Ewan McGregor|F W S C
+Sylvester Stallone|D A S M C?
+Jean Reno|A?
+Vanessa Hudgens|Y N
+Jessica Chastain|O S M
+Margot Robbie|S C
+George Clooney|O D S C T
+Dwayne Johnson|A S C
+Michael B. Jordan|S M D A?
+Lupita Nyong'o|O S M W F A?
+Vivien Leigh|O Z
+Katharine Hepburn|O Z
+Shirley Temple|O? Z N?
+Victoria Justice|T N I?
+Mark Wahlberg|A
+= antigos
+Tom Cruise|
+Leonardo DiCaprio|
+Brad Pitt|
+Meryl Streep|
+Angelina Jolie|M
+Keanu Reeves|R
+Denzel Washington|
+Zendaya|M Y N?
+Timothée Chalamet|
+Tom Holland|M
+Jenna Ortega|Y
+Pedro Pascal|M C W
+Cate Blanchett|M
+Joaquin Phoenix|C
+Emma Stone|M
+Ryan Gosling|Y
+Sandra Bullock|
+Jennifer Lawrence|M
+Robert Downey Jr.|M
+Scarlett Johansson|M N?
+Cillian Murphy|C
+Viola Davis|C
+Daniel Day-Lewis|
+Quentin Tarantino|
+Sofia Coppola|
+*|

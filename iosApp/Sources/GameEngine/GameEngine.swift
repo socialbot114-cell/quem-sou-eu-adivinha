@@ -5,14 +5,16 @@ enum GuessPolicy {
     static let minimumAnswersBeforeGuess = 4
     /// Confidence at which the game offers an early guess. Lowered from 0.68: fewer questions in every
     /// scenario with no loss of final accuracy (simulated; 0.50 saves more questions but lowers first guesses).
-    static let confidenceThreshold = 0.55
+    /// Raised to 0.60 in 1.4.0: one mistaken answer still leaves the first guess right 90% of the time.
+    static let confidenceThreshold = 0.60
     /// Abaixo deste nível, o jogo continua perguntando até o teto, em vez de parar no orçamento base.
-    static let extensionConfidence = 0.50
+    static let extensionConfidence = 0.35
     static let marginThreshold = 0.10
     /// Wrong guesses before the game gives up. Raised from 4: a character eliminated by mistaken answers
     /// is still recovered with more guesses (simulated: unsolved games 38 -> 6 with 10% wrong answers).
     static let maximumRejectedGuesses = 8
-    static let likelihoodFloor = 0.18
+    /// Weight left to a character that contradicts an answer (0.18 until 1.3.1; see BENCHMARK-1.4.0-motor.md).
+    static let likelihoodFloor = 0.14
     static let extraQuestionsPerRejectedGuess = 3
     static let freeUnknownAnswers = 2
     static let maximumQuestionLimit = 30

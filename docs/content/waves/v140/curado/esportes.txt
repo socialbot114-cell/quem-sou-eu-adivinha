@@ -1,0 +1,191 @@
+# Outros esportes
+# B=basketball T=tennis M=motorsport E=team_sport O=olympic_medalist N=nba_champion A=american_football G=golf C=combat_sports H=taller_than_two_meters P=born_in_spain R=born_in_serbia g=olympic_gold f=formula_one x=boxing m=mma w=wwe k=skate u=surf s=swimming v=volleyball y=gymnastics j=judo a=athletics i=winter_sports b=beach_volleyball l=paralympic S=grand_slam c=sports_coach
+Hélio Castroneves|M
+Daiane dos Santos|y
+Diego Hypólito|y O
+Arthur Zanetti|y O g
+Maria Esther Bueno|T S
+Bia Haddad|T
+Cesar Cielo|s O g
+Daniel Dias|s l
+Isaquias Queiroz|O g
+Bob Burnquist|k
+Letícia Bufoni|k
+Gabriel Medina|u O
+Maya Gabeira|u
+José Aldo|C m
+Wanderlei Silva|C m
+Royce Gracie|C m
+Cris Cyborg|C m
+Popó Freitas|C x
+Rafaela Silva|C j O g
+Adhemar Ferreira da Silva|a O g
+Joaquim Cruz|a O g
+Maurren Maggi|a O g
+Robert Scheidt|O g
+Martine Grael|O g E?
+Hortência|B E O
+Anderson Varejão|B E H N?
+Bernardinho|v E O c g?
+Floyd Mayweather|C x O
+Manny Pacquiao|C x
+Carl Lewis|a O g
+Jesse Owens|a O g
+Mo Farah|a O g
+Elena Isinbayeva|a O g
+Mondo Duplantis|a O g
+Léon Marchand|s O g
+Shaun White|i k O g
+Tony Hawk|k
+Kelly Slater|u
+Andy Murray|T S O g
+Maria Sharapova|T S O
+Iga Świątek|T S O
+Pete Sampras|T S
+Andre Agassi|T S O g
+Björn Borg|T S
+Martina Navratilova|T S
+Alain Prost|M f
+Juan Manuel Fangio|M f
+Kimi Räikkönen|M f
+Oscar Piastri|M f
+Magnus Carlsen|
+Bobby Fischer|
+Magic Johnson|B E N O g H
+Kareem Abdul-Jabbar|B E N H
+Dennis Rodman|B E N H w?
+Scottie Pippen|B E N O g H
+Tim Duncan|B E N O H
+Kevin Durant|B E N O g H
+James Harden|B E O g
+Kyrie Irving|B E N O g
+Jayson Tatum|B E N O g H
+Wilt Chamberlain|B E N H v?
+Hulk Hogan|C w H?
+The Undertaker|C w H
+Rey Mysterio|C w
+Babe Ruth|E
+Shohei Ohtani|E
+Wayne Gretzky|E i
+Joe Montana|A E
+Travis Kelce|A E
+Allen Iverson|B E O
+João do Pulo|a O
+Bruninho|v E O g
+Oscar Schmidt|B E H
+Larry Bird|B E N O g H c?
+Bill Russell|B E N O g H c?
+Manu Ginóbili|B E N O g
+Hakeem Olajuwon|B E N O g H
+Rafael Nadal|T S O g P
+Gustavo Kuerten|T S
+Carlos Alcaraz|T S O P
+Jannik Sinner|T S
+Mark Spitz|s O g
+Ryan Lochte|s O g
+Gustavo Borges|s O
+Caeleb Dressel|s O g
+Sarah Sjöström|s O g
+Michael Johnson|a O g
+Florence Griffith-Joyner|a O g
+Abebe Bikila|a O g
+Sergey Bubka|a O g
+Vanderlei Cordeiro de Lima|a O
+Ayrton Senna|M f
+Nelson Piquet|M f
+Emerson Fittipaldi|M f
+Rubens Barrichello|M f
+Sebastian Vettel|M f
+Jackie Stewart|M f
+Valentino Rossi|M
+Marc Márquez|M P
+Muhammad Ali|C x O g
+Mike Tyson|C x
+Éder Jofre|C x
+Joe Louis|C x
+Rocky Marciano|C x
+Oscar De La Hoya|C x O g
+Giba|v E O g
+Nalbert|v E O g
+Ana Moser|v E O
+Fernanda Venturini|v E O
+Walewska|v E O g
+Rebeca Andrade|y O g
+Flávio Canto|C j O
+Sarah Menezes|C j O g
+Mayra Aguiar|C j O
+Anderson Silva|C m
+Georges St-Pierre|C m
+Jon Jones|C m
+Ronda Rousey|C m j w O
+Amanda Nunes|C m
+Filipe Toledo|u
+Emanuel Rego|b v? O g E?
+Ricardo Santos|b v? O g E?
+Ágatha|b v? O E?
+Alison Cerutti|b v? O g E? H
+Rayssa Leal|k O
+Jack Nicklaus|G
+Rory McIlroy|G
+Miguel Indurain|O g P
+Lance Armstrong|
+Mikaela Shiffrin|i O g
+Sachin Tendulkar|E
+Peyton Manning|A E
+Jerry Rice|A E
+John Cena|C w
+André the Giant|C w H
+Andrea Kimi Antonelli|M f
+Lucas Pinheiro Braathen|i O? g?
+Venus Williams|T S O g
+Katie Ledecky|s O g
+Usain Bolt|a O g
+Teddy Riner|C j O g H
+Italo Ferreira|u O g
+Thiago Braz|a O g
+Mineirinho|u
+Torben Grael|O g
+Ian Thorpe|s O g
+John McEnroe|T S
+Michael Schumacher|M f
+Alex Barros|M
+Nyjah Huston|k O
+Lennox Lewis|C x O g
+Kohei Uchimura|y O g
+Nastia Liukin|y O g
+Stephanie Gilmore|u
+Carissa Moore|u O g
+Yuna Kim|i O g
+Kahena Kunze|O g E?
+Jonah Lomu|E
+Eddy Merckx|
+Thiago Pereira|s O
+Paula Pequeno|v E O g
+Duda Amorim|E
+= antigos
+LeBron James|g
+Stephen Curry|g
+Giannis Antetokounmpo|
+Luka Dončić|
+Nikola Jokić|
+Serena Williams|g S
+Roger Federer|g S
+Novak Djokovic|g S
+Lewis Hamilton|f
+Max Verstappen|f
+Simone Biles|g y
+Tom Brady|
+Michael Jordan|g
+Kobe Bryant|g
+Conor McGregor|m x?
+Yao Ming|
+Tiger Woods|
+Michael Phelps|g s
+Nadia Comăneci|g y
+Lindsey Vonn|g i
+Patrick Mahomes|
+Naomi Osaka|S
+Steffi Graf|g S
+Danica Patrick|
+Fernando Alonso|f
+*|

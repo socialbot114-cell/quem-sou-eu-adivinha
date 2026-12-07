@@ -1,0 +1,190 @@
+# História
+# W=writer R=ruler A=activist I=inventor C=scientist N=nobel_winner K=classical_composer X=explorer k=killed M=military_leader Y=royalty Q=space_exploration b=bible_character s=catholic_saint p=painter f=philosopher m=math_physics d=medicine v=revolutionary w=world_war_two g=religious_figure B=brazil_history
+Maria, mãe de Jesus|b s g
+Moisés|b g
+Abraão|b g
+Davi|b R Y M g?
+Salomão|b R Y W?
+Ester|b Y
+Abel|b k
+Sansão|b
+Noé|b
+São Judas Tadeu|b s g k
+São Pedro|b s g k
+São Francisco de Assis|s g
+Santo Antônio|s g
+Frei Galvão|s g B
+Padre Cícero|g B
+Allan Kardec|W g
+Dom Hélder Câmara|g A B
+Dom Pedro I|R Y M? B v?
+Dom João VI|R Y B
+Carlota Joaquina|Y B
+Princesa Isabel|Y B A? R?
+Dona Maria I|R Y B
+José Bonifácio|C B v?
+Duque de Caxias|M B
+Anita Garibaldi|v B M?
+Giuseppe Garibaldi|v M B
+Antônio Conselheiro|g v B
+José de Anchieta|g s W B
+Castro Alves|W A B
+José do Patrocínio|A W B
+José de Alencar|W B
+Machado de Assis|W B
+Olavo Bilac|W B
+Mário de Andrade|W B
+Cora Coralina|W B
+Rachel de Queiroz|W B
+Clarice Lispector|W B
+Cecília Meireles|W B
+Jorge Amado|W B
+Euclides da Cunha|W k B
+Gregório de Matos|W B
+Tarsila do Amaral|p B
+Anita Malfatti|p B
+Cândido Portinari|p B
+Aleijadinho|p B
+Oscar Niemeyer|B
+Heitor Villa-Lobos|K B
+Carlos Gomes|K B
+Oswaldo Cruz|C d B
+Darcy Ribeiro|W C? B
+Anísio Teixeira|W B
+Marechal Rondon|X M? A B
+Marechal Deodoro|R M B v
+Bartolomeu de Gusmão|I g B
+Zilda Arns|d A B
+Betinho|A B
+Getúlio Vargas|R B v w
+Juscelino Kubitschek|R B d?
+Chiquinha Gonzaga|A B K?
+Pixinguinha|B
+Noel Rosa|B
+Carmen Miranda|B
+Nero|R Y
+Augusto|R Y M
+Nefertiti|Y R?
+Ramsés II|R Y M
+Tutancâmon|R Y
+Hamurabi|R Y
+Montezuma|R Y k?
+Alexandre, o Grande|R Y M
+Espártaco|v M k?
+Henrique VIII|R Y
+Elizabeth I|R Y
+Rainha Vitória|R Y
+Luís XIV|R Y
+Luís XVI|R Y k
+Nicolau II|R Y k
+Catarina, a Grande|R Y
+Guilherme, o Conquistador|R Y M
+Maria Antonieta|Y k
+Pitágoras|f m
+Aristóteles|f W C?
+Confúcio|f W?
+Buda|g Y? f?
+Arquimedes|m C I
+Euclides|m W
+Hipócrates|d W?
+Hipátia|m f k
+Sófocles|W
+René Descartes|f m W
+Jean-Jacques Rousseau|f W
+Voltaire|f W
+Immanuel Kant|f W
+Karl Marx|f W v
+Jean-Paul Sartre|f W N
+Hannah Arendt|f W
+Galileu Galilei|C m Q I
+Johannes Kepler|C m Q
+Niels Bohr|C m N
+Alan Turing|C m I w
+J. Robert Oppenheimer|C m w
+Erwin Schrödinger|C m N
+Carl Sagan|C Q W
+Yuri Gagarin|Q M?
+Valentina Tereshkova|Q
+Thomas Edison|I
+Alexander Graham Bell|I C
+Louis Pasteur|C d
+Gregor Mendel|C d g?
+Carl Jung|d C W
+Sigmund Freud|d W C?
+Maria Montessori|d W
+Ivan Pavlov|C d N
+Michelangelo|p
+Rafael|p
+Botticelli|p
+Pablo Picasso|p
+Claude Monet|p
+Vincent van Gogh|p
+Gustav Klimt|p
+Johann Sebastian Bach|K
+Frédéric Chopin|K
+Giuseppe Verdi|K
+Tchaikovsky|K
+Richard Wagner|K W?
+Dante Alighieri|W
+Victor Hugo|W
+Alexandre Dumas|W
+Jane Austen|W
+Lewis Carroll|W m
+Júlio Verne|W
+Oscar Wilde|W
+Mark Twain|W
+Virginia Woolf|W
+Liev Tolstói|W
+Antoine de Saint-Exupéry|W w
+Jorge Luis Borges|W
+Pablo Neruda|W N
+Gabriel García Márquez|W N
+Mario Vargas Llosa|W N
+Eça de Queirós|W
+Fernão de Magalhães|X k
+Hernán Cortés|X M
+Francisco Pizarro|X M k
+Amelia Earhart|X?
+Che Guevara|v M k d
+Trótski|v M k W
+Lenin|v R W
+Martinho Lutero|g W
+João Calvino|g W
+Toussaint Louverture|v M
+George Washington|R M v
+Thomas Jefferson|R v W
+Franklin Roosevelt|R w
+Dwight Eisenhower|R M w
+Stalin|R v w
+Benito Mussolini|R w k
+Elvis Presley|
+Edith Piaf|
+Harry Houdini|
+Helen Keller|A W
+= antigos
+Cleópatra|Y 
+Albert Einstein|m Q?
+Marie Curie|m
+Leonardo da Vinci|p m?
+William Shakespeare|
+Napoleão Bonaparte|M v? Y?
+Dom Pedro II|Y B
+Tiradentes|v k B
+Santos Dumont|B
+Rosa Parks|
+Martin Luther King Jr.|k g
+Frida Kahlo|p
+Malala Yousafzai|
+Isaac Newton|m Q?
+Nikola Tesla|m?
+Charles Darwin|d? X?
+Ada Lovelace|m
+Winston Churchill|w M?
+Abraham Lincoln|k
+Susan B. Anthony|
+Anne Frank|w k?
+Júlio César|M k
+Florence Nightingale|d
+Joana d'Arc|M k s g?
+Mary Wollstonecraft|f
+*|

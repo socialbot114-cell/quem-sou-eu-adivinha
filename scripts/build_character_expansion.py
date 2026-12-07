@@ -372,9 +372,13 @@ def build_batch_people(
         raise ValueError(f"{batch_path.name} must contain a people object keyed by existing category")
 
     all_questions = primary["questions"] + expansion_questions
+    # Batch layouts use the categories each question had before 1.4.0 (scope-added categories do not count here).
+    from wave140_build import scope_added
+    added = scope_added()
     category_attributes = {
         category: [question["attribute"] for question in all_questions
                    if category in question["categories"] and question["categories"] != ["Todos"]
+                   and category not in added.get(question["attribute"], ())
                    and question["attribute"] not in optional_attributes]
         for category in SYMBOLS
     }
@@ -603,6 +607,8 @@ def build(extra_questions: list[dict] | None = None, extra_batches: list[Path] |
     facts = optional_facts()
     for person in people:
         person["attributes"].update(facts.get(person["id"], {}))
+    from wave140_build import merge_into  # 1.4.0 wave: no-op until resolved.json exists
+    people, questions = merge_into(people, questions)
     return {"people": people, "questions": questions}
 
 

@@ -41,7 +41,7 @@ struct CategoryView: View {
                                     .background(DesignSystem.Palette.lime, in: Circle())
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text("Modo livre").font(.title3.weight(.black))
-                                    Text("Todas as \(base.people.count) personalidades")
+                                    Text("Todas as \(base.pool(for: .all).people.count) personalidades")
                                         .font(.subheadline).opacity(0.92)
                                 }
                                 Spacer()
@@ -89,6 +89,7 @@ private struct CategoryCard: View {
         case .internationalMusic: [rgb(197, 35, 66), rgb(100, 31, 240)]
         case .kpop: [rgb(197, 35, 66), rgb(144, 68, 184)]
         case .cinema: [rgb(88, 86, 214), rgb(0, 99, 209)]
+        case .tvBrazil: [rgb(0, 99, 209), rgb(144, 68, 184)]
         case .fashion: [rgb(151, 88, 0), rgb(197, 35, 66)]
         case .technology: [rgb(31, 110, 146), rgb(100, 31, 240)]
         case .animals: [rgb(0, 116, 110), rgb(122, 100, 71)]
@@ -529,7 +530,7 @@ private struct ResultCard: View {
     private var title: String { switch mode { case .confirmation: "Já tenho um palpite!"; case .won: "ACERTEI!"; case .lost: "Quase!" } }
     private var message: String {
         switch mode {
-        case .confirmation: "É essa pessoa?"
+        case .confirmation: person?.categories.contains(.animals) == true ? "É esse animal?" : "É essa pessoa?"
         case .won: "Descobri em \(questions) pistas. Essa investigação entrou para sua coleção."
         case .lost: "Cada resposta me deixa mais esperta. Vamos tentar outra vez?"
         }

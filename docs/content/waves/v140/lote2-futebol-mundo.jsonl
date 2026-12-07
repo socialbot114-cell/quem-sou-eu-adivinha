@@ -1,0 +1,300 @@
+{"name":"Cristiano Ronaldo","title":"Cristiano Ronaldo","category":"Futebol","gender":"M","birth":1985,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Messi","title":"Lionel Messi","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Zidane","title":"Zinedine Zidane","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Maradona","title":"Diego Maradona","category":"Futebol","gender":"M","birth":1960,"alive":0,"country":"Argentina","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Cruyff","title":"Johan Cruyff","category":"Futebol","gender":"M","birth":1947,"alive":0,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Beckham","title":"David Beckham","category":"Futebol","gender":"M","birth":1975,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Thierry Henry","title":"Thierry Henry","category":"Futebol","gender":"M","birth":1977,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Iniesta","title":"Andrés Iniesta","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Xavi","title":"Xavi","category":"Futebol","gender":"M","birth":1980,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Mbappé","title":"Kylian Mbappé","category":"Futebol","gender":"M","birth":1998,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Haaland","title":"Erling Haaland","category":"Futebol","gender":"M","birth":2000,"alive":1,"country":"Noruega","profession":"Futebolista","yes":["forward"]}
+{"name":"Salah","title":"Mohamed Salah","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Egito","profession":"Futebolista","yes":["forward"]}
+{"name":"Eusébio","title":"Eusébio","category":"Futebol","gender":"M","birth":1942,"alive":0,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Beckenbauer","title":"Franz Beckenbauer","category":"Futebol","gender":"M","birth":1945,"alive":0,"country":"Alemanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Platini","title":"Michel Platini","category":"Futebol","gender":"M","birth":1955,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Buffon","title":"Gianluigi Buffon","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Itália","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Maldini","title":"Paolo Maldini","category":"Futebol","gender":"M","birth":1968,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Van Basten","title":"Marco van Basten","category":"Futebol","gender":"M","birth":1964,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Modrić","title":"Luka Modrić","category":"Futebol","gender":"M","birth":1985,"alive":1,"country":"Croácia","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Toni Kroos","title":"Toni Kroos","category":"Futebol","gender":"M","birth":1990,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Neuer","title":"Manuel Neuer","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Thomas Müller","title":"Thomas Müller","category":"Futebol","gender":"M","birth":1989,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Lewandowski","title":"Robert Lewandowski","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Polônia","profession":"Futebolista","yes":["forward"]}
+{"name":"Agüero","title":"Sergio Agüero","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Batistuta","title":"Gabriel Batistuta","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Riquelme","title":"Juan Román Riquelme","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Zanetti","title":"Javier Zanetti","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["defender"]}
+{"name":"Di María","title":"Ángel Di María","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Mascherano","title":"Javier Mascherano","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Luis Suárez","title":"Luis Suárez","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["forward"]}
+{"name":"Cavani","title":"Edinson Cavani","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["forward"]}
+{"name":"Forlán","title":"Diego Forlán","category":"Futebol","gender":"M","birth":1979,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["forward"]}
+{"name":"Valderrama","title":"Carlos Valderrama","category":"Futebol","gender":"M","birth":1961,"alive":1,"country":"Colômbia","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Falcão","title":"Radamel Falcão","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Colômbia","profession":"Futebolista","yes":["forward"]}
+{"name":"James Rodríguez","title":"James Rodríguez","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Colômbia","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Hugo Sánchez","title":"Hugo Sánchez","category":"Futebol","gender":"M","birth":1958,"alive":1,"country":"México","profession":"Futebolista","yes":["forward"]}
+{"name":"Chicharito","title":"Javier Hernández","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"México","profession":"Futebolista","yes":["forward"]}
+{"name":"Zamorano","title":"Iván Zamorano","category":"Futebol","gender":"M","birth":1967,"alive":1,"country":"Chile","profession":"Futebolista","yes":["forward"]}
+{"name":"Alexis Sánchez","title":"Alexis Sánchez","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Chile","profession":"Futebolista","yes":["forward"]}
+{"name":"Arturo Vidal","title":"Arturo Vidal","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Chile","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Stoichkov","title":"Hristo Stoichkov","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Bulgária","profession":"Futebolista","yes":["forward"]}
+{"name":"Shevchenko","title":"Andriy Shevchenko","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Ucrânia","profession":"Futebolista","yes":["forward"]}
+{"name":"Bergkamp","title":"Dennis Bergkamp","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Cantona","title":"Eric Cantona","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Schmeichel","title":"Peter Schmeichel","category":"Futebol","gender":"M","birth":1963,"alive":1,"country":"Dinamarca","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Michael Laudrup","title":"Michael Laudrup","category":"Futebol","gender":"M","birth":1964,"alive":1,"country":"Dinamarca","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Gullit","title":"Ruud Gullit","category":"Futebol","gender":"M","birth":1962,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Roberto Baggio","title":"Roberto Baggio","category":"Futebol","gender":"M","birth":1967,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Totti","title":"Francesco Totti","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Del Piero","title":"Alessandro Del Piero","category":"Futebol","gender":"M","birth":1974,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Ibrahimović","title":"Zlatan Ibrahimović","category":"Futebol","gender":"M","birth":1981,"alive":1,"country":"Suécia","profession":"Futebolista","yes":["forward"]}
+{"name":"Wayne Rooney","title":"Wayne Rooney","category":"Futebol","gender":"M","birth":1985,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Steven Gerrard","title":"Steven Gerrard","category":"Futebol","gender":"M","birth":1980,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Frank Lampard","title":"Frank Lampard","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Harry Kane","title":"Harry Kane","category":"Futebol","gender":"M","birth":1993,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Kevin De Bruyne","title":"Kevin De Bruyne","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Bélgica","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Eden Hazard","title":"Eden Hazard","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Bélgica","profession":"Futebolista","yes":["forward"]}
+{"name":"Romelu Lukaku","title":"Romelu Lukaku","category":"Futebol","gender":"M","birth":1993,"alive":1,"country":"Bélgica","profession":"Futebolista","yes":["forward"]}
+{"name":"Thibaut Courtois","title":"Thibaut Courtois","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Bélgica","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Virgil van Dijk","title":"Virgil van Dijk","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["defender"]}
+{"name":"Mané","title":"Sadio Mané","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Senegal","profession":"Futebolista","yes":["forward"]}
+{"name":"Drogba","title":"Didier Drogba","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Costa do Marfim","profession":"Futebolista","yes":["forward"]}
+{"name":"Eto'o","title":"Samuel Eto'o","category":"Futebol","gender":"M","birth":1981,"alive":1,"country":"Camarões","profession":"Futebolista","yes":["forward"]}
+{"name":"George Weah","title":"George Weah","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Libéria","profession":"Futebolista","yes":["forward"]}
+{"name":"Yaya Touré","title":"Yaya Touré","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Costa do Marfim","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Mahrez","title":"Riyad Mahrez","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Argélia","profession":"Futebolista","yes":["forward"]}
+{"name":"Aubameyang","title":"Pierre-Emerick Aubameyang","category":"Futebol","gender":"M","birth":1989,"alive":1,"country":"Gabão","profession":"Futebolista","yes":["forward"]}
+{"name":"Hakimi","title":"Achraf Hakimi","category":"Futebol","gender":"M","birth":1998,"alive":1,"country":"Marrocos","profession":"Futebolista","yes":["defender"]}
+{"name":"Ziyech","title":"Hakim Ziyech","category":"Futebol","gender":"M","birth":1993,"alive":1,"country":"Marrocos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Son Heung-min","title":"Son Heung-min","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Coreia do Sul","profession":"Futebolista","yes":["forward"]}
+{"name":"Park Ji-sung","title":"Park Ji-sung","category":"Futebol","gender":"M","birth":1981,"alive":1,"country":"Coreia do Sul","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Keisuke Honda","title":"Keisuke Honda","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Japão","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Kagawa","title":"Shinji Kagawa","category":"Futebol","gender":"M","birth":1989,"alive":1,"country":"Japão","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Nakata","title":"Hidetoshi Nakata","category":"Futebol","gender":"M","birth":1977,"alive":1,"country":"Japão","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Nakamura","title":"Shunsuke Nakamura","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Japão","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Landon Donovan","title":"Landon Donovan","category":"Futebol","gender":"M","birth":1982,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["forward"]}
+{"name":"Clint Dempsey","title":"Clint Dempsey","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["forward"]}
+{"name":"Tim Howard","title":"Tim Howard","category":"Futebol","gender":"M","birth":1979,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Pulisic","title":"Christian Pulisic","category":"Futebol","gender":"M","birth":1998,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["forward"]}
+{"name":"Alex Morgan","title":"Alex Morgan","category":"Futebol","gender":"F","birth":1989,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["forward"]}
+{"name":"Megan Rapinoe","title":"Megan Rapinoe","category":"Futebol","gender":"F","birth":1985,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Homare Sawa","title":"Homare Sawa","category":"Futebol","gender":"F","birth":1978,"alive":1,"country":"Japão","profession":"Futebolista","yes":["forward"]}
+{"name":"Asisat Oshoala","title":"Asisat Oshoala","category":"Futebol","gender":"F","birth":1994,"alive":1,"country":"Nigéria","profession":"Futebolista","yes":["forward"]}
+{"name":"Alexia Putellas","title":"Alexia Putellas","category":"Futebol","gender":"F","birth":1994,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Aitana Bonmatí","title":"Aitana Bonmatí","category":"Futebol","gender":"F","birth":1998,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Ada Hegerberg","title":"Ada Hegerberg","category":"Futebol","gender":"F","birth":1995,"alive":1,"country":"Noruega","profession":"Futebolista","yes":["forward"]}
+{"name":"Lucy Bronze","title":"Lucy Bronze","category":"Futebol","gender":"F","birth":1991,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["defender"]}
+{"name":"Vivianne Miedema","title":"Vivianne Miedema","category":"Futebol","gender":"F","birth":1996,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Mary Earps","title":"Mary Earps","category":"Futebol","gender":"F","birth":1992,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Wendie Renard","title":"Wendie Renard","category":"Futebol","gender":"F","birth":1990,"alive":1,"country":"França","profession":"Futebolista","yes":["defender"]}
+{"name":"Abby Wambach","title":"Abby Wambach","category":"Futebol","gender":"F","birth":1980,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["forward"]}
+{"name":"Mia Hamm","title":"Mia Hamm","category":"Futebol","gender":"F","birth":1972,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["forward"]}
+{"name":"Hope Solo","title":"Hope Solo","category":"Futebol","gender":"F","birth":1981,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Carli Lloyd","title":"Carli Lloyd","category":"Futebol","gender":"F","birth":1982,"alive":1,"country":"Estados Unidos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Desailly","title":"Marcel Desailly","category":"Futebol","gender":"M","birth":1968,"alive":1,"country":"França","profession":"Futebolista","yes":["defender"]}
+{"name":"Thuram","title":"Lilian Thuram","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"França","profession":"Futebolista","yes":["defender"]}
+{"name":"Barthez","title":"Fabien Barthez","category":"Futebol","gender":"M","birth":1971,"alive":1,"country":"França","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Blanc","title":"Laurent Blanc","category":"Futebol","gender":"M","birth":1965,"alive":1,"country":"França","profession":"Futebolista","yes":["defender"]}
+{"name":"Vieira","title":"Patrick Vieira","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Robert Pires","title":"Robert Pires","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Trezeguet","title":"David Trezeguet","category":"Futebol","gender":"M","birth":1977,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Kopa","title":"Raymond Kopa","category":"Futebol","gender":"M","birth":1931,"alive":0,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Papin","title":"Jean-Pierre Papin","category":"Futebol","gender":"M","birth":1963,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Griezmann","title":"Antoine Griezmann","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Kanté","title":"N'Golo Kanté","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Pogba","title":"Paul Pogba","category":"Futebol","gender":"M","birth":1993,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Benzema","title":"Karim Benzema","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Giroud","title":"Olivier Giroud","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Lloris","title":"Hugo Lloris","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"França","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Varane","title":"Raphaël Varane","category":"Futebol","gender":"M","birth":1993,"alive":1,"country":"França","profession":"Futebolista","yes":["defender"]}
+{"name":"Dembélé","title":"Ousmane Dembélé","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"França","profession":"Futebolista","yes":["forward"]}
+{"name":"Ribéry","title":"Franck Ribéry","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"França","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Piqué","title":"Gerard Piqué","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Sergio Ramos","title":"Sergio Ramos","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Casillas","title":"Iker Casillas","category":"Futebol","gender":"M","birth":1981,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Puyol","title":"Carles Puyol","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Busquets","title":"Sergio Busquets","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Xabi Alonso","title":"Xabi Alonso","category":"Futebol","gender":"M","birth":1981,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"David Silva","title":"David Silva (futebolista)","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Cesc Fàbregas","title":"Cesc Fàbregas","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Fernando Torres","title":"Fernando Torres","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["forward"]}
+{"name":"David Villa","title":"David Villa","category":"Futebol","gender":"M","birth":1981,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Raúl","title":"Raúl González","category":"Futebol","gender":"M","birth":1977,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Fernando Hierro","title":"Fernando Hierro","category":"Futebol","gender":"M","birth":1968,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Butragueño","title":"Emilio Butragueño","category":"Futebol","gender":"M","birth":1963,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Víctor Valdés","title":"Víctor Valdés","category":"Futebol","gender":"M","birth":1982,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Pedri","title":"Pedri","category":"Futebol","gender":"M","birth":2002,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Gavi","title":"Gavi (futebolista)","category":"Futebol","gender":"M","birth":2004,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Lamine Yamal","title":"Lamine Yamal","category":"Futebol","gender":"M","birth":2007,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Rodri","title":"Rodri (futebolista)","category":"Futebol","gender":"M","birth":1996,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Álvaro Morata","title":"Álvaro Morata","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Jordi Alba","title":"Jordi Alba","category":"Futebol","gender":"M","birth":1989,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Mikel Arteta","title":"Mikel Arteta","category":"Futebol","gender":"M","birth":1982,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Juan Mata","title":"Juan Mata","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Zubizarreta","title":"Andoni Zubizarreta","category":"Futebol","gender":"M","birth":1961,"alive":1,"country":"Espanha","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Michael Owen","title":"Michael Owen","category":"Futebol","gender":"M","birth":1979,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Alan Shearer","title":"Alan Shearer","category":"Futebol","gender":"M","birth":1970,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Gary Lineker","title":"Gary Lineker","category":"Futebol","gender":"M","birth":1960,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Paul Gascoigne","title":"Paul Gascoigne","category":"Futebol","gender":"M","birth":1967,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Bobby Charlton","title":"Bobby Charlton","category":"Futebol","gender":"M","birth":1937,"alive":0,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Bobby Moore","title":"Bobby Moore","category":"Futebol","gender":"M","birth":1941,"alive":0,"country":"Inglaterra","profession":"Futebolista","yes":["defender"]}
+{"name":"Gordon Banks","title":"Gordon Banks","category":"Futebol","gender":"M","birth":1937,"alive":0,"country":"Inglaterra","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Geoff Hurst","title":"Geoff Hurst","category":"Futebol","gender":"M","birth":1941,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Peter Shilton","title":"Peter Shilton","category":"Futebol","gender":"M","birth":1949,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Ian Rush","title":"Ian Rush","category":"Futebol","gender":"M","birth":1961,"alive":1,"country":"País de Gales","profession":"Futebolista","yes":["forward"]}
+{"name":"Ryan Giggs","title":"Ryan Giggs","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"País de Gales","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Gareth Bale","title":"Gareth Bale","category":"Futebol","gender":"M","birth":1989,"alive":1,"country":"País de Gales","profession":"Futebolista","yes":["forward"]}
+{"name":"George Best","title":"George Best","category":"Futebol","gender":"M","birth":1946,"alive":0,"country":"Irlanda do Norte","profession":"Futebolista","yes":["forward"]}
+{"name":"Roy Keane","title":"Roy Keane","category":"Futebol","gender":"M","birth":1971,"alive":1,"country":"Irlanda","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Kenny Dalglish","title":"Kenny Dalglish","category":"Futebol","gender":"M","birth":1951,"alive":1,"country":"Escócia","profession":"Futebolista","yes":["forward"]}
+{"name":"Denis Law","title":"Denis Law","category":"Futebol","gender":"M","birth":1940,"alive":1,"country":"Escócia","profession":"Futebolista","yes":["forward"]}
+{"name":"Andrew Robertson","title":"Andrew Robertson","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Escócia","profession":"Futebolista","yes":["defender"]}
+{"name":"John Terry","title":"John Terry","category":"Futebol","gender":"M","birth":1980,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["defender"]}
+{"name":"Rio Ferdinand","title":"Rio Ferdinand","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["defender"]}
+{"name":"Ashley Cole","title":"Ashley Cole","category":"Futebol","gender":"M","birth":1980,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["defender"]}
+{"name":"Jamie Vardy","title":"Jamie Vardy","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Raheem Sterling","title":"Raheem Sterling","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Jude Bellingham","title":"Jude Bellingham","category":"Futebol","gender":"M","birth":2003,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Phil Foden","title":"Phil Foden","category":"Futebol","gender":"M","birth":2000,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Bukayo Saka","title":"Bukayo Saka","category":"Futebol","gender":"M","birth":2001,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Declan Rice","title":"Declan Rice","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Marcus Rashford","title":"Marcus Rashford","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Jordan Pickford","title":"Jordan Pickford","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Dele Alli","title":"Dele Alli","category":"Futebol","gender":"M","birth":1996,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Ian Wright","title":"Ian Wright","category":"Futebol","gender":"M","birth":1963,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Kevin Keegan","title":"Kevin Keegan","category":"Futebol","gender":"M","birth":1951,"alive":1,"country":"Inglaterra","profession":"Futebolista","yes":["forward"]}
+{"name":"Edwin van der Sar","title":"Edwin van der Sar","category":"Futebol","gender":"M","birth":1970,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Patrick Kluivert","title":"Patrick Kluivert","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Robin van Persie","title":"Robin van Persie","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Arjen Robben","title":"Arjen Robben","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Wesley Sneijder","title":"Wesley Sneijder","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Clarence Seedorf","title":"Clarence Seedorf","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Frank Rijkaard","title":"Frank Rijkaard","category":"Futebol","gender":"M","birth":1962,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["defender"]}
+{"name":"Edgar Davids","title":"Edgar Davids","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Giovanni van Bronckhorst","title":"Giovanni van Bronckhorst","category":"Futebol","gender":"M","birth":1975,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["defender"]}
+{"name":"Jaap Stam","title":"Jaap Stam","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["defender"]}
+{"name":"Matthijs de Ligt","title":"Matthijs de Ligt","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["defender"]}
+{"name":"Frenkie de Jong","title":"Frenkie de Jong","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Memphis Depay","title":"Memphis Depay","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["forward"]}
+{"name":"Ronald de Boer","title":"Ronald de Boer","category":"Futebol","gender":"M","birth":1970,"alive":1,"country":"Países Baixos","profession":"Futebolista","yes":["defender"]}
+{"name":"Franco Baresi","title":"Franco Baresi","category":"Futebol","gender":"M","birth":1960,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Nesta","title":"Alessandro Nesta","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Cannavaro","title":"Fabio Cannavaro","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Pirlo","title":"Andrea Pirlo","category":"Futebol","gender":"M","birth":1979,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Inzaghi","title":"Filippo Inzaghi","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Christian Vieri","title":"Christian Vieri","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Vialli","title":"Gianluca Vialli","category":"Futebol","gender":"M","birth":1964,"alive":0,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Gianfranco Zola","title":"Gianfranco Zola","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Dino Zoff","title":"Dino Zoff","category":"Futebol","gender":"M","birth":1942,"alive":1,"country":"Itália","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Marco Tardelli","title":"Marco Tardelli","category":"Futebol","gender":"M","birth":1954,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Paolo Rossi","title":"Paolo Rossi","category":"Futebol","gender":"M","birth":1956,"alive":0,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Gaetano Scirea","title":"Gaetano Scirea","category":"Futebol","gender":"M","birth":1953,"alive":0,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Giacinto Facchetti","title":"Giacinto Facchetti","category":"Futebol","gender":"M","birth":1942,"alive":0,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Sandro Mazzola","title":"Sandro Mazzola","category":"Futebol","gender":"M","birth":1942,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Gigi Riva","title":"Gigi Riva","category":"Futebol","gender":"M","birth":1944,"alive":0,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Mario Balotelli","title":"Mario Balotelli","category":"Futebol","gender":"M","birth":1990,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Ciro Immobile","title":"Ciro Immobile","category":"Futebol","gender":"M","birth":1990,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Lorenzo Insigne","title":"Lorenzo Insigne","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Gianluigi Donnarumma","title":"Gianluigi Donnarumma","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Itália","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Giorgio Chiellini","title":"Giorgio Chiellini","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Leonardo Bonucci","title":"Leonardo Bonucci","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Marco Verratti","title":"Marco Verratti","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Daniele De Rossi","title":"Daniele De Rossi","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Nicolò Barella","title":"Nicolò Barella","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Federico Chiesa","title":"Federico Chiesa","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Antonio Cassano","title":"Antonio Cassano","category":"Futebol","gender":"M","birth":1982,"alive":1,"country":"Itália","profession":"Futebolista","yes":["forward"]}
+{"name":"Gianluca Pagliuca","title":"Gianluca Pagliuca","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Itália","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Ciro Ferrara","title":"Ciro Ferrara","category":"Futebol","gender":"M","birth":1967,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Giuseppe Bergomi","title":"Giuseppe Bergomi","category":"Futebol","gender":"M","birth":1963,"alive":1,"country":"Itália","profession":"Futebolista","yes":["defender"]}
+{"name":"Roberto Donadoni","title":"Roberto Donadoni","category":"Futebol","gender":"M","birth":1963,"alive":1,"country":"Itália","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Lothar Matthäus","title":"Lothar Matthäus","category":"Futebol","gender":"M","birth":1961,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Jürgen Klinsmann","title":"Jürgen Klinsmann","category":"Futebol","gender":"M","birth":1964,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Karl-Heinz Rummenigge","title":"Karl-Heinz Rummenigge","category":"Futebol","gender":"M","birth":1955,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Oliver Kahn","title":"Oliver Kahn","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Michael Ballack","title":"Michael Ballack","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Miroslav Klose","title":"Miroslav Klose","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Philipp Lahm","title":"Philipp Lahm","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Bastian Schweinsteiger","title":"Bastian Schweinsteiger","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Mesut Özil","title":"Mesut Özil","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Mario Götze","title":"Mario Götze","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Joshua Kimmich","title":"Joshua Kimmich","category":"Futebol","gender":"M","birth":1995,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Jérôme Boateng","title":"Jérôme Boateng","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Mats Hummels","title":"Mats Hummels","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Gerd Müller","title":"Gerd Müller","category":"Futebol","gender":"M","birth":1945,"alive":0,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Rudi Völler","title":"Rudi Völler","category":"Futebol","gender":"M","birth":1960,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Uwe Seeler","title":"Uwe Seeler","category":"Futebol","gender":"M","birth":1936,"alive":0,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Günter Netzer","title":"Günter Netzer","category":"Futebol","gender":"M","birth":1944,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Paul Breitner","title":"Paul Breitner","category":"Futebol","gender":"M","birth":1951,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Berti Vogts","title":"Berti Vogts","category":"Futebol","gender":"M","birth":1946,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["defender"]}
+{"name":"Sami Khedira","title":"Sami Khedira","category":"Futebol","gender":"M","birth":1987,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"İlkay Gündoğan","title":"İlkay Gündoğan","category":"Futebol","gender":"M","birth":1990,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Kai Havertz","title":"Kai Havertz","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Leroy Sané","title":"Leroy Sané","category":"Futebol","gender":"M","birth":1996,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Marco Reus","title":"Marco Reus","category":"Futebol","gender":"M","birth":1989,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Serge Gnabry","title":"Serge Gnabry","category":"Futebol","gender":"M","birth":1995,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Thomas Häßler","title":"Thomas Häßler","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Jens Lehmann","title":"Jens Lehmann","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Lukas Podolski","title":"Lukas Podolski","category":"Futebol","gender":"M","birth":1985,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Stefan Effenberg","title":"Stefan Effenberg","category":"Futebol","gender":"M","birth":1968,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Andreas Möller","title":"Andreas Möller","category":"Futebol","gender":"M","birth":1967,"alive":1,"country":"Alemanha","profession":"Futebolista","yes":["forward"]}
+{"name":"Luís Figo","title":"Luís Figo","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Rui Costa","title":"Rui Costa (futebolista)","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Nuno Gomes","title":"Nuno Gomes","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Fernando Couto","title":"Fernando Couto","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["defender"]}
+{"name":"Ricardo Carvalho","title":"Ricardo Carvalho (futebolista)","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["defender"]}
+{"name":"Bernardo Silva","title":"Bernardo Silva","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Bruno Fernandes","title":"Bruno Fernandes","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"João Félix","title":"João Félix","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Rúben Dias","title":"Rúben Dias","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["defender"]}
+{"name":"Diogo Jota","title":"Diogo Jota","category":"Futebol","gender":"M","birth":1996,"alive":0,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Nani","title":"Nani (futebolista)","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Ricardo Quaresma","title":"Ricardo Quaresma","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Pauleta","title":"Pauleta","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Vítor Baía","title":"Vítor Baía","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Chalana","title":"Chalana","category":"Futebol","gender":"M","birth":1959,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Paulo Futre","title":"Paulo Futre","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"João Moutinho","title":"João Moutinho","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Rafael Leão","title":"Rafael Leão","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"Vitinha","title":"Vitinha (futebolista)","category":"Futebol","gender":"M","birth":2000,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Gonçalo Ramos","title":"Gonçalo Ramos","category":"Futebol","gender":"M","birth":2001,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["forward"]}
+{"name":"João Cancelo","title":"João Cancelo","category":"Futebol","gender":"M","birth":1994,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["defender"]}
+{"name":"Rúben Neves","title":"Rúben Neves","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Renato Sanches","title":"Renato Sanches","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Portugal","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Jay-Jay Okocha","title":"Jay-Jay Okocha","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Nigéria","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Kanu","title":"Nwankwo Kanu","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Nigéria","profession":"Futebolista","yes":["forward"]}
+{"name":"Victor Osimhen","title":"Victor Osimhen","category":"Futebol","gender":"M","birth":1998,"alive":1,"country":"Nigéria","profession":"Futebolista","yes":["forward"]}
+{"name":"Michael Essien","title":"Michael Essien","category":"Futebol","gender":"M","birth":1982,"alive":1,"country":"Gana","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Abedi Pelé","title":"Abedi Pelé","category":"Futebol","gender":"M","birth":1964,"alive":1,"country":"Gana","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Asamoah Gyan","title":"Asamoah Gyan","category":"Futebol","gender":"M","birth":1985,"alive":1,"country":"Gana","profession":"Futebolista","yes":["forward"]}
+{"name":"Kalidou Koulibaly","title":"Kalidou Koulibaly","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Senegal","profession":"Futebolista","yes":["defender"]}
+{"name":"Roger Milla","title":"Roger Milla","category":"Futebol","gender":"M","birth":1952,"alive":1,"country":"Camarões","profession":"Futebolista","yes":["forward"]}
+{"name":"Rigobert Song","title":"Rigobert Song","category":"Futebol","gender":"M","birth":1976,"alive":1,"country":"Camarões","profession":"Futebolista","yes":["defender"]}
+{"name":"Mohamed Aboutrika","title":"Mohamed Aboutrika","category":"Futebol","gender":"M","birth":1977,"alive":1,"country":"Egito","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Essam El-Hadary","title":"Essam El-Hadary","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Egito","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Mustapha Hadji","title":"Mustapha Hadji","category":"Futebol","gender":"M","birth":1974,"alive":1,"country":"Marrocos","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Bono","title":"Yassine Bounou","category":"Futebol","gender":"M","birth":1991,"alive":1,"country":"Marrocos","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Islam Slimani","title":"Islam Slimani","category":"Futebol","gender":"M","birth":1988,"alive":1,"country":"Argélia","profession":"Futebolista","yes":["forward"]}
+{"name":"Ali Daei","title":"Ali Daei","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Irã","profession":"Futebolista","yes":["forward"]}
+{"name":"Ali Karimi","title":"Ali Karimi","category":"Futebol","gender":"M","birth":1978,"alive":1,"country":"Irã","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Sardar Azmoun","title":"Sardar Azmoun","category":"Futebol","gender":"M","birth":1995,"alive":1,"country":"Irã","profession":"Futebolista","yes":["forward"]}
+{"name":"Mehdi Taremi","title":"Mehdi Taremi","category":"Futebol","gender":"M","birth":1992,"alive":1,"country":"Irã","profession":"Futebolista","yes":["forward"]}
+{"name":"Sami Al-Jaber","title":"Sami Al-Jaber","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"Arábia Saudita","profession":"Futebolista","yes":["forward"]}
+{"name":"Saeed Al-Owairan","title":"Saeed Al-Owairan","category":"Futebol","gender":"M","birth":1972,"alive":1,"country":"Arábia Saudita","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Cha Bum-kun","title":"Cha Bum-kun","category":"Futebol","gender":"M","birth":1953,"alive":1,"country":"Coreia do Sul","profession":"Futebolista","yes":["forward"]}
+{"name":"Hong Myung-bo","title":"Hong Myung-bo","category":"Futebol","gender":"M","birth":1969,"alive":1,"country":"Coreia do Sul","profession":"Futebolista","yes":["defender"]}
+{"name":"Verón","title":"Juan Sebastián Verón","category":"Futebol","gender":"M","birth":1975,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Pablo Aimar","title":"Pablo Aimar","category":"Futebol","gender":"M","birth":1979,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Hernán Crespo","title":"Hernán Crespo","category":"Futebol","gender":"M","birth":1975,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Carlos Tévez","title":"Carlos Tévez","category":"Futebol","gender":"M","birth":1984,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Paulo Dybala","title":"Paulo Dybala","category":"Futebol","gender":"M","birth":1993,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Lautaro Martínez","title":"Lautaro Martínez","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Argentina","profession":"Futebolista","yes":["forward"]}
+{"name":"Enzo Francescoli","title":"Enzo Francescoli","category":"Futebol","gender":"M","birth":1961,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Diego Godín","title":"Diego Godín","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["defender"]}
+{"name":"Federico Valverde","title":"Federico Valverde","category":"Futebol","gender":"M","birth":1998,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["midfielder"]}
+{"name":"Darwin Núñez","title":"Darwin Núñez","category":"Futebol","gender":"M","birth":1999,"alive":1,"country":"Uruguai","profession":"Futebolista","yes":["forward"]}
+{"name":"Luis Díaz","title":"Luis Díaz (futebolista)","category":"Futebol","gender":"M","birth":1997,"alive":1,"country":"Colômbia","profession":"Futebolista","yes":["forward"]}
+{"name":"Carlos Bacca","title":"Carlos Bacca","category":"Futebol","gender":"M","birth":1986,"alive":1,"country":"Colômbia","profession":"Futebolista","yes":["forward"]}
+{"name":"René Higuita","title":"René Higuita","category":"Futebol","gender":"M","birth":1966,"alive":1,"country":"Colômbia","profession":"Futebolista","yes":["goalkeeper"]}
+{"name":"Marcelo Salas","title":"Marcelo Salas","category":"Futebol","gender":"M","birth":1973,"alive":1,"country":"Chile","profession":"Futebolista","yes":["forward"]}
+{"name":"Claudio Bravo","title":"Claudio Bravo","category":"Futebol","gender":"M","birth":1983,"alive":1,"country":"Chile","profession":"Futebolista","yes":["goalkeeper"]}

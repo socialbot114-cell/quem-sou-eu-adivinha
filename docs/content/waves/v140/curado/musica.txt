@@ -1,0 +1,170 @@
+# Música internacional
+# p=pop_music h=hip_hop l=latin_music r=r_and_b c=country_music f=acted_in_film g=girl_group_member b=boy_band_member k=rock_music m=metal_music e=electronic_music y=reggae_music j=jazz_soul o=classical_music d=band_member v=lead_singer t=plays_guitar i=plays_piano u=plays_drums G=grammy_international S=singer X=born_in_barbados
+# todos: S
+Michael Jackson|p r b f G
+Madonna|p f G
+Whitney Houston|p r f G
+Prince|p r k t G f
+Janet Jackson|p r f G
+Britney Spears|p f G
+Kylie Minogue|p f G e?
+Dua Lipa|p G f
+Sia|p G
+Pink|p G k?
+Lana Del Rey|p
+Olivia Newton-John|p f G c
+Tina Turner|r k f G j?
+Cher|p f G
+Lionel Richie|p r d G i
+George Michael|p d b? G
+David Bowie|k f G t? p?
+Bob Dylan|k t G f?
+Jimi Hendrix|k t d
+Janis Joplin|k d v j?
+Jim Morrison|k d v
+Robert Plant|k d v G
+Jimmy Page|k d t S- G
+Ozzy Osbourne|m k d v G
+Debbie Harry|k d v f p?
+Eric Clapton|k t d G j?
+Sting|k d v f G p?
+Peter Gabriel|k d v G
+Bono|k d v G
+Kurt Cobain|k d v t G
+Dave Grohl|k d v t u G
+Axl Rose|k d v m?
+Thom Yorke|k d v G
+Joan Jett|k d v t
+Alanis Morissette|k? p G f?
+Tupac Shakur|h f
+The Notorious B.I.G.|h
+Kanye West|h G
+Snoop Dogg|h f
+Dr. Dre|h d G
+Ice Cube|h d f
+50 Cent|h f G
+Missy Elliott|h r G
+Lauryn Hill|h r d f G
+Nicki Minaj|h f p?
+Cardi B|h f G
+Megan Thee Stallion|h G
+Lil Wayne|h G
+Travis Scott|h
+Kendrick Lamar|h G
+Stevie Wonder|r p j i G
+Marvin Gaye|r j G
+James Brown|r j G f?
+Donna Summer|p r G e?
+Frank Ocean|r G
+SZA|r G f
+Dolly Parton|c f t G
+Johnny Cash|c t G
+Willie Nelson|c t f G
+Nina Simone|j i
+Miles Davis|j S- G
+John Coltrane|j S- G?
+Bob Marley|y d v t
+Sean Paul|y G h?
+Don Omar|l f
+Maluma|l f
+Ozuna|l
+Karol G|l G f
+Marc Anthony|l f G
+Celia Cruz|l G
+Gloria Estefan|l p d G f?
+Luis Miguel|l p G f?
+Selena|l d? G
+Ricky Martin|l p b f G
+Juanes|l k? t G
+Romeo Santos|l d b?
+Chayanne|l f b?
+Luis Fonsi|l p
+Avicii|e S-
+David Guetta|e S- G
+Calvin Harris|e G S?
+Armin van Buuren|e S-
+Martin Garrix|e S-
+Skrillex|e G S?
+Moby|e S?
+Marshmello|e S-
+Diplo|e G S-
+Tiësto|e S- G
+Charles Aznavour|f
+Andrea Bocelli|o p?
+Eros Ramazzotti|p t?
+Laura Pausini|p G l?
+Enrique Iglesias|l p f G
+Selena Gomez|p f
+Louis Tomlinson|p b d
+Niall Horan|p b d t
+Liam Payne|p b d
+Zayn Malik|p b d r?
+Nick Jonas|p b d f t
+Joe Jonas|p b d f
+Kevin Jonas|p b d t f? S-
+Nick Carter|p b d
+Brian Littrell|p b d
+Nicole Scherzinger|p g d f
+Kelly Rowland|r p g d f G
+Charlie Puth|p i
+Ellie Goulding|p e?
+Jason Derulo|p r
+Akon|r h
+will.i.am|h p d G
+Post Malone|h p c f
+Doja Cat|h p G
+Nat King Cole|j i f G
+David Gilmour|k d t v G?
+James Hetfield|m d v t G
+Lars Ulrich|m d u S- G
+Ronnie James Dio|m d v G?
+Alice Cooper|k m? v d f
+Mike Shinoda|k d h G
+Billie Joe Armstrong|k d v t G
+Travis Barker|k d u S-
+Brendon Urie|k d v p?
+Liam Gallagher|k d v
+Noel Gallagher|k d t
+Matt Bellamy|k d v t i G
+Amy Lee|k m? d v i G
+Pavarotti|o G
+Plácido Domingo|o G
+Maria Callas|o G?
+John Williams|o S- G
+André Rieu|o S-
+The Edge|k d t S- G
+Klaus Meine|k m? d v
+Aretha Franklin|r j i G f
+Simon Le Bon|k? p d v
+Anthony Kiedis|k d v G
+Amália Rodrigues|f
+Gerard Way|k d v
+Morrissey|k d v
+Kygo|e S- i
+= antigos
+Taylor Swift|G t
+Beyoncé|G d S
+Rihanna|G
+Lady Gaga|G i
+Adele|G
+Justin Bieber|G
+Ariana Grande|G
+Drake|G
+Eminem|G
+Bad Bunny|G
+Shakira|G
+The Weeknd|G
+Billie Eilish|G
+Ed Sheeran|G t
+Bruno Mars|G
+Justin Timberlake|G d
+Usher|G
+J. Cole|G
+Jay-Z|G
+Jennifer Lopez|
+Celine Dion|G
+Rosalía|G
+J Balvin|G
+Daddy Yankee|G
+Shania Twain|G c
+*|

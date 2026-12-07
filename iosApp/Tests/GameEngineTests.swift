@@ -187,13 +187,13 @@ final class GameEngineTests: XCTestCase {
         let result = playActualCatalogGame(
             targetID: "marilia-mendonca",
             category: .artists,
-            contradictedInformativeAnswers: 1
+            contradictedInformativeAnswers: 3  // com uma ou duas, o motor da 1.4.0 já acerta de primeira
         )
 
         XCTAssertNotEqual(result.firstGuessID, Optional("marilia-mendonca"))
         XCTAssertTrue(result.success)
         XCTAssertEqual(result.rejectedGuesses, 1)
-        XCTAssertLessThanOrEqual(result.questions, GuessPolicy.questionLimit)
+        XCTAssertLessThanOrEqual(result.questions, GuessPolicy.maximumQuestionLimit)
     }
 
     func testActualCatalogUsesExtraQuestionsAfterRejectedGuess() {
@@ -316,7 +316,7 @@ final class GameEngineTests: XCTestCase {
         var engine = GameEngine(people: people, questions: [question], randomIndex: { _ in 0 })
         engine.apply(.probablyYes, to: question)
         XCTAssertEqual(engine.bestGuess?.id, "sim")
-        // With the floor at 0.18, 0.85 gives the matching person at least four times the weight of the other.
+        // With the floor at 0.14, 0.85 gives the matching person at least four times the weight of the other.
         XCTAssertGreaterThan(engine.confidence, 0.8)
     }
 

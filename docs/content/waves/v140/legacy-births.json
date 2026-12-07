@@ -1,0 +1,3859 @@
+{
+ "people": {
+  "pele": {
+   "birth": 1940,
+   "qid": "Q12897",
+   "checked": 4
+  },
+  "neymar": {
+   "birth": 1992,
+   "qid": "Q142794",
+   "checked": 3
+  },
+  "ronaldo-nazario": {
+   "birth": 1976,
+   "qid": "Q529207",
+   "checked": 3
+  },
+  "ronaldinho": {
+   "birth": 1980,
+   "qid": "Q39444",
+   "checked": 3
+  },
+  "lionel-messi": {
+   "birth": 1987,
+   "qid": "Q615",
+   "checked": 4
+  },
+  "cristiano-ronaldo": {
+   "birth": 1985,
+   "qid": "Q11571",
+   "checked": 4
+  },
+  "kylian-mbappe": {
+   "birth": 1998,
+   "qid": "Q21621995",
+   "checked": 4
+  },
+  "vinicius-junior": {
+   "birth": 2000,
+   "qid": "Q28973866",
+   "checked": 3
+  },
+  "alexia-putellas": {
+   "birth": 1994,
+   "qid": "Q4721366",
+   "checked": 3
+  },
+  "erling-haaland": {
+   "birth": 2000,
+   "qid": "Q28967995",
+   "checked": 3
+  },
+  "luka-modric": {
+   "birth": 1985,
+   "qid": "Q483837",
+   "checked": 3
+  },
+  "gianluigi-buffon": {
+   "birth": 1978,
+   "qid": "Q68060",
+   "checked": 3
+  },
+  "zinedine-zidane": {
+   "birth": 1972,
+   "qid": "Q1835",
+   "checked": 3
+  },
+  "alisson-becker": {
+   "birth": 1992,
+   "qid": "Q18237361",
+   "checked": 3
+  },
+  "casemiro": {
+   "birth": 1992,
+   "qid": "Q616664",
+   "checked": 3
+  },
+  "gabriel-jesus": {
+   "birth": 1997,
+   "qid": "Q19708656",
+   "checked": 3
+  },
+  "anitta": {
+   "birth": 1993,
+   "qid": "Q13476301",
+   "checked": 10
+  },
+  "ivete-sangalo": {
+   "birth": 1972,
+   "qid": "Q235940",
+   "checked": 9
+  },
+  "caetano-veloso": {
+   "birth": 1942,
+   "qid": "Q309983",
+   "checked": 9
+  },
+  "gilberto-gil": {
+   "birth": 1942,
+   "qid": "Q221479",
+   "checked": 9
+  },
+  "marisa-monte": {
+   "birth": 1967,
+   "qid": "Q51960",
+   "checked": 9
+  },
+  "ludmilla": {
+   "birth": 1995,
+   "qid": "Q16337938",
+   "checked": 9
+  },
+  "fernanda-montenegro": {
+   "birth": 1929,
+   "qid": "Q335455",
+   "checked": 9
+  },
+  "wagner-moura": {
+   "birth": 1976,
+   "qid": "Q922503",
+   "checked": 9
+  },
+  "selton-mello": {
+   "birth": 1972,
+   "qid": "Q4289700",
+   "checked": 9
+  },
+  "xuxa": {
+   "birth": 1963,
+   "qid": "Q275939",
+   "checked": 9
+  },
+  "lazaro-ramos": {
+   "birth": 1978,
+   "qid": "Q2750612",
+   "checked": 9
+  },
+  "gloria-pires": {
+   "birth": 1963,
+   "qid": "Q149389",
+   "checked": 9
+  },
+  "seu-jorge": {
+   "birth": 1970,
+   "qid": "Q953450",
+   "checked": 9
+  },
+  "sandy": {
+   "birth": 1983,
+   "qid": "Q198962",
+   "checked": 9
+  },
+  "rodrigo-santoro": {
+   "birth": 1975,
+   "qid": "Q294819",
+   "checked": 9
+  },
+  "tais-araujo": {
+   "birth": 1978,
+   "qid": "Q2732423",
+   "checked": 9
+  },
+  "whindersson-nunes": {
+   "birth": 1995,
+   "qid": "Q27839478",
+   "checked": 3
+  },
+  "felipe-neto": {
+   "birth": 1988,
+   "qid": "Q10281000",
+   "checked": 3
+  },
+  "virginia-fonseca": {
+   "birth": 1999,
+   "qid": "Q61298033",
+   "checked": 3
+  },
+  "khaby-lame": {
+   "birth": 2000,
+   "qid": "Q106839925",
+   "checked": 3
+  },
+  "mrbeast": {
+   "birth": 1998,
+   "qid": "Q57618112",
+   "checked": 4
+  },
+  "bianca-andrade": {
+   "birth": 1994,
+   "qid": "Q85869803",
+   "checked": 3
+  },
+  "camila-loures": {
+   "birth": 1995,
+   "qid": "Q105532181",
+   "checked": 3
+  },
+  "lucas-rangel": {
+   "birth": 1997,
+   "qid": "Q134997468",
+   "checked": 3
+  },
+  "gkay": {
+   "birth": 1992,
+   "qid": "Q95718120",
+   "checked": 3
+  },
+  "luva-de-pedreiro": {
+   "birth": 2001,
+   "qid": "Q111363722",
+   "checked": 3
+  },
+  "juliette": {
+   "birth": 1989,
+   "qid": "Q105824749",
+   "checked": 3
+  },
+  "ibere-thenorio": {
+   "birth": 1981,
+   "qid": "Q86645022",
+   "checked": 3
+  },
+  "cellbit": {
+   "birth": 1997,
+   "qid": "Q104555562",
+   "checked": 3
+  },
+  "nathalia-arcuri": {
+   "birth": 1985,
+   "qid": "Q61000448",
+   "checked": 3
+  },
+  "lula": {
+   "birth": 1945,
+   "qid": "Q37181",
+   "checked": 3
+  },
+  "jair-bolsonaro": {
+   "birth": 1955,
+   "qid": "Q10304982",
+   "checked": 3
+  },
+  "dilma-rousseff": {
+   "birth": 1947,
+   "qid": "Q40722",
+   "checked": 3
+  },
+  "fernando-henrique-cardoso": {
+   "birth": 1931,
+   "qid": "Q230578",
+   "checked": 3
+  },
+  "marina-silva": {
+   "birth": 1958,
+   "qid": "Q237693",
+   "checked": 3
+  },
+  "geraldo-alckmin": {
+   "birth": 1952,
+   "qid": "Q964493",
+   "checked": 3
+  },
+  "barack-obama": {
+   "birth": 1961,
+   "qid": "Q76",
+   "checked": 4
+  },
+  "joe-biden": {
+   "birth": 1942,
+   "qid": "Q6279",
+   "checked": 3
+  },
+  "donald-trump": {
+   "birth": 1946,
+   "qid": "Q22686",
+   "checked": 3
+  },
+  "angela-merkel": {
+   "birth": 1954,
+   "qid": "Q567",
+   "checked": 3
+  },
+  "emmanuel-macron": {
+   "birth": 1977,
+   "qid": "Q3052772",
+   "checked": 3
+  },
+  "nelson-mandela": {
+   "birth": 1918,
+   "qid": "Q8023",
+   "checked": 5
+  },
+  "margaret-thatcher": {
+   "birth": 1925,
+   "qid": "Q7416",
+   "checked": 4
+  },
+  "mahatma-gandhi": {
+   "birth": 1869,
+   "qid": "Q1001",
+   "checked": 4
+  },
+  "sergio-moro": {
+   "birth": 1972,
+   "qid": "Q19607958",
+   "checked": 3
+  },
+  "cleopatra": {
+   "birth": -68,
+   "qid": "Q635",
+   "checked": 4
+  },
+  "albert-einstein": {
+   "birth": 1879,
+   "qid": "Q937",
+   "checked": 4
+  },
+  "marie-curie": {
+   "birth": 1867,
+   "qid": "Q7186",
+   "checked": 4
+  },
+  "leonardo-da-vinci": {
+   "birth": 1452,
+   "qid": "Q762",
+   "checked": 4
+  },
+  "william-shakespeare": {
+   "birth": 1564,
+   "qid": "Q692",
+   "checked": 4
+  },
+  "napoleon-bonaparte": {
+   "birth": 1769,
+   "qid": "Q517",
+   "checked": 4
+  },
+  "tiradentes": {
+   "birth": 1746,
+   "qid": "Q527112",
+   "checked": 3
+  },
+  "santos-dumont": {
+   "birth": 1873,
+   "qid": "Q313211",
+   "checked": 3
+  },
+  "rosa-parks": {
+   "birth": 1913,
+   "qid": "Q41921",
+   "checked": 3
+  },
+  "martin-luther-king-jr": {
+   "birth": 1929,
+   "qid": "Q8027",
+   "checked": 3
+  },
+  "frida-kahlo": {
+   "birth": 1907,
+   "qid": "Q5588",
+   "checked": 3
+  },
+  "malala-yousafzai": {
+   "birth": 1997,
+   "qid": "Q32732",
+   "checked": 4
+  },
+  "lebron-james": {
+   "birth": 1984,
+   "qid": "Q36159",
+   "checked": 3
+  },
+  "stephen-curry": {
+   "birth": 1988,
+   "qid": "Q352159",
+   "checked": 3
+  },
+  "giannis-antetokounmpo": {
+   "birth": 1994,
+   "qid": "Q8991894",
+   "checked": 3
+  },
+  "luka-doncic": {
+   "birth": 1999,
+   "qid": "Q19844712",
+   "checked": 3
+  },
+  "nikola-jokic": {
+   "birth": 1995,
+   "qid": "Q17281073",
+   "checked": 3
+  },
+  "serena-williams": {
+   "birth": 1981,
+   "qid": "Q11459",
+   "checked": 3
+  },
+  "roger-federer": {
+   "birth": 1981,
+   "qid": "Q1426",
+   "checked": 3
+  },
+  "novak-djokovic": {
+   "birth": 1987,
+   "qid": "Q5812",
+   "checked": 3
+  },
+  "lewis-hamilton": {
+   "birth": 1985,
+   "qid": "Q9673",
+   "checked": 3
+  },
+  "max-verstappen": {
+   "birth": 1997,
+   "qid": "Q2239218",
+   "checked": 3
+  },
+  "simone-biles": {
+   "birth": 1997,
+   "qid": "Q7520267",
+   "checked": 3
+  },
+  "tom-brady": {
+   "birth": 1977,
+   "qid": "Q313381",
+   "checked": 3
+  },
+  "taylor-swift": {
+   "birth": 1989,
+   "qid": "Q26876",
+   "checked": 3
+  },
+  "beyonce": {
+   "birth": 1981,
+   "qid": "Q36153",
+   "checked": 3
+  },
+  "rihanna": {
+   "birth": 1988,
+   "qid": "Q36844",
+   "checked": 3
+  },
+  "lady-gaga": {
+   "birth": 1986,
+   "qid": "Q19848",
+   "checked": 3
+  },
+  "adele": {
+   "birth": 1988,
+   "qid": "Q23215",
+   "checked": 3
+  },
+  "justin-bieber": {
+   "birth": 1994,
+   "qid": "Q34086",
+   "checked": 3
+  },
+  "ariana-grande": {
+   "birth": 1993,
+   "qid": "Q151892",
+   "checked": 3
+  },
+  "drake": {
+   "birth": 1986,
+   "qid": "Q33240",
+   "checked": 3
+  },
+  "eminem": {
+   "birth": 1972,
+   "qid": "Q5608",
+   "checked": 3
+  },
+  "bad-bunny": {
+   "birth": 1994,
+   "qid": "Q44333953",
+   "checked": 3
+  },
+  "shakira": {
+   "birth": 1977,
+   "qid": "Q34424",
+   "checked": 3
+  },
+  "the-weeknd": {
+   "birth": 1990,
+   "qid": "Q2121062",
+   "checked": 3
+  },
+  "jungkook": {
+   "birth": 1997,
+   "qid": "Q22338877",
+   "checked": 8
+  },
+  "jimin": {
+   "birth": 1995,
+   "qid": "Q20947093",
+   "checked": 8
+  },
+  "v-kim-taehyung": {
+   "birth": 1995,
+   "qid": "Q18388296",
+   "checked": 8
+  },
+  "suga": {
+   "birth": 1993,
+   "qid": "Q21075020",
+   "checked": 8
+  },
+  "jin-bts": {
+   "birth": 1992,
+   "qid": "Q24276424",
+   "checked": 8
+  },
+  "rm-bts": {
+   "birth": 1994,
+   "qid": "Q20514446",
+   "checked": 8
+  },
+  "j-hope": {
+   "birth": 1994,
+   "qid": "Q16236223",
+   "checked": 8
+  },
+  "lisa-blackpink": {
+   "birth": 1997,
+   "qid": "Q26707663",
+   "checked": 8
+  },
+  "jennie-blackpink": {
+   "birth": 1996,
+   "qid": "Q26262599",
+   "checked": 8
+  },
+  "rose-blackpink": {
+   "birth": 1997,
+   "qid": "Q27655344",
+   "checked": 8
+  },
+  "jisoo-blackpink": {
+   "birth": 1995,
+   "qid": "Q27655361",
+   "checked": 8
+  },
+  "psy": {
+   "birth": 1977,
+   "qid": "Q20150",
+   "checked": 8
+  },
+  "g-dragon": {
+   "birth": 1988,
+   "qid": "Q495577",
+   "checked": 8
+  },
+  "boa": {
+   "birth": 1986,
+   "qid": "Q232449",
+   "checked": 8
+  },
+  "tom-cruise": {
+   "birth": 1962,
+   "qid": "Q37079",
+   "checked": 3
+  },
+  "leonardo-dicaprio": {
+   "birth": 1974,
+   "qid": "Q38111",
+   "checked": 3
+  },
+  "brad-pitt": {
+   "birth": 1963,
+   "qid": "Q35332",
+   "checked": 3
+  },
+  "meryl-streep": {
+   "birth": 1949,
+   "qid": "Q873",
+   "checked": 3
+  },
+  "angelina-jolie": {
+   "birth": 1975,
+   "qid": "Q13909",
+   "checked": 3
+  },
+  "keanu-reeves": {
+   "birth": 1964,
+   "qid": "Q43416",
+   "checked": 3
+  },
+  "denzel-washington": {
+   "birth": 1954,
+   "qid": "Q42101",
+   "checked": 3
+  },
+  "zendaya": {
+   "birth": 1996,
+   "qid": "Q189489",
+   "checked": 3
+  },
+  "timothee-chalamet": {
+   "birth": 1995,
+   "qid": "Q19877770",
+   "checked": 3
+  },
+  "tom-holland": {
+   "birth": 1996,
+   "qid": "Q2023710",
+   "checked": 3
+  },
+  "jenna-ortega": {
+   "birth": 2002,
+   "qid": "Q21738166",
+   "checked": 3
+  },
+  "pedro-pascal": {
+   "birth": 1975,
+   "qid": "Q14752155",
+   "checked": 3
+  },
+  "kim-kardashian": {
+   "birth": 1980,
+   "qid": "Q186304",
+   "checked": 2
+  },
+  "kylie-jenner": {
+   "birth": 1997,
+   "qid": "Q1770624",
+   "checked": 2
+  },
+  "kendall-jenner": {
+   "birth": 1995,
+   "qid": "Q1375057",
+   "checked": 2
+  },
+  "khloe-kardashian": {
+   "birth": 1984,
+   "qid": "Q231270",
+   "checked": 2
+  },
+  "kourtney-kardashian": {
+   "birth": 1979,
+   "qid": "Q575689",
+   "checked": 2
+  },
+  "kris-jenner": {
+   "birth": 1955,
+   "qid": "Q1138235",
+   "checked": 2
+  },
+  "gigi-hadid": {
+   "birth": 1995,
+   "qid": "Q16843706",
+   "checked": 2
+  },
+  "bella-hadid": {
+   "birth": 1996,
+   "qid": "Q21286612",
+   "checked": 2
+  },
+  "gisele-bundchen": {
+   "birth": 1980,
+   "qid": "Q152208",
+   "checked": 2
+  },
+  "naomi-campbell": {
+   "birth": 1970,
+   "qid": "Q199369",
+   "checked": 2
+  },
+  "paris-hilton": {
+   "birth": 1981,
+   "qid": "Q47899",
+   "checked": 2
+  },
+  "tyra-banks": {
+   "birth": 1973,
+   "qid": "Q172303",
+   "checked": 2
+  },
+  "elon-musk": {
+   "birth": 1971,
+   "qid": "Q317521",
+   "checked": 2
+  },
+  "mark-zuckerberg": {
+   "birth": 1984,
+   "qid": "Q36215",
+   "checked": 2
+  },
+  "jeff-bezos": {
+   "birth": 1964,
+   "qid": "Q312556",
+   "checked": 2
+  },
+  "bill-gates": {
+   "birth": 1955,
+   "qid": "Q5284",
+   "checked": 2
+  },
+  "warren-buffett": {
+   "birth": 1930,
+   "qid": "Q47213",
+   "checked": 2
+  },
+  "larry-page": {
+   "birth": 1973,
+   "qid": "Q4934",
+   "checked": 2
+  },
+  "sergey-brin": {
+   "birth": 1973,
+   "qid": "Q92764",
+   "checked": 2
+  },
+  "jensen-huang": {
+   "birth": 1963,
+   "qid": "Q305177",
+   "checked": 2
+  },
+  "sam-altman": {
+   "birth": 1985,
+   "qid": "Q7407093",
+   "checked": 2
+  },
+  "tim-cook": {
+   "birth": 1960,
+   "qid": "Q265852",
+   "checked": 2
+  },
+  "jack-ma": {
+   "birth": 1964,
+   "qid": "Q1137062",
+   "checked": 2
+  },
+  "bernard-arnault": {
+   "birth": 1949,
+   "qid": "Q32055",
+   "checked": 2
+  },
+  "steve-jobs": {
+   "birth": 1955,
+   "qid": "Q19837",
+   "checked": 2
+  },
+  "sheryl-sandberg": {
+   "birth": 1969,
+   "qid": "Q234653",
+   "checked": 2
+  },
+  "zhang-yiming": {
+   "birth": 1983,
+   "qid": "Q63306804",
+   "checked": 2
+  },
+  "djavan": {
+   "birth": 1949,
+   "qid": "Q939829",
+   "checked": 7
+  },
+  "rita-lee": {
+   "birth": 1947,
+   "qid": "Q265179",
+   "checked": 8
+  },
+  "maria-bethania": {
+   "birth": 1946,
+   "qid": "Q235980",
+   "checked": 8
+  },
+  "milton-nascimento": {
+   "birth": 1942,
+   "qid": "Q542847",
+   "checked": 8
+  },
+  "roberto-carlos": {
+   "birth": 1941,
+   "qid": "Q465191",
+   "checked": 8
+  },
+  "jorge-ben-jor": {
+   "birth": 1939,
+   "qid": "Q119015",
+   "checked": 8
+  },
+  "zeca-pagodinho": {
+   "birth": 1959,
+   "qid": "Q169565",
+   "checked": 8
+  },
+  "alcione": {
+   "birth": 1947,
+   "qid": "Q438512",
+   "checked": 8
+  },
+  "maria-rita": {
+   "birth": 1977,
+   "qid": "Q271583",
+   "checked": 8
+  },
+  "marilia-mendonca": {
+   "birth": 1995,
+   "qid": "Q24040310",
+   "checked": 8
+  },
+  "luan-santana": {
+   "birth": 1991,
+   "qid": "Q353853",
+   "checked": 8
+  },
+  "simone-mendes": {
+   "birth": 1984,
+   "qid": "Q64214978",
+   "checked": 8
+  },
+  "cate-blanchett": {
+   "birth": 1969,
+   "qid": "Q80966",
+   "checked": 3
+  },
+  "joaquin-phoenix": {
+   "birth": 1974,
+   "qid": "Q185140",
+   "checked": 3
+  },
+  "ryan-gosling": {
+   "birth": 1980,
+   "qid": "Q193815",
+   "checked": 3
+  },
+  "sandra-bullock": {
+   "birth": 1964,
+   "qid": "Q40791",
+   "checked": 3
+  },
+  "jennifer-lawrence": {
+   "birth": 1990,
+   "qid": "Q189490",
+   "checked": 3
+  },
+  "robert-downey-jr": {
+   "birth": 1965,
+   "qid": "Q165219",
+   "checked": 3
+  },
+  "scarlett-johansson": {
+   "birth": 1984,
+   "qid": "Q34436",
+   "checked": 3
+  },
+  "cillian-murphy": {
+   "birth": 1976,
+   "qid": "Q202589",
+   "checked": 3
+  },
+  "viola-davis": {
+   "birth": 1965,
+   "qid": "Q229181",
+   "checked": 3
+  },
+  "daniel-day-lewis": {
+   "birth": 1957,
+   "qid": "Q166389",
+   "checked": 3
+  },
+  "quentin-tarantino": {
+   "birth": 1963,
+   "qid": "Q3772",
+   "checked": 3
+  },
+  "sofia-coppola": {
+   "birth": 1971,
+   "qid": "Q193628",
+   "checked": 3
+  },
+  "pewdiepie": {
+   "birth": 1989,
+   "qid": "Q13423853",
+   "checked": 3
+  },
+  "mark-rober": {
+   "birth": 1980,
+   "qid": "Q24088544",
+   "checked": 3
+  },
+  "ninja": {
+   "birth": 1991,
+   "qid": "Q50825725",
+   "checked": 3
+  },
+  "pokimane": {
+   "birth": 1996,
+   "qid": "Q55956238",
+   "checked": 3
+  },
+  "ishowspeed": {
+   "birth": 2005,
+   "qid": "Q114834007",
+   "checked": 3
+  },
+  "marques-brownlee": {
+   "birth": 1993,
+   "qid": "Q15994958",
+   "checked": 3
+  },
+  "logan-paul": {
+   "birth": 1995,
+   "qid": "Q24451685",
+   "checked": 3
+  },
+  "charli-damelio": {
+   "birth": 2004,
+   "qid": "Q83648587",
+   "checked": 3
+  },
+  "emma-chamberlain": {
+   "birth": 2001,
+   "qid": "Q63349606",
+   "checked": 3
+  },
+  "hasan-piker": {
+   "birth": 1991,
+   "qid": "Q72219322",
+   "checked": 3
+  },
+  "dhar-mann": {
+   "birth": 1984,
+   "qid": "Q5269081",
+   "checked": 3
+  },
+  "liza-koshy": {
+   "birth": 1996,
+   "qid": "Q28549850",
+   "checked": 3
+  },
+  "robert-lewandowski": {
+   "birth": 1988,
+   "qid": "Q151269",
+   "checked": 3
+  },
+  "karim-benzema": {
+   "birth": 1987,
+   "qid": "Q1912",
+   "checked": 3
+  },
+  "aitana-bonmati": {
+   "birth": 1998,
+   "qid": "Q27995553",
+   "checked": 3
+  },
+  "alex-morgan": {
+   "birth": 1989,
+   "qid": "Q233510",
+   "checked": 3
+  },
+  "sam-kerr": {
+   "birth": 1993,
+   "qid": "Q919634",
+   "checked": 3
+  },
+  "megan-rapinoe": {
+   "birth": 1985,
+   "qid": "Q260725",
+   "checked": 3
+  },
+  "rodri": {
+   "birth": 1996,
+   "qid": "Q20994118",
+   "checked": 3
+  },
+  "kaka": {
+   "birth": 1982,
+   "qid": "Q531814",
+   "checked": 3
+  },
+  "zico-futebol": {
+   "birth": 1953,
+   "qid": "Q47526",
+   "checked": 3
+  },
+  "didier-drogba": {
+   "birth": 1978,
+   "qid": "Q48892",
+   "checked": 3
+  },
+  "andrea-pirlo": {
+   "birth": 1979,
+   "qid": "Q43926",
+   "checked": 3
+  },
+  "luis-suarez": {
+   "birth": 1987,
+   "qid": "Q26517",
+   "checked": 3
+  },
+  "isaac-newton": {
+   "birth": 1643,
+   "qid": "Q935",
+   "checked": 3
+  },
+  "nikola-tesla": {
+   "birth": 1856,
+   "qid": "Q9036",
+   "checked": 3
+  },
+  "charles-darwin": {
+   "birth": 1809,
+   "qid": "Q1035",
+   "checked": 3
+  },
+  "ada-lovelace": {
+   "birth": 1815,
+   "qid": "Q7259",
+   "checked": 3
+  },
+  "winston-churchill": {
+   "birth": 1874,
+   "qid": "Q8016",
+   "checked": 3
+  },
+  "abraham-lincoln": {
+   "birth": 1809,
+   "qid": "Q91",
+   "checked": 3
+  },
+  "susan-b-anthony": {
+   "birth": 1820,
+   "qid": "Q192245",
+   "checked": 3
+  },
+  "anne-frank": {
+   "birth": 1929,
+   "qid": "Q4583",
+   "checked": 3
+  },
+  "julius-caesar": {
+   "birth": -99,
+   "qid": "Q1048",
+   "checked": 3
+  },
+  "florence-nightingale": {
+   "birth": 1820,
+   "qid": "Q37103",
+   "checked": 3
+  },
+  "joan-of-arc": {
+   "birth": 1412,
+   "qid": "Q7226",
+   "checked": 3
+  },
+  "mary-wollstonecraft": {
+   "birth": 1759,
+   "qid": "Q101638",
+   "checked": 3
+  },
+  "taemin": {
+   "birth": 1993,
+   "qid": "Q153597",
+   "checked": 8
+  },
+  "chungha": {
+   "birth": 1996,
+   "qid": "Q26214034",
+   "checked": 8
+  },
+  "baekhyun": {
+   "birth": 1992,
+   "qid": "Q4688701",
+   "checked": 8
+  },
+  "lee-know": {
+   "birth": 1998,
+   "qid": "Q59260597",
+   "checked": 8
+  },
+  "hyunjin": {
+   "birth": 2000,
+   "qid": "Q57601775",
+   "checked": 8
+  },
+  "bang-chan": {
+   "birth": 1997,
+   "qid": "Q59670293",
+   "checked": 8
+  },
+  "nayeon": {
+   "birth": 1995,
+   "qid": "Q22804243",
+   "checked": 8
+  },
+  "momo-hirai": {
+   "birth": 1996,
+   "qid": "Q23779926",
+   "checked": 8
+  },
+  "cl-singer": {
+   "birth": 1991,
+   "qid": "Q483683",
+   "checked": 8
+  },
+  "rain-singer": {
+   "birth": 1982,
+   "qid": "Q318485",
+   "checked": 8
+  },
+  "karina-aespa": {
+   "birth": 2000,
+   "qid": "Q101161002",
+   "checked": 8
+  },
+  "jang-wonyoung": {
+   "birth": 2004,
+   "qid": "Q56476186",
+   "checked": 8
+  },
+  "jeon-soyeon": {
+   "birth": 1998,
+   "qid": "Q26707915",
+   "checked": 8
+  },
+  "hailey-bieber": {
+   "birth": 1996,
+   "qid": "Q20983703",
+   "checked": 2
+  },
+  "chrissy-teigen": {
+   "birth": 1985,
+   "qid": "Q5111202",
+   "checked": 2
+  },
+  "cindy-crawford": {
+   "birth": 1966,
+   "qid": "Q199801",
+   "checked": 2
+  },
+  "martha-stewart": {
+   "birth": 1941,
+   "qid": "Q234606",
+   "checked": 2
+  },
+  "bethenny-frankel": {
+   "birth": 1970,
+   "qid": "Q4492369",
+   "checked": 2
+  },
+  "victoria-beckham": {
+   "birth": 1974,
+   "qid": "Q19810",
+   "checked": 2
+  },
+  "kimora-lee-simmons": {
+   "birth": 1975,
+   "qid": "Q1339382",
+   "checked": 2
+  },
+  "ashley-graham": {
+   "birth": 1987,
+   "qid": "Q4805451",
+   "checked": 2
+  },
+  "donatella-versace": {
+   "birth": 1955,
+   "qid": "Q229437",
+   "checked": 2
+  },
+  "cara-delevingne": {
+   "birth": 1992,
+   "qid": "Q1395624",
+   "checked": 2
+  },
+  "coco-chanel": {
+   "birth": 1883,
+   "qid": "Q45661",
+   "checked": 2
+  },
+  "alexa-chung": {
+   "birth": 1983,
+   "qid": "Q236520",
+   "checked": 2
+  },
+  "linda-evangelista": {
+   "birth": 1965,
+   "qid": "Q192171",
+   "checked": 2
+  },
+  "billie-eilish": {
+   "birth": 2001,
+   "qid": "Q29564107",
+   "checked": 3
+  },
+  "ed-sheeran": {
+   "birth": 1991,
+   "qid": "Q47447",
+   "checked": 3
+  },
+  "bruno-mars": {
+   "birth": 1985,
+   "qid": "Q1450",
+   "checked": 3
+  },
+  "justin-timberlake": {
+   "birth": 1981,
+   "qid": "Q43432",
+   "checked": 3
+  },
+  "usher": {
+   "birth": 1978,
+   "qid": "Q165911",
+   "checked": 3
+  },
+  "j-cole": {
+   "birth": 1985,
+   "qid": "Q204018",
+   "checked": 3
+  },
+  "jay-z": {
+   "birth": 1969,
+   "qid": "Q62766",
+   "checked": 3
+  },
+  "jennifer-lopez": {
+   "birth": 1969,
+   "qid": "Q40715",
+   "checked": 3
+  },
+  "celine-dion": {
+   "birth": 1968,
+   "qid": "Q5105",
+   "checked": 3
+  },
+  "rosalia": {
+   "birth": 1992,
+   "qid": "Q28843759",
+   "checked": 3
+  },
+  "j-balvin": {
+   "birth": 1985,
+   "qid": "Q966845",
+   "checked": 3
+  },
+  "daddy-yankee": {
+   "birth": 1976,
+   "qid": "Q272591",
+   "checked": 3
+  },
+  "shania-twain": {
+   "birth": 1965,
+   "qid": "Q131433",
+   "checked": 3
+  },
+  "michael-jordan": {
+   "birth": 1963,
+   "qid": "Q41421",
+   "checked": 3
+  },
+  "kobe-bryant": {
+   "birth": 1978,
+   "qid": "Q25369",
+   "checked": 3
+  },
+  "conor-mcgregor": {
+   "birth": 1988,
+   "qid": "Q5162259",
+   "checked": 3
+  },
+  "yao-ming": {
+   "birth": 1980,
+   "qid": "Q58590",
+   "checked": 3
+  },
+  "tiger-woods": {
+   "birth": 1975,
+   "qid": "Q10993",
+   "checked": 3
+  },
+  "michael-phelps": {
+   "birth": 1985,
+   "qid": "Q39562",
+   "checked": 3
+  },
+  "nadia-comaneci": {
+   "birth": 1961,
+   "qid": "Q33228",
+   "checked": 3
+  },
+  "lindsey-vonn": {
+   "birth": 1984,
+   "qid": "Q10068",
+   "checked": 3
+  },
+  "patrick-mahomes": {
+   "birth": 1995,
+   "qid": "Q19667998",
+   "checked": 3
+  },
+  "naomi-osaka": {
+   "birth": 1997,
+   "qid": "Q17466583",
+   "checked": 3
+  },
+  "steffi-graf": {
+   "birth": 1969,
+   "qid": "Q11662",
+   "checked": 3
+  },
+  "danica-patrick": {
+   "birth": 1982,
+   "qid": "Q213448",
+   "checked": 3
+  },
+  "fernando-alonso": {
+   "birth": 1981,
+   "qid": "Q10514",
+   "checked": 3
+  },
+  "oprah-winfrey": {
+   "birth": 1954,
+   "qid": "Q55800",
+   "checked": 3
+  },
+  "desmond-tutu": {
+   "birth": 1931,
+   "qid": "Q43033",
+   "checked": 3
+  },
+  "mother-teresa": {
+   "birth": 1910,
+   "qid": "Q30547",
+   "checked": 3
+  },
+  "pope-john-paul-ii": {
+   "birth": 1920,
+   "qid": "Q989",
+   "checked": 3
+  },
+  "pope-benedict-xvi": {
+   "birth": 1927,
+   "qid": "Q2494",
+   "checked": 3
+  },
+  "greta-thunberg": {
+   "birth": 2003,
+   "qid": "Q56434717",
+   "checked": 3
+  },
+  "stephen-hawking": {
+   "birth": 1942,
+   "qid": "Q17714",
+   "checked": 3
+  },
+  "elton-john": {
+   "birth": 1947,
+   "qid": "Q2808",
+   "checked": 3
+  },
+  "ringo-starr": {
+   "birth": 1940,
+   "qid": "Q2632",
+   "checked": 3
+  },
+  "freddie-mercury": {
+   "birth": 1946,
+   "qid": "Q15869",
+   "checked": 3
+  },
+  "yoko-ono": {
+   "birth": 1933,
+   "qid": "Q117012",
+   "checked": 3
+  },
+  "bill-clinton": {
+   "birth": 1946,
+   "qid": "Q1124",
+   "checked": 3
+  },
+  "justin-trudeau": {
+   "birth": 1971,
+   "qid": "Q3099714",
+   "checked": 3
+  },
+  "boris-johnson": {
+   "birth": 1964,
+   "qid": "Q180589",
+   "checked": 3
+  },
+  "jacinda-ardern": {
+   "birth": 1980,
+   "qid": "Q3606816",
+   "checked": 3
+  },
+  "volodymyr-zelenskyy": {
+   "birth": 1978,
+   "qid": "Q3874799",
+   "checked": 3
+  },
+  "lech-walesa": {
+   "birth": 1943,
+   "qid": "Q444",
+   "checked": 3
+  },
+  "john-f-kennedy": {
+   "birth": 1917,
+   "qid": "Q9696",
+   "checked": 3
+  },
+  "hillary-clinton": {
+   "birth": 1947,
+   "qid": "Q6294",
+   "checked": 3
+  },
+  "kamala-harris": {
+   "birth": 1964,
+   "qid": "Q10853588",
+   "checked": 3
+  },
+  "george-w-bush": {
+   "birth": 1946,
+   "qid": "Q207",
+   "checked": 3
+  },
+  "shinzo-abe": {
+   "birth": 1954,
+   "qid": "Q132345",
+   "checked": 3
+  },
+  "theresa-may": {
+   "birth": 1956,
+   "qid": "Q264766",
+   "checked": 3
+  },
+  "lee-kuan-yew": {
+   "birth": 1923,
+   "qid": "Q131248",
+   "checked": 3
+  },
+  "steve-wozniak": {
+   "birth": 1950,
+   "qid": "Q483382",
+   "checked": 2
+  },
+  "tobias-lutke": {
+   "birth": 1981,
+   "qid": "Q20684647",
+   "checked": 2
+  },
+  "melanie-perkins": {
+   "birth": 1987,
+   "qid": "Q65584849",
+   "checked": 2
+  },
+  "whitney-wolfe-herd": {
+   "birth": 1989,
+   "qid": "Q19967707",
+   "checked": 2
+  },
+  "susan-wojcicki": {
+   "birth": 1968,
+   "qid": "Q55183",
+   "checked": 2
+  },
+  "lisa-su": {
+   "birth": 1969,
+   "qid": "Q18207172",
+   "checked": 2
+  },
+  "masayoshi-son": {
+   "birth": 1957,
+   "qid": "Q717038",
+   "checked": 2
+  },
+  "nandan-nilekani": {
+   "birth": 1955,
+   "qid": "Q1391255",
+   "checked": 2
+  },
+  "lei-jun": {
+   "birth": 1969,
+   "qid": "Q9000717",
+   "checked": 2
+  },
+  "evan-spiegel": {
+   "birth": 1990,
+   "qid": "Q15439301",
+   "checked": 2
+  },
+  "palmer-luckey": {
+   "birth": 1992,
+   "qid": "Q16269109",
+   "checked": 2
+  },
+  "paul-allen": {
+   "birth": 1953,
+   "qid": "Q162005",
+   "checked": 2
+  },
+  "daniel-ek": {
+   "birth": 1983,
+   "qid": "Q901670",
+   "checked": 2
+  },
+  "cristiane": {
+   "birth": 1985,
+   "qid": "Q242010",
+   "checked": 3
+  },
+  "sissi": {
+   "birth": 1967,
+   "qid": "Q898237",
+   "checked": 3
+  },
+  "debinha": {
+   "birth": 1991,
+   "qid": "Q15830959",
+   "checked": 3
+  },
+  "ada-hegerberg": {
+   "birth": 1995,
+   "qid": "Q129118",
+   "checked": 3
+  },
+  "christine-sinclair": {
+   "birth": 1983,
+   "qid": "Q262802",
+   "checked": 3
+  },
+  "abby-wambach": {
+   "birth": 1980,
+   "qid": "Q233112",
+   "checked": 3
+  },
+  "birgit-prinz": {
+   "birth": 1977,
+   "qid": "Q109868",
+   "checked": 3
+  },
+  "wendie-renard": {
+   "birth": 1990,
+   "qid": "Q437048",
+   "checked": 3
+  },
+  "garrincha": {
+   "birth": 1933,
+   "qid": "Q180642",
+   "checked": 3
+  },
+  "vava": {
+   "birth": 1934,
+   "qid": "Q311445",
+   "checked": 3
+  },
+  "jairzinho": {
+   "birth": 1944,
+   "qid": "Q210102",
+   "checked": 3
+  },
+  "tostao": {
+   "birth": 1947,
+   "qid": "Q311407",
+   "checked": 3
+  },
+  "gerson-de-oliveira-nunes": {
+   "birth": 1941,
+   "qid": "Q280306",
+   "checked": 3
+  },
+  "carlos-alberto-torres": {
+   "birth": 1944,
+   "qid": "Q295262",
+   "checked": 3
+  },
+  "paulo-roberto-falcao": {
+   "birth": 1953,
+   "qid": "Q312454",
+   "checked": 3
+  },
+  "ze-roberto": {
+   "birth": 1974,
+   "qid": "Q57167",
+   "checked": 3
+  },
+  "dunga": {
+   "birth": 1963,
+   "qid": "Q215890",
+   "checked": 3
+  },
+  "bebeto": {
+   "birth": 1964,
+   "qid": "Q204825",
+   "checked": 3
+  },
+  "edmundo": {
+   "birth": 1971,
+   "qid": "Q445541",
+   "checked": 3
+  },
+  "juninho-pernambucano": {
+   "birth": 1975,
+   "qid": "Q203451",
+   "checked": 3
+  },
+  "lucio": {
+   "birth": 1978,
+   "qid": "Q156822",
+   "checked": 3
+  },
+  "dida": {
+   "birth": 1973,
+   "qid": "Q188544",
+   "checked": 3
+  },
+  "taffarel": {
+   "birth": 1966,
+   "qid": "Q295891",
+   "checked": 3
+  },
+  "gilberto-silva": {
+   "birth": 1976,
+   "qid": "Q190142",
+   "checked": 3
+  },
+  "hernanes": {
+   "birth": 1985,
+   "qid": "Q313570",
+   "checked": 3
+  },
+  "oscar-dos-santos-emboaba-junior": {
+   "birth": 1991,
+   "qid": "Q19497",
+   "checked": 3
+  },
+  "philippe-coutinho": {
+   "birth": 1992,
+   "qid": "Q311872",
+   "checked": 3
+  },
+  "fernandinho": {
+   "birth": 1985,
+   "qid": "Q459356",
+   "checked": 3
+  },
+  "thiago-silva": {
+   "birth": 1984,
+   "qid": "Q210453",
+   "checked": 3
+  },
+  "david-luiz": {
+   "birth": 1987,
+   "qid": "Q193706",
+   "checked": 3
+  },
+  "marcelo-vieira": {
+   "birth": 1988,
+   "qid": "Q38136",
+   "checked": 3
+  },
+  "daniel-alves": {
+   "birth": 1983,
+   "qid": "Q172720",
+   "checked": 3
+  },
+  "ederson": {
+   "birth": 1993,
+   "qid": "Q17074511",
+   "checked": 3
+  },
+  "eder-militao": {
+   "birth": 1998,
+   "qid": "Q29950055",
+   "checked": 3
+  },
+  "raphinha": {
+   "birth": 1996,
+   "qid": "Q28861547",
+   "checked": 3
+  },
+  "rodrygo": {
+   "birth": 2001,
+   "qid": "Q42728914",
+   "checked": 3
+  },
+  "gabriel-barbosa": {
+   "birth": 1996,
+   "qid": "Q13646572",
+   "checked": 3
+  },
+  "richarlison": {
+   "birth": 1997,
+   "qid": "Q20806743",
+   "checked": 3
+  },
+  "roberto-firmino": {
+   "birth": 1991,
+   "qid": "Q602525",
+   "checked": 3
+  },
+  "ademir-da-guia": {
+   "birth": 1942,
+   "qid": "Q355742",
+   "checked": 3
+  },
+  "leonidas-da-silva": {
+   "birth": 1913,
+   "qid": "Q311739",
+   "checked": 3
+  },
+  "rivaldo": {
+   "birth": 1972,
+   "qid": "Q483577",
+   "checked": 3
+  },
+  "cafu": {
+   "birth": 1970,
+   "qid": "Q178683",
+   "checked": 3
+  },
+  "romario": {
+   "birth": 1966,
+   "qid": "Q178649",
+   "checked": 3
+  },
+  "juninho-paulista": {
+   "birth": 1973,
+   "qid": "Q318184",
+   "checked": 3
+  },
+  "paulo-henrique-ganso": {
+   "birth": 1989,
+   "qid": "Q313835",
+   "checked": 3
+  },
+  "rogerio-ceni": {
+   "birth": 1973,
+   "qid": "Q1249859",
+   "checked": 3
+  },
+  "diego-maradona": {
+   "birth": 1960,
+   "qid": "Q17515",
+   "checked": 3
+  },
+  "johan-cruyff": {
+   "birth": 1947,
+   "qid": "Q17163",
+   "checked": 3
+  },
+  "franz-beckenbauer": {
+   "birth": 1945,
+   "qid": "Q4457",
+   "checked": 3
+  },
+  "gerd-muller": {
+   "birth": 1945,
+   "qid": "Q43744",
+   "checked": 3
+  },
+  "michel-platini": {
+   "birth": 1955,
+   "qid": "Q4261",
+   "checked": 3
+  },
+  "alfredo-di-stefano": {
+   "birth": 1926,
+   "qid": "Q164546",
+   "checked": 3
+  },
+  "eusebio": {
+   "birth": 1942,
+   "qid": "Q162043",
+   "checked": 3
+  },
+  "george-best": {
+   "birth": 1946,
+   "qid": "Q164521",
+   "checked": 3
+  },
+  "bobby-charlton": {
+   "birth": 1937,
+   "qid": "Q171583",
+   "checked": 3
+  },
+  "ferenc-puskas": {
+   "birth": 1927,
+   "qid": "Q482931",
+   "checked": 3
+  },
+  "zlatan-ibrahimovic": {
+   "birth": 1981,
+   "qid": "Q46896",
+   "checked": 3
+  },
+  "francesco-totti": {
+   "birth": 1976,
+   "qid": "Q20110",
+   "checked": 3
+  },
+  "alessandro-del-piero": {
+   "birth": 1974,
+   "qid": "Q624",
+   "checked": 3
+  },
+  "roberto-baggio": {
+   "birth": 1967,
+   "qid": "Q67964",
+   "checked": 3
+  },
+  "gianluca-vialli": {
+   "birth": 1964,
+   "qid": "Q239688",
+   "checked": 3
+  },
+  "ruud-van-nistelrooy": {
+   "birth": 1976,
+   "qid": "Q45626",
+   "checked": 3
+  },
+  "ruud-gullit": {
+   "birth": 1962,
+   "qid": "Q173972",
+   "checked": 3
+  },
+  "frank-rijkaard": {
+   "birth": 1962,
+   "qid": "Q169098",
+   "checked": 3
+  },
+  "dennis-bergkamp": {
+   "birth": 1969,
+   "qid": "Q185389",
+   "checked": 3
+  },
+  "patrick-vieira": {
+   "birth": 1976,
+   "qid": "Q46347",
+   "checked": 3
+  },
+  "samuel-eto-o": {
+   "birth": 1981,
+   "qid": "Q1255625",
+   "checked": 3
+  },
+  "yaya-toure": {
+   "birth": 1983,
+   "qid": "Q184277",
+   "checked": 3
+  },
+  "kolo-toure": {
+   "birth": 1981,
+   "qid": "Q147589",
+   "checked": 3
+  },
+  "george-weah": {
+   "birth": 1966,
+   "qid": "Q173139",
+   "checked": 3
+  },
+  "michael-essien": {
+   "birth": 1982,
+   "qid": "Q969520",
+   "checked": 3
+  },
+  "riyad-mahrez": {
+   "birth": 1991,
+   "qid": "Q8338725",
+   "checked": 3
+  },
+  "virgil-van-dijk": {
+   "birth": 1991,
+   "qid": "Q133903",
+   "checked": 3
+  },
+  "toni-kroos": {
+   "birth": 1990,
+   "qid": "Q131234",
+   "checked": 3
+  },
+  "sergio-ramos": {
+   "birth": 1986,
+   "qid": "Q483309",
+   "checked": 3
+  },
+  "gerard-pique": {
+   "birth": 1987,
+   "qid": "Q17507",
+   "checked": 3
+  },
+  "xavi-hernandez": {
+   "birth": 1980,
+   "qid": "Q17500",
+   "checked": 3
+  },
+  "carles-puyol": {
+   "birth": 1978,
+   "qid": "Q17158",
+   "checked": 3
+  },
+  "sergio-busquets": {
+   "birth": 1988,
+   "qid": "Q49704",
+   "checked": 3
+  },
+  "david-villa": {
+   "birth": 1981,
+   "qid": "Q83006",
+   "checked": 3
+  },
+  "fernando-torres": {
+   "birth": 1984,
+   "qid": "Q42731",
+   "checked": 3
+  },
+  "raul-gonzalez": {
+   "birth": 1977,
+   "qid": "Q11576",
+   "checked": 3
+  },
+  "xabi-alonso": {
+   "birth": 1981,
+   "qid": "Q208104",
+   "checked": 3
+  },
+  "carlos-tevez": {
+   "birth": 1984,
+   "qid": "Q50600",
+   "checked": 3
+  },
+  "sergio-aguero": {
+   "birth": 1988,
+   "qid": "Q119562",
+   "checked": 3
+  },
+  "gonzalo-higuain": {
+   "birth": 1987,
+   "qid": "Q483846",
+   "checked": 3
+  },
+  "javier-mascherano": {
+   "birth": 1984,
+   "qid": "Q161571",
+   "checked": 3
+  },
+  "angel-di-maria": {
+   "birth": 1988,
+   "qid": "Q251683",
+   "checked": 3
+  },
+  "juan-roman-riquelme": {
+   "birth": 1978,
+   "qid": "Q192965",
+   "checked": 3
+  },
+  "diego-forlan": {
+   "birth": 1979,
+   "qid": "Q261534",
+   "checked": 3
+  },
+  "edinson-cavani": {
+   "birth": 1987,
+   "qid": "Q167790",
+   "checked": 3
+  },
+  "james-rodriguez": {
+   "birth": 1991,
+   "qid": "Q368441",
+   "checked": 3
+  },
+  "radamel-falcao": {
+   "birth": 1986,
+   "qid": "Q138172",
+   "checked": 3
+  },
+  "arturo-vidal": {
+   "birth": 1987,
+   "qid": "Q192671",
+   "checked": 3
+  },
+  "alexis-sanchez": {
+   "birth": 1988,
+   "qid": "Q180553",
+   "checked": 3
+  },
+  "robin-van-persie": {
+   "birth": 1983,
+   "qid": "Q2339",
+   "checked": 3
+  },
+  "wayne-rooney": {
+   "birth": 1985,
+   "qid": "Q266613",
+   "checked": 3
+  },
+  "steven-gerrard": {
+   "birth": 1980,
+   "qid": "Q459830",
+   "checked": 3
+  },
+  "peter-shilton": {
+   "birth": 1949,
+   "qid": "Q244799",
+   "checked": 3
+  },
+  "chico-buarque": {
+   "birth": 1944,
+   "qid": "Q333632",
+   "checked": 8
+  },
+  "gal-costa": {
+   "birth": 1945,
+   "qid": "Q236361",
+   "checked": 8
+  },
+  "elis-regina": {
+   "birth": 1945,
+   "qid": "Q465877",
+   "checked": 8
+  },
+  "tim-maia": {
+   "birth": 1942,
+   "qid": "Q1262590",
+   "checked": 8
+  },
+  "cazuza": {
+   "birth": 1958,
+   "qid": "Q731775",
+   "checked": 8
+  },
+  "raul-seixas": {
+   "birth": 1945,
+   "qid": "Q1392583",
+   "checked": 8
+  },
+  "renato-russo": {
+   "birth": 1960,
+   "qid": "Q982366",
+   "checked": 8
+  },
+  "daniela-mercury": {
+   "birth": 1965,
+   "qid": "Q465927",
+   "checked": 8
+  },
+  "claudia-leitte": {
+   "birth": 1980,
+   "qid": "Q2980493",
+   "checked": 8
+  },
+  "vanessa-da-mata": {
+   "birth": 1976,
+   "qid": "Q432243",
+   "checked": 8
+  },
+  "ana-carolina": {
+   "birth": 1974,
+   "qid": "Q1131864",
+   "checked": 8
+  },
+  "maria-gadu": {
+   "birth": 1986,
+   "qid": "Q460056",
+   "checked": 8
+  },
+  "beth-carvalho": {
+   "birth": 1946,
+   "qid": "Q458663",
+   "checked": 8
+  },
+  "martinho-da-vila": {
+   "birth": 1938,
+   "qid": "Q385498",
+   "checked": 8
+  },
+  "arlindo-cruz": {
+   "birth": 1958,
+   "qid": "Q2194161",
+   "checked": 8
+  },
+  "thiaguinho": {
+   "birth": 1983,
+   "qid": "Q10382110",
+   "checked": 8
+  },
+  "belo": {
+   "birth": 1974,
+   "qid": "Q16336873",
+   "checked": 8
+  },
+  "xande-de-pilares": {
+   "birth": 1969,
+   "qid": "Q23905439",
+   "checked": 8
+  },
+  "jorge-aragao": {
+   "birth": 1949,
+   "qid": "Q522137",
+   "checked": 8
+  },
+  "jorge-vercillo": {
+   "birth": 1968,
+   "qid": "Q10308264",
+   "checked": 8
+  },
+  "sandra-de-sa": {
+   "birth": 1955,
+   "qid": "Q545519",
+   "checked": 8
+  },
+  "luiz-caldas": {
+   "birth": 1963,
+   "qid": "Q1597249",
+   "checked": 8
+  },
+  "carlinhos-brown": {
+   "birth": 1962,
+   "qid": "Q727249",
+   "checked": 8
+  },
+  "lulu-santos": {
+   "birth": 1953,
+   "qid": "Q524788",
+   "checked": 8
+  },
+  "leo-jaime": {
+   "birth": 1960,
+   "qid": "Q6711001",
+   "checked": 8
+  },
+  "ed-motta": {
+   "birth": 1971,
+   "qid": "Q2701997",
+   "checked": 8
+  },
+  "lenine": {
+   "birth": 1959,
+   "qid": "Q715987",
+   "checked": 8
+  },
+  "zelia-duncan": {
+   "birth": 1964,
+   "qid": "Q945549",
+   "checked": 8
+  },
+  "emicida": {
+   "birth": 1985,
+   "qid": "Q611208",
+   "checked": 8
+  },
+  "criolo": {
+   "birth": 1975,
+   "qid": "Q5185792",
+   "checked": 8
+  },
+  "mano-brown": {
+   "birth": 1970,
+   "qid": "Q9027456",
+   "checked": 8
+  },
+  "projota": {
+   "birth": 1986,
+   "qid": "Q10354528",
+   "checked": 8
+  },
+  "gustavo-lima": {
+   "birth": 1989,
+   "qid": "Q380821",
+   "checked": 8
+  },
+  "michel-telo": {
+   "birth": 1981,
+   "qid": "Q488387",
+   "checked": 8
+  },
+  "wesley-safadao": {
+   "birth": 1988,
+   "qid": "Q18379958",
+   "checked": 8
+  },
+  "zeze-di-camargo": {
+   "birth": 1962,
+   "qid": "Q10395087",
+   "checked": 8
+  },
+  "chitaozinho": {
+   "birth": 1954,
+   "qid": "Q1789883",
+   "checked": 8
+  },
+  "ney-matogrosso": {
+   "birth": 1941,
+   "qid": "Q742334",
+   "checked": 8
+  },
+  "joao-gilberto": {
+   "birth": 1931,
+   "qid": "Q192359",
+   "checked": 8
+  },
+  "vinicius-de-moraes": {
+   "birth": 1913,
+   "qid": "Q333856",
+   "checked": 8
+  },
+  "antonio-carlos-jobim": {
+   "birth": 1927,
+   "qid": "Q200131",
+   "checked": 8
+  },
+  "ivan-lins": {
+   "birth": 1945,
+   "qid": "Q703330",
+   "checked": 8
+  },
+  "hermeto-pascoal": {
+   "birth": 1936,
+   "qid": "Q560969",
+   "checked": 8
+  },
+  "egberto-gismonti": {
+   "birth": 1947,
+   "qid": "Q746182",
+   "checked": 8
+  },
+  "nelson-freire": {
+   "birth": 1944,
+   "qid": "Q783657",
+   "checked": 8
+  },
+  "baden-powell": {
+   "birth": 1937,
+   "qid": "Q464993",
+   "checked": 8
+  },
+  "sergio-mendes": {
+   "birth": 1941,
+   "qid": "Q337359",
+   "checked": 8
+  },
+  "airto-moreira": {
+   "birth": 1941,
+   "qid": "Q409259",
+   "checked": 8
+  },
+  "erasmo-carlos": {
+   "birth": 1941,
+   "qid": "Q2085377",
+   "checked": 8
+  },
+  "paulinho-da-viola": {
+   "birth": 1942,
+   "qid": "Q241801",
+   "checked": 8
+  },
+  "cartola": {
+   "birth": 1908,
+   "qid": "Q2710419",
+   "checked": 8
+  },
+  "nelson-cavaquinho": {
+   "birth": 1911,
+   "qid": "Q3817099",
+   "checked": 8
+  },
+  "adriana-calcanhotto": {
+   "birth": 1965,
+   "qid": "Q217087",
+   "checked": 8
+  },
+  "marina-lima": {
+   "birth": 1955,
+   "qid": "Q3848053",
+   "checked": 8
+  },
+  "rita-benneditto": {
+   "birth": 1966,
+   "qid": "Q10363048",
+   "checked": 8
+  },
+  "pitty": {
+   "birth": 1977,
+   "qid": "Q462102",
+   "checked": 8
+  },
+  "marcelo-d2": {
+   "birth": 1967,
+   "qid": "Q1275017",
+   "checked": 8
+  },
+  "nando-reis": {
+   "birth": 1963,
+   "qid": "Q6963370",
+   "checked": 8
+  },
+  "samuel-rosa": {
+   "birth": 1966,
+   "qid": "Q7412506",
+   "checked": 8
+  },
+  "fernanda-abreu": {
+   "birth": 1961,
+   "qid": "Q43947",
+   "checked": 8
+  },
+  "naiara-azevedo": {
+   "birth": 1989,
+   "qid": "Q28028881",
+   "checked": 8
+  },
+  "paula-fernandes": {
+   "birth": 1984,
+   "qid": "Q483682",
+   "checked": 8
+  },
+  "iza": {
+   "birth": 1990,
+   "qid": "Q43148140",
+   "checked": 8
+  },
+  "luisa-sonza": {
+   "birth": 1998,
+   "qid": "Q43193714",
+   "checked": 8
+  },
+  "teresa-cristina": {
+   "birth": 1968,
+   "qid": "Q10380505",
+   "checked": 8
+  },
+  "elza-soares": {
+   "birth": 1930,
+   "qid": "Q435176",
+   "checked": 8
+  },
+  "clara-nunes": {
+   "birth": 1942,
+   "qid": "Q447984",
+   "checked": 8
+  },
+  "fernanda-torres": {
+   "birth": 1965,
+   "qid": "Q465907",
+   "checked": 8
+  },
+  "lima-duarte": {
+   "birth": 1930,
+   "qid": "Q1791430",
+   "checked": 8
+  },
+  "paulo-autran": {
+   "birth": 1922,
+   "qid": "Q1797286",
+   "checked": 8
+  },
+  "tony-ramos": {
+   "birth": 1948,
+   "qid": "Q954355",
+   "checked": 8
+  },
+  "antonio-fagundes": {
+   "birth": 1949,
+   "qid": "Q772892",
+   "checked": 8
+  },
+  "regina-duarte": {
+   "birth": 1947,
+   "qid": "Q1797428",
+   "checked": 8
+  },
+  "marieta-severo": {
+   "birth": 1946,
+   "qid": "Q5038740",
+   "checked": 8
+  },
+  "alice-braga": {
+   "birth": 1983,
+   "qid": "Q230903",
+   "checked": 8
+  },
+  "juliana-paes": {
+   "birth": 1979,
+   "qid": "Q466954",
+   "checked": 8
+  },
+  "camila-pitanga": {
+   "birth": 1977,
+   "qid": "Q2934814",
+   "checked": 8
+  },
+  "debora-falabella": {
+   "birth": 1979,
+   "qid": "Q466580",
+   "checked": 8
+  },
+  "andrea-beltrao": {
+   "birth": 1963,
+   "qid": "Q4760120",
+   "checked": 8
+  },
+  "marcos-palmeira": {
+   "birth": 1963,
+   "qid": "Q2639361",
+   "checked": 8
+  },
+  "vladimir-brichta": {
+   "birth": 1976,
+   "qid": "Q7938290",
+   "checked": 8
+  },
+  "bruna-marquezine": {
+   "birth": 1995,
+   "qid": "Q4281880",
+   "checked": 8
+  },
+  "giovanna-ewbank": {
+   "birth": 1986,
+   "qid": "Q2032441",
+   "checked": 8
+  },
+  "grande-otelo": {
+   "birth": 1915,
+   "qid": "Q1791093",
+   "checked": 8
+  },
+  "oscarito": {
+   "birth": 1906,
+   "qid": "Q1797253",
+   "checked": 8
+  },
+  "renato-aragao": {
+   "birth": 1935,
+   "qid": "Q848556",
+   "checked": 8
+  },
+  "chico-anysio": {
+   "birth": 1931,
+   "qid": "Q1789876",
+   "checked": 8
+  },
+  "jo-soares": {
+   "birth": 1938,
+   "qid": "Q732513",
+   "checked": 8
+  },
+  "paulo-gustavo": {
+   "birth": 1978,
+   "qid": "Q10346618",
+   "checked": 8
+  },
+  "ingrid-guimaraes": {
+   "birth": 1972,
+   "qid": "Q3176161",
+   "checked": 8
+  },
+  "leandro-hassum": {
+   "birth": 1973,
+   "qid": "Q10316778",
+   "checked": 8
+  },
+  "danilo-gentili": {
+   "birth": 1979,
+   "qid": "Q5219606",
+   "checked": 8
+  },
+  "marcelo-adnet": {
+   "birth": 1981,
+   "qid": "Q6756484",
+   "checked": 8
+  },
+  "jose-wilker": {
+   "birth": 1944,
+   "qid": "Q2366279",
+   "checked": 8
+  },
+  "stenio-garcia": {
+   "birth": 1932,
+   "qid": "Q2475191",
+   "checked": 8
+  },
+  "romelu-lukaku": {
+   "birth": 1993,
+   "qid": "Q313316",
+   "checked": 3
+  },
+  "edin-dzeko": {
+   "birth": 1986,
+   "qid": "Q153786",
+   "checked": 3
+  },
+  "mohamed-salah": {
+   "birth": 1992,
+   "qid": "Q1354960",
+   "checked": 3
+  },
+  "mehdi-taremi": {
+   "birth": 1992,
+   "qid": "Q17070837",
+   "checked": 3
+  },
+  "almoez-ali": {
+   "birth": 1996,
+   "qid": "Q21011188",
+   "checked": 3
+  },
+  "memphis-depay": {
+   "birth": 1994,
+   "qid": "Q1894",
+   "checked": 3
+  },
+  "marko-arnautovic": {
+   "birth": 1989,
+   "qid": "Q313575",
+   "checked": 3
+  },
+  "hassan-al-haidos": {
+   "birth": 1990,
+   "qid": "Q5679556",
+   "checked": 3
+  },
+  "enner-valencia": {
+   "birth": 1989,
+   "qid": "Q2843080",
+   "checked": 3
+  },
+  "ivan-perisic": {
+   "birth": 1989,
+   "qid": "Q161054",
+   "checked": 3
+  },
+  "eldor-shomurodov": {
+   "birth": 1995,
+   "qid": "Q20641483",
+   "checked": 3
+  },
+  "duckens-nazon": {
+   "birth": 1994,
+   "qid": "Q16916422",
+   "checked": 3
+  },
+  "jonathan-david": {
+   "birth": 2000,
+   "qid": "Q56085180",
+   "checked": 3
+  },
+  "lautaro-martinez": {
+   "birth": 1997,
+   "qid": "Q21484126",
+   "checked": 3
+  },
+  "ayman-hussein": {
+   "birth": 1996,
+   "qid": "Q21066439",
+   "checked": 3
+  },
+  "ayoub-el-kaabi": {
+   "birth": 1993,
+   "qid": "Q42948040",
+   "checked": 3
+  },
+  "bruno-fernandes": {
+   "birth": 1994,
+   "qid": "Q4979316",
+   "checked": 3
+  },
+  "musa-al-taamari": {
+   "birth": 1997,
+   "qid": "Q27909473",
+   "checked": 3
+  },
+  "alexander-s-rloth": {
+   "birth": 1995,
+   "qid": "Q13784739",
+   "checked": 3
+  },
+  "hakan-calhanoglu": {
+   "birth": 1994,
+   "qid": "Q763465",
+   "checked": 3
+  },
+  "granit-xhaka": {
+   "birth": 1992,
+   "qid": "Q514427",
+   "checked": 3
+  },
+  "michael-gregoritsch": {
+   "birth": 1994,
+   "qid": "Q699094",
+   "checked": 3
+  },
+  "patrik-schick": {
+   "birth": 1996,
+   "qid": "Q16910257",
+   "checked": 3
+  },
+  "ferran-torres": {
+   "birth": 2000,
+   "qid": "Q44297797",
+   "checked": 3
+  },
+  "luis-diaz": {
+   "birth": 1997,
+   "qid": "Q28531111",
+   "checked": 3
+  },
+  "john-mcginn": {
+   "birth": 1994,
+   "qid": "Q10547335",
+   "checked": 3
+  },
+  "cedric-bakambu": {
+   "birth": 1991,
+   "qid": "Q932982",
+   "checked": 3
+  },
+  "kai-havertz": {
+   "birth": 1999,
+   "qid": "Q27310755",
+   "checked": 3
+  },
+  "david-alaba": {
+   "birth": 1992,
+   "qid": "Q31981",
+   "checked": 3
+  },
+  "axel-witsel": {
+   "birth": 1989,
+   "qid": "Q151838",
+   "checked": 3
+  },
+  "lee-jae-sung": {
+   "birth": 1992,
+   "qid": "Q16234741",
+   "checked": 3
+  },
+  "franck-kessie": {
+   "birth": 1996,
+   "qid": "Q18044401",
+   "checked": 3
+  },
+  "bernardo-silva": {
+   "birth": 1994,
+   "qid": "Q15521306",
+   "checked": 3
+  },
+  "mohamed-amoura": {
+   "birth": 2000,
+   "qid": "Q107285723",
+   "checked": 3
+  },
+  "saleh-al-shehri": {
+   "birth": 1993,
+   "qid": "Q7403894",
+   "checked": 3
+  },
+  "ricardo-rodriguez": {
+   "birth": 1992,
+   "qid": "Q666506",
+   "checked": 3
+  },
+  "ismael-diaz": {
+   "birth": 1997,
+   "qid": "Q18921648",
+   "checked": 3
+  },
+  "scott-mctominay": {
+   "birth": 1996,
+   "qid": "Q29624459",
+   "checked": 3
+  },
+  "junya-ito": {
+   "birth": 1993,
+   "qid": "Q21913126",
+   "checked": 3
+  },
+  "nicolas-otamendi": {
+   "birth": 1988,
+   "qid": "Q182063",
+   "checked": 3
+  },
+  "orbelin-pineda": {
+   "birth": 1996,
+   "qid": "Q18224489",
+   "checked": 3
+  },
+  "alphonso-davies": {
+   "birth": 2000,
+   "qid": "Q23540953",
+   "checked": 3
+  },
+  "thomas-partey": {
+   "birth": 1993,
+   "qid": "Q15963873",
+   "checked": 3
+  },
+  "achraf-hakimi": {
+   "birth": 1998,
+   "qid": "Q26932598",
+   "checked": 3
+  },
+  "mario-pasalic": {
+   "birth": 1995,
+   "qid": "Q14625183",
+   "checked": 3
+  },
+  "anibal-godoy": {
+   "birth": 1990,
+   "qid": "Q2759958",
+   "checked": 3
+  },
+  "aissa-mandi": {
+   "birth": 1991,
+   "qid": "Q2876432",
+   "checked": 3
+  },
+  "erick-davis": {
+   "birth": 1991,
+   "qid": "Q3731469",
+   "checked": 3
+  },
+  "lucas-paqueta": {
+   "birth": 1997,
+   "qid": "Q30089624",
+   "checked": 3
+  },
+  "julian-alvarez": {
+   "birth": 2000,
+   "qid": "Q59381180",
+   "checked": 3
+  },
+  "giorgian-de-arrascaeta": {
+   "birth": 1994,
+   "qid": "Q13578003",
+   "checked": 3
+  },
+  "joao-cancelo": {
+   "birth": 1994,
+   "qid": "Q6298063",
+   "checked": 3
+  },
+  "yuto-nagatomo": {
+   "birth": 1986,
+   "qid": "Q281734",
+   "checked": 3
+  },
+  "denzel-dumfries": {
+   "birth": 1996,
+   "qid": "Q19882816",
+   "checked": 3
+  },
+  "thomas-meunier": {
+   "birth": 1991,
+   "qid": "Q2036160",
+   "checked": 3
+  },
+  "jose-maria-gimenez": {
+   "birth": 1995,
+   "qid": "Q13634114",
+   "checked": 3
+  },
+  "nicolas-pepe": {
+   "birth": 1995,
+   "qid": "Q20641306",
+   "checked": 3
+  },
+  "marquinhos": {
+   "birth": 1994,
+   "qid": "Q39230",
+   "checked": 3
+  },
+  "ritsu-doan": {
+   "birth": 1998,
+   "qid": "Q20630956",
+   "checked": 3
+  },
+  "joao-felix": {
+   "birth": 1999,
+   "qid": "Q27049064",
+   "checked": 3
+  },
+  "ramy-bensebaini": {
+   "birth": 1995,
+   "qid": "Q17484446",
+   "checked": 3
+  },
+  "ruben-vargas": {
+   "birth": 1998,
+   "qid": "Q38053896",
+   "checked": 3
+  },
+  "dani-olmo": {
+   "birth": 1998,
+   "qid": "Q19560313",
+   "checked": 3
+  },
+  "karim-boudiaf": {
+   "birth": 1990,
+   "qid": "Q3812986",
+   "checked": 3
+  },
+  "lee-kang-in": {
+   "birth": 2001,
+   "qid": "Q16174734",
+   "checked": 3
+  },
+  "guillermo-ochoa": {
+   "birth": 1985,
+   "qid": "Q215522",
+   "checked": 3
+  },
+  "mikel-merino": {
+   "birth": 1996,
+   "qid": "Q17612631",
+   "checked": 3
+  },
+  "tajon-buchanan": {
+   "birth": 1999,
+   "qid": "Q62016194",
+   "checked": 3
+  },
+  "fidel-escobar": {
+   "birth": 1995,
+   "qid": "Q20090660",
+   "checked": 3
+  },
+  "azzedine-ounahi": {
+   "birth": 2000,
+   "qid": "Q108109586",
+   "checked": 3
+  },
+  "zeki-amdouni": {
+   "birth": 2000,
+   "qid": "Q106882153",
+   "checked": 3
+  },
+  "ro-ro": {
+   "birth": 1990,
+   "qid": "Q7159779",
+   "checked": 3
+  },
+  "fernando-muslera": {
+   "birth": 1986,
+   "qid": "Q203749",
+   "checked": 3
+  },
+  "yerry-mina": {
+   "birth": 1994,
+   "qid": "Q16648816",
+   "checked": 3
+  },
+  "derrick-etienne-jr": {
+   "birth": 1996,
+   "qid": "Q21005754",
+   "checked": 3
+  },
+  "david-ospina": {
+   "birth": 1988,
+   "qid": "Q436987",
+   "checked": 3
+  },
+  "gonzalo-plata": {
+   "birth": 2000,
+   "qid": "Q60842120",
+   "checked": 3
+  },
+  "gustavo-gomez": {
+   "birth": 1993,
+   "qid": "Q1033783",
+   "checked": 3
+  },
+  "ousmane-dembele": {
+   "birth": 1997,
+   "qid": "Q20851003",
+   "checked": 3
+  },
+  "adrien-rabiot": {
+   "birth": 1995,
+   "qid": "Q18962",
+   "checked": 3
+  },
+  "leandro-paredes": {
+   "birth": 1994,
+   "qid": "Q630170",
+   "checked": 3
+  },
+  "goncalo-ramos": {
+   "birth": 2001,
+   "qid": "Q60621615",
+   "checked": 3
+  },
+  "manuel-neuer": {
+   "birth": 1986,
+   "qid": "Q107365",
+   "checked": 3
+  },
+  "kalidou-koulibaly": {
+   "birth": 1991,
+   "qid": "Q3192187",
+   "checked": 3
+  },
+  "merih-demiral": {
+   "birth": 1998,
+   "qid": "Q29047921",
+   "checked": 3
+  },
+  "manuel-akanji": {
+   "birth": 1995,
+   "qid": "Q19938984",
+   "checked": 3
+  },
+  "timothy-weah": {
+   "birth": 2000,
+   "qid": "Q31871265",
+   "checked": 3
+  },
+  "kim-min-jae": {
+   "birth": 1996,
+   "qid": "Q28699707",
+   "checked": 3
+  },
+  "antonio-sanabria": {
+   "birth": 1996,
+   "qid": "Q10856523",
+   "checked": 3
+  },
+  "goncalo-guedes": {
+   "birth": 1996,
+   "qid": "Q16729477",
+   "checked": 3
+  },
+  "antonio-rudiger": {
+   "birth": 1993,
+   "qid": "Q96755",
+   "checked": 3
+  },
+  "thibaut-courtois": {
+   "birth": 1992,
+   "qid": "Q73360",
+   "checked": 3
+  },
+  "juan-quintero": {
+   "birth": 1993,
+   "qid": "Q2092409",
+   "checked": 3
+  },
+  "rodrigo-de-paul": {
+   "birth": 1994,
+   "qid": "Q6110670",
+   "checked": 3
+  },
+  "giovani-lo-celso": {
+   "birth": 1996,
+   "qid": "Q20743436",
+   "checked": 3
+  },
+  "victor-lindelof": {
+   "birth": 1994,
+   "qid": "Q4125587",
+   "checked": 3
+  },
+  "alexis-mac-allister": {
+   "birth": 1998,
+   "qid": "Q33297140",
+   "checked": 3
+  },
+  "jean-seri": {
+   "birth": 1991,
+   "qid": "Q6171506",
+   "checked": 3
+  },
+  "mathew-ryan": {
+   "birth": 1992,
+   "qid": "Q1587689",
+   "checked": 3
+  },
+  "rodrigo-betancur": {
+   "birth": 1997,
+   "qid": "Q18817134",
+   "checked": 3
+  },
+  "pervis-estupinan": {
+   "birth": 1998,
+   "qid": "Q20994068",
+   "checked": 3
+  },
+  "seko-fofana": {
+   "birth": 1995,
+   "qid": "Q18635274",
+   "checked": 3
+  },
+  "jalal-hassan": {
+   "birth": 1991,
+   "qid": "Q10526042",
+   "checked": 3
+  },
+  "fabian-ruiz": {
+   "birth": 1996,
+   "qid": "Q18637930",
+   "checked": 3
+  },
+  "enzo-fernandez": {
+   "birth": 2001,
+   "qid": "Q96105248",
+   "checked": 3
+  },
+  "pedri": {
+   "birth": 2002,
+   "qid": "Q66606355",
+   "checked": 3
+  },
+  "felix-torres": {
+   "birth": 1997,
+   "qid": "Q30916190",
+   "checked": 3
+  },
+  "jhon-arias": {
+   "birth": 1997,
+   "qid": "Q65378670",
+   "checked": 3
+  },
+  "ante-budimir": {
+   "birth": 1991,
+   "qid": "Q17505049",
+   "checked": 3
+  },
+  "nico-elvedi": {
+   "birth": 1996,
+   "qid": "Q18637339",
+   "checked": 3
+  },
+  "stephen-eustaquio": {
+   "birth": 1996,
+   "qid": "Q35009041",
+   "checked": 3
+  },
+  "yassine-bounou": {
+   "birth": 1991,
+   "qid": "Q3571952",
+   "checked": 3
+  },
+  "vozinha": {
+   "birth": 1986,
+   "qid": "Q3018091",
+   "checked": 3
+  },
+  "dodi-lukebakio": {
+   "birth": 1997,
+   "qid": "Q21281344",
+   "checked": 3
+  },
+  "charles-de-ketelaere": {
+   "birth": 2001,
+   "qid": "Q68607008",
+   "checked": 3
+  },
+  "n-golo-kante": {
+   "birth": 1991,
+   "qid": "Q16665941",
+   "checked": 3
+  },
+  "j-rgen-strand-larsen": {
+   "birth": 2000,
+   "qid": "Q28933132",
+   "checked": 3
+  },
+  "frenkie-de-jong": {
+   "birth": 1997,
+   "qid": "Q19898898",
+   "checked": 3
+  },
+  "arthur-masuaku": {
+   "birth": 1993,
+   "qid": "Q16010783",
+   "checked": 3
+  },
+  "lamine-yamal": {
+   "birth": 2007,
+   "qid": "Q113704154",
+   "checked": 3
+  },
+  "jordan-pickford": {
+   "birth": 1994,
+   "qid": "Q13014035",
+   "checked": 3
+  },
+  "johnny-placide": {
+   "birth": 1988,
+   "qid": "Q2749342",
+   "checked": 3
+  },
+  "danilo-luiz-da-silva": {
+   "birth": 1991,
+   "qid": "Q437329",
+   "checked": 3
+  },
+  "aymeric-laporte": {
+   "birth": 1994,
+   "qid": "Q3855340",
+   "checked": 3
+  },
+  "sead-kolasinac": {
+   "birth": 1993,
+   "qid": "Q127914",
+   "checked": 3
+  },
+  "gabriel-teodoro-martinelli-silva": {
+   "birth": 2001,
+   "qid": "Q61460651",
+   "checked": 3
+  },
+  "emiliano-martinez": {
+   "birth": 1992,
+   "qid": "Q3275904",
+   "checked": 3
+  },
+  "lucas-digne": {
+   "birth": 1993,
+   "qid": "Q72648",
+   "checked": 3
+  },
+  "teun-koopmeiners": {
+   "birth": 1998,
+   "qid": "Q39498277",
+   "checked": 3
+  },
+  "nuno-mendes": {
+   "birth": 2002,
+   "qid": "Q96396963",
+   "checked": 3
+  },
+  "nelson-semedo": {
+   "birth": 1993,
+   "qid": "Q16235823",
+   "checked": 3
+  },
+  "jules-kounde": {
+   "birth": 1998,
+   "qid": "Q47170176",
+   "checked": 3
+  },
+  "lucas-hernandez": {
+   "birth": 1996,
+   "qid": "Q18924954",
+   "checked": 3
+  },
+  "lisandro-martinez": {
+   "birth": 1998,
+   "qid": "Q30881092",
+   "checked": 3
+  },
+  "marc-cucurella": {
+   "birth": 1998,
+   "qid": "Q22082505",
+   "checked": 3
+  },
+  "ederson-moraes": {
+   "birth": 1993,
+   "qid": "Q17074511",
+   "checked": 3
+  },
+  "ibrahima-konate": {
+   "birth": 1999,
+   "qid": "Q30301454",
+   "checked": 3
+  },
+  "alex-ferguson": {
+   "birth": 1941,
+   "qid": "Q44980",
+   "checked": 3
+  },
+  "mesut-ozil": {
+   "birth": 1988,
+   "qid": "Q83488",
+   "checked": 3
+  },
+  "thierry-henry": {
+   "birth": 1977,
+   "qid": "Q45901",
+   "checked": 3
+  },
+  "miroslav-klose": {
+   "birth": 1978,
+   "qid": "Q80471",
+   "checked": 3
+  },
+  "antoine-griezmann": {
+   "birth": 1991,
+   "qid": "Q455462",
+   "checked": 3
+  },
+  "iker-casillas": {
+   "birth": 1981,
+   "qid": "Q11584",
+   "checked": 3
+  },
+  "josep-guardiola": {
+   "birth": 1971,
+   "qid": "Q164038",
+   "checked": 3
+  },
+  "thomas-muller": {
+   "birth": 1989,
+   "qid": "Q43666",
+   "checked": 3
+  },
+  "arjen-robben": {
+   "birth": 1984,
+   "qid": "Q43913",
+   "checked": 3
+  },
+  "paul-pogba": {
+   "birth": 1993,
+   "qid": "Q129027",
+   "checked": 3
+  },
+  "lukas-podolski": {
+   "birth": 1985,
+   "qid": "Q134976",
+   "checked": 3
+  },
+  "mario-balotelli": {
+   "birth": 1990,
+   "qid": "Q129700",
+   "checked": 3
+  },
+  "carlo-ancelotti": {
+   "birth": 1959,
+   "qid": "Q174614",
+   "checked": 3
+  },
+  "franck-ribery": {
+   "birth": 1983,
+   "qid": "Q1918",
+   "checked": 3
+  },
+  "gary-lineker": {
+   "birth": 1960,
+   "qid": "Q47778",
+   "checked": 3
+  },
+  "olivier-giroud": {
+   "birth": 1986,
+   "qid": "Q1911",
+   "checked": 3
+  },
+  "andriy-shevchenko": {
+   "birth": 1976,
+   "qid": "Q41244",
+   "checked": 3
+  },
+  "lev-yashin": {
+   "birth": 1929,
+   "qid": "Q167828",
+   "checked": 3
+  },
+  "julio-iglesias": {
+   "birth": 1943,
+   "qid": "Q122003",
+   "checked": 3
+  },
+  "jurgen-klopp": {
+   "birth": 1967,
+   "qid": "Q83106",
+   "checked": 3
+  },
+  "philipp-lahm": {
+   "birth": 1983,
+   "qid": "Q43682",
+   "checked": 3
+  },
+  "cesc-fabregas": {
+   "birth": 1987,
+   "qid": "Q17499",
+   "checked": 3
+  },
+  "fabio-cannavaro": {
+   "birth": 1973,
+   "qid": "Q102027",
+   "checked": 3
+  },
+  "hugo-lloris": {
+   "birth": 1986,
+   "qid": "Q1907",
+   "checked": 3
+  },
+  "oliver-kahn": {
+   "birth": 1969,
+   "qid": "Q131261",
+   "checked": 3
+  },
+  "michael-ballack": {
+   "birth": 1976,
+   "qid": "Q11948",
+   "checked": 3
+  },
+  "david-de-gea": {
+   "birth": 1990,
+   "qid": "Q150268",
+   "checked": 3
+  },
+  "paolo-maldini": {
+   "birth": 1968,
+   "qid": "Q483027",
+   "checked": 3
+  },
+  "luis-figo": {
+   "birth": 1972,
+   "qid": "Q483145",
+   "checked": 3
+  },
+  "michael-owen": {
+   "birth": 1979,
+   "qid": "Q128829",
+   "checked": 3
+  },
+  "jerome-boateng": {
+   "birth": 1988,
+   "qid": "Q151260",
+   "checked": 3
+  },
+  "keisuke-honda": {
+   "birth": 1986,
+   "qid": "Q202054",
+   "checked": 3
+  },
+  "lilian-thuram": {
+   "birth": 1972,
+   "qid": "Q180326",
+   "checked": 3
+  },
+  "nani": {
+   "birth": 1986,
+   "qid": "Q482947",
+   "checked": 3
+  },
+  "victor-valdes": {
+   "birth": 1982,
+   "qid": "Q47548",
+   "checked": 3
+  },
+  "diego-costa": {
+   "birth": 1988,
+   "qid": "Q459707",
+   "checked": 3
+  },
+  "kevin-keegan": {
+   "birth": 1951,
+   "qid": "Q152832",
+   "checked": 3
+  },
+  "pierre-emerick-aubameyang": {
+   "birth": 1989,
+   "qid": "Q44977",
+   "checked": 3
+  },
+  "hidetoshi-nakata": {
+   "birth": 1977,
+   "qid": "Q128725",
+   "checked": 3
+  },
+  "keylor-navas": {
+   "birth": 1986,
+   "qid": "Q969423",
+   "checked": 3
+  },
+  "wojciech-szczesny": {
+   "birth": 1990,
+   "qid": "Q188997",
+   "checked": 3
+  },
+  "andrey-arshavin": {
+   "birth": 1981,
+   "qid": "Q47230",
+   "checked": 3
+  },
+  "emmanuel-adebayor": {
+   "birth": 1984,
+   "qid": "Q386876",
+   "checked": 3
+  },
+  "xherdan-shaqiri": {
+   "birth": 1991,
+   "qid": "Q252190",
+   "checked": 3
+  },
+  "alvaro-arbeloa": {
+   "birth": 1983,
+   "qid": "Q250901",
+   "checked": 3
+  },
+  "dani-carvajal": {
+   "birth": 1992,
+   "qid": "Q127452",
+   "checked": 3
+  },
+  "david-trezeguet": {
+   "birth": 1977,
+   "qid": "Q183967",
+   "checked": 3
+  },
+  "deco": {
+   "birth": 1977,
+   "qid": "Q659634",
+   "checked": 3
+  },
+  "klaas-jan-huntelaar": {
+   "birth": 1983,
+   "qid": "Q26069",
+   "checked": 3
+  },
+  "marc-andre-ter-stegen": {
+   "birth": 1992,
+   "qid": "Q160472",
+   "checked": 3
+  },
+  "mario-kempes": {
+   "birth": 1954,
+   "qid": "Q180649",
+   "checked": 3
+  },
+  "nicolas-anelka": {
+   "birth": 1979,
+   "qid": "Q1939",
+   "checked": 3
+  },
+  "andre-schurrle": {
+   "birth": 1990,
+   "qid": "Q58377",
+   "checked": 3
+  },
+  "gabriel-batistuta": {
+   "birth": 1969,
+   "qid": "Q170376",
+   "checked": 3
+  },
+  "mikel-arteta": {
+   "birth": 1982,
+   "qid": "Q185572",
+   "checked": 3
+  },
+  "patrice-evra": {
+   "birth": 1981,
+   "qid": "Q1916",
+   "checked": 3
+  },
+  "ronald-koeman": {
+   "birth": 1963,
+   "qid": "Q192635",
+   "checked": 3
+  },
+  "eric-abidal": {
+   "birth": 1979,
+   "qid": "Q1935",
+   "checked": 3
+  },
+  "dino-zoff": {
+   "birth": 1942,
+   "qid": "Q180661",
+   "checked": 3
+  },
+  "luis-enrique-martinez-garcia": {
+   "birth": 1970,
+   "qid": "Q222789",
+   "checked": 3
+  },
+  "raul-albiol": {
+   "birth": 1985,
+   "qid": "Q4599",
+   "checked": 3
+  },
+  "samuel-umtiti": {
+   "birth": 1993,
+   "qid": "Q13308",
+   "checked": 3
+  },
+  "diego-simeone": {
+   "birth": 1970,
+   "qid": "Q258115",
+   "checked": 3
+  },
+  "hulk": {
+   "birth": 1986,
+   "qid": "Q62786",
+   "checked": 3
+  },
+  "jens-lehmann": {
+   "birth": 1969,
+   "qid": "Q57114",
+   "checked": 3
+  },
+  "julian-draxler": {
+   "birth": 1993,
+   "qid": "Q315697",
+   "checked": 3
+  },
+  "makoto-hasebe": {
+   "birth": 1984,
+   "qid": "Q164676",
+   "checked": 3
+  },
+  "per-mertesacker": {
+   "birth": 1984,
+   "qid": "Q70550",
+   "checked": 3
+  },
+  "rafael-van-der-vaart": {
+   "birth": 1983,
+   "qid": "Q163974",
+   "checked": 3
+  },
+  "clarence-seedorf": {
+   "birth": 1976,
+   "qid": "Q484909",
+   "checked": 3
+  },
+  "igor-akinfeyev": {
+   "birth": 1986,
+   "qid": "Q203002",
+   "checked": 3
+  },
+  "ilkay-gundogan": {
+   "birth": 1990,
+   "qid": "Q161089",
+   "checked": 3
+  },
+  "khvicha-kvaratskhelia": {
+   "birth": 2001,
+   "qid": "Q61780902",
+   "checked": 3
+  },
+  "oleg-blokhin": {
+   "birth": 1952,
+   "qid": "Q186691",
+   "checked": 3
+  },
+  "ansu-fati": {
+   "birth": 2002,
+   "qid": "Q66743376",
+   "checked": 3
+  },
+  "karl-heinz-rummenigge": {
+   "birth": 1955,
+   "qid": "Q152871",
+   "checked": 3
+  },
+  "peter-schmeichel": {
+   "birth": 1963,
+   "qid": "Q182314",
+   "checked": 3
+  },
+  "ricardo-carvalho": {
+   "birth": 1978,
+   "qid": "Q570811",
+   "checked": 3
+  },
+  "ricardo-quaresma": {
+   "birth": 1983,
+   "qid": "Q188241",
+   "checked": 3
+  },
+  "shkodran-mustafi": {
+   "birth": 1992,
+   "qid": "Q694014",
+   "checked": 3
+  },
+  "bruno-alves": {
+   "birth": 1981,
+   "qid": "Q193000",
+   "checked": 3
+  },
+  "fred": {
+   "birth": 1983,
+   "qid": "Q312772",
+   "checked": 3
+  },
+  "julio-cesar-soares-espindola": {
+   "birth": 1979,
+   "qid": "Q182459",
+   "checked": 3
+  },
+  "kasper-schmeichel": {
+   "birth": 1986,
+   "qid": "Q295797",
+   "checked": 3
+  },
+  "marta-vieira-da-silva": {
+   "birth": 1986,
+   "qid": "Q228616",
+   "checked": 3
+  },
+  "santi-cazorla": {
+   "birth": 1984,
+   "qid": "Q185225",
+   "checked": 3
+  },
+  "sergio-romero": {
+   "birth": 1987,
+   "qid": "Q215463",
+   "checked": 3
+  },
+  "thomas-vermaelen": {
+   "birth": 1985,
+   "qid": "Q184177",
+   "checked": 3
+  },
+  "yasuhito-endo": {
+   "birth": 1980,
+   "qid": "Q214859",
+   "checked": 3
+  },
+  "ciro-immobile": {
+   "birth": 1990,
+   "qid": "Q458101",
+   "checked": 3
+  },
+  "denis-cheryshev": {
+   "birth": 1990,
+   "qid": "Q246417",
+   "checked": 3
+  },
+  "fabien-barthez": {
+   "birth": 1971,
+   "qid": "Q191139",
+   "checked": 3
+  },
+  "felipao": {
+   "birth": 1948,
+   "qid": "Q191634",
+   "checked": 3
+  },
+  "franco-baresi": {
+   "birth": 1960,
+   "qid": "Q189984",
+   "checked": 3
+  },
+  "kazuyoshi-miura": {
+   "birth": 1967,
+   "qid": "Q331953",
+   "checked": 3
+  },
+  "kevin-prince-boateng": {
+   "birth": 1987,
+   "qid": "Q151034",
+   "checked": 3
+  },
+  "leonardo-nascimento-de-araujo": {
+   "birth": 1969,
+   "qid": "Q46741",
+   "checked": 3
+  },
+  "marcel-desailly": {
+   "birth": 1968,
+   "qid": "Q193625",
+   "checked": 3
+  },
+  "paul-breitner": {
+   "birth": 1951,
+   "qid": "Q44458",
+   "checked": 3
+  },
+  "socrates": {
+   "birth": 1954,
+   "qid": "Q102331",
+   "checked": 3
+  },
+  "toby-alderweireld": {
+   "birth": 1989,
+   "qid": "Q128840",
+   "checked": 3
+  },
+  "willian-borges-da-silva": {
+   "birth": 1988,
+   "qid": "Q73480",
+   "checked": 3
+  },
+  "benjamin-pavard": {
+   "birth": 1996,
+   "qid": "Q19599124",
+   "checked": 3
+  },
+  "claudio-bravo": {
+   "birth": 1983,
+   "qid": "Q313161",
+   "checked": 3
+  },
+  "diego-milito": {
+   "birth": 1979,
+   "qid": "Q76089",
+   "checked": 3
+  },
+  "dimitar-berbatov": {
+   "birth": 1981,
+   "qid": "Q170235",
+   "checked": 3
+  },
+  "eiji-kawashima": {
+   "birth": 1983,
+   "qid": "Q310610",
+   "checked": 3
+  },
+  "jupp-heynckes": {
+   "birth": 1945,
+   "qid": "Q152107",
+   "checked": 3
+  },
+  "rudi-voller": {
+   "birth": 1960,
+   "qid": "Q44464",
+   "checked": 3
+  },
+  "vicente-del-bosque": {
+   "birth": 1950,
+   "qid": "Q657360",
+   "checked": 3
+  },
+  "alexandre-pato": {
+   "birth": 1989,
+   "qid": "Q138075",
+   "checked": 3
+  },
+  "andreas-brehme": {
+   "birth": 1960,
+   "qid": "Q159045",
+   "checked": 3
+  },
+  "cacau": {
+   "birth": 1981,
+   "qid": "Q57148",
+   "checked": 3
+  },
+  "carlos-valderrama": {
+   "birth": 1961,
+   "qid": "Q204089",
+   "checked": 3
+  },
+  "chris-smalling": {
+   "birth": 1989,
+   "qid": "Q29491",
+   "checked": 3
+  },
+  "dimitri-payet": {
+   "birth": 1987,
+   "qid": "Q376247",
+   "checked": 3
+  },
+  "fernando-llorente": {
+   "birth": 1985,
+   "qid": "Q187891",
+   "checked": 3
+  },
+  "just-fontaine": {
+   "birth": 1933,
+   "qid": "Q192749",
+   "checked": 3
+  },
+  "kepa-arrizabalaga": {
+   "birth": 1994,
+   "qid": "Q3195361",
+   "checked": 3
+  },
+  "thiago-motta": {
+   "birth": 1982,
+   "qid": "Q191885",
+   "checked": 3
+  },
+  "adil-rami": {
+   "birth": 1985,
+   "qid": "Q1909",
+   "checked": 3
+  },
+  "andrea-barzagli": {
+   "birth": 1981,
+   "qid": "Q107051",
+   "checked": 3
+  },
+  "bojan-krkic": {
+   "birth": 1990,
+   "qid": "Q179172",
+   "checked": 3
+  },
+  "giovanni-van-bronckhorst": {
+   "birth": 1975,
+   "qid": "Q173360",
+   "checked": 3
+  },
+  "gordon-banks": {
+   "birth": 1937,
+   "qid": "Q213879",
+   "checked": 3
+  },
+  "marco-materazzi": {
+   "birth": 1973,
+   "qid": "Q185081",
+   "checked": 3
+  },
+  "mark-van-bommel": {
+   "birth": 1977,
+   "qid": "Q151853",
+   "checked": 3
+  },
+  "pedro-rodriguez-ledesma": {
+   "birth": 1987,
+   "qid": "Q179773",
+   "checked": 3
+  },
+  "rafael-marquez": {
+   "birth": 1979,
+   "qid": "Q186330",
+   "checked": 3
+  },
+  "rui-patricio": {
+   "birth": 1988,
+   "qid": "Q294980",
+   "checked": 3
+  },
+  "sulley-muntari": {
+   "birth": 1984,
+   "qid": "Q193768",
+   "checked": 3
+  }
+ },
+ "unresolved": [
+  "marta",
+  "dom-pedro-ii"
+ ],
+ "ambiguous": [
+  "eliana",
+  "diogo-nogueira",
+  "eduardo-costa",
+  "herbert-vianna",
+  "dona-ivone-lara"
+ ],
+ "conflicts": [
+  {
+   "id": "casimiro-miguel",
+   "qid": "Q108757134",
+   "birth": 1993,
+   "wrong": [
+    "born_before_1990"
+   ]
+  },
+  {
+   "id": "iu",
+   "qid": "Q20145",
+   "birth": 1993,
+   "wrong": [
+    "born_before_1994"
+   ]
+  },
+  {
+   "id": "emma-stone",
+   "qid": "Q147077",
+   "birth": 1988,
+   "wrong": [
+    "born_before_1980"
+   ]
+  },
+  {
+   "id": "wanderlea",
+   "qid": "Q7967244",
+   "birth": 1946,
+   "wrong": [
+    "born_before_1945"
+   ]
+  }
+ ]
+}

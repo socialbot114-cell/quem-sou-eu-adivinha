@@ -1,0 +1,129 @@
+# Artistas brasileiros
+# S=singer A=actor P=presenter W=writer I=instrumentalist D=director G=grammy_winner s=samba_artist t=sertanejo_artist m=genre_mpb k=genre_rock p=genre_pop f=genre_funk b=genre_bossa g=genre_pagode x=genre_axe r=genre_rap c=genre_choro j=genre_jazz e=genre_electronic C=composer B=born_in_bahia M=born_in_minas_gerais R=born_in_rio L=born_in_sao_paulo N=born_in_northeast U=born_in_south d=band_member o=genre_forro h=religious_figure
+# todos: S
+Nara Leão|b m
+Edu Lobo|m b C I R
+Johnny Alf|b j C I R
+Astrud Gilberto|b j B N
+Joyce Moreno|m b C I R
+Marcos Valle|b p C I R
+Dorival Caymmi|s m C I B N
+Wanda Sá|b I L
+Adoniran Barbosa|s C L A
+Clementina de Jesus|s R
+Zé Ramalho|m k? C I N
+Gonzaguinha|m C R
+Sérgio Dias|k S? I d C L
+Fagner|m C N
+Alceu Valença|m k? o? C I N
+Elba Ramalho|m o N A
+Lô Borges|m C I M
+Beto Guedes|m C I M
+Toninho Horta|m j I C M
+Baby do Brasil|m k? d R h?
+Joanna|m p R
+Cássia Eller|k m R I
+Simone|m s? B N
+Zeca Baleiro|m C N I
+Chico César|m C N I
+Ritchie|p k C
+Preta Gil|p R A P
+Emílio Santiago|m s b? R
+Odair José|p C
+Agnaldo Timóteo|p M
+Sidney Magal|p R A
+Wilson Simonal|m p s? R P
+Cauby Peixoto|m R
+Nelson Gonçalves|m U
+Dado Villa-Lobos|k S- I d C
+João Barone|k S- I d R
+Tony Bellotto|k S- I d W L C
+Paulo Miklos|k I d A L C
+Branco Mello|k d L C?
+Marcelo Fromer|k S- I d L C
+Roberto Frejat|k I d C R
+Paula Toller|p k d R C
+Dinho Ouro Preto|k d U C
+Chorão|k d L C r?
+Max Cavalera|k I d C M
+Igor Cavalera|k S- I d M
+Andreas Kisser|k S- I d L C
+André Matos|k I d C L
+Fernanda Takai|k p d I C
+Rogério Flausino|p k d M C
+Marcelo Camelo|k m d I C R
+Roger Moreira|k d I C L
+Tico Santa Cruz|k d C R
+Edgard Scandurra|k I d C L
+Nasi|k d L
+Chico Science|k d C N r?
+Marcelo Falcão|d C R k?
+Toni Garrido|d R A p?
+Thedy Corrêa|k d U C
+Marcelo Nova|k d B N C
+Leandro|t d
+Xororó|t d U
+Cristiano Araújo|t C
+Roberta Miranda|t C N
+Almir Sater|t I C A
+Renato Teixeira|t m C L
+Sérgio Reis|t A L
+Dominguinhos|o m I C N G
+Margareth Menezes|x B N
+Bell Marques|x d B N C
+Alexandre Pires|g p d M G s?
+Jovelina Pérola Negra|s g R
+Thaíde|r L A P C
+Gabriel o Pensador|r R C W
+MV Bill|r R C A? W
+Sabotage|r L A C
+Karol Conká|r U C
+Negra Li|r L A p?
+MC Kevinho|f L
+Aline Barros|h R G
+Ana Paula Valadão|h M C
+Marcelo Rossi|h L W
+Reginaldo Rossi|p N C
+Wanessa Camargo|p
+Luiz Melodia|m s C R
+Dolores Duran|m R C
+Fafá de Belém|m
+Tom Zé|m C I B N
+Luiza Possi|p m R
+Toquinho|m b I C L
+Taiguara|m C I
+= antigos
+Herbert Vianna|d
+Samuel Rosa|d
+Nando Reis|d
+Renato Russo|d
+Cazuza|d
+Rita Lee|d
+Pitty|d?
+Simone Mendes|d
+Zezé Di Camargo|d
+Chitãozinho|d
+Sandy|d
+Belo|d
+Thiaguinho|d
+Xande de Pilares|d
+Arlindo Cruz|d
+Jorge Aragão|d
+Mano Brown|d
+Marcelo D2|d
+Ney Matogrosso|d
+Ivete Sangalo|d
+Claudia Leitte|d
+Seu Jorge|d
+Fernanda Abreu|d
+Léo Jaime|d
+Lulu Santos|d?
+Sérgio Mendes|d
+Daniela Mercury|d?
+Wesley Safadão|o d
+Michel Teló|d
+Tim Maia|d?
+Erasmo Carlos|d?
+Raul Seixas|d?
+Gilberto Gil|o?
+*|
