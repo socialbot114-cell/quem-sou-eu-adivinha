@@ -8402,7 +8402,7 @@
     },
     {
       "id": "mellisuga-helenae",
-      "name": "Mellisuga helenae",
+      "name": "Beija-flor-abelha",
       "profession": "Ave",
       "sourceTitle": "Mellisuga helenae",
       "sourceURL": "https://pt.wikipedia.org/wiki/Mellisuga_helenae",
@@ -8424,7 +8424,7 @@
     },
     {
       "id": "buceros-bicornis",
-      "name": "Buceros bicornis",
+      "name": "Calau-bicornio",
       "profession": "Ave",
       "sourceTitle": "Calau-malhado-grande",
       "sourceURL": "https://pt.wikipedia.org/wiki/Calau-malhado-grande",
@@ -8435,7 +8435,7 @@
     },
     {
       "id": "macaca-fascicularis",
-      "name": "Macaca fascicularis",
+      "name": "Macaco-caranguejeiro",
       "profession": "Mamífero",
       "sourceTitle": "Macaca fascicularis",
       "sourceURL": "https://pt.wikipedia.org/wiki/Macaca_fascicularis",
@@ -8534,7 +8534,7 @@
     },
     {
       "id": "apodemus-agrarius",
-      "name": "Apodemus agrarius",
+      "name": "Rato-do-campo",
       "profession": "Mamífero",
       "sourceTitle": "Striped field mouse",
       "sourceURL": "https://en.wikipedia.org/wiki/Striped_field_mouse",
@@ -8545,7 +8545,7 @@
     },
     {
       "id": "apteryx-australis",
-      "name": "Apteryx australis",
+      "name": "Kiwi-castanho",
       "profession": "Ave",
       "sourceTitle": "Apteryx australis",
       "sourceURL": "https://pt.wikipedia.org/wiki/Apteryx_australis",
@@ -8578,7 +8578,7 @@
     },
     {
       "id": "alcedo-meninting",
-      "name": "Alcedo meninting",
+      "name": "Martim-pescador-de-orelha-azul",
       "profession": "Ave",
       "sourceTitle": "Blue-eared kingfisher",
       "sourceURL": "https://en.wikipedia.org/wiki/Blue-eared_kingfisher",
@@ -8600,22 +8600,11 @@
     },
     {
       "id": "rousettus-aegyptiacus",
-      "name": "Rousettus aegyptiacus",
+      "name": "Morcego-egípcio",
       "profession": "Mamífero",
       "sourceTitle": "Rousettus aegyptiacus",
       "sourceURL": "https://pt.wikipedia.org/wiki/Rousettus_aegyptiacus",
       "sourceExcerpt": "Rousettus aegyptiacus é uma espécie de morcego da família Pteropodidae. Pode ser encontrado na África, sudoeste da Ásia, Irã, Paquistão, Turquia e Chipre.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "sapayoa-aenigma",
-      "name": "Sapayoa aenigma",
-      "profession": "Ave",
-      "sourceTitle": "Sapayoa aenigma",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Sapayoa_aenigma",
-      "sourceExcerpt": "Sapayoa aenigma é uma espécie de ave cuja posição familiar é ainda incerta, alguns a incluem numa família própria Sapayoidae, enquanto outros na Eurylaimidae sensu lato.",
       "sourceLicense": "CC BY-SA 4.0",
       "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "lastVerified": "2026-10-20"
@@ -8633,7 +8622,7 @@
     },
     {
       "id": "dendrolagus-goodfellowi",
-      "name": "Dendrolagus goodfellowi",
+      "name": "Canguru-arborícola-de-Goodfellow",
       "profession": "Mamífero",
       "sourceTitle": "Dendrolagus goodfellowi",
       "sourceURL": "https://pt.wikipedia.org/wiki/Dendrolagus_goodfellowi",
@@ -8666,7 +8655,7 @@
     },
     {
       "id": "arctocephalus-philippii",
-      "name": "Arctocephalus philippii",
+      "name": "Lobo-marinho-de-Juan-Fernández",
       "profession": "Mamífero",
       "sourceTitle": "Juan Fernández fur seal",
       "sourceURL": "https://en.wikipedia.org/wiki/Juan_Fern%C3%A1ndez_fur_seal",
@@ -8677,7 +8666,7 @@
     },
     {
       "id": "lagostrophus-fasciatus",
-      "name": "Lagostrophus fasciatus",
+      "name": "Wallaby-de-faixas",
       "profession": "Mamífero",
       "sourceTitle": "Lagostrophus fasciatus",
       "sourceURL": "https://pt.wikipedia.org/wiki/Lagostrophus_fasciatus",
@@ -8721,7 +8710,7 @@
     },
     {
       "id": "gymnobelideus-leadbeateri",
-      "name": "Gymnobelideus leadbeateri",
+      "name": "Possum-de-Leadbeater",
       "profession": "Mamífero",
       "sourceTitle": "Gymnobelideus leadbeateri",
       "sourceURL": "https://pt.wikipedia.org/wiki/Gymnobelideus_leadbeateri",
@@ -8732,7 +8721,7 @@
     },
     {
       "id": "anathana-ellioti",
-      "name": "Anathana ellioti",
+      "name": "Tupaia-de-Madras",
       "profession": "Mamífero",
       "sourceTitle": "Anathana ellioti",
       "sourceURL": "https://pt.wikipedia.org/wiki/Anathana_ellioti",
@@ -8743,7 +8732,7 @@
     },
     {
       "id": "oreophasis-derbianus",
-      "name": "Oreophasis derbianus",
+      "name": "Mutum-chifrudo",
       "profession": "Ave",
       "sourceTitle": "Oreophasis derbianus",
       "sourceURL": "https://pt.wikipedia.org/wiki/Oreophasis_derbianus",
@@ -8776,7 +8765,7 @@
     },
     {
       "id": "lophocebus-albigena",
-      "name": "Lophocebus albigena",
+      "name": "Mangabei-cinzento",
       "profession": "Mamífero",
       "sourceTitle": "Lophocebus albigena",
       "sourceURL": "https://pt.wikipedia.org/wiki/Lophocebus_albigena",
@@ -8787,7 +8776,7 @@
     },
     {
       "id": "salanoia-concolor",
-      "name": "Salanoia concolor",
+      "name": "Mangusto-marrom",
       "profession": "Mamífero",
       "sourceTitle": "Brown-tailed mongoose",
       "sourceURL": "https://en.wikipedia.org/wiki/Brown-tailed_mongoose",
@@ -8798,7 +8787,7 @@
     },
     {
       "id": "miopithecus-talapoin",
-      "name": "Miopithecus talapoin",
+      "name": "Macaco-talapoin",
       "profession": "Mamífero",
       "sourceTitle": "Miopithecus talapoin",
       "sourceURL": "https://pt.wikipedia.org/wiki/Miopithecus_talapoin",
@@ -8809,7 +8798,7 @@
     },
     {
       "id": "corvus-nasicus",
-      "name": "Corvus nasicus",
+      "name": "Corvo-cubano",
       "profession": "Ave",
       "sourceTitle": "Cuban crow",
       "sourceURL": "https://en.wikipedia.org/wiki/Cuban_crow",
@@ -8830,17 +8819,6 @@
       "lastVerified": "2026-10-20"
     },
     {
-      "id": "arachnothera-magna",
-      "name": "Arachnothera magna",
-      "profession": "Ave",
-      "sourceTitle": "Papa-aranhas-estriado",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Papa-aranhas-estriado",
-      "sourceExcerpt": "Papa-aranhas-estriado ou aranheiro-estriado é uma espécie de ave da família Nectariniidae.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
       "id": "loris-garrulo",
       "name": "Lóris-gárrulo",
       "profession": "Ave",
@@ -8853,7 +8831,7 @@
     },
     {
       "id": "setifer-setosus",
-      "name": "Setifer setosus",
+      "name": "Tenrec-ouriço",
       "profession": "Mamífero",
       "sourceTitle": "Setifer setosus",
       "sourceURL": "https://pt.wikipedia.org/wiki/Setifer_setosus",
@@ -8896,85 +8874,8 @@
       "lastVerified": "2026-10-20"
     },
     {
-      "id": "octodontomys-gliroides",
-      "name": "Octodontomys gliroides",
-      "profession": "Mamífero",
-      "sourceTitle": "Octodontomys gliroides",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Octodontomys_gliroides",
-      "sourceExcerpt": "Octodontomys gliroides é um gênero de roedor da família Octodontidae. É a única espécie do gênero Octodontomys. É encontrada nos Andes do norte do Chile, noroeste da Argentina e sudoeste da Bolívia, associado a habitats xéricos.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "didelphis-imperfecta",
-      "name": "Didelphis imperfecta",
-      "profession": "Mamífero",
-      "sourceTitle": "Didelphis imperfecta",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Didelphis_imperfecta",
-      "sourceExcerpt": "O gambá-de-orelha-branca-da-guiana é uma espécie de marsupial da família dos didelfiídeos (Didelphidae). Pode ser encontrado no Brasil, Venezuela, Guiana, Suriname e Guiana Francesa.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "funambulus-sublineatus",
-      "name": "Funambulus sublineatus",
-      "profession": "Mamífero",
-      "sourceTitle": "Nilgiri striped squirrel",
-      "sourceURL": "https://en.wikipedia.org/wiki/Nilgiri_striped_squirrel",
-      "sourceExcerpt": "The Nilgiri striped squirrel is a threatened species of rodent, a small squirrel (Sciuridae) from rainforests in the southern Western Ghats, including the Nilgiris, in Peninsular India. It formerly included Funambulus obscurus from Sri Lanka as a subspecies, at which point the English name of the \"combined species\" also was dusky striped squirrel.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "megaerops-wetmorei",
-      "name": "Megaerops wetmorei",
-      "profession": "Mamífero",
-      "sourceTitle": "Megaerops wetmorei",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Megaerops_wetmorei",
-      "sourceExcerpt": "Megaerops wetmorei é uma espécie de morcego da família Pteropodidae. Pode ser encontrada na Malásia, Indonésia e Filipinas.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "sigmodon-ochrognathus",
-      "name": "Sigmodon ochrognathus",
-      "profession": "Mamífero",
-      "sourceTitle": "Sigmodon ochrognathus",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Sigmodon_ochrognathus",
-      "sourceExcerpt": "Sigmodon ochrognathus é uma espécie de roedor da família Cricetidae.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "macrotus-waterhousii",
-      "name": "Macrotus waterhousii",
-      "profession": "Mamífero",
-      "sourceTitle": "Macrotus waterhousii",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Macrotus_waterhousii",
-      "sourceExcerpt": "O Macrotus waterhousii é uma espécie de morcego da família Phyllostomidae. É encontrada nas Ilhas Cayman, Cuba, República Dominicana, Guatemala, Haiti, Jamaica e México, com uma extensão de Sonora a Hidalgo México, ao sul até a Guatemala e as Grandes Antilhas.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
-      "id": "delanymys-brooksi",
-      "name": "Delanymys brooksi",
-      "profession": "Mamífero",
-      "sourceTitle": "Delanymys brooksi",
-      "sourceURL": "https://pt.wikipedia.org/wiki/Delanymys_brooksi",
-      "sourceExcerpt": "Delanymys brooksi é uma espécie de roedor da família Nesomyidae. É a única espécie do género Delanymys.",
-      "sourceLicense": "CC BY-SA 4.0",
-      "sourceLicenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "lastVerified": "2026-10-20"
-    },
-    {
       "id": "makalata-didelphoides",
-      "name": "Makalata didelphoides",
+      "name": "Rato-espinhoso",
       "profession": "Mamífero",
       "sourceTitle": "Makalata didelphoides",
       "sourceURL": "https://pt.wikipedia.org/wiki/Makalata_didelphoides",
@@ -8985,7 +8886,7 @@
     },
     {
       "id": "balaenoptera-edeni",
-      "name": "Balaenoptera edeni",
+      "name": "Baleia-de-Bryde",
       "profession": "Mamífero",
       "sourceTitle": "Balaenoptera edeni",
       "sourceURL": "https://en.wikipedia.org/wiki/Balaenoptera_edeni",

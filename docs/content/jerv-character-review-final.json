@@ -297,17 +297,6 @@
       "status": "accepted",
       "final_status": "accepted"
     },
-    "founded-outside-us": {
-      "decision": "clear",
-      "confidence": 0.39,
-      "status": "human-review",
-      "editorial_review": {
-        "decision": "accepted",
-        "rationale": "A resposta foi conferida pelo local de fundação/sede da empresa associada ao candidato, sem usar métricas mutáveis.",
-        "sourceURL": "https://en.wikipedia.org/wiki/Alibaba_Group"
-      },
-      "final_status": "accepted"
-    },
     "luxury-goods-leader": {
       "decision": "clear",
       "confidence": 0.62,
@@ -604,13 +593,6 @@
         "sourceURL": "https://en.wikipedia.org/wiki/Mark_Rober"
       },
       "final_status": "accepted"
-    },
-    "genre-mpb": {
-      "decision": "owner_accepted_unreviewed",
-      "confidence": null,
-      "status": "accepted",
-      "final_status": "accepted",
-      "reason": "Aceite do responsável em 2026-10-13 sem revisão humana completa; conteúdo sustentado por fonte Wikipédia/Wikidata e checagens automáticas."
     },
     "genre-rock": {
       "decision": "owner_accepted_unreviewed",
@@ -1243,12 +1225,6 @@
       },
       "final_status": "accepted"
     },
-    "animal-carnica": {
-      "decision": "clear",
-      "confidence": 0.8,
-      "status": "accepted",
-      "final_status": "accepted"
-    },
     "animal-vegetais": {
       "decision": "clear",
       "confidence": 0.74,
@@ -1268,16 +1244,6 @@
     "animal-sementes": {
       "decision": "clear",
       "confidence": 0.76,
-      "status": "human-review",
-      "editorial_review": {
-        "decision": "accepted",
-        "reviewedAt": "2026-10-19"
-      },
-      "final_status": "accepted"
-    },
-    "animal-folhas": {
-      "decision": "clear",
-      "confidence": 0.79,
       "status": "human-review",
       "editorial_review": {
         "decision": "accepted",
@@ -1356,13 +1322,6 @@
         "reviewedAt": "2026-10-19"
       },
       "final_status": "accepted"
-    },
-    "ai-business": {
-      "decision": "clear",
-      "confidence": 0.34,
-      "status": "human-review",
-      "final_status": "accepted",
-      "editorial": "aceita na edição de 2026-12-07 (clara, confiança abaixo de 0,8)"
     },
     "animal-africa": {
       "decision": "clear",
@@ -1449,12 +1408,6 @@
     "animal-classe-reptil": {
       "decision": "clear",
       "confidence": 0.89,
-      "status": "accepted",
-      "final_status": "accepted"
-    },
-    "animal-dinossauro": {
-      "decision": "clear",
-      "confidence": 0.85,
       "status": "accepted",
       "final_status": "accepted"
     },
@@ -1645,11 +1598,12 @@
       "final_status": "accepted"
     },
     "brazil-history": {
-      "decision": "ambiguous",
+      "decision": "rewritten-1.4.1",
       "confidence": 0.37,
       "status": "human-review",
       "final_status": "accepted",
-      "editorial": "aceita na edição de 2026-12-07 (clara, confiança abaixo de 0,8)"
+      "editorial": "aceita na edição de 2026-12-07 (clara, confiança abaixo de 0,8)",
+      "note": "Reescrita na 1.4.1: 'Faz parte da história do Brasil?' virou 'Teve papel na história do Brasil?', com os mesmos dados. Sem nova revisão do JERV."
     },
     "brazil-mayor": {
       "decision": "clear",
@@ -1699,13 +1653,6 @@
     "child-star": {
       "decision": "clear",
       "confidence": 0.61,
-      "status": "human-review",
-      "final_status": "accepted",
-      "editorial": "aceita na edição de 2026-12-07 (clara, confiança abaixo de 0,8)"
-    },
-    "classic-cinema": {
-      "decision": "clear",
-      "confidence": 0.31,
       "status": "human-review",
       "final_status": "accepted",
       "editorial": "aceita na edição de 2026-12-07 (clara, confiança abaixo de 0,8)"
@@ -9891,16 +9838,6 @@
       "last_verified": "2026-10-19",
       "final_status": "accepted"
     },
-    "delanymys-brooksi-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q302989",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
     "pardal-domestico-main-role": {
       "decision": "supports",
       "confidence": 0.88,
@@ -9946,16 +9883,6 @@
       "confidence": 1.0,
       "status": "accepted",
       "source_url": "https://www.wikidata.org/wiki/Q26742",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
-    "funambulus-sublineatus-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q308491",
       "source_license": "CC0 1.0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "last_verified": "2026-10-19",
@@ -10271,16 +10198,6 @@
       "last_verified": "2026-10-19",
       "final_status": "accepted"
     },
-    "sigmodon-ochrognathus-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q1770129",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
     "narval-main-role": {
       "decision": "supports",
       "confidence": 1.0,
@@ -10391,16 +10308,6 @@
       "last_verified": "2026-10-19",
       "final_status": "accepted"
     },
-    "sapayoa-aenigma-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q1090032",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
     "rola-comum-main-role": {
       "decision": "supports",
       "confidence": 0.97,
@@ -10466,16 +10373,6 @@
       "confidence": 1.0,
       "status": "accepted",
       "source_url": "https://www.wikidata.org/wiki/Q894229",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
-    "arachnothera-magna-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q773105",
       "source_license": "CC0 1.0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "last_verified": "2026-10-19",
@@ -10641,16 +10538,6 @@
       "last_verified": "2026-10-19",
       "final_status": "accepted"
     },
-    "octodontomys-gliroides-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q615863",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
     "aardvark-main-role": {
       "decision": "supports",
       "confidence": 1.0,
@@ -10671,16 +10558,6 @@
       "last_verified": "2026-10-19",
       "final_status": "accepted"
     },
-    "didelphis-imperfecta-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q194232",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
     "emu-main-role": {
       "decision": "supports",
       "confidence": 1.0,
@@ -10696,26 +10573,6 @@
       "confidence": 1.0,
       "status": "accepted",
       "source_url": "https://www.wikidata.org/wiki/Q232768",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
-    "macrotus-waterhousii-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q1831620",
-      "source_license": "CC0 1.0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "last_verified": "2026-10-19",
-      "final_status": "accepted"
-    },
-    "megaerops-wetmorei-main-role": {
-      "decision": "supports",
-      "confidence": 1.0,
-      "status": "accepted",
-      "source_url": "https://www.wikidata.org/wiki/Q1765896",
       "source_license": "CC0 1.0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "last_verified": "2026-10-19",

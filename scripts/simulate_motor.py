@@ -62,7 +62,8 @@ class Policy:
 
 
 PRESETS = {
-    "1.4.0": Policy(),
+    "1.4.1": Policy(floor=0.16),
+    "1.4.0": Policy(floor=0.14),
     "1.3.1": Policy(floor=0.18, ext_conf=0.50, guess_conf=0.55),
 }
 
@@ -132,8 +133,10 @@ def apply_noise(answer: int | None, scenario: str, informative_index: int, rng: 
     return answer
 
 
-def play(pool: Pool, target: int, policy: Policy, scenario: str, seed: int) -> dict:
-    """Uma partida com o fluxo do app: perguntar, palpitar (confiança e margem), rejeitar e continuar."""
+def play(pool: Pool, target: int, policy: Policy, scenario: str, seed: int, trace: list | None = None) -> dict:
+    """Uma partida com o fluxo do app: perguntar, palpitar (confiança e margem), rejeitar e continuar.
+
+    `trace`, se informado, recebe ('Q', atributo, resposta) e ('G', índice do palpite) em ordem."""
     rng = np.random.default_rng(seed)
     noise_rng = np.random.default_rng(seed ^ 0x5DEECE66D)
     N = pool.N
@@ -218,6 +221,8 @@ def play(pool: Pool, target: int, policy: Policy, scenario: str, seed: int) -> d
             if answer is not None:
                 informative += 1
             answer = apply_noise(answer, scenario, informative, noise_rng)
+            if trace is not None:
+                trace.append(('Q', pool.attrs[question], answer))
             if answer is None:
                 state["unknown"] += 1
             else:
@@ -236,6 +241,8 @@ def play(pool: Pool, target: int, policy: Policy, scenario: str, seed: int) -> d
         if first is None:
             return {"first": False, "won": False, "questions": qdone, "guesses": len(guesses), "rejects": state["rejects"]}
         guesses.append(first)
+        if trace is not None:
+            trace.append(('G', first))
         if first == target:
             return {"first": guesses[0] == target, "won": True, "questions": qdone, "guesses": len(guesses),
                     "rejects": state["rejects"]}
@@ -348,7 +355,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--knowledge", type=Path, default=KNOWLEDGE_DEFAULT)
     parser.add_argument("--expansion", type=Path, default=EXPANSION_DEFAULT)
-    parser.add_argument("--preset", choices=sorted(PRESETS), default="1.4.0", help="constantes de GuessPolicy")
+    parser.add_argument("--preset", choices=sorted(PRESETS), default="1.4.1", help="constantes de GuessPolicy")
     parser.add_argument("--scenarios", default=",".join(SCENARIOS), help="separados por vírgula")
     parser.add_argument("--seeds", default="42,43,44")
     parser.add_argument("--sample", type=int, default=None, help="pares por categoria (amostra fixa)")

@@ -23,7 +23,7 @@ APP_ID = "6810873964"
 BUNDLE_ID = "br.com.quemsoueu.adivinha"
 # The TestFlight workflow stamps the GitHub run number as the build number, so the
 # submit workflow passes both values explicitly; inspect falls back to the newest build.
-APP_VERSION = os.environ.get("APP_VERSION_STRING", "").strip() or "1.4.0"
+APP_VERSION = os.environ.get("APP_VERSION_STRING", "").strip() or "1.4.1"
 BUILD_NUMBER = os.environ.get("APP_BUILD_NUMBER", "").strip()
 LOCALE = "pt-BR"
 SCREENSHOT_DISPLAY_TYPE = "APP_IPHONE_65"
@@ -54,7 +54,7 @@ Não é necessário criar uma conta. O jogo não exibe anúncios, não exige int
     "marketingUrl": "https://socialbot114-cell.github.io/quem-sou-eu-adivinha-site/",
     "promotionalText": "Pense em uma personalidade. Responda perguntas e veja o jogo descobrir quem você imaginou.",
     "supportUrl": "https://socialbot114-cell.github.io/quem-sou-eu-adivinha-site/",
-    "whatsNew": "A maior atualização do jogo.\n\n- Mais de 1.500 novos personagens e animais.\n- Nova categoria: TV e novelas.\n- Novos animais: insetos, répteis, anfíbios e criaturas do mar.\n- Muito mais cinema, música, esportes, história e futebol.\n- Perguntas novas e mais precisas.\n- Dados do futebol atualizados com a Copa de 2026."
+    "whatsNew": "Melhorias nas perguntas e nos dados.\n\n- Perguntas de animais revisadas: saíram as que não separavam nenhum bicho.\n- Dados corrigidos de animais: status de ameaça de extinção, insetos e répteis.\n- Espécies com nome científico agora têm nome comum em português.\n- Perguntas de futebol e de artistas revisadas (melhor jogador do mundo, gêneros musicais)."
 }
 COPYRIGHT = "2026 Gustavo De Melo Ferreira"
 REVIEW_NOTES = """Olá,
