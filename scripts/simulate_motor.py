@@ -62,6 +62,7 @@ class Policy:
 
 
 PRESETS = {
+    "1.4.2": Policy(floor=0.14),
     "1.4.1": Policy(floor=0.16),
     "1.4.0": Policy(floor=0.14),
     "1.3.1": Policy(floor=0.18, ext_conf=0.50, guess_conf=0.55),
@@ -355,7 +356,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--knowledge", type=Path, default=KNOWLEDGE_DEFAULT)
     parser.add_argument("--expansion", type=Path, default=EXPANSION_DEFAULT)
-    parser.add_argument("--preset", choices=sorted(PRESETS), default="1.4.1", help="constantes de GuessPolicy")
+    parser.add_argument("--preset", choices=sorted(PRESETS), default="1.4.2", help="constantes de GuessPolicy")
     parser.add_argument("--scenarios", default=",".join(SCENARIOS), help="separados por vírgula")
     parser.add_argument("--seeds", default="42,43,44")
     parser.add_argument("--sample", type=int, default=None, help="pares por categoria (amostra fixa)")

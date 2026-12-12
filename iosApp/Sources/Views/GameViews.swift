@@ -182,7 +182,10 @@ struct GameView: View {
                     if let error = KnowledgeStore.shared.loadError {
                         Text(error.localizedDescription).foregroundStyle(.white).multilineTextAlignment(.center).padding()
                     } else {
-                        content
+                        content.transaction { transaction in
+                            // Em confirming, o card de pergunta sai sem animação: o VoiceOver não lê o card antigo.
+                            if case .confirming = phase { transaction.animation = nil }
+                        }
                     }
                 }
                 .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
@@ -309,12 +312,13 @@ struct GameView: View {
         engine.apply(answer, to: question)
         answers.append(RecordedAnswer(questionID: question.id, answer: answer))
         questionNumber = answers.count
-        persistRound()
         if questionNumber >= questionLimit || shouldPresentGuess {
             presentBestGuess()
         } else {
             withAnimation(.snappy) { advance() }
         }
+        // Salva depois da transição: a pergunta respondida não pode ficar como atual.
+        persistRound()
         isTransitioning = false
     }
 
@@ -393,10 +397,13 @@ struct GameView: View {
 
     private func persistRound() {
         guard !completed, !answers.isEmpty else { return }
+        // Fora de `.asking` não há pergunta em aberto: nunca salva uma pergunta já respondida.
+        var openQuestionID: String?
+        if case .asking = phase { openQuestionID = question?.id }
         progress.saveInterruptedRound(InterruptedRoundSummary(
             category: category,
             questionsAnswered: answers.count,
-            currentQuestionID: question?.id,
+            currentQuestionID: openQuestionID,
             bestGuessPersonID: engine.bestGuess?.id,
             answers: answers,
             rejectedPersonIDs: rejectedPersonIDs,

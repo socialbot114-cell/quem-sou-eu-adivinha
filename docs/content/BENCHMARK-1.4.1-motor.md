@@ -99,11 +99,41 @@ Os três testes que jogam partidas com o catálogo real (`testActualCatalogFinds
 
 ## Riscos conhecidos, não resolvidos nesta versão
 
-- **763 afirmações do JERV** continuam marcadas para revisão humana. Não houve revisão humana completa.
+- **Afirmações do JERV sem revisão humana completa:** no arquivo final do catálogo (`docs/content/jerv-character-review-final.json`), 2.339 afirmações estão aceitas; 200 delas foram aceitas pelo responsável sem revisão humana completa. As 763 marcadas `human-review` vêm de `docs/content/waves/v140/jerv-report.json` e **não estão no app**: nenhuma pertence a uma pessoa do catálogo atual (verificado em 2026-12-11). Dessas 763, 102 são `contradicts`, e 74 delas dizem "é um réptil" para aves, o que indica bug de geração a corrigir antes de qualquer wave futura.
 - **Gêneros musicais** (pop, rock, bossa, funk etc.) não foram auditados pessoa a pessoa. Os erros encontrados na amostra foram corrigidos, mas há outros prováveis.
 - **Status de ameaça (IUCN):** os 8 corrigidos e os demais foram conferidos pela base de conhecimento, sem consulta a fontes online. Um lote deles pode estar errado.
 - **Nomes em português** das 20 espécies renomeadas foram escolhidos por mim, sem fonte consultada.
 - **Contagem 879:** é o número da 1.3.1 (773 personagens + 106 animais). Não existe no catálogo da 1.4.0 nem no da 1.4.1 (2.415 pessoas, 2.216 fora dos animais).
+
+## Revisão com 20 sementes (2026-12-11)
+
+O portão foi medido com 3 sementes (42–44), com ruído de cerca de 0,1 ponto. Medimos de novo com 20 sementes (42–61), sem mudar o motor.
+
+| métrica (20 sementes) | 1.4.1 (piso 0,16) | piso 0,14 (preset 1.4.0 no catálogo atual) |
+|---|---:|---:|
+| acerto final com 10% de erros, média | 96,676% | 96,659% |
+| desvio entre sementes | 0,307 pp | 0,303 pp |
+| sementes com acerto ≥ 96,69% | 8 de 20 | 9 de 20 |
+| primeiro palpite ideal | 98,40% | 98,40% |
+| perguntas, ideal | 10,43 | 10,01 |
+
+Diferença pareada (1.4.1 − piso 0,14) no acerto final com erros: +0,016 pp, erro padrão 0,065 pp, IC 95% [−0,12; +0,15]. O piso 0,16 não ganha nada mensurável.
+
+**Conclusão:** a 1.4.1 **não passa** o portão declarado (96,69%) com 20 sementes: falta 0,014 pp. A queda vem do catálogo maior (97,69% na 1.3.1 para cerca de 96,7%), não do piso.
+
+Modo Todos, com piso único (sementes 42–44):
+
+| piso | 1º palpite ideal | acerto final ideal | 1º palpite com 10% de erros | acerto final com 10% de erros |
+|---|---:|---:|---:|---:|
+| 0,14 | 78,78% | 94,90% | 38,28% | 66,86% |
+| 0,15 | 77,33% | 94,40% | 38,49% | 66,56% |
+| 0,16 (1.4.1) | 77,06% | 94,36% | 38,46% | 66,26% |
+
+Animais, piso 0,14 contra 0,16: sem diferença medida (primeiro palpite ideal 98,40% nos dois). Os três testes de catálogo real dão o mesmo resultado nos dois pisos (Anitta em 9 perguntas; Marília com 1 rejeição e 17 perguntas; Lula com 2 rejeições e 20 perguntas).
+
+**Decisão para a 1.4.2:** voltar ao piso 0,14. Não há ganho medido do 0,16, e o 0,14 é melhor no modo Todos, que é o padrão. Aplicado em `GameEngine.swift` na working tree, sem commit.
+
+**Valor ausente como neutro (testado, não adotado):** verossimilhança fixa para atributo ausente (1,0 ou 0,75; os dois dão o mesmo resultado após a normalização), no lugar de 0,5. Animais: +0,07 pp no acerto com erros, dentro do ruído. Todos: acerto com erros cai de 66,26% para 64,80%, e o primeiro palpite ideal de 77,06% para 76,38%. Mantido 0,5.
 
 ## Reprodução
 

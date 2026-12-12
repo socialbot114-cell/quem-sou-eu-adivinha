@@ -13,9 +13,10 @@ enum GuessPolicy {
     /// Wrong guesses before the game gives up. Raised from 4: a character eliminated by mistaken answers
     /// is still recovered with more guesses (simulated: unsolved games 38 -> 6 with 10% wrong answers).
     static let maximumRejectedGuesses = 8
-    /// Weight left to a character that contradicts an answer: 0.18 until 1.3.1, 0.14 in 1.4.0, 0.16 in 1.4.1
-    /// (raised to hold the final-accuracy gate on the 2,415-character catalog; see docs/content/BENCHMARK-1.4.1-motor.md).
-    static let likelihoodFloor = 0.16
+    /// Weight left to a character that contradicts an answer: 0.18 until 1.3.1, 0.14 in 1.4.0 and again in 1.4.2,
+    /// 0.16 in 1.4.1 (the 20-seed simulation shows no gate gain from 0.16, and 0.14 is 1.7 points better
+    /// on the Todos first guess; see docs/content/BENCHMARK-1.4.1-motor.md, section "Revisão com 20 sementes").
+    static let likelihoodFloor = 0.14
     static let extraQuestionsPerRejectedGuess = 3
     static let freeUnknownAnswers = 2
     static let maximumQuestionLimit = 30

@@ -15,7 +15,7 @@ on:
         description: Marketing version to inspect or submit
         required: true
         type: string
-        default: "1.4.0"
+        default: "1.4.2"
       build_number:
         description: TestFlight build number (GitHub run number of the iOS TestFlight workflow); required to submit
         required: false
@@ -34,7 +34,8 @@ concurrency:
 
 jobs:
   app-store:
-    runs-on: macos-26
+    # Only Python runs here, so Linux avoids the macOS runner queue that cancelled inspect and submit runs.
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - name: Check out release branch
