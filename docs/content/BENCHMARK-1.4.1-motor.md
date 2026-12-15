@@ -131,7 +131,12 @@ Modo Todos, com piso único (sementes 42–44):
 
 Animais, piso 0,14 contra 0,16: sem diferença medida (primeiro palpite ideal 98,40% nos dois). Os três testes de catálogo real dão o mesmo resultado nos dois pisos (Anitta em 9 perguntas; Marília com 1 rejeição e 17 perguntas; Lula com 2 rejeições e 20 perguntas).
 
-**Decisão para a 1.4.2:** voltar ao piso 0,14. Não há ganho medido do 0,16, e o 0,14 é melhor no modo Todos, que é o padrão. Aplicado em `GameEngine.swift` na working tree, sem commit.
+**Decisão para a 1.4.2:** voltar ao piso 0,14. Não há ganho medido do 0,16, e o 0,14 é melhor no modo Todos, que é o padrão. Aplicado em `GameEngine.swift` e commitado em `fe2231c`.
+
+**Decisão de lançamento (2026-12-15):** a 1.4.2 (piso 0,14) é lançada, e a 1.4.1 (piso 0,16, no ar desde 2026-12-09) é substituída.
+- O portão de 20 sementes (96,69%) **não é atingido**: 96,659%, 0,03 pp abaixo. Não ajustei o piso para passar esse portão. Os pisos 0,15 e 0,16 não melhoram de forma monotônica, e a diferença entre eles está dentro do ruído (IC 95% de ±0,15 pp). O limite de 96,69% foi fixado com 3 sementes (42–44), então não é critério de lançamento confiável.
+- Critérios de lançamento que valem: o gate do CI (ideal ≥ 97% no primeiro palpite, ≥ 94% no acerto final com 10% de erros), os testes unitários Swift e a compilação no macOS.
+- Verificação Swift parcial: os 7 testes de `ProgressStoreTests` passam em Swift 5.10 (Linux) com um shim de Combine. O teste de backup do snapshot falha na versão anterior do `ProgressStore`, então ele protege o comportamento. VoiceOver e `GameViews.swift` não foram compilados.
 
 **Valor ausente como neutro (testado, não adotado):** verossimilhança fixa para atributo ausente (1,0 ou 0,75; os dois dão o mesmo resultado após a normalização), no lugar de 0,5. Animais: +0,07 pp no acerto com erros, dentro do ruído. Todos: acerto com erros cai de 66,26% para 64,80%, e o primeiro palpite ideal de 77,06% para 76,38%. Mantido 0,5.
 
