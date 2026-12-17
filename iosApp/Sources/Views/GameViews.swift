@@ -686,6 +686,8 @@ struct ProfileView: View {
                                 .foregroundStyle(.secondary)
                         }.dsCard()
 
+                        SupportCard()
+
                         Text("Versão \(version) (\(build))")
                             .font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
                     }
