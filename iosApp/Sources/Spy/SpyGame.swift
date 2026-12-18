@@ -85,10 +85,46 @@ enum SpyCatalog {
         SpyLocation(id: "zoologico", name: "Zoológico", symbol: "pawprint.fill",
                     subtle: ["As crianças adoram.", "Ando muito e canso.", "Tem placa de não alimentar.", "Alguns dormem o dia todo."],
                     obvious: ["Os macacos fizeram a maior bagunça.", "Vi a girafa comendo folhas."]),
+        SpyLocation(id: "igreja", name: "Casamento", symbol: "heart.fill",
+                    subtle: ["Todo mundo arrumado demais.", "Choro sem querer.", "Espero a hora do bolo.", "Tem sempre um tio que exagera."],
+                    obvious: ["A noiva atrasou meia hora.", "Peguei o buquê!"]),
+        SpyLocation(id: "banco", name: "Agência bancária", symbol: "banknote.fill",
+                    subtle: ["Pego uma senha e espero.", "Não pode usar boné.", "O ar-condicionado é gelado.", "Saio mais pobre do que entrei."],
+                    obvious: ["O caixa eletrônico engoliu meu cartão.", "Fui ver meu extrato com o gerente."]),
+        SpyLocation(id: "navio", name: "Cruzeiro", symbol: "ferry.fill",
+                    subtle: ["Fico meio enjoado.", "Tem buffet o dia todo.", "Não tem para onde fugir.", "O pôr do sol é lindo daqui."],
+                    obvious: ["O navio parou num porto novo.", "Fiquei na cabine perto do convés."]),
+        SpyLocation(id: "delegacia", name: "Delegacia", symbol: "shield.fill",
+                    subtle: ["Ninguém está de bom humor.", "Assino um monte de papel.", "Espero alguém me chamar.", "Prefiro nunca voltar aqui."],
+                    obvious: ["Registrei um boletim de ocorrência.", "O delegado tomou meu depoimento."]),
+        SpyLocation(id: "parque", name: "Parque de diversões", symbol: "ferriswheel",
+                    subtle: ["Grito sem vergonha.", "Fila longa para pouco tempo.", "Tem cheiro de algodão-doce.", "Saio com o estômago revirado."],
+                    obvious: ["A montanha-russa deu três loopings.", "Andei na roda-gigante lá no alto."]),
+        SpyLocation(id: "restaurante-japones", name: "Restaurante japonês", symbol: "fish.fill",
+                    subtle: ["Ainda não sei usar direito.", "Peço sempre o combinado.", "Tem que pedir de pouco em pouco.", "Exagero no molho."],
+                    obvious: ["O sushiman preparou o temaki na hora.", "Comi sashimi com hashi."]),
         SpyLocation(id: "show", name: "Show de música", symbol: "music.mic",
                     subtle: ["Canto tudo errado e nem ligo.", "Chego cedo para ficar na frente.", "Meu ouvido zumbe depois.", "Filmo tudo com o celular."],
                     obvious: ["O cantor pediu para todos pularem.", "A banda tocou o bis."]),
     ]
+}
+
+enum SpyDifficulty: String, CaseIterable, Identifiable {
+    case facil = "Fácil", normal = "Normal", dificil = "Difícil"
+    var id: String { rawValue }
+    /// Ruído na votação dos bots: quanto maior, mais erram.
+    var voteNoise: Double { switch self { case .facil: 1.6; case .normal: 0.8; case .dificil: 0.35 } }
+    /// Chance de o espião bot imitar uma pista do local que deduziu.
+    var spyMimic: Double { switch self { case .facil: 0.3; case .normal: 0.55; case .dificil: 0.8 } }
+    /// Pontos de pista necessários para o espião bot se revelar.
+    var revealThreshold: Double { switch self { case .facil: 6; case .normal: 4; case .dificil: 3 } }
+    var summary: String {
+        switch self {
+        case .facil: "Bots distraídos, espião desajeitado."
+        case .normal: "Uma mesa equilibrada."
+        case .dificil: "Bots atentos e um espião que blefa bem."
+        }
+    }
 }
 
 struct SpyPlayer: Identifiable, Hashable {
@@ -101,6 +137,8 @@ struct SpyClue: Identifiable, Hashable {
     let id = UUID()
     let playerID: Int
     let text: String
+    /// Comentário de bot sobre a pista anterior (não conta como pista).
+    var isReaction = false
 }
 
 struct SpyClueOption: Identifiable, Hashable {
@@ -132,10 +170,12 @@ struct SpyGame {
     let players: [SpyPlayer]
     let location: SpyLocation
     let spyID: Int
+    let difficulty: SpyDifficulty
     private(set) var clues: [SpyClue] = []
     private var usedTexts: Set<String> = []
 
-    init(botCount: Int) {
+    init(botCount: Int, difficulty: SpyDifficulty = .normal) {
+        self.difficulty = difficulty
         var list = [SpyPlayer(id: 0, name: "Você", isHuman: true)]
         for (index, name) in Self.botNames.shuffled().prefix(botCount).enumerated() {
             list.append(SpyPlayer(id: index + 1, name: name, isHuman: false))
@@ -148,7 +188,8 @@ struct SpyGame {
     var humanIsSpy: Bool { spyID == 0 }
     var bots: [SpyPlayer] { players.filter { !$0.isHuman } }
     func player(_ id: Int) -> SpyPlayer { players.first { $0.id == id }! }
-    func clues(of id: Int) -> [SpyClue] { clues.filter { $0.playerID == id } }
+    func clues(of id: Int) -> [SpyClue] { clues.filter { $0.playerID == id && !$0.isReaction } }
+    var spokenClues: [SpyClue] { clues.filter { !$0.isReaction } }
 
     // MARK: Pistas
 
@@ -189,7 +230,7 @@ struct SpyGame {
         if playerID == spyID {
             // O espião bot copia o estilo do que ouviu: se já dá para chutar o local, usa uma pista sutil dele.
             let guess = bestGuess(excluding: playerID)
-            if let guess, clues.count >= 2, Double.random(in: 0...1) < 0.55,
+            if let guess, spokenClues.count >= 2, Double.random(in: 0...1) < difficulty.spyMimic,
                let s = guess.subtle.shuffled().first(where: { !usedTexts.contains($0) }) {
                 text = s
             } else {
@@ -205,6 +246,25 @@ struct SpyGame {
         record(text, by: playerID)
     }
 
+    /// Às vezes um bot agente comenta a última pista: vaga demais, óbvia demais ou fora do lugar.
+    mutating func botReaction(to clue: SpyClue) {
+        guard Double.random(in: 0...1) < 0.45 else { return }
+        let speaker = players.filter { !$0.isHuman && $0.id != clue.playerID && $0.id != spyID }.randomElement()
+        guard let speaker else { return }
+        let target = player(clue.playerID).name
+        let line: String?
+        if location.obvious.contains(clue.text) {
+            line = ["Calma, \(target), assim o espião descobre!", "Entregou demais, hein.", "Pista fácil essa."].randomElement()
+        } else if SpyCatalog.generic.contains(clue.text) {
+            line = ["Hum… isso serve para qualquer lugar, \(target).", "Vago, \(target). Muito vago.", "Fiquei com uma pulga atrás da orelha."].randomElement()
+        } else if Self.score(clue.text, location) == 0 {
+            line = ["Como assim, \(target)?", "Isso não tem nada a ver.", "Anotado, \(target)…"].randomElement()
+        } else {
+            line = Double.random(in: 0...1) < 0.3 ? ["Faz sentido.", "Boa.", "Concordo."].randomElement() : nil
+        }
+        if let line { clues.append(SpyClue(playerID: speaker.id, text: line, isReaction: true)) }
+    }
+
     // MARK: Dedução
 
     /// Quanto uma pista combina com um local: óbvia 2, sutil 1, senão 0.
@@ -216,7 +276,7 @@ struct SpyGame {
 
     /// Local mais provável a partir das pistas dos outros (o que um espião deduziria).
     func bestGuess(excluding playerID: Int) -> SpyLocation? {
-        let heard = clues.filter { $0.playerID != playerID }.map(\.text)
+        let heard = spokenClues.filter { $0.playerID != playerID }.map(\.text)
         let ranked = SpyCatalog.locations
             .map { loc in (loc, heard.reduce(0) { $0 + Self.score($1, loc) }) }
             .filter { $0.1 > 0 }
@@ -242,7 +302,7 @@ struct SpyGame {
             return byGeneric!.id
         }
         return candidates.max { a, b in
-            suspicion(of: a.id) + Double.random(in: 0...0.8) < suspicion(of: b.id) + Double.random(in: 0...0.8)
+            suspicion(of: a.id) + Double.random(in: 0...difficulty.voteNoise) < suspicion(of: b.id) + Double.random(in: 0...difficulty.voteNoise)
         }!.id
     }
 
