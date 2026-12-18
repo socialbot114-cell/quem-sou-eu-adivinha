@@ -3,6 +3,7 @@ import SwiftUI
 struct CategoryView: View {
     private let base = KnowledgeStore.shared.base
     let onSelect: (Category) -> Void
+    var onSpy: (() -> Void)? = nil
 
     private var categories: [Category] {
         Category.allCases.filter { $0 != .all && count(for: $0) >= 12 }
@@ -21,6 +22,29 @@ struct CategoryView: View {
                                 .font(.system(.largeTitle, design: .rounded, weight: .black))
                             Text("Categorias menores deixam minhas pistas mais certeiras.")
                                 .font(.body.weight(.medium)).foregroundStyle(.secondary)
+                        }
+
+                        if let onSpy {
+                            Button(action: onSpy) {
+                                HStack(spacing: 16) {
+                                    Image(systemName: "eye.slash.fill")
+                                        .font(.system(size: 26, weight: .black))
+                                        .foregroundStyle(.white)
+                                        .frame(width: 56, height: 56)
+                                        .background(DesignSystem.Palette.coral, in: Circle())
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("Novo: Quem é o espião?").font(.title3.weight(.black))
+                                        Text("Blefe e dedução contra bots, offline")
+                                            .font(.subheadline).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                                }
+                                .foregroundStyle(DesignSystem.Palette.ink)
+                                .dsCard()
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("mode.spy")
                         }
 
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {

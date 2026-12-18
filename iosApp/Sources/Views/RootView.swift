@@ -31,6 +31,7 @@ struct RootView: View {
     @State private var selectedTab = AppTab.home
     @State private var activeCategory: Category?
     @State private var showingOnboarding = false
+    @State private var showingSpy = false
 
     var body: some View {
         ZStack {
@@ -41,10 +42,11 @@ struct RootView: View {
                     resume: progress.interruptedRound.map { summary in
                         { activeCategory = summary.category }
                     },
-                    showCollection: { selectedTab = .collection }
+                    showCollection: { selectedTab = .collection },
+                    spy: { showingSpy = true }
                 )
             case .categories:
-                CategoryView(onSelect: { activeCategory = $0 })
+                CategoryView(onSelect: { activeCategory = $0 }, onSpy: { showingSpy = true })
             case .collection:
                 ProgressViewScreen()
             case .profile:
@@ -59,6 +61,9 @@ struct RootView: View {
                 activeCategory = nil
                 selectedTab = .categories
             })
+        }
+        .fullScreenCover(isPresented: $showingSpy) {
+            SpyGameView()
         }
         .fullScreenCover(isPresented: Binding(
             get: { !completedOnboarding || showingOnboarding },
@@ -113,6 +118,7 @@ struct HomeView: View {
     let play: () -> Void
     let resume: (() -> Void)?
     let showCollection: () -> Void
+    let spy: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -149,6 +155,12 @@ struct HomeView: View {
                         }
                         .buttonStyle(PrimaryButtonStyle())
                         .accessibilityIdentifier("home.play")
+
+                        Button(action: spy) {
+                            Label("Quem é o espião?", systemImage: "eye.slash.fill")
+                        }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .accessibilityIdentifier("home.spy")
 
                         if let resume {
                             Button(action: resume) {
