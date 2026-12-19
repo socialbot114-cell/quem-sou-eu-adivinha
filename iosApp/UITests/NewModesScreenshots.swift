@@ -1,0 +1,421 @@
+import XCTest
+
+/// Capturas automáticas dos modos novos (espião e Onde Estou?) e das telas em volta deles.
+///
+/// Cada captura vira um XCTAttachment (o CI exporta esses anexos com o manifest.json) e, quando o processo
+/// de teste recebe SCREENSHOT_DIR, também um PNG nesse diretório.
+/// O roteiro não usa asserções: um passo que não acontece escreve uma linha `[NewModesScreenshots]` no log
+/// e anexa `debug-<passo>` com a tela naquele momento; o roteiro segue.
+/// Os cartões de modo têm `accessibilityElement(children: .ignore)` sem traço de botão, então são procurados
+/// com `descendants(matching: .any)`. Antes de tocar, cada elemento é rolado para a faixa acima da barra de
+/// abas, e o toque vai para o centro dele.
+final class NewModesScreenshots: XCTestCase {
+    private let app = XCUIApplication()
+    private var screenshotDirectory: URL?
+    /// Nomes já anexados neste teste (inclui `debug-…`), para não repetir a mesma captura.
+    private var captured = Set<String>()
+
+    /// Onde o elemento precisa estar na tela para ser tocado.
+    private enum Area {
+        /// Barra de abas: não rola, toca direto.
+        case tabBar
+        /// Lista de uma aba: a barra de abas cobre a parte de baixo da tela.
+        case rootList
+        /// Tela cheia (espião, Onde Estou?, partida clássica): sem barra de abas por baixo.
+        case modal
+    }
+
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = true
+        if let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty {
+            let directory = URL(fileURLWithPath: path, isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+                screenshotDirectory = directory
+            } catch {
+                log("sem diretório para os PNG (\(path)): \(error.localizedDescription)")
+            }
+        }
+    }
+
+    // MARK: Roteiros
+
+    /// 01 início, 02 aba Jogar, 10 pergunta do modo livre (clássico), 11 perfil.
+    func testCaptureHomeCategoriesClassicAndProfile() {
+        launchApp()
+
+        let homeTapped = tapTab("tab.home")
+        let modesHeader = staticText("Modos de jogo")
+        let homeReady = homeTapped && modesHeader.waitForExistence(timeout: 10) && reveal(modesHeader, in: .rootList)
+        capture("01-home", when: homeReady, reason: "cabeçalho 'Modos de jogo' não apareceu", settle: 1)
+
+        let categoriesReady = tapTab("tab.categories") && anyElement(id: "category.all").waitForExistence(timeout: 8)
+        capture("02-jogar", when: categoriesReady, reason: "aba Jogar sem o cartão 'Modo livre'", settle: 1)
+
+        var classicOpened = false
+        if categoriesReady, tap(anyElement(id: "category.all"), in: .rootList, "Modo livre") {
+            classicOpened = button("Sim", exact: true).waitForExistence(timeout: 10)
+        }
+        capture("10-classic-question", when: classicOpened, reason: "pergunta 'Sim' do modo clássico não apareceu", settle: 1)
+        if classicOpened {
+            tap(button("Sair e salvar partida", exact: true), in: .modal, "fechar partida clássica")
+            pause(1)
+        }
+
+        let profileTapped = tapTab("tab.profile")
+        if profileTapped {
+            _ = staticText("Perfil e ajustes").waitForExistence(timeout: 5)
+        }
+        capture("11-perfil", when: profileTapped, reason: "aba Perfil não tocou", settle: 0.8)
+    }
+
+    /// 03 setup, 04 carta virada, 05 pistas com bot digitando, 06 pistas depois da sua pista,
+    /// 06b interrogatório (se chegar), 06c votação, 06d resultado.
+    func testCaptureSpyMode() {
+        launchApp()
+
+        let opened = openMode("spy")
+        let distribute = button("Distribuir cartas")
+        let setupReady = opened && distribute.waitForExistence(timeout: 10)
+        capture("03-spy-setup", when: setupReady, reason: "botão 'Distribuir cartas' não apareceu", settle: 1)
+        guard setupReady, tap(distribute, in: .modal, "Distribuir cartas") else { return }
+        pause(1.2)
+
+        let card = button("Carta virada")
+        var cardRevealed = false
+        if card.waitForExistence(timeout: 6), tap(card, in: .modal, "carta virada") {
+            pause(1.2)
+            cardRevealed = !card.exists
+        }
+        capture("04-spy-card", when: cardRevealed, reason: "a carta não mudou depois do toque", settle: 0.3)
+
+        guard tap(button("Começar as pistas"), in: .modal, "Começar as pistas") else { return }
+        pause(1.5)
+        playSpyRounds()
+
+        if !captured.contains("05-spy-clues") {
+            skip("05-spy-clues", reason: "digitação de bot não apareceu depois das pistas")
+        }
+        if !captured.contains("06d-spy-result") {
+            skip("06d-spy-result", reason: "resultado não apareceu no prazo")
+        }
+        let optional = ["06-spy-clues-later", "06b-spy-interrogation", "06c-spy-vote"]
+        for name in optional where !captured.contains(name) {
+            log("sem captura nesta execução: \(name)")
+        }
+    }
+
+    /// 07 setup (lista de casos), 08 caso aberto, 09 depois de revelar uma pista, 09b depois de uma pergunta.
+    func testCaptureGeoMode() {
+        launchApp()
+
+        let opened = openMode("geo")
+        let openCase = button("Abrir caso")
+        let setupReady = opened && openCase.waitForExistence(timeout: 10)
+        capture("07-geo-setup", when: setupReady, reason: "botão 'Abrir caso' não apareceu", settle: 1)
+        guard setupReady, tap(openCase, in: .modal, "Abrir caso") else { return }
+
+        let clueButton = button("Mostrar próxima pista")
+        let caseReady = clueButton.waitForExistence(timeout: 10)
+        capture("08-geo-case", when: caseReady, reason: "caso não abriu (sem 'Mostrar próxima pista')", settle: 1)
+        guard caseReady else { return }
+
+        let clueShown = tap(clueButton, in: .modal, "Mostrar próxima pista")
+            && staticText("Pistas 2 de").waitForExistence(timeout: 5)
+        capture("09-geo-clues", when: clueShown, reason: "a pista 2 não apareceu", settle: 1.5)
+
+        var asked = false
+        if tap(segment("Perguntas"), in: .modal, "etapa Perguntas") {
+            let question = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "?")).firstMatch
+            if question.waitForExistence(timeout: 5) {
+                asked = tap(question, in: .modal, "pergunta do caso")
+            }
+        }
+        capture("09b-geo-question", when: asked, reason: "nenhuma pergunta disponível na etapa Perguntas", settle: 2)
+    }
+
+    // MARK: Espião
+
+    /// Pistas, interrogatório, votação e resultado. Responde ao que está na tela, até o resultado ou o prazo.
+    private func playSpyRounds() {
+        var humanClues = 0
+        var lastHumanClue = Date.distantPast
+        var voted = false
+        let deadline = Date().addingTimeInterval(300)
+
+        while Date() < deadline {
+            if button("Jogar de novo", exact: true).exists {
+                capture("06d-spy-result", settle: 1.5)
+                log("impostor: resultado na tela")
+                return
+            } else if button("Acusar").exists {
+                capture("06c-spy-vote", settle: 1)
+                if !voted {
+                    voted = tap(button("Acusar"), in: .modal, "Acusar (primeiro botão)")
+                }
+            } else if staticText("Escolha sua resposta", exact: true).exists {
+                capture("06b-spy-interrogation", settle: 0.8)
+                tap(button("“"), in: .modal, "resposta do interrogatório")
+            } else if button("Pular interrogatório").exists {
+                tap(button("Pular interrogatório"), in: .modal, "pular interrogatório")
+            } else if button("Seguir para a rodada").exists {
+                tap(button("Seguir para a rodada"), in: .modal, "seguir para a próxima rodada")
+            } else if staticText("Sua vez: escolha uma pista", exact: true).exists, button("“").exists {
+                if humanClues >= 1 {
+                    capture("06-spy-clues-later", settle: 1)
+                }
+                if tap(button("“"), in: .modal, "pista \(humanClues + 1)") {
+                    humanClues += 1
+                    lastHumanClue = Date()
+                    // Depois da pista, os bots reagem ou jogam: a digitação dura ~2 s, então a espera é apertada.
+                    if waitForBotTyping(timeout: 12) {
+                        capture("05-spy-clues")
+                    } else {
+                        log("bots não digitaram em 12 s depois da pista \(humanClues)")
+                    }
+                }
+            } else {
+                if !captured.contains("05-spy-clues"), botSpeakingButton().exists || typingCaption().exists {
+                    capture("05-spy-clues", settle: 0.3)
+                }
+                if humanClues >= 1, Date() > lastHumanClue.addingTimeInterval(25) {
+                    capture("06-spy-clues-later", settle: 0.5)
+                }
+            }
+            pause(0.7)
+        }
+        log("impostor: prazo de 300 s sem resultado")
+    }
+
+    /// Espera, de perto, até um bot aparecer digitando na faixa de jogadores. Devolve false se não aparecer no prazo.
+    private func waitForBotTyping(timeout: TimeInterval) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end {
+            if botSpeakingButton().exists {
+                log("bot digitando")
+                return true
+            }
+            pause(0.1)
+        }
+        return false
+    }
+
+    /// Botão de um bot na faixa de jogadores com "vez de falar" (ele digita ou é a vez dele). Consulta barata.
+    private func botSpeakingButton() -> XCUIElement {
+        app.buttons
+            .matching(NSPredicate(format: "label CONTAINS %@ AND NOT label BEGINSWITH %@", "vez de falar", "Você"))
+            .firstMatch
+    }
+
+    /// Legenda de "pensando" de um bot, por exemplo "Ana está juntando as pistas…". Só existe enquanto ele digita.
+    private func typingCaption() -> XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label ENDSWITH %@ AND label CONTAINS %@", "…", " está "))
+            .firstMatch
+    }
+
+    // MARK: Abrir modos
+
+    /// Abre um modo pelo cartão da aba Jogar (`mode.<kind>`) ou, se ele não aparecer, pelo da Início (`home.<kind>`).
+    private func openMode(_ kind: String) -> Bool {
+        let attempts: [(tab: String, card: String)] = [
+            ("tab.categories", "mode.\(kind)"),
+            ("tab.home", "home.\(kind)"),
+        ]
+        for attempt in attempts {
+            guard tapTab(attempt.tab) else {
+                log("aba \(attempt.tab) não tocou")
+                continue
+            }
+            let card = anyElement(id: attempt.card)
+            guard card.waitForExistence(timeout: 4) else {
+                log("cartão \(attempt.card) não apareceu na aba \(attempt.tab)")
+                continue
+            }
+            log("cartão \(attempt.card) encontrado (tipo \(card.elementType.rawValue))")
+            if tap(card, in: .rootList, attempt.card) {
+                return true
+            }
+        }
+        return false
+    }
+
+    // MARK: Consultas
+
+    /// Qualquer elemento com este identificador, do tipo que for (cartões de modo não expõem traço de botão).
+    private func anyElement(id identifier: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    /// Botão cujo rótulo contém o texto (ou é igual, com `exact`). Sem diferenciar maiúsculas nem acentos.
+    private func button(_ text: String, exact: Bool = false) -> XCUIElement {
+        app.buttons.matching(textPredicate(text, exact: exact)).firstMatch
+    }
+
+    private func staticText(_ text: String, exact: Bool = false) -> XCUIElement {
+        app.staticTexts.matching(textPredicate(text, exact: exact)).firstMatch
+    }
+
+    /// Opção do controle segmentado (etapa do caso). Tenta dentro do controle e depois como botão solto.
+    private func segment(_ title: String) -> XCUIElement {
+        let inControl = app.segmentedControls.buttons[title]
+        return inControl.exists ? inControl : button(title, exact: true)
+    }
+
+    private func textPredicate(_ text: String, exact: Bool) -> NSPredicate {
+        exact
+            ? NSPredicate(format: "label == %@", text)
+            : NSPredicate(format: "label CONTAINS[cd] %@", text)
+    }
+
+    // MARK: Toques e rolagem
+
+    private func launchApp() {
+        app.launchArguments = ["-onboarding.completed", "YES"]
+        app.launch()
+        let skipOnboarding = button("Pular", exact: true)
+        if skipOnboarding.waitForExistence(timeout: 2) {
+            tap(skipOnboarding, in: .modal, "Pular onboarding")
+        }
+    }
+
+    @discardableResult
+    private func tapTab(_ identifier: String) -> Bool {
+        tap(anyElement(id: identifier), in: .tabBar, identifier)
+    }
+
+    /// Espera o elemento, rola até ele entrar na faixa tocável e toca no centro. Devolve false se não der.
+    @discardableResult
+    private func tap(_ element: XCUIElement, in area: Area, _ name: String, timeout: TimeInterval = 5) -> Bool {
+        guard element.waitForExistence(timeout: timeout) else {
+            log("toque em \(name): o elemento não existe")
+            return false
+        }
+        guard reveal(element, in: area), element.exists else {
+            log("toque em \(name): não chegou à área tocável")
+            return false
+        }
+        // Toca no centro, ou num ponto acima do que a barra de abas cobre quando o centro fica embaixo dela.
+        let frame = element.frame
+        var dy: CGFloat = 0.5
+        if area != .tabBar, frame.height > 0 {
+            let targetY = min(frame.midY, coveredTop(in: area) - 24)
+            dy = min(max((targetY - frame.minY) / frame.height, 0.05), 0.95)
+        }
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
+        log("toquei \(name)")
+        return true
+    }
+
+    /// Rola até o elemento ficar visível na faixa tocável: o meio dele abaixo do topo e o começo dele
+    /// acima do que a barra de abas cobre. Nas listas com barra de abas, o último cartão fica só com o topo visível.
+    @discardableResult
+    private func reveal(_ element: XCUIElement, in area: Area) -> Bool {
+        if area == .tabBar {
+            return element.exists
+        }
+        // Em tela cheia o botão "Sair" fica logo abaixo da barra de status, por isso o topo é mais baixo.
+        let top = app.frame.minY + (area == .modal ? 40 : 120)
+        let covered = coveredTop(in: area)
+        func isVisible(_ frame: CGRect) -> Bool {
+            frame.height > 0 && frame.midY >= top && frame.minY + 12 <= covered
+        }
+        for _ in 0..<12 {
+            guard element.exists else { return false }
+            let frame = element.frame
+            if isVisible(frame) {
+                return true
+            }
+            let scroller = verticalScroller()
+            if frame.minY + 12 > covered {
+                scroller.swipeUp()
+            } else {
+                scroller.swipeDown()
+            }
+        }
+        return element.exists && isVisible(element.frame)
+    }
+
+    /// Altura (y, em pontos) a partir da qual a tela fica coberta: a barra de abas nas listas, o fim da tela nas outras.
+    private func coveredTop(in area: Area) -> CGFloat {
+        let screen = app.frame
+        switch area {
+        case .tabBar, .modal:
+            return screen.maxY - 40
+        case .rootList:
+            let tab = anyElement(id: "tab.home")
+            let tabTop = tab.exists ? tab.frame.minY : screen.maxY - 100
+            return tabTop - 10
+        }
+    }
+
+    /// A rolagem vertical da tela: a mais alta entre as que ocupam quase toda a largura. Sem nenhuma, a própria app.
+    private func verticalScroller() -> XCUIElement {
+        let width = app.frame.width
+        var best: XCUIElement?
+        var bestHeight: CGFloat = 0
+        for scroller in app.scrollViews.allElementsBoundByIndex where scroller.exists {
+            let frame = scroller.frame
+            if frame.width >= width * 0.9, frame.height > bestHeight {
+                best = scroller
+                bestHeight = frame.height
+            }
+        }
+        let fallback: XCUIElement = app
+        return best ?? fallback
+    }
+
+    // MARK: Capturas
+
+    /// Anexa a captura ao xcresult e, se houver diretório, grava o PNG. Sem `ready`, registra o pulo e tira `debug-<nome>`.
+    private func capture(
+        _ name: String,
+        when ready: Bool = true,
+        reason: String = "tela esperada não apareceu",
+        settle: TimeInterval = 0
+    ) {
+        guard ready else {
+            skip(name, reason: reason)
+            return
+        }
+        guard !captured.contains(name) else { return }
+        pause(settle)
+        attachScreen(named: name)
+    }
+
+    /// Registra um passo pulado e, uma vez por nome, anexa a tela atual como `debug-<nome>`.
+    private func skip(_ name: String, reason: String) {
+        log("pulando \(name): \(reason)")
+        guard !captured.contains("debug-\(name)") else { return }
+        attachScreen(named: "debug-\(name)")
+    }
+
+    private func attachScreen(named name: String) {
+        let screenshot = app.screenshot()
+
+        let attachment = XCTAttachment(screenshot: screenshot)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        captured.insert(name)
+        log("capturado \(name)")
+
+        guard let directory = screenshotDirectory else { return }
+        let url = directory.appendingPathComponent("\(name).png")
+        do {
+            try screenshot.pngRepresentation.write(to: url, options: .atomic)
+        } catch {
+            log("falha ao gravar \(name).png: \(error.localizedDescription)")
+        }
+    }
+
+    private func pause(_ seconds: TimeInterval) {
+        guard seconds > 0 else { return }
+        Thread.sleep(forTimeInterval: seconds)
+    }
+
+    private func log(_ message: String) {
+        print("[NewModesScreenshots] \(message)")
+    }
+}

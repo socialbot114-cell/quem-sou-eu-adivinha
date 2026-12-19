@@ -31,6 +31,8 @@ struct RootView: View {
     @State private var selectedTab = AppTab.home
     @State private var activeCategory: Category?
     @State private var showingOnboarding = false
+    @State private var showingSpy = false
+    @State private var showingGeo = false
 
     var body: some View {
         ZStack {
@@ -41,10 +43,16 @@ struct RootView: View {
                     resume: progress.interruptedRound.map { summary in
                         { activeCategory = summary.category }
                     },
-                    showCollection: { selectedTab = .collection }
+                    showCollection: { selectedTab = .collection },
+                    spy: { showingSpy = true },
+                    geo: { showingGeo = true }
                 )
             case .categories:
-                CategoryView(onSelect: { activeCategory = $0 })
+                CategoryView(
+                    onSelect: { activeCategory = $0 },
+                    onSpy: { showingSpy = true },
+                    onGeo: { showingGeo = true }
+                )
             case .collection:
                 ProgressViewScreen()
             case .profile:
@@ -60,6 +68,12 @@ struct RootView: View {
                 selectedTab = .categories
             })
         }
+        .fullScreenCover(isPresented: $showingSpy) {
+            SpyGameView()
+        }
+        .fullScreenCover(isPresented: $showingGeo) {
+            GeoGameView()
+        }
         .fullScreenCover(isPresented: Binding(
             get: { !completedOnboarding || showingOnboarding },
             set: { if !$0 { showingOnboarding = false } }
@@ -69,6 +83,25 @@ struct RootView: View {
                 showingOnboarding = false
                 selectedTab = .categories
             }
+        }
+    }
+}
+
+/// Seção "Modos de jogo" da Home: o modo clássico leva à aba Jogar; espião e lugar abrem em tela cheia.
+private struct HomeModesSection: View {
+    let play: () -> Void
+    let spy: () -> Void
+    let geo: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ModeSectionHeader(title: "Modos de jogo")
+            GameModeCard(kind: .classic, identifier: "home.classic", action: play)
+                .modeEntrance(delay: 0.06)
+            GameModeCard(kind: .spy, identifier: "home.spy", action: spy)
+                .modeEntrance(delay: 0.12)
+            GameModeCard(kind: .geo, identifier: "home.geo", action: geo)
+                .modeEntrance(delay: 0.18)
         }
     }
 }
@@ -88,7 +121,7 @@ private struct BottomNavigation: View {
                         Text(tab.rawValue)
                             .font(.caption2.weight(.bold))
                     }
-                    .foregroundStyle(selected == tab ? DesignSystem.Palette.violet : .secondary)
+                    .foregroundStyle(selected == tab ? DesignSystem.Palette.accent : .secondary)
                     .frame(maxWidth: .infinity, minHeight: 52)
                     .background {
                         if selected == tab {
@@ -113,6 +146,8 @@ struct HomeView: View {
     let play: () -> Void
     let resume: (() -> Void)?
     let showCollection: () -> Void
+    let spy: () -> Void
+    let geo: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -123,7 +158,7 @@ struct HomeView: View {
                             Text("QUEM SOU EU?")
                                 .font(.caption.weight(.black))
                                 .tracking(2.2)
-                                .foregroundStyle(DesignSystem.Palette.violet)
+                                .foregroundStyle(DesignSystem.Palette.accent)
                             Text("Sua próxima investigação começa aqui.")
                                 .font(.system(.largeTitle, design: .rounded, weight: .black))
                                 .foregroundStyle(DesignSystem.Palette.ink)
@@ -149,6 +184,8 @@ struct HomeView: View {
                         }
                         .buttonStyle(PrimaryButtonStyle())
                         .accessibilityIdentifier("home.play")
+
+                        HomeModesSection(play: play, spy: spy, geo: geo)
 
                         if let resume {
                             Button(action: resume) {

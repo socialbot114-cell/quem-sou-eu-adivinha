@@ -23,7 +23,7 @@ APP_ID = "6810873964"
 BUNDLE_ID = "br.com.quemsoueu.adivinha"
 # The TestFlight workflow stamps the GitHub run number as the build number, so the
 # submit workflow passes both values explicitly; inspect falls back to the newest build.
-APP_VERSION = os.environ.get("APP_VERSION_STRING", "").strip() or "1.2.5"
+APP_VERSION = os.environ.get("APP_VERSION_STRING", "").strip() or "1.5.0"
 BUILD_NUMBER = os.environ.get("APP_BUILD_NUMBER", "").strip()
 LOCALE = "pt-BR"
 SCREENSHOT_DISPLAY_TYPE = "APP_IPHONE_65"
@@ -44,7 +44,7 @@ Recursos:
 
 - Partidas rápidas, com palpite em poucas perguntas.
 - Errou uma resposta? Desfaça e corrija na hora.
-- Doze categorias temáticas e modo livre.
+- Quatorze categorias temáticas e modo livre.
 - Motor de descoberta que funciona totalmente offline.
 - Pontos, moedas, sequência e conquistas salvos no aparelho.
 - Princesa Detetive, coleção de descobertas e interface premium.
@@ -54,7 +54,7 @@ Não é necessário criar uma conta. O jogo não exibe anúncios, não exige int
     "marketingUrl": "https://socialbot114-cell.github.io/quem-sou-eu-adivinha-site/",
     "promotionalText": "Pense em uma personalidade. Responda perguntas e veja o jogo descobrir quem você imaginou.",
     "supportUrl": "https://socialbot114-cell.github.io/quem-sou-eu-adivinha-site/",
-    "whatsNew": "Mais personagens para descobrir.\n\n- 200 novas personalidades: jogadores de futebol e artistas brasileiros.\n- Novas perguntas sobre clubes, gêneros musicais, cidades e estados de origem.\n- Cada personalidade nova tem fonte na Wikipédia.\n- Novo botão para desfazer a última resposta e perguntas extras após um palpite errado.",
+    "whatsNew": "Dois modos novos:\n\nQuem é o Impostor?\nUm local secreto, um impostor que não sabe onde está e bots que digitam, reagem e desconfiam. Dê pistas, interrogue, vote e desmascare o impostor antes que ele escape.\n\nOnde Estou?\nCasos de detetive com fotos de lugares reais e créditos no app. Examine pistas, anote no caderno, acuse com o grau de confiança que tiver e suba de patente: Novato, Investigador, Inspetor e Lenda.\n\nInteligência no seu iPhone\nCom iOS 26 e Apple Intelligence ativada, os bots falam de forma mais natural e o app entende melhor suas respostas. Tudo roda no aparelho, sem enviar nada. Sem Apple Intelligence, o jogo segue normalmente, sem internet.\n\nMais acessível e mais bonito\nVoiceOver mais claro, contraste maior e visual refinado.\n\nObrigado por jogar! Sua opinião ajuda a melhorar o Quem Sou Eu?"
 }
 COPYRIGHT = "2026 Gustavo De Melo Ferreira"
 REVIEW_NOTES = """Olá,
@@ -75,6 +75,7 @@ Não é necessário criar uma conta, fazer login, conceder permissões ou conect
 Obrigado."""
 
 TOKEN: str | None = None
+TOKEN_CREATED = 0.0
 
 
 class ReleaseError(RuntimeError):
@@ -97,9 +98,10 @@ def make_token() -> str:
 
 
 def api_token() -> str:
-    global TOKEN
-    if TOKEN is None:
+    global TOKEN, TOKEN_CREATED
+    if TOKEN is None or time.monotonic() - TOKEN_CREATED > 10 * 60:
         TOKEN = make_token()
+        TOKEN_CREATED = time.monotonic()
     return TOKEN
 
 

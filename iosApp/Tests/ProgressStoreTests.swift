@@ -118,6 +118,24 @@ final class ProgressStoreTests: XCTestCase {
     }
 
     @MainActor
+    func testUnreadableSnapshotIsBackedUpAndLegacyValuesStillLoad() {
+        let unreadable = Data("not-a-progress-snapshot".utf8)
+        defaults.set(unreadable, forKey: "progress.snapshot.v1")
+        defaults.set(500, forKey: "points")
+        defaults.set(40, forKey: "coins")
+        defaults.set(3, forKey: "wins")
+        defaults.set(1, forKey: "losses")
+
+        let store = ProgressStore(defaults: defaults, calendar: calendar)
+
+        XCTAssertEqual(store.points, 500)
+        XCTAssertEqual(store.coins, 40)
+        XCTAssertEqual(store.wins, 3)
+        XCTAssertEqual(store.losses, 1)
+        XCTAssertEqual(defaults.data(forKey: "progress.snapshot.unreadableBackup.v1"), unreadable)
+    }
+
+    @MainActor
     func testCategoryHistoryAndGameHistoryAreCapped() {
         let store = ProgressStore(defaults: defaults, calendar: calendar)
         let categories: [QuemSouEu.Category] = [.football, .history, .artists, .all]

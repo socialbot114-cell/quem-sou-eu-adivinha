@@ -1,0 +1,127 @@
+# Políticos
+# P=brazil_president U=us_president H=head_of_state E=elected_office L=lawyer M=military_background A=academic_background V=environmentalist D=physician I=independence_leader C=scientist N=nobel_winner d=brazil_deputy g=brazil_governor m=brazil_mayor s=brazil_senator p=prime_minister r=ran_president j=stf_judge x=brazil_minister i=impeached t=party_pt b=party_psdb w=writer F=bolsonaro_family k=fame_before_politics e=economist R=royalty
+Michel Temer|P H E L d A? w?
+Itamar Franco|P H E g s
+José Sarney|P H E L g s d w
+Tancredo Neves|E L g s d p P?
+João Figueiredo|P H M
+Jânio Quadros|P H E L g m d A r
+Jango|P H E L d x
+Washington Luís|P H E L g m? s d r
+Artur Bernardes|P H E L g s d r
+Floriano Peixoto|P H M g? 
+José Alencar|E s
+Hamilton Mourão|E M s
+Rui Barbosa|E L s d w r x
+Joaquim Nabuco|E L d w
+Miguel Arraes|E L g d m
+Mário Covas|E g s d m b r
+Franco Montoro|E L g s d b x A
+Paulo Maluf|E g d m r
+Eduardo Campos|E g d r x e
+Tarcísio de Freitas|E g M x
+Romeu Zema|E g 
+Eduardo Leite|E g L b
+Flávio Dino|E L g d s j x A
+Garotinho|E g d r k?
+Ronaldo Caiado|E D g s d r
+Renan Calheiros|E L s d x
+Eduardo Suplicy|E s d t e A
+Ciro Gomes|E L g d m r x b
+José Serra|E g s d m r x b e A
+Aécio Neves|E g s d r b e
+Heloísa Helena|E s d r t
+Cristovam Buarque|E g s r x t A e? w
+Benedita da Silva|E g s d t x
+Guilherme Boulos|E d r x A w?
+Luiza Erundina|E d m t x
+Marta Suplicy|E s d m t x k
+Antonio Palocci|E D d t x
+Gleisi Hoffmann|E L s d t x
+Simone Tebet|E L s r x A?
+Ricardo Lewandowski|L j x A
+Gilmar Mendes|L j A w?
+Joaquim Barbosa|L j A?
+Cármen Lúcia|L j A w?
+Alexandre de Moraes|L j x A w
+Eduardo Paes|E L d m
+Fernando Haddad|E L m r x t A w? e?
+Luís Carlos Prestes|E M s
+George H. W. Bush|U H E M
+Ronald Reagan|U H E k M?
+Jimmy Carter|U H E M N w
+Richard Nixon|U H E L M
+Juan Domingo Perón|H E M
+Evita|k
+Cristina Kirchner|H E L
+Mauricio Macri|H E k?
+Javier Milei|H E e A k w
+Salvador Allende|H E D
+Michelle Bachelet|H E D
+Claudia Sheinbaum|H E C A V?
+Hugo Chávez|H E M
+Gustavo Petro|H E e
+Rafael Correa|H E e A
+José Mujica|H E
+David Cameron|H E p
+Keir Starmer|H E p L
+Charles de Gaulle|H E M p? w
+Nicolas Sarkozy|H E L
+Silvio Berlusconi|H E p L k?
+Giorgia Meloni|H E p
+Francisco Franco|H M
+Pedro Sánchez|H E p e A
+Mário Soares|H E p L
+Vladimir Putin|H E L p M?
+Khomeini|H w
+Atatürk|H E M I
+Recep Tayyip Erdoğan|H E p
+Mao Zedong|H w
+Narendra Modi|H E p
+Imran Khan|H E p k
+Aung San Suu Kyi|H E N
+Kofi Annan|N
+Ban Ki-moon|
+António Guterres|H E p
+Ursula von der Leyen|D 
+Kim Jong-un|H
+Bashar al-Assad|H D
+J. D. Vance|E L M w
+Bernie Sanders|E w
+Alexandria Ocasio-Cortez|E
+Enéas|D r
+Ulysses Guimarães|E L d r
+Lenin|H L w
+Evo Morales|H E
+Xi Jinping|H
+Jawaharlal Nehru|H E p L I w
+Fidel Castro|H L I?
+= antigos
+Luiz Inácio Lula da Silva|d r t
+Jair Bolsonaro|d r F
+Dilma Rousseff|r t x i
+Fernando Henrique Cardoso|s r b x w
+Marina Silva|d s r t x
+Geraldo Alckmin|d g r b x
+Barack Obama|w
+Joe Biden|
+Donald Trump|k w?
+Angela Merkel|p?
+Emmanuel Macron|e?
+Nelson Mandela|w
+Margaret Thatcher|p
+Mahatma Gandhi|w
+Sergio Moro|s x
+Justin Trudeau|p
+Boris Johnson|p w
+Jacinda Ardern|p
+Volodymyr Zelenskyy|k
+Lech Wałęsa|
+John F. Kennedy|w
+Hillary Clinton|w
+Kamala Harris|w?
+George W. Bush|
+Shinzo Abe|p
+Theresa May|p
+Lee Kuan Yew|p
+*|

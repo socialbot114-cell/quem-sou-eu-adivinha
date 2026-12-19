@@ -1,0 +1,94 @@
+# Personalidades mundiais
+# W=world_cup_winner S=singer H=head_of_state A=activist C=scientist N=nobel_winner u=british_royal c=chef j=journalist R=royalty Q=space_exploration w=writer p=painter f=philosopher g=religious_figure P=presenter F=film_creator
+Julio Cortázar|w
+Isabel Allende|w j
+Fiódor Dostoiévski|w
+Albert Camus|w N f? j
+Simone de Beauvoir|w f A
+Ernest Hemingway|w N j
+Agatha Christie|w
+George Orwell|w j
+J. R. R. Tolkien|w
+C. S. Lewis|w
+J. K. Rowling|w F?
+Stephen King|w
+George R. R. Martin|w
+Arthur Conan Doyle|w
+Haruki Murakami|w
+Chimamanda Ngozi Adichie|w A
+Papa Francisco|g H
+Papa Leão XIV|g H
+Dalai Lama|g N H? A? w?
+Padre Pio|g
+Julia Child|c w P
+Gordon Ramsay|c P w
+Jamie Oliver|c P w
+Anthony Bourdain|c P w
+Nigella Lawson|c P w j
+Harriet Tubman|A
+Angela Davis|A w f
+Wangari Maathai|A N
+Malcolm X|A g
+Neil Armstrong|Q
+Buzz Aldrin|Q
+Sally Ride|Q C
+Mae Jemison|Q
+Zaha Hadid|
+Antoni Gaudí|
+Frank Lloyd Wright|
+Le Corbusier|
+Georgia O'Keeffe|p
+Yayoi Kusama|p
+Henri Matisse|p
+Marc Chagall|p
+Jackson Pollock|p
+Rei Charles III|R u H
+Princesa Diana|R u A?
+Príncipe William|R u
+Kate Middleton|R u
+Felipe VI|R H
+Alberto II de Mônaco|R H
+Naruhito|R H
+R. R. Soares|g P w?
+Paulo Coelho|w
+Dan Brown|w
+Isaac Asimov|w C
+Nicholas Sparks|w
+Colleen Hoover|w
+Suzanne Collins|w
+Ziraldo|w F p?
+Ruth Rocha|w
+Ana Maria Machado|w
+Luis Fernando Verissimo|w j
+Djamila Ribeiro|w f A
+Mario Sergio Cortella|w f
+Leandro Karnal|w P?
+Neil deGrasse Tyson|C Q P w
+Marcelo Gleiser|C w Q?
+Tim Berners-Lee|C
+Jacques Cousteau|F? P
+Steve Irwin|P
+Nadia Murad|A N
+Quino|F w?
+Charles M. Schulz|F
+Eiichiro Oda|F
+Osamu Tezuka|F
+Shigeru Miyamoto|F
+Hideo Kojima|F
+Romero Britto|p
+Eduardo Kobra|p
+Bear Grylls|P w
+= antigos
+Oprah Winfrey|P j
+Desmond Tutu|g
+Madre Teresa|g
+João Paulo II|g w?
+Bento XVI|g w
+Greta Thunberg|
+Stephen Hawking|Q w
+Elton John|
+Ringo Starr|
+Freddie Mercury|
+Yoko Ono|
+Bill Clinton|
+*|

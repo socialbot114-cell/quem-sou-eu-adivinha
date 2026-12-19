@@ -15,6 +15,7 @@ SOURCES_PATH = ROOT / "docs/content/character-sources.json"
 JERV_FINAL_PATH = ROOT / "docs/content/jerv-character-review-final.json"
 CHARACTERS_PATH = ROOT / "iosApp/Resources/Characters"
 CATEGORIES = {
+    "TV e novelas",
     "Criadores digitais",
     "Futebol",
     "Artistas brasileiros",
@@ -27,10 +28,12 @@ CATEGORIES = {
     "Cinema e TV",
     "Moda e reality",
     "Tecnologia e negócios",
+    "Animais",
     "Todos",
 }
 PLAYABLE_CATEGORIES = CATEGORIES - {"Todos"}
 GLOBAL_CATEGORY = "Todos"
+TODOS_EXCLUDED_CATEGORIES = {"Animais"}  # not in the "Todos" mode; they use only their own questions
 MIN_PEOPLE_PER_CATEGORY = 12
 MIN_USEFUL_QUESTIONS = 6
 MIN_ATTRIBUTE_COVERAGE = 0.8
@@ -45,7 +48,7 @@ REQUIRED_PERSON_FIELDS = {
     "attributes",
     "avatarSymbol",
 }
-OPTIONAL_MEDIA_FIELDS = {"imageName"}
+OPTIONAL_MEDIA_FIELDS = {"imageName", "emoji"}  # emoji: fallback shown for animals without an illustration
 REQUIRED_QUESTION_FIELDS = {"id", "text", "attribute", "categories"}
 
 
@@ -85,8 +88,8 @@ def load_image_credits():
         require(ID_PATTERN.fullmatch(item["id"]), f"{label}.id deve ser um slug ASCII")
         require(item["id"] not in credits, f"Crédito de imagem duplicado: {item['id']}")
         require(item["reviewStatus"] == "approved-visual-and-credit-review", f"Retrato não aprovado: {item['id']}")
-        expected_file = f"iosApp/Resources/Characters/{item['id']}.jpg"
-        require(item["file"] == expected_file, f"Caminho de crédito inesperado para {item['id']}: {item['file']}")
+        require(item["file"] in (f"iosApp/Resources/Characters/{item['id']}.jpg", f"iosApp/Resources/Characters/{item['id']}.png"),
+                f"Caminho de crédito inesperado para {item['id']}: {item['file']}")
         image_path = ROOT / item["file"]
         require(image_path.is_file(), f"Arquivo creditado não existe: {item['file']}")
         credits[item["id"]] = item
@@ -99,8 +102,8 @@ def validate_media(person, label, image_credits):
     image_name = person["imageName"]
     require_string(image_name, f"{label}.imageName")
     require(Path(image_name).name == image_name, f"{label}.imageName deve conter somente o nome do arquivo")
-    require(Path(image_name).suffix == ".jpg", f"{label}.imageName deve usar extensão .jpg")
-    require(image_name == f"{person['id']}.jpg", f"{label}.imageName deve corresponder ao ID da pessoa")
+    require(Path(image_name).suffix in (".jpg", ".png"), f"{label}.imageName deve usar extensão .jpg ou .png")
+    require(Path(image_name).stem == person["id"], f"{label}.imageName deve corresponder ao ID da pessoa")
     require((CHARACTERS_PATH / image_name).is_file(), f"Imagem não encontrada para {person['id']}: {image_name}")
     require(person["id"] in image_credits, f"Imagem sem entrada de crédito: {person['id']}")
 
@@ -196,7 +199,9 @@ def validate_coverage_and_signatures(people, questions):
     for category in sorted(PLAYABLE_CATEGORIES):
         candidates = [person for person in people if category in person["categories"]]
         require(len(candidates) >= MIN_PEOPLE_PER_CATEGORY, f"Categoria {category} tem {len(candidates)} pessoas; mínimo: {MIN_PEOPLE_PER_CATEGORY}")
-        eligible = [question for question in questions if GLOBAL_CATEGORY in question["categories"] or category in question["categories"]]
+        eligible = [question for question in questions
+                    if category in question["categories"]
+                    or (GLOBAL_CATEGORY in question["categories"] and category not in TODOS_EXCLUDED_CATEGORIES)]
         useful = []
         for question in eligible:
             attribute = question["attribute"]
@@ -216,9 +221,10 @@ def validate_coverage_and_signatures(people, questions):
         require(not collisions, f"Pessoas indistinguíveis em {category}: {collisions}")
         category_metrics[category] = (len(candidates), len(eligible), len(useful))
 
+    todos_people = [person for person in people if not set(person["categories"]) & TODOS_EXCLUDED_CATEGORIES]
     all_attributes = [question["attribute"] for question in questions]
     all_signatures = {}
-    for person in people:
+    for person in todos_people:
         signature = tuple(person["attributes"].get(attribute) for attribute in all_attributes)
         all_signatures.setdefault(signature, []).append(person["id"])
     all_collisions = [ids for ids in all_signatures.values() if len(ids) > 1]
@@ -226,7 +232,7 @@ def validate_coverage_and_signatures(people, questions):
 
     unused = []
     for question in questions:
-        relevant_people = people if GLOBAL_CATEGORY in question["categories"] else [
+        relevant_people = todos_people if GLOBAL_CATEGORY in question["categories"] else [
             person for person in people if set(person["categories"]) & set(question["categories"])
         ]
         values = [person["attributes"][question["attribute"]] for person in relevant_people if question["attribute"] in person["attributes"]]

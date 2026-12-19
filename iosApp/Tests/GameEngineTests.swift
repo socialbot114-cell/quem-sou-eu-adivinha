@@ -8,6 +8,26 @@ final class GameEngineTests: XCTestCase {
         Person(id: "c", name: "C", categories: [.all], country: "BR", profession: "Teste", attributes: ["x": 0, "y": 0], avatarSymbol: "star.fill")
     ]
 
+    func testTodosModeLeavesOutAnimalsAndAnimalsUseOnlyTheirOwnQuestions() {
+        let base = KnowledgeStore.shared.base
+
+        let todos = base.pool(for: .all)
+        XCTAssertFalse(todos.people.isEmpty)
+        XCTAssertFalse(todos.people.contains { $0.categories.contains(.animals) })
+        XCTAssertFalse(todos.questions.contains { $0.categories.contains(.animals) })
+
+        let animals = base.pool(for: .animals)
+        XCTAssertGreaterThanOrEqual(animals.people.count, 12)
+        XCTAssertTrue(animals.people.allSatisfy { $0.categories.contains(.animals) })
+        XCTAssertTrue(animals.questions.allSatisfy { $0.categories.contains(.animals) })
+    }
+
+    func testEveryAnimalHasAnIllustrationOrAnEmoji() {
+        let animals = KnowledgeStore.shared.base.pool(for: .animals).people
+        XCTAssertFalse(animals.isEmpty)
+        XCTAssertTrue(animals.allSatisfy { $0.imageName != nil || $0.emoji != nil })
+    }
+
     func testCharacterExpansionLoadsIntoTheOfflineKnowledgeBase() {
         let store = KnowledgeStore.shared
         XCTAssertNil(store.loadError)
@@ -167,13 +187,13 @@ final class GameEngineTests: XCTestCase {
         let result = playActualCatalogGame(
             targetID: "marilia-mendonca",
             category: .artists,
-            contradictedInformativeAnswers: 1
+            contradictedInformativeAnswers: 3  // com uma ou duas, o motor da 1.4.0 já acerta de primeira
         )
 
         XCTAssertNotEqual(result.firstGuessID, Optional("marilia-mendonca"))
         XCTAssertTrue(result.success)
         XCTAssertEqual(result.rejectedGuesses, 1)
-        XCTAssertLessThanOrEqual(result.questions, GuessPolicy.questionLimit)
+        XCTAssertLessThanOrEqual(result.questions, GuessPolicy.maximumQuestionLimit)
     }
 
     func testActualCatalogUsesExtraQuestionsAfterRejectedGuess() {
@@ -197,8 +217,36 @@ final class GameEngineTests: XCTestCase {
         XCTAssertEqual(GuessPolicy.questionBudget(availableAttributes: 100, rejectedGuesses: 0, unknownAnswers: 5), 16)
     }
 
+    func testQuestionLimitKeepsAskingWhileUncertainAndStopsWhenConfident() {
+        XCTAssertEqual(GuessPolicy.effectiveQuestionLimit(availableAttributes: 100, rejectedGuesses: 0, unknownAnswers: 0, confidence: 0.30), GuessPolicy.maximumQuestionLimit)
+        XCTAssertEqual(GuessPolicy.effectiveQuestionLimit(availableAttributes: 100, rejectedGuesses: 0, unknownAnswers: 0, confidence: 0.90), 14)
+        // Nunca passa do número de atributos disponíveis.
+        XCTAssertEqual(GuessPolicy.effectiveQuestionLimit(availableAttributes: 9, rejectedGuesses: 0, unknownAnswers: 0, confidence: 0.10), 9)
+    }
+
+    func testEngineKeepsALeaderWhenQuestionsRunOut() {
+        let question = Question(id: "x", text: "X?", attribute: "x", categories: [.all])
+        var engine = GameEngine(people: people, questions: [question], randomIndex: { _ in 0 })
+        XCTAssertEqual(engine.nextQuestion()?.id, "x")  // o jogo faz a pergunta antes de recebê-la
+        engine.apply(.unknown, to: question)
+        XCTAssertNil(engine.nextQuestion(), "sem pergunta útil para uma resposta desconhecida")
+        XCTAssertNotNil(engine.bestGuess, "mesmo sem pergunta, o motor precisa oferecer um palpite")
+    }
+
+    func testEveryCategorySampleEndsWithAGuessEvenWithFrequentUnknownAnswers() {
+        // Regressão: antes, partidas com muitos "Não sei" terminavam sem nenhum palpite.
+        for category in [QuemSouEu.Category.football, .artists, .technology] {
+            let base = KnowledgeStore.shared.base
+            let ids = base.people.filter { $0.categories.contains(category) }.prefix(12).map(\.id)
+            for id in ids {
+                let result = playActualCatalogGame(targetID: id, category: category, unknownEvery: 2)
+                XCTAssertNotNil(result.firstGuessID, "\(id) em \(category.rawValue) terminou sem palpite")
+            }
+        }
+    }
+
     func testQuestionBudgetRespectsCaps() {
-        XCTAssertEqual(GuessPolicy.questionBudget(availableAttributes: 100, rejectedGuesses: 3, unknownAnswers: 2), GuessPolicy.maximumQuestionLimit)
+        XCTAssertEqual(GuessPolicy.questionBudget(availableAttributes: 100, rejectedGuesses: 6, unknownAnswers: 2), GuessPolicy.maximumQuestionLimit)
         XCTAssertEqual(GuessPolicy.questionBudget(availableAttributes: 9, rejectedGuesses: 2, unknownAnswers: 2), 9)
         XCTAssertEqual(GuessPolicy.questionBudget(availableAttributes: 0, rejectedGuesses: 0, unknownAnswers: 0), 0)
     }
@@ -237,10 +285,82 @@ final class GameEngineTests: XCTestCase {
         XCTAssertNil(engine.nextQuestion())
     }
 
+    func testLeadersMatchTheRankedListIncludingTies() {
+        let tied = (0..<6).map { index in
+            Person(id: "t\(index)", name: "T\(index)", categories: [.all], country: "BR", profession: "Teste", attributes: ["x": index % 2 == 0 ? 1 : 0], avatarSymbol: "star.fill")
+        }
+        let questions = [Question(id: "x", text: "X?", attribute: "x", categories: [.all])]
+        var engine = GameEngine(people: tied, questions: questions, randomIndex: { _ in 0 })
+        engine.apply(.probablyYes, to: questions[0])
+
+        while let guess = engine.bestGuess {
+            let active = engine.activePeople
+            XCTAssertEqual(guess.id, active.first?.id)
+            XCTAssertEqual(engine.secondBest?.id, active.count > 1 ? active[1].id : nil)
+            XCTAssertEqual(engine.confidence, engine.scores[guess.id, default: -1], accuracy: 1e-12)
+            engine.reject(guess)
+        }
+        XCTAssertTrue(engine.activePeople.isEmpty)
+        XCTAssertNil(engine.secondBest)
+    }
+
+    func testProbablyAnswersCarryMoreWeightThanBefore() {
+        XCTAssertEqual(Answer.probablyYes.evidence, 0.85, accuracy: 1e-12)
+        XCTAssertEqual(Answer.probablyNo.evidence, 0.15, accuracy: 1e-12)
+
+        let people = [
+            Person(id: "sim", name: "Sim", categories: [.all], country: "BR", profession: "Teste", attributes: ["x": 1], avatarSymbol: "star.fill"),
+            Person(id: "nao", name: "Não", categories: [.all], country: "BR", profession: "Teste", attributes: ["x": 0], avatarSymbol: "star.fill")
+        ]
+        let question = Question(id: "x", text: "X?", attribute: "x", categories: [.all])
+        var engine = GameEngine(people: people, questions: [question], randomIndex: { _ in 0 })
+        engine.apply(.probablyYes, to: question)
+        XCTAssertEqual(engine.bestGuess?.id, "sim")
+        // With the floor at 0.14, 0.85 gives the matching person at least four times the weight of the other.
+        XCTAssertGreaterThan(engine.confidence, 0.8)
+    }
+
+    func testEngineReportsHowManyAttributesTheQuestionsCover() {
+        let questions = [
+            Question(id: "a", text: "A?", attribute: "x", categories: [.all]),
+            Question(id: "b", text: "B?", attribute: "x", categories: [.all]),
+            Question(id: "c", text: "C?", attribute: "y", categories: [.all])
+        ]
+        let engine = GameEngine(people: [], questions: questions)
+        XCTAssertEqual(engine.availableAttributes, 2)
+    }
+
+    func testFullGameWithFiveThousandPeopleStaysResponsive() {
+        let attributes = (0..<160).map { "a\($0)" }
+        let questions = attributes.map { Question(id: "q-\($0)", text: "Pergunta?", attribute: $0, categories: [.all]) }
+        let catalog: [Person] = (0..<5_000).map { index in
+            var values: [String: Double] = [:]
+            for (offset, attribute) in attributes.enumerated() where offset < 30 || (index + offset) % 10 == 0 {
+                values[attribute] = (index / (offset + 1)) % 2 == 0 ? 1 : 0
+            }
+            return Person(id: "p\(index)", name: "P\(index)", categories: [.all], country: "BR", profession: "Teste", attributes: values, avatarSymbol: "star.fill")
+        }
+        let target = catalog[1_234]
+
+        let started = Date()
+        var engine = GameEngine(people: catalog, questions: questions, randomIndex: { _ in 0 })
+        for _ in 0..<GuessPolicy.questionLimit {
+            guard let question = engine.nextQuestion() else { break }
+            engine.apply(answer(for: target.attributes[question.attribute]), to: question)
+        }
+        let elapsed = Date().timeIntervalSince(started)
+
+        XCTAssertNotNil(engine.bestGuess)
+        // Limite largo de propósito: o teste roda em build de debug num runner de CI compartilhado,
+        // onde o mesmo cenário mediu 8,08 s. Ele existe para pegar regressões graves, não para medir fps.
+        XCTAssertLessThan(elapsed, 15, "Uma partida com 5.000 personagens deve continuar fluida (\(elapsed) s)")
+    }
+
     private func playActualCatalogGame(
         targetID: String,
         category: QuemSouEu.Category,
-        contradictedInformativeAnswers: Int = 0
+        contradictedInformativeAnswers: Int = 0,
+        unknownEvery: Int = 0
     ) -> (success: Bool, firstGuessID: String?, rejectedGuesses: Int, questions: Int) {
         let base = KnowledgeStore.shared.base
         guard let target = base.people.first(where: { $0.id == targetID }) else {
@@ -261,10 +381,11 @@ final class GameEngineTests: XCTestCase {
         var rejectedGuesses = 0
         var firstGuessID: String?
         var questionLimit: Int {
-            GuessPolicy.questionBudget(
+            GuessPolicy.effectiveQuestionLimit(
                 availableAttributes: availableAttributes,
                 rejectedGuesses: rejectedGuesses,
-                unknownAnswers: unknownAnswers
+                unknownAnswers: unknownAnswers,
+                confidence: engine.confidence
             )
         }
 
@@ -272,6 +393,9 @@ final class GameEngineTests: XCTestCase {
             let question = questionCount < questionLimit ? engine.nextQuestion() : nil
             if let question {
                 var answer = answer(for: target.attributes[question.attribute])
+                if unknownEvery > 0, (questionCount + 1) % unknownEvery == 0 {
+                    answer = .unknown  // simula "Não sei" frequente, como num jogo real
+                }
                 if answer != .unknown {
                     informativeAnswers += 1
                     if informativeAnswers <= contradictedInformativeAnswers { answer = inverted(answer) }
@@ -290,7 +414,7 @@ final class GameEngineTests: XCTestCase {
                 )
             guard shouldGuess else { continue }
 
-            guard let guess = engine.bestGuess, engine.confidence >= GuessPolicy.minimumGuessConfidence else {
+            guard let guess = engine.bestGuess else {
                 return (false, firstGuessID, rejectedGuesses, questionCount)
             }
             if firstGuessID == nil { firstGuessID = guess.id }
@@ -301,7 +425,6 @@ final class GameEngineTests: XCTestCase {
             engine.reject(guess)
             rejectedGuesses += 1
             if rejectedGuesses >= GuessPolicy.maximumRejectedGuesses
-                || questionCount >= questionLimit
                 || engine.bestGuess == nil {
                 return (false, firstGuessID, rejectedGuesses, questionCount)
             }

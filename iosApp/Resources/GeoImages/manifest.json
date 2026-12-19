@@ -1,0 +1,802 @@
+[
+  {
+    "id": "country-Brasil",
+    "file": "country-brasil.jpg",
+    "title": "Dark blue lagoon in sanddunes, Lençóis Maranhenses",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Dark_blue_lagoon_in_sanddunes,_Lençóis_Maranhenses.jpg",
+    "author": "Gerda Arendt",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Dunas de areia branca e lagoas de água doce nos Lençóis Maranhenses."
+  },
+  {
+    "id": "country-Argentina",
+    "file": "country-argentina.jpg",
+    "title": "A view of Iguazu Falls from the Argentina side",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:A_view_of_Iguazu_Falls_from_the_Argentina_side.jpg",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Cataratas do Iguaçu vistas do lado argentino, com mata e névoa d'água."
+  },
+  {
+    "id": "country-Uruguai",
+    "file": "country-uruguai.jpg",
+    "title": "Mansa Beach Punta del Este Uruguay",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Mansa_Beach_Punta_del_Este_Uruguay.JPG",
+    "author": "Roberto Tietzmann",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "description": "Praia de Mansa, em Punta del Este, com prédios à beira-mar e uma palmeira em primeiro plano."
+  },
+  {
+    "id": "country-Paraguai",
+    "file": "country-paraguai.jpg",
+    "title": "General view of the Jesuit mission of La Santísima Trinidad de Paraná, Paraguay",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:General_view_of_the_Jesuit_mission_of_La_Santísima_Trinidad_de_Paraná,_Paraguay.jpg",
+    "author": "Josep M. Gracia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Ruínas de paredes de tijolo da missão jesuítica La Santísima Trinidad de Paraná, em gramado amplo."
+  },
+  {
+    "id": "country-Chile",
+    "file": "country-chile.jpg",
+    "title": "A view towards Torres Del Paine",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:A_view_towards_Torres_Del_Paine.jpg",
+    "author": "Winky from Oxford, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Torres del Paine, picos de granito cobertos de neve acima de um lago turquesa."
+  },
+  {
+    "id": "country-Peru",
+    "file": "country-peru.jpg",
+    "title": "Rainbow Mountain Peru",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Rainbow_Mountain_Peru.jpg",
+    "author": "MareikeHeuer(WMDE)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Montanha Arco-Íris (Vinicunca), com faixas coloridas de minerais e visitantes no mirante."
+  },
+  {
+    "id": "country-Colômbia",
+    "file": "country-colombia.jpg",
+    "title": "Wax Palms in the Cocora Valley, 2025",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Wax_Palms_in_the_Cocora_Valley,_2025.jpg",
+    "author": "Mottenpriesterin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Palmeiras-de-cera altas no Vale do Cocora, entre montanhas verdes e neblina."
+  },
+  {
+    "id": "country-Equador",
+    "file": "country-equador.jpg",
+    "title": "Cotopaxi Volcano",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Cotopaxi_Volcano.jpg",
+    "author": "J. Miers - User: (WT-shared) Jtesla16 at  wts wikivoyage",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Vulcão Cotopaxi coberto de neve, com uma construção rural em primeiro plano."
+  },
+  {
+    "id": "country-Estados Unidos",
+    "file": "country-estados-unidos.jpg",
+    "title": "00 5862 Monument Valley. - Navajo Indian Reservation",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:00_5862_Monument_Valley._-_Navajo_Indian_Reservation.jpg",
+    "author": "W. Bulach",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Monument Valley, com formações de arenito vermelho e nuvens no céu."
+  },
+  {
+    "id": "country-Canadá",
+    "file": "country-canada.jpg",
+    "title": "Boom Lake im Banff National Park",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Boom_Lake_im_Banff_National_Park.jpg",
+    "author": "Florian Fuchs",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "description": "Lago Boom, no Parque Nacional de Banff, com montanhas rochosas refletidas na água."
+  },
+  {
+    "id": "country-México",
+    "file": "country-mexico.jpg",
+    "title": "The Market - Chichen Itza 2024",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:The_Market_-_Chichen_Itza_2024.jpg",
+    "author": "edenpictures",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Escadaria e colunas de pedra do Mercado de Chichén Itzá, sítio arqueológico maia."
+  },
+  {
+    "id": "country-Cuba",
+    "file": "country-cuba.jpg",
+    "title": "Viñales Valley",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Viñales_Valley.jpg",
+    "author": "Severin.stalder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Vale de Viñales, com morros de calcário e plantações em planície verde."
+  },
+  {
+    "id": "country-Costa Rica",
+    "file": "country-costa-rica.jpg",
+    "title": "Arenal Volcano (70602)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Arenal_Volcano_(70602).jpg",
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Vulcão Arenal, de cone quase simétrico, visto entre a vegetação tropical."
+  },
+  {
+    "id": "country-França",
+    "file": "country-franca.jpg",
+    "title": "Bridge to Mont St Michel (2)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Bridge_to_Mont_St_Michel_(2).jpg",
+    "author": "Lynx1211",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Passarela que leva ao Mont-Saint-Michel, com areia e água da maré baixa ao redor."
+  },
+  {
+    "id": "country-Itália",
+    "file": "country-italia.jpg",
+    "title": "Amalfi Coast, Italy Panoramic",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Amalfi_Coast,_Italy_Panoramic.jpg",
+    "author": "Mайкл Гиммельфарб",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Costa Amalfitana vista de uma enseada, com casas brancas encostadas na montanha e barcos no mar."
+  },
+  {
+    "id": "country-Alemanha",
+    "file": "country-alemanha.jpg",
+    "title": "Alpsee - Hohenschwangau Castle - Alpenrose - Neuschwanstein Castle 01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Alpsee_-_Hohenschwangau_Castle_-_Alpenrose_-_Neuschwanstein_Castle_01.jpg",
+    "author": "Llez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Lago Alpsee, com os castelos de Hohenschwangau e Neuschwanstein no alto, na Baviera."
+  },
+  {
+    "id": "country-Portugal",
+    "file": "country-portugal.jpg",
+    "title": "25 de Abril Bridge, Lisbon, 2007-07-19",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:25_de_Abril_Bridge,_Lisbon,_2007-07-19.jpg",
+    "author": "Szilas",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Ponte 25 de Abril vista de uma rua de Lisboa, com casarios e carros estacionados."
+  },
+  {
+    "id": "country-Espanha",
+    "file": "country-espanha.jpg",
+    "title": "Dawn Charles V Palace Alhambra Granada Andalusia Spain",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg",
+    "author": "Jebulon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Alhambra ao entardecer, em Granada, com o Palácio de Carlos V em destaque."
+  },
+  {
+    "id": "country-Reino Unido",
+    "file": "country-reino-unido.jpg",
+    "title": "Stonehenge - gray and great. View from the north west. Wiltshire, UK",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Stonehenge_-_gray_and_great._View_from_the_north_west._Wiltshire,_UK.jpg",
+    "author": "Ввласенко",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Stonehenge, com grandes pedras de arenito em círculo sobre um gramado."
+  },
+  {
+    "id": "country-Irlanda",
+    "file": "country-irlanda.jpg",
+    "title": "Cliffs of Moher, Ireland 01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher,_Ireland_01.jpg",
+    "author": "Holger Uwe Schmitt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Penhascos de Moher, com o mar ao pé das falésias e um caminho verde no topo."
+  },
+  {
+    "id": "country-Países Baixos",
+    "file": "country-paises-baixos.jpg",
+    "title": "Dutch Tulip Field (Pano) (52850809327)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Dutch_Tulip_Field_(Pano)_(52850809327).jpg",
+    "author": "Maurits Verbiest from The Hague, The Netherlands",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Campos de tulipas em faixas coloridas, com casas rurais e um canal ao lado."
+  },
+  {
+    "id": "country-Bélgica",
+    "file": "country-belgica.jpg",
+    "title": "Bruges Canal Panorama",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Bruges_Canal_Panorama.jpg",
+    "author": "Markdhammond",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Canal de Bruges, com fachadas de tijolo refletidas na água calma."
+  },
+  {
+    "id": "country-Suíça",
+    "file": "country-suica.jpg",
+    "title": "043 Matterhorn reflecting in Stellisee at sunset Photo by Giles Laurent",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:043_Matterhorn_reflecting_in_Stellisee_at_sunset_Photo_by_Giles_Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Matterhorn refletido no lago Stellisee ao pôr do sol, nos Alpes."
+  },
+  {
+    "id": "country-Áustria",
+    "file": "country-austria.jpg",
+    "title": "Hallstatt, from opposite side of the lake",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Hallstatt,_from_opposite_side_of_the_lake.jpg",
+    "author": "Herzi Pinki",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Vila de Hallstatt às margens do lago, encostada em montanhas arborizadas."
+  },
+  {
+    "id": "country-Grécia",
+    "file": "country-grecia.jpg",
+    "title": "Red Beach, Santorini, 226476",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Red_Beach,_Santorini,_226476.jpg",
+    "author": "Zde",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Praia Vermelha de Santorini, com falésias de rocha vulcânica avermelhada e água azul."
+  },
+  {
+    "id": "country-Noruega",
+    "file": "country-noruega.jpg",
+    "title": "Geirangerfjord from Ørnesvingen, 2013 June",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_Ørnesvingen,_2013_June.jpg",
+    "author": "Ximonic (Simo Räsänen)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Fiorde de Geiranger visto do alto, com água azul-escura cercada por montanhas verdes."
+  },
+  {
+    "id": "country-Suécia",
+    "file": "country-suecia.jpg",
+    "title": "FileStockholm - Panoramic view of Gamla Stan (2)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:FileStockholm_-_Panoramic_view_of_Gamla_Stan_(2).jpg",
+    "author": "Liridon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Gamla Stan, em Estocolmo, com casarões coloridos às margens de um canal."
+  },
+  {
+    "id": "country-Finlândia",
+    "file": "country-finlandia.jpg",
+    "title": "Autumn landscape at lake Äkäslompolo, Kolari, Lapland, Finland, 2023 September",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Autumn_landscape_at_lake_Äkäslompolo,_Kolari,_Lapland,_Finland,_2023_September.jpg",
+    "author": "Ximonic (Simo Räsänen)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Paisagem de outono na Lapônia finlandesa, com bétulas amarelas à beira de um lago."
+  },
+  {
+    "id": "country-Islândia",
+    "file": "country-islandia.jpg",
+    "title": "Skógafoss - Front view",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Skógafoss_-_Front_view.jpg",
+    "author": "Didier Trécherel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Cachoeira Skógafoss caindo em um paredão de rocha coberto de musgo."
+  },
+  {
+    "id": "country-Polônia",
+    "file": "country-polonia.jpg",
+    "title": "02021 0762 Main Market Square in Kraków",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:02021_0762_Main_Market_Square_in_Kraków.jpg",
+    "author": "Silar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Praça do Mercado de Cracóvia, com monumento central e casarios históricos ao redor."
+  },
+  {
+    "id": "country-Turquia",
+    "file": "country-turquia.jpg",
+    "title": "Aerial view of Cappadocia from hot air balloon 01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Cappadocia_from_hot_air_balloon_01.jpg",
+    "author": "Netha Hussain",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Balões de ar quente sobre a Capadócia, ao amanhecer."
+  },
+  {
+    "id": "country-Egito",
+    "file": "country-egito.jpg",
+    "title": "All Gizah Pyramids",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+    "author": "Ricardo Liberato",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Pirâmides de Gizé em meio ao deserto, com as três pirâmides principais."
+  },
+  {
+    "id": "country-Marrocos",
+    "file": "country-marrocos.jpg",
+    "title": "Chefcha'ouen City , Morocco",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Chefcha'ouen_City_,_Morocco.jpg",
+    "author": "Ismailbrk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Chefchaouen, cidade de casas azuis encostada em colinas e montanhas."
+  },
+  {
+    "id": "country-Quênia",
+    "file": "country-quenia.jpg",
+    "title": "Lake Amboseli, Mount Kilimanjaro (46710495581)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Lake_Amboseli,_Mount_Kilimanjaro_(46710495581).jpg",
+    "author": "Ray in Manila",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Lago Amboseli, com o monte Kilimanjaro coberto de nuvens ao fundo."
+  },
+  {
+    "id": "country-Nigéria",
+    "file": "country-nigeria.jpg",
+    "title": "Dan Flore Lagos-Nigeria-3rd-Mainland-Bridge-2006",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Dan_Flore_Lagos-Nigeria-3rd-Mainland-Bridge-2006.jpg",
+    "author": "Dan Flore",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Ponte Third Mainland, em Lagos, com a cidade ao fundo e um carro em primeiro plano."
+  },
+  {
+    "id": "country-África do Sul",
+    "file": "country-africa-do-sul.jpg",
+    "title": "Cape Town (ZA), Table Mountain, Blick auf Camps Bay -- 2024 -- 2750",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain,_Blick_auf_Camps_Bay_--_2024_--_2750.jpg",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Camps Bay, na Cidade do Cabo, vista do alto da Table Mountain."
+  },
+  {
+    "id": "country-Japão",
+    "file": "country-japao.jpg",
+    "title": "Mount Fuji at sunset, March 2025",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg",
+    "author": "Romain Guy from San Francisco, USA",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Monte Fuji ao pôr do sol, visto do Lago Kawaguchi, com neve no pico."
+  },
+  {
+    "id": "country-China",
+    "file": "country-china.jpg",
+    "title": "Un lugar que invita a volar. — at Zhangjiajie National Forest Park. (17406374465)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Un_lugar_que_invita_a_volar._—_at_Zhangjiajie_National_Forest_Park._(17406374465).jpg",
+    "author": "Carlos Adampol Galindo from DF, México",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Pilares de arenito cobertos de mata e névoa, no Parque Florestal de Zhangjiajie."
+  },
+  {
+    "id": "country-Índia",
+    "file": "country-india.jpg",
+    "title": "Taj Mahal sideview",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_sideview.jpg",
+    "author": "随风轻荡 (Driftwithwind)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Taj Mahal visto de perto, com cúpula e paredes de mármore branco."
+  },
+  {
+    "id": "country-Coreia do Sul",
+    "file": "country-coreia-do-sul.jpg",
+    "title": "Bukchon-ro 11-gil street with hanok houses and blue sky in Bukchon Hanok Village Seoul",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_and_blue_sky_in_Bukchon_Hanok_Village_Seoul.jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Vila Bukchon, com casas tradicionais hanok de telhado curvo e uma ruela de pedra."
+  },
+  {
+    "id": "country-Tailândia",
+    "file": "country-tailandia.jpg",
+    "title": "Ko Tapu (James Bond) Island in Phang Nga Bay, Thailand",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Ko_Tapu_(James_Bond)_Island_in_Phang_Nga_Bay,_Thailand.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Ilha de Ko Tapu, com um pilar de calcário sobre as águas da Baía de Phang Nga."
+  },
+  {
+    "id": "country-Indonésia",
+    "file": "country-indonesia.jpg",
+    "title": "Rice terraces, Bali",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Terraços de arroz verdes em Bali, entre palmeiras e vegetação tropical."
+  },
+  {
+    "id": "country-Filipinas",
+    "file": "country-filipinas.jpg",
+    "title": "Banaue Philippines Banaue-Rice-Terraces-01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Banaue_Philippines_Banaue-Rice-Terraces-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Terraços de arroz de Banaue, escavados em encostas de montanha."
+  },
+  {
+    "id": "country-Austrália",
+    "file": "country-australia.jpg",
+    "title": "View of Uluru from the Naninga Lookout, Yulara",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:View_of_Uluru_from_the_Naninga_Lookout,_Yulara.jpg",
+    "author": "lulugal0870",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Uluru ao longe, visto por entre árvores e areia avermelhada."
+  },
+  {
+    "id": "country-Nova Zelândia",
+    "file": "country-nova-zelandia.jpg",
+    "title": "Piopiotahi (Milford Sound), wide view, 12 April 2026",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Piopiotahi_(Milford_Sound),_wide_view,_12_April_2026.jpg",
+    "author": "Danny William Wilson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Milford Sound em dia nublado, com paredões de rocha e cachoeiras finas."
+  },
+  {
+    "id": "city-São Paulo",
+    "file": "city-sao-paulo.jpg",
+    "title": "PaulistaPanorama",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:PaulistaPanorama.jpg",
+    "author": "Articotropical",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Avenida Paulista à noite, vista do alto, com prédios iluminados e trânsito."
+  },
+  {
+    "id": "city-Rio de Janeiro",
+    "file": "city-rio-de-janeiro.jpg",
+    "title": "Beautiful sunrise in Rio with Sugarloaf Mountain 1",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Beautiful_sunrise_in_Rio_with_Sugarloaf_Mountain_1.jpg",
+    "author": "Donatas Dabravolskas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Pão de Açúcar e a orla da cidade ao amanhecer, vistos do alto."
+  },
+  {
+    "id": "city-Salvador",
+    "file": "city-salvador.jpg",
+    "title": "Apr2024. View of Largo do Pelourinho, Salvador, Bahia, Brazil 06",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Apr2024._View_of_Largo_do_Pelourinho,_Salvador,_Bahia,_Brazil_06.jpg",
+    "author": "Ridiculopathy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Casarios coloridos do Pelourinho, com telhados de cerâmica e ruelas estreitas."
+  },
+  {
+    "id": "city-Brasília",
+    "file": "city-brasilia.jpg",
+    "title": "Brasilia, Cathedral of Brasilia (15309099334)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Brasilia,_Cathedral_of_Brasilia_(15309099334).jpg",
+    "author": "Arian Zwegers from Brussels, Belgium",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Catedral Metropolitana de Brasília, de Oscar Niemeyer, com a forma de cone de concreto."
+  },
+  {
+    "id": "city-Fortaleza",
+    "file": "city-fortaleza.jpg",
+    "title": "Fortaleza - Praia de Iracema (3150745606)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Fortaleza_-_Praia_de_Iracema_(3150745606).jpg",
+    "author": "Lyssuel Calvet from São Luis, Brasil",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Vista aérea de prédios altos e casas à beira-mar, com o oceano ao fundo."
+  },
+  {
+    "id": "city-Recife",
+    "file": "city-recife.jpg",
+    "title": "Porto do Recife e skyline vistos do Alto da Sé (Olinda)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Porto_do_Recife_e_skyline_vistos_do_Alto_da_Sé_(Olinda).jpg",
+    "author": "Jpguimas11",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Skyline de Recife visto de Olinda, com prédios altos e navios no porto."
+  },
+  {
+    "id": "city-Manaus",
+    "file": "city-manaus.jpg",
+    "title": "Amazon Theatre, Teatro Amazonas. Manaus, Brazil. 01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Amazon_Theatre,_Teatro_Amazonas._Manaus,_Brazil._01.jpg",
+    "author": "Ridiculopathy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Teatro Amazonas, com cúpula colorida, em frente a uma praça arborizada."
+  },
+  {
+    "id": "city-Curitiba",
+    "file": "city-curitiba.jpg",
+    "title": "Greenhouse of the Jardim Botânico de Curitiba with visitors",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Greenhouse_of_the_Jardim_Botânico_de_Curitiba_with_visitors.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Estufa de ferro e vidro do Jardim Botânico de Curitiba, com visitantes do lado de fora."
+  },
+  {
+    "id": "city-Porto Alegre",
+    "file": "city-porto-alegre.jpg",
+    "title": "Sun striking through the clouds over Guaiba river",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Sun_striking_through_the_clouds_over_Guaiba_river.jpg",
+    "author": "Felipe Valduga",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Pôr do sol sobre o Guaíba, com raios de luz entre as nuvens e a cidade à margem."
+  },
+  {
+    "id": "city-Belo Horizonte",
+    "file": "city-belo-horizonte.jpg",
+    "title": "Praça da Liberdade, Belo Horizonte, Minas Gerais, Brasil, Brazil 2022",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Praça_da_Liberdade,_Belo_Horizonte,_Minas_Gerais,_Brasil,_Brazil_2022.jpg",
+    "author": "Tet",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Praça da Liberdade, com coreto, árvores e chafariz ao fundo."
+  },
+  {
+    "id": "city-Florianópolis",
+    "file": "city-florianopolis.jpg",
+    "title": "Ponte Hercílio Luz, Florianópolis",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Ponte_Hercílio_Luz,_Florianópolis.jpg",
+    "author": "Daniel Becher",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Ponte Hercílio Luz, ponte pênsil de aço sobre a baía."
+  },
+  {
+    "id": "city-Nova York",
+    "file": "city-nova-york.jpg",
+    "title": "2024-02-20 - Downtown Manhattan Skyline - 01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:2024-02-20_-_Downtown_Manhattan_Skyline_-_01.jpg",
+    "author": "Oleg Yunakov",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Skyline do sul de Manhattan visto da água, ao entardecer."
+  },
+  {
+    "id": "city-Cidade do México",
+    "file": "city-cidade-do-mexico.jpg",
+    "title": "Catrina in the Zocalo in Mexico City",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Catrina_in_the_Zocalo_in_Mexico_City.jpg",
+    "author": "UnifiedFunctionality",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Zócalo, com a catedral ao fundo e uma grande estátua de La Catrina no centro da praça."
+  },
+  {
+    "id": "city-Buenos Aires",
+    "file": "city-buenos-aires.jpg",
+    "title": "Obelisco de Buenos Aires at sunset",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_at_sunset.jpg",
+    "author": "Dpalma01",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Obelisco ao entardecer, cercado por avenidas e prédios com painéis publicitários."
+  },
+  {
+    "id": "city-Santiago",
+    "file": "city-santiago.jpg",
+    "title": "Gran Santiago Tower, Views from San Critóbal Hill - Santiago - Chile 01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Gran_Santiago_Tower,_Views_from_San_Critóbal_Hill_-_Santiago_-_Chile_01.jpg",
+    "author": "3BRBS",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Torre Costanera, o prédio mais alto da cidade, vista do alto de um morro com a cordilheira ao fundo."
+  },
+  {
+    "id": "city-Lima",
+    "file": "city-lima.jpg",
+    "title": "Coast of Lima Peru",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Coast_of_Lima_Peru.jpg",
+    "author": "Checo890",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Falésias e mar da costa de Lima, vistos de um mirante coberto de flores roxas."
+  },
+  {
+    "id": "city-Bogotá",
+    "file": "city-bogota.jpg",
+    "title": "Plaza central simon bolivar",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Plaza_central_simon_bolivar.JPG",
+    "author": "Osalberi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Praça de Bolívar, com a catedral de torres brancas e prédios coloniais ao redor."
+  },
+  {
+    "id": "city-Montevidéu",
+    "file": "city-montevideu.jpg",
+    "title": "2016 Palacio Salvo Plaza de la Independecia Montevideo",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:2016_Palacio_Salvo_Plaza_de_la_Independecia_Montevideo.jpg",
+    "author": "Felipe Restrepo Acosta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Palácio Salvo, prédio alto de estilo art déco, na Praça Independencia."
+  },
+  {
+    "id": "city-Paris",
+    "file": "city-paris.jpg",
+    "title": "Champ de Mars from the Eiffel Tower - July 2006 edit",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Champ_de_Mars_from_the_Eiffel_Tower_-_July_2006_edit.jpg",
+    "author": "Diliff, edited by Fir0002",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "description": "Vista aérea do Champ de Mars, com jardins alinhados e a cidade ao redor."
+  },
+  {
+    "id": "city-Roma",
+    "file": "city-roma.jpg",
+    "title": "Panorama of Trevi fountain 2015",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Panorama_of_Trevi_fountain_2015.jpg",
+    "author": "Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Fontana di Trevi à noite, com estátuas e inscrições em latim na fachada."
+  },
+  {
+    "id": "city-Londres",
+    "file": "city-londres.jpg",
+    "title": "HMS Belfast and Tower Bridge before sunrise",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:HMS_Belfast_and_Tower_Bridge_before_sunrise.jpg",
+    "author": "Aleem Yousaf",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Ponte da Torre e o navio HMS Belfast iluminados à noite, às margens do Tâmisa."
+  },
+  {
+    "id": "city-Lisboa",
+    "file": "city-lisboa.jpg",
+    "title": "Belém Tower in Lisbon, Portugal",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Belém_Tower_in_Lisbon,_Portugal.jpg",
+    "author": "Lisbon Photoshoots",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Torre de Belém, monumento histórico à beira do Rio Tejo."
+  },
+  {
+    "id": "city-Madri",
+    "file": "city-madri.jpg",
+    "title": "Madrid, Plaza Mayor, 2016, (02)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Madrid,_Plaza_Mayor,_2016,_(02).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Praça Maior, com a estátua equestre de Filipe III e prédios de tijolo vermelho."
+  },
+  {
+    "id": "city-Berlim",
+    "file": "city-berlim.jpg",
+    "title": "Berlin-Brandenburg Gate overview",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Berlin-Brandenburg_Gate_overview.jpg",
+    "author": "Cezary p at Polish Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Portão de Brandemburgo, com a quadriga no alto, e pessoas na praça em frente."
+  },
+  {
+    "id": "city-Tóquio",
+    "file": "city-toquio.jpg",
+    "title": "Shibuya Crossing, Aerial",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg",
+    "author": "David Kernan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Cruzamento de Shibuya visto do alto, com multidão atravessando e painéis luminosos."
+  },
+  {
+    "id": "city-Pequim",
+    "file": "city-pequim.jpg",
+    "title": "Beijing China Forbidden-City-01",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Beijing_China_Forbidden-City-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Leão de bronze diante de um portão da Cidade Proibida, com telhados dourados ao fundo."
+  },
+  {
+    "id": "city-Cairo",
+    "file": "city-cairo.jpg",
+    "title": "Cairo and Nile Skyline",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Cairo_and_Nile_Skyline.jpg",
+    "author": "Staeiou",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Vista do Cairo com a torre de TV e o Rio Nilo, sob céu azul e neblina."
+  },
+  {
+    "id": "city-Sydney",
+    "file": "city-sydney.jpg",
+    "title": "Sydney (AU), View from Opera House, Harbour Bridge -- 2019 -- 3070",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_View_from_Opera_House,_Harbour_Bridge_--_2019_--_3070.jpg",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Ponte do Porto de Sydney sobre a baía, com uma balsa e um barco rápido na água."
+  },
+  {
+    "id": "city-Nova Délhi",
+    "file": "city-nova-delhi.jpg",
+    "title": "Humayun's Tomb-Delhi front view",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Humayun's_Tomb-Delhi_front_view.jpg",
+    "author": "Komal Sambhudas",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Túmulo de Humayun, com cúpula de mármore e fonte em um jardim retangular."
+  },
+  {
+    "id": "city-Bangcoc",
+    "file": "city-bangcoc.jpg",
+    "title": "Bangkok, Thailand, Sukhumvit Skyline, 2024",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Bangkok,_Thailand,_Sukhumvit_Skyline,_2024.jpg",
+    "author": "OPK-Photography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Skyline de Bangcoc à noite, com prédios iluminados e painéis luminosos."
+  },
+  {
+    "id": "city-Cidade do Cabo",
+    "file": "city-cidade-do-cabo.jpg",
+    "title": "15-37 Pentz Street, Bo-Kaap (01)",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:15-37_Pentz_Street,_Bo-Kaap_(01).jpg",
+    "author": "Moheen Reeyad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Ruas do bairro Bo-Kaap, com casas coloridas em verde, rosa e amarelo."
+  },
+  {
+    "id": "city-Amsterdã",
+    "file": "city-amsterda.jpg",
+    "title": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Casas estreitas e inclinadas à beira de um canal, sob céu nublado."
+  },
+  {
+    "id": "city-Atenas",
+    "file": "city-atenas.jpg",
+    "title": "20101024 Acropolis panoramic view from Areopagus hill Athens Greece",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:20101024_Acropolis_panoramic_view_from_Areopagus_hill_Athens_Greece.jpg",
+    "author": "Ggia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Acrópole de Atenas vista de uma colina, com muralhas e templos sobre a rocha."
+  },
+  {
+    "id": "city-Viena",
+    "file": "city-viena.jpg",
+    "title": "Schoenbrunn Palace as seen from Neptune Fountain, September 2016",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Schoenbrunn_Palace_as_seen_from_Neptune_Fountain,_September_2016.jpg",
+    "author": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Palácio de Schönbrunn visto através de uma fonte, com jardins geométricos."
+  },
+  {
+    "id": "city-Barcelona",
+    "file": "city-barcelona.jpg",
+    "title": "Frontside of the Sagrada Família on the 2024-07-12",
+    "commonsPage": "https://commons.wikimedia.org/wiki/File:Frontside_of_the_Sagrada_Família_on_the_2024-07-12.jpg",
+    "author": "TimKicker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Fachada da Sagrada Família, com esculturas e ornamentos em pedra."
+  }
+]

@@ -3,6 +3,8 @@ import SwiftUI
 struct CategoryView: View {
     private let base = KnowledgeStore.shared.base
     let onSelect: (Category) -> Void
+    var onSpy: (() -> Void)? = nil
+    var onGeo: (() -> Void)? = nil
 
     private var categories: [Category] {
         Category.allCases.filter { $0 != .all && count(for: $0) >= 12 }
@@ -12,46 +14,12 @@ struct CategoryView: View {
         NavigationStack {
             DSDecorativeBackground {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text("ESCOLHA SEU UNIVERSO")
-                                .font(.caption.weight(.black)).tracking(1.8)
-                                .foregroundStyle(DesignSystem.Palette.violet)
-                            Text("Quem está na sua cabeça?")
-                                .font(.system(.largeTitle, design: .rounded, weight: .black))
-                            Text("Categorias menores deixam minhas pistas mais certeiras.")
-                                .font(.body.weight(.medium)).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 28) {
+                        intro
+                        if onSpy != nil || onGeo != nil {
+                            otherModes
                         }
-
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-                            ForEach(categories) { category in
-                                Button { onSelect(category) } label: {
-                                    CategoryCard(category: category, count: count(for: category))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-
-                        Button { onSelect(.all) } label: {
-                            HStack(spacing: 16) {
-                                Image(systemName: Category.all.symbol)
-                                    .font(.system(size: 28, weight: .black))
-                                    .frame(width: 56, height: 56)
-                                    .background(DesignSystem.Palette.lime, in: Circle())
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text("Modo livre").font(.title3.weight(.black))
-                                    Text("Todas as \(base.people.count) personalidades")
-                                        .font(.subheadline).opacity(0.78)
-                                }
-                                Spacer()
-                                Image(systemName: "arrow.right.circle.fill").font(.title2)
-                            }
-                            .foregroundStyle(.white)
-                            .padding(18)
-                            .background(DesignSystem.Gradient.primary, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("category.all")
+                        categoriesSection
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
                     .padding(20)
@@ -62,9 +30,96 @@ struct CategoryView: View {
         }
     }
 
+    private var intro: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("ESCOLHA SEU UNIVERSO")
+                .font(.caption.weight(.black)).tracking(1.8)
+                .foregroundStyle(DesignSystem.Palette.accent)
+            Text("Quem está na sua cabeça?")
+                .font(.system(.largeTitle, design: .rounded, weight: .black))
+                .accessibilityAddTraits(.isHeader)
+            Text("Categorias menores deixam minhas pistas mais certeiras.")
+                .font(.body.weight(.medium)).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private var otherModes: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ModeSectionHeader(title: "Outros modos")
+            if let onSpy {
+                GameModeCard(kind: .spy, identifier: "mode.spy", action: onSpy)
+                    .modeEntrance(delay: 0.04)
+            }
+            if let onGeo {
+                GameModeCard(kind: .geo, identifier: "mode.geo", action: onGeo)
+                    .modeEntrance(delay: 0.1)
+            }
+        }
+    }
+
+    private var categoriesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ModeSectionHeader(title: "Categorias")
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
+                ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                    Button { onSelect(category) } label: {
+                        CategoryCard(category: category, count: count(for: category))
+                    }
+                    .buttonStyle(AnswerButtonStyle())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(category.rawValue), \(count(for: category)) personalidades")
+                    .accessibilityHint("Inicia uma partida")
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityIdentifier("category.\(category.rawValue)")
+                }
+            }
+            FreeModeCard(count: base.pool(for: .all).people.count) { onSelect(.all) }
+        }
+    }
+
     private func count(for category: Category) -> Int {
         base.people.filter { $0.categories.contains(category) }.count
     }
+}
+
+/// Modo livre: todas as personalidades, em destaque abaixo das categorias.
+private struct FreeModeCard: View {
+    let count: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 16) {
+                Image(systemName: Category.all.symbol)
+                    .font(.title2.weight(.black))
+                    .foregroundStyle(DesignSystem.Palette.onBright)
+                    .padding(14)
+                    .background(DesignSystem.Palette.lime, in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Modo livre").font(.title3.weight(.black))
+                    Text("Todas as \(count) personalidades")
+                        .font(.subheadline).opacity(0.92)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "arrow.right.circle.fill")
+                    .font(.title2)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(18)
+            .background(DesignSystem.Gradient.primary, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .shadow(color: DesignSystem.Palette.violet.opacity(0.25), radius: 12, y: 7)
+        }
+        .buttonStyle(AnswerButtonStyle())
+        .accessibilityIdentifier("category.all")
+    }
+}
+
+/// Cores em RGB 0–255. Cada parada de gradiente fica com pelo menos 5.6:1 contra branco (WCAG AA com folga).
+private func rgb255(_ red: Double, _ green: Double, _ blue: Double) -> Color {
+    Color(red: red / 255, green: green / 255, blue: blue / 255)
 }
 
 private struct CategoryCard: View {
@@ -73,49 +128,251 @@ private struct CategoryCard: View {
 
     private var colors: [Color] {
         switch category {
-        case .creators: [Color.pink, DesignSystem.Palette.violet]
-        case .football: [Color.green, Color.teal]
-        case .artists: [DesignSystem.Palette.gold, Color.orange]
-        case .politicians: [Color.indigo, DesignSystem.Palette.violet]
-        case .history: [Color.brown, Color.orange]
-        case .world: [Color.blue, Color.cyan]
-        case .otherSports: [Color.green, Color.teal]
-        case .internationalMusic: [Color.pink, DesignSystem.Palette.violet]
-        case .kpop: [Color.pink, Color.purple]
-        case .cinema: [Color.indigo, Color.blue]
-        case .fashion: [Color.orange, Color.pink]
-        case .technology: [Color.cyan, DesignSystem.Palette.violet]
+        case .creators: [rgb255(197, 35, 66), rgb255(100, 31, 240)]
+        case .football: [rgb255(30, 117, 53), rgb255(31, 113, 128)]
+        case .artists: [rgb255(135, 97, 11), rgb255(151, 88, 0)]
+        case .politicians: [rgb255(88, 86, 214), rgb255(100, 31, 240)]
+        case .history: [rgb255(122, 100, 71), rgb255(151, 88, 0)]
+        case .world: [rgb255(0, 99, 209), rgb255(31, 110, 146)]
+        case .otherSports: [rgb255(30, 117, 53), rgb255(31, 113, 128)]
+        case .internationalMusic: [rgb255(197, 35, 66), rgb255(100, 31, 240)]
+        case .kpop: [rgb255(197, 35, 66), rgb255(144, 68, 184)]
+        case .cinema: [rgb255(88, 86, 214), rgb255(0, 99, 209)]
+        case .tvBrazil: [rgb255(0, 99, 209), rgb255(144, 68, 184)]
+        case .fashion: [rgb255(151, 88, 0), rgb255(197, 35, 66)]
+        case .technology: [rgb255(31, 110, 146), rgb255(100, 31, 240)]
+        case .animals: [rgb255(0, 116, 110), rgb255(122, 100, 71)]
         case .all: [DesignSystem.Palette.violet, DesignSystem.Palette.violetLight]
         }
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top) {
                 Image(systemName: category.symbol)
-                    .font(.system(size: 28, weight: .black))
-                Spacer()
+                    .font(.title2.weight(.black))
+                    .padding(10)
+                    .background(.white.opacity(0.18), in: Circle())
+                Spacer(minLength: 8)
                 Text("\(count)")
                     .font(.caption.weight(.black))
                     .padding(.horizontal, 9).padding(.vertical, 5)
-                    .background(.white.opacity(0.22), in: Capsule())
+                    .background(.black.opacity(0.22), in: Capsule())
             }
             Spacer(minLength: 8)
             Text(category.rawValue)
                 .font(.system(.headline, design: .rounded, weight: .black))
                 .multilineTextAlignment(.leading)
-                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
             Text("Começar investigação")
-                .font(.caption.weight(.semibold)).opacity(0.8)
+                .font(.caption.weight(.semibold)).opacity(0.92)
         }
         .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, minHeight: 142, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 150, alignment: .leading)
         .padding(16)
-        .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: colors.last!.opacity(0.22), radius: 12, y: 7)
-        .accessibilityElement(children: .combine)
+        .background { cardBackground }
+        .shadow(color: (colors.last ?? .black).opacity(0.22), radius: 12, y: 7)
+    }
+
+    /// Gradiente com um brilho suave no canto superior direito e uma borda fina.
+    private var cardBackground: some View {
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return shape
+            .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+            .overlay {
+                shape.fill(RadialGradient(colors: [.white.opacity(0.16), .clear], center: .topTrailing, startRadius: 0, endRadius: 160))
+            }
+            .overlay {
+                shape.stroke(Color.white.opacity(0.16), lineWidth: 1)
+            }
+    }
+}
+
+/// Os três modos de jogo. Textos e cores ficam aqui para a Home e a aba Jogar não divergirem.
+enum GameModeKind {
+    case classic, spy, geo
+
+    var title: String {
+        switch self {
+        case .classic: "Quem Sou Eu?"
+        case .spy: "Quem é o Impostor?"
+        case .geo: "Onde Estou?"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .classic: "Quem é a pessoa ou personagem?"
+        case .spy: "Quem está mentindo?"
+        case .geo: "Qual é o país ou cidade?"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .classic: "person.fill.questionmark"
+        case .spy: "eye.slash.fill"
+        case .geo: "globe.americas.fill"
+        }
+    }
+
+    /// Gradiente de dois tons do ícone. O tom inicial também tinge o fundo do cartão.
+    var colors: [Color] {
+        switch self {
+        case .classic: [Color(red: 0.49, green: 0.23, blue: 0.93), DesignSystem.Palette.violet]
+        case .spy: [rgb255(197, 35, 66), rgb255(144, 68, 184)]
+        case .geo: [rgb255(0, 99, 209), rgb255(31, 110, 146)]
+        }
+    }
+
+    /// "Novo" marca os modos recém-lançados.
+    var badge: String? { self == .classic ? nil : "Novo" }
+
+    var tint: Color { colors[0] }
+
+    var accessibilityLabel: String {
+        var label = "\(title), \(subtitle)"
+        if let badge { label = "\(badge): \(label)" }
+        return label
+    }
+}
+
+/// Cartão de modo: ícone em círculo com gradiente, título, uma linha de descrição e um toque de pressão.
+struct GameModeCard: View {
+    let kind: GameModeKind
+    let identifier: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            GameModeCardContent(kind: kind)
+        }
+        .buttonStyle(AnswerButtonStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(kind.accessibilityLabel)
         .accessibilityHint("Inicia uma partida")
-        .accessibilityIdentifier("category.\(category.rawValue)")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+private struct GameModeCardContent: View {
+    let kind: GameModeKind
+
+    var body: some View {
+        HStack(spacing: 14) {
+            GameModeIcon(symbol: kind.symbol, colors: kind.colors)
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 8) {
+                    Text(kind.title)
+                        .font(.headline.weight(.black))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let badge = kind.badge {
+                        GameModeBadge(text: badge)
+                    }
+                }
+                Text(kind.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(DesignSystem.Palette.ink)
+        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+        .padding(14)
+        .background { GameModeCardBackground(tint: kind.tint) }
+        .shadow(color: kind.tint.opacity(0.14), radius: 14, y: 8)
+    }
+}
+
+private struct GameModeIcon: View {
+    let symbol: String
+    let colors: [Color]
+    @ScaledMetric(relativeTo: .body) private var diameter: CGFloat = 56
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.title2.weight(.black))
+            .foregroundStyle(.white)
+            .frame(width: diameter, height: diameter)
+            .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+            .shadow(color: (colors.last ?? .black).opacity(0.3), radius: 8, y: 4)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct GameModeBadge: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.caption2.weight(.black))
+            .foregroundStyle(DesignSystem.Palette.onBright)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(DesignSystem.Palette.lime, in: Capsule())
+    }
+}
+
+private struct GameModeCardBackground: View {
+    let tint: Color
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: DesignSystem.Metric.cornerRadius, style: .continuous)
+        return shape
+            .fill(DesignSystem.Palette.surface)
+            .overlay {
+                shape.fill(LinearGradient(colors: [tint.opacity(0.16), .clear], startPoint: .topLeading, endPoint: .bottomTrailing))
+            }
+            .overlay {
+                shape.stroke(DesignSystem.Palette.hairline, lineWidth: 1)
+            }
+    }
+}
+
+/// Título de seção reconhecido pelo VoiceOver como cabeçalho.
+struct ModeSectionHeader: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.system(.title3, design: .rounded, weight: .black))
+            .foregroundStyle(DesignSystem.Palette.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+extension View {
+    /// Entrada suave (surgir e subir um pouco), escalonada por `delay`. Com Reduzir movimento, aparece direto.
+    func modeEntrance(delay: Double = 0) -> some View {
+        modifier(ModeEntranceModifier(delay: delay))
+    }
+}
+
+private struct ModeEntranceModifier: ViewModifier {
+    let delay: Double
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isShown = false
+
+    func body(content: Content) -> some View {
+        let hidden = !isShown && !reduceMotion
+        return content
+            .opacity(hidden ? 0 : 1)
+            .offset(y: hidden ? 12 : 0)
+            .onAppear {
+                guard !isShown else { return }
+                if reduceMotion {
+                    isShown = true
+                } else {
+                    withAnimation(.snappy(duration: 0.45).delay(delay)) { isShown = true }
+                }
+            }
     }
 }
 
@@ -126,6 +383,25 @@ private enum GamePhase {
     case won(Person)
     case lost(Person?)
     case unavailable
+}
+
+/// Resposta dada com as próprias palavras e entendida pela IA. A nota "Entendi" some quando outra resposta vem depois.
+private struct WordsReading: Equatable {
+    let questionID: String
+    let answer: Answer
+}
+
+/// Traduz a leitura da IA para a resposta de botão correspondente.
+private extension Answer {
+    init(_ reading: AIAnswer) {
+        switch reading {
+        case .yes: self = .yes
+        case .probablyYes: self = .probablyYes
+        case .unknown: self = .unknown
+        case .probablyNo: self = .probablyNo
+        case .no: self = .no
+        }
+    }
 }
 
 struct GameView: View {
@@ -146,21 +422,21 @@ struct GameView: View {
     @State private var showingHelp = false
     @State private var successFeedback = 0
     @State private var failureFeedback = 0
+    @State private var wordsReading: WordsReading?
 
     init(category: Category, playAnotherCategory: @escaping () -> Void) {
         self.category = category
         self.playAnotherCategory = playAnotherCategory
-        let base = KnowledgeStore.shared.base
-        let people = category == .all ? base.people : base.people.filter { $0.categories.contains(category) }
-        let questions = base.questions.filter { $0.categories.contains(.all) || $0.categories.contains(category) || category == .all }
-        _engine = State(initialValue: GameEngine(people: people, questions: questions))
+        let pool = KnowledgeStore.shared.base.pool(for: category)
+        _engine = State(initialValue: GameEngine(people: pool.people, questions: pool.questions))
     }
 
     private var questionLimit: Int {
-        GuessPolicy.questionBudget(
-            availableAttributes: Set(engine.questions.map(\.attribute)).count,
+        GuessPolicy.effectiveQuestionLimit(
+            availableAttributes: engine.availableAttributes,
             rejectedGuesses: rejectedPersonIDs.count,
-            unknownAnswers: answers.filter { $0.answer == .unknown }.count
+            unknownAnswers: answers.filter { $0.answer == .unknown }.count,
+            confidence: engine.confidence
         )
     }
 
@@ -175,7 +451,10 @@ struct GameView: View {
                     if let error = KnowledgeStore.shared.loadError {
                         Text(error.localizedDescription).foregroundStyle(.white).multilineTextAlignment(.center).padding()
                     } else {
-                        content
+                        content.transaction { transaction in
+                            // Em confirming, o card de pergunta sai sem animação: o VoiceOver não lê o card antigo.
+                            if case .confirming = phase { transaction.animation = nil }
+                        }
                     }
                 }
                 .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
@@ -203,7 +482,7 @@ struct GameView: View {
                 .accessibilityLabel("Sair e salvar partida")
                 Spacer()
                 VStack(spacing: 2) {
-                    Text(category.rawValue).font(.caption.weight(.bold)).opacity(0.75)
+                    Text(category.rawValue).font(.caption.weight(.bold)).opacity(0.92)
                     Text("Pergunta \(max(1, questionNumber + 1))").font(.headline.weight(.black))
                 }
                 Spacer()
@@ -228,8 +507,14 @@ struct GameView: View {
             ProgressView("Organizando as pistas…").tint(DesignSystem.Palette.lime).foregroundStyle(.white).padding(50)
         case .asking:
             if let question {
-                QuestionCard(question: question, answer: { respond($0, to: question) })
+                QuestionCard(question: question, answer: { respond($0, to: question) }, interpretWords: wordsInterpreter(for: question))
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
+                if let reading = wordsReading, reading.questionID == answers.last?.questionID {
+                    Label("Entendi: \(reading.answer.rawValue)", systemImage: "text.bubble.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .accessibilityIdentifier("game.understood")
+                }
                 if !answers.isEmpty {
                     Button(action: undoLastAnswer) {
                         Label("Desfazer última resposta", systemImage: "arrow.uturn.backward")
@@ -243,7 +528,7 @@ struct GameView: View {
                     .accessibilityHint("Volta para a pergunta anterior para corrigir a resposta")
                 }
                 Text("Não existe resposta errada. Use “Não sei” quando tiver dúvida.")
-                    .foregroundStyle(.white.opacity(0.78)).font(.footnote.weight(.medium)).multilineTextAlignment(.center)
+                    .foregroundStyle(.white.opacity(0.92)).font(.footnote.weight(.medium)).multilineTextAlignment(.center)
             } else {
                 ProgressView("Organizando as pistas…").tint(DesignSystem.Palette.lime).foregroundStyle(.white).padding(50)
             }
@@ -302,13 +587,36 @@ struct GameView: View {
         engine.apply(answer, to: question)
         answers.append(RecordedAnswer(questionID: question.id, answer: answer))
         questionNumber = answers.count
-        persistRound()
         if questionNumber >= questionLimit || shouldPresentGuess {
             presentBestGuess()
         } else {
             withAnimation(.snappy) { advance() }
         }
+        // Salva depois da transição: a pergunta respondida não pode ficar como atual.
+        persistRound()
         isTransitioning = false
+    }
+
+    /// Com a IA ligada, devolve o interpretador de respostas livres desta pergunta. Sem IA, nil: a tela fica como antes.
+    private func wordsInterpreter(for question: Question) -> ((String) async -> Bool)? {
+        guard GameAI.shared.isAvailable else { return nil }
+        return { reply in await self.answerInWords(reply, to: question) }
+    }
+
+    /// Entende a resposta em palavras e a aplica pelo mesmo caminho do botão correspondente.
+    /// Devolve false quando a IA não entendeu ou a pergunta já mudou.
+    @MainActor
+    private func answerInWords(_ reply: String, to question: Question) async -> Bool {
+        guard let reading = await GameAI.shared.interpretAnswer(question: question.text, reply: reply) else {
+            return false
+        }
+        guard !completed, !isTransitioning, self.question?.id == question.id else { return false }
+        guard case .asking = phase else { return false }
+        let answer = Answer(reading)
+        wordsReading = WordsReading(questionID: question.id, answer: answer)
+        AccessibilityNotification.Announcement("Entendi: \(answer.rawValue)").post()
+        respond(answer, to: question)
+        return true
     }
 
     private func undoLastAnswer() {
@@ -331,13 +639,19 @@ struct GameView: View {
 
     private func advance() {
         guard !engine.people.isEmpty, questionLimit > 0 else { phase = .unavailable; return }
+        // O orçamento limita perguntas, não palpites: sem perguntas restantes, oferece o próximo candidato.
+        if questionNumber >= questionLimit {
+            presentBestGuess()
+            return
+        }
         question = engine.nextQuestion()
         if question == nil { presentBestGuess() } else { phase = .asking }
     }
 
     private func presentBestGuess() {
         question = nil
-        guard let guess = engine.bestGuess, engine.confidence >= GuessPolicy.minimumGuessConfidence else {
+        // Always offer the leading character while any candidate remains: the game must not give up silently.
+        guard let guess = engine.bestGuess else {
             finishLoss(person: nil)
             return
         }
@@ -360,7 +674,8 @@ struct GameView: View {
         engine.reject(person)
         rejectedPersonIDs.append(person.id)
         persistRound()
-        if rejectedPersonIDs.count >= GuessPolicy.maximumRejectedGuesses || questionNumber >= questionLimit || engine.bestGuess == nil {
+        // Só encerra quando as rejeições acabam ou não sobra candidato. O limite de perguntas não encerra o jogo.
+        if rejectedPersonIDs.count >= GuessPolicy.maximumRejectedGuesses || engine.bestGuess == nil {
             finishLoss(person: engine.bestGuess)
         } else {
             phase = .asking
@@ -379,10 +694,13 @@ struct GameView: View {
 
     private func persistRound() {
         guard !completed, !answers.isEmpty else { return }
+        // Fora de `.asking` não há pergunta em aberto: nunca salva uma pergunta já respondida.
+        var openQuestionID: String?
+        if case .asking = phase { openQuestionID = question?.id }
         progress.saveInterruptedRound(InterruptedRoundSummary(
             category: category,
             questionsAnswered: answers.count,
-            currentQuestionID: question?.id,
+            currentQuestionID: openQuestionID,
             bestGuessPersonID: engine.bestGuess?.id,
             answers: answers,
             rejectedPersonIDs: rejectedPersonIDs,
@@ -391,10 +709,8 @@ struct GameView: View {
     }
 
     private func resetRound() {
-        let base = KnowledgeStore.shared.base
-        let people = category == .all ? base.people : base.people.filter { $0.categories.contains(category) }
-        let questions = base.questions.filter { $0.categories.contains(.all) || $0.categories.contains(category) || category == .all }
-        engine = GameEngine(people: people, questions: questions)
+        let pool = KnowledgeStore.shared.base.pool(for: category)
+        engine = GameEngine(people: pool.people, questions: pool.questions)
         answers = []
         rejectedPersonIDs = []
         questionNumber = 0
@@ -408,6 +724,8 @@ struct GameView: View {
 private struct QuestionCard: View {
     let question: Question
     let answer: (Answer) -> Void
+    /// Nil com a IA desligada: o campo de palavras não aparece e a tela fica como antes.
+    let interpretWords: ((String) async -> Bool)?
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
@@ -433,12 +751,88 @@ private struct QuestionCard: View {
                 Label("Não", systemImage: "xmark").frame(maxWidth: .infinity, minHeight: 48)
             }
             .font(.headline.weight(.bold))
-            .foregroundStyle(.red)
+            .foregroundStyle(Color(red: 0.72, green: 0.13, blue: 0.11))
             .background(.red.opacity(0.11), in: Capsule())
+            if let interpretWords {
+                WordsAnswerField(interpret: interpretWords)
+                    .id(question.id)
+            }
         }
-        .padding(24)
-        .background(.white, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .shadow(color: .black.opacity(0.2), radius: 24, y: 12)
+        .dsGameCard()
+    }
+}
+
+/// Campo "Responder com suas palavras". A IA lê a frase; a resposta segue o mesmo caminho dos botões.
+private struct WordsAnswerField: View {
+    let interpret: (String) async -> Bool
+    @State private var draft = ""
+    @State private var isWaiting = false
+    @State private var notice: String?
+
+    private var canSubmit: Bool {
+        !isWaiting && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                TextField("Responder com suas palavras", text: $draft)
+                    .disabled(isWaiting)
+                    .submitLabel(.send)
+                    .onSubmit(submit)
+                    .accessibilityIdentifier("game.words")
+                submitControl
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+            if let notice {
+                Text(notice)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(DesignSystem.Palette.ink)
+                    .accessibilityIdentifier("game.words.notice")
+            }
+        }
+        .onChange(of: draft) { _, _ in
+            notice = nil
+        }
+    }
+
+    @ViewBuilder private var submitControl: some View {
+        if isWaiting {
+            ProgressView()
+                .frame(width: 44, height: 44)
+                .accessibilityLabel("Entendendo sua resposta")
+        } else {
+            Button(action: submit) {
+                Image(systemName: "paperplane.fill")
+                    .font(.headline.weight(.black))
+                    .foregroundStyle(DesignSystem.Palette.onBright)
+                    .frame(width: 44, height: 44)
+                    .background(DesignSystem.Palette.lime, in: Circle())
+            }
+            .disabled(!canSubmit)
+            .accessibilityLabel("Enviar resposta")
+        }
+    }
+
+    private func submit() {
+        let reply = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !reply.isEmpty, !isWaiting else { return }
+        isWaiting = true
+        notice = nil
+        Task { @MainActor in
+            let applied = await interpret(reply)
+            isWaiting = false
+            if applied {
+                draft = ""
+            } else {
+                let message = "Não entendi, toque numa das opções"
+                notice = message
+                AccessibilityNotification.Announcement(message).post()
+            }
+        }
     }
 }
 
@@ -458,7 +852,7 @@ private struct AnswerButton: View {
             .frame(maxWidth: .infinity, minHeight: 72)
             .background(color, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(AnswerButtonStyle())
     }
 }
 
@@ -495,7 +889,7 @@ private struct ResultCard: View {
                         Label("\(questions) pistas", systemImage: "questionmark.circle.fill")
                         Label("+20 moedas", systemImage: "sparkles")
                     }
-                    .font(.caption.weight(.bold)).foregroundStyle(DesignSystem.Palette.violet)
+                    .font(.caption.weight(.bold)).foregroundStyle(DesignSystem.Palette.accent)
 
                     ShareLink(item: "A Princesa Detetive descobriu \(person.name) em \(questions) pistas no Quem Sou Eu? Adivinha!") {
                         Label("Compartilhar resultado", systemImage: "square.and.arrow.up")
@@ -504,12 +898,10 @@ private struct ResultCard: View {
                 }
                 Button("Jogar novamente", action: playAgain).buttonStyle(PrimaryButtonStyle())
                 Button("Escolher outra categoria", action: otherCategory)
-                    .font(.subheadline.weight(.bold)).foregroundStyle(DesignSystem.Palette.violet)
+                    .font(.subheadline.weight(.bold)).foregroundStyle(DesignSystem.Palette.accent)
             }
         }
-        .padding(24)
-        .background(.white, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .shadow(color: .black.opacity(0.2), radius: 24, y: 12)
+        .dsGameCard()
     }
 
     private var assetName: String {
@@ -522,7 +914,7 @@ private struct ResultCard: View {
     private var title: String { switch mode { case .confirmation: "Já tenho um palpite!"; case .won: "ACERTEI!"; case .lost: "Quase!" } }
     private var message: String {
         switch mode {
-        case .confirmation: "É essa pessoa?"
+        case .confirmation: person?.categories.contains(.animals) == true ? "É esse animal?" : "É essa pessoa?"
         case .won: "Descobri em \(questions) pistas. Essa investigação entrou para sua coleção."
         case .lost: "Cada resposta me deixa mais esperta. Vamos tentar outra vez?"
         }
@@ -533,7 +925,7 @@ private struct UnavailableCard: View {
     let dismiss: () -> Void
     var body: some View {
         VStack(spacing: 16) {
-            Image(systemName: "person.2.slash").font(.system(size: 48)).foregroundStyle(DesignSystem.Palette.violet)
+            Image(systemName: "person.2.slash").font(.system(size: 48)).foregroundStyle(DesignSystem.Palette.accent)
             Text("Categoria em preparação").font(.title2.bold())
             Text("Ainda não há pistas suficientes para uma partida justa.").multilineTextAlignment(.center).foregroundStyle(.secondary)
             Button("Voltar às categorias", action: dismiss).buttonStyle(PrimaryButtonStyle())
@@ -594,9 +986,9 @@ struct ProgressViewScreen: View {
                     VStack(alignment: .leading, spacing: 20) {
                         Text("Sua coleção").font(.system(.largeTitle, design: .rounded, weight: .black))
                         HStack(spacing: 10) {
-                            MetricCard(value: "\(progress.wins)", label: "acertos", color: DesignSystem.Palette.violet)
-                            MetricCard(value: "\(progress.streak)", label: "dias", color: .orange)
-                            MetricCard(value: "\(progress.points)", label: "pontos", color: .blue)
+                            MetricCard(value: "\(progress.wins)", label: "acertos", color: DesignSystem.Palette.accent)
+                            MetricCard(value: "\(progress.streak)", label: "dias", color: DesignSystem.Palette.amber)
+                            MetricCard(value: "\(progress.points)", label: "pontos", color: DesignSystem.Palette.azure)
                         }
 
                         VStack(alignment: .leading, spacing: 4) {
@@ -671,6 +1063,8 @@ struct ProfileView: View {
                                 .foregroundStyle(.secondary)
                         }.dsCard()
 
+                        SupportCard()
+
                         Text("Versão \(version) (\(build))")
                             .font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
                     }
@@ -697,7 +1091,7 @@ private struct ProfileRowLabel: View {
     let subtitle: String
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: icon).font(.title2.weight(.bold)).foregroundStyle(DesignSystem.Palette.violet).frame(width: 38)
+            Image(systemName: icon).font(.title2.weight(.bold)).foregroundStyle(DesignSystem.Palette.accent).frame(width: 38)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.headline).foregroundStyle(DesignSystem.Palette.ink)
                 Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
@@ -740,15 +1134,29 @@ private struct CreditsView: View {
         return manifest.items
     }
     var body: some View {
-        List(credits) { credit in
-            VStack(alignment: .leading, spacing: 5) {
-                Text(credit.name).font(.headline)
-                Text("Foto: \(credit.author)").font(.subheadline)
-                Link("\(credit.license) • Ver fonte", destination: credit.url).font(.caption.weight(.semibold))
-                Text("Modificações: \(credit.modifications)")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }.padding(.vertical, 5)
+        List {
+            Section {
+                ForEach(credits) { credit in
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(credit.name).font(.headline)
+                        Text("Autor: \(credit.author)").font(.subheadline)
+                        Link("\(credit.license) • Ver fonte", destination: credit.url).font(.caption.weight(.semibold))
+                        Text("Modificações: \(credit.modifications)")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }.padding(.vertical, 5)
+                }
+            }
+            Section("Fotos de lugares") {
+                NavigationLink { GeoPhotoCreditsView() } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Autores e licenças das fotos").font(.headline)
+                        Text("\(GeoPhotoStore.allEntries.count) fotos do modo Onde Estou?")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
         }
         .navigationTitle("Créditos")
         .navigationBarTitleDisplayMode(.inline)

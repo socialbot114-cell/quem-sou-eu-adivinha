@@ -328,6 +328,8 @@ jobs:
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
+        # Não bloqueia o envio: a cota de armazenamento do GitHub pode estar cheia, e o TestFlight usa o mesmo IPA.
+        continue-on-error: true
         with:
           name: quem-sou-eu-ios-${{ env.MARKETING_VERSION }}-${{ env.BUILD_NUMBER }}
           path: ${{ runner.temp }}/export/*.ipa

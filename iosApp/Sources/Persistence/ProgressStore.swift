@@ -4,6 +4,7 @@ import Combine
 @MainActor final class ProgressStore: ObservableObject {
     private enum Key {
         static let snapshot = "progress.snapshot.v1"
+        static let snapshotUnreadableBackup = "progress.snapshot.unreadableBackup.v1"
         static let points = "points"
         static let coins = "coins"
         static let streak = "streak"
@@ -196,10 +197,16 @@ import Combine
 
     private static func load(from defaults: UserDefaults) -> ProgressSnapshot {
         let decoder = JSONDecoder()
-        if let data = defaults.data(forKey: Key.snapshot),
-           var decoded = try? decoder.decode(ProgressSnapshot.self, from: data) {
-            decoded.completedGames = max(decoded.completedGames, decoded.wins + decoded.losses)
-            return decoded
+        if let data = defaults.data(forKey: Key.snapshot) {
+            if var decoded = try? decoder.decode(ProgressSnapshot.self, from: data) {
+                decoded.completedGames = max(decoded.completedGames, decoded.wins + decoded.losses)
+                return decoded
+            }
+            // Unreadable snapshot: keep its bytes before the legacy fallback is persisted over it.
+            // Never overwrite an earlier backup.
+            if defaults.data(forKey: Key.snapshotUnreadableBackup) == nil {
+                defaults.set(data, forKey: Key.snapshotUnreadableBackup)
+            }
         }
 
         let wins = defaults.integer(forKey: Key.wins)

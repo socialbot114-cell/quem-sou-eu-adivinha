@@ -1,0 +1,250 @@
+{"name":"Ramsés II","title":"Ramessés II","category":"História","gender":"M","birth":-1303,"alive":0,"country":"Egito","profession":"Faraó","yes":["king"]}
+{"name":"Tutancâmon","title":"Tutancâmon","category":"História","gender":"M","birth":-1341,"alive":0,"country":"Egito","profession":"Faraó","yes":["king"]}
+{"name":"Nefertiti","title":"Nefertiti","category":"História","gender":"F","birth":-1370,"alive":0,"country":"Egito","profession":"Rainha do Egito","yes":["queen"]}
+{"name":"Cleópatra","title":"Cleópatra VII","category":"História","gender":"F","birth":-69,"alive":0,"country":"Egito","profession":"Rainha do Egito","yes":["queen"]}
+{"name":"Hamurabi","title":"Hamurabi","category":"História","gender":"M","birth":-1810,"alive":0,"country":"Iraque","profession":"Rei da Babilônia","yes":["king"]}
+{"name":"Ciro, o Grande","title":"Ciro, o Grande","category":"História","gender":"M","birth":-600,"alive":0,"country":"Irã","profession":"Rei da Pérsia","yes":["king"]}
+{"name":"Dario I","title":"Dario I","category":"História","gender":"M","birth":-550,"alive":0,"country":"Irã","profession":"Rei da Pérsia","yes":["king"]}
+{"name":"Xerxes I","title":"Xerxes I","category":"História","gender":"M","birth":-519,"alive":0,"country":"Irã","profession":"Rei da Pérsia","yes":["king"]}
+{"name":"Salomão","title":"Salomão","category":"História","gender":"M","birth":-990,"alive":0,"country":"Israel","profession":"Rei de Israel","yes":["king"]}
+{"name":"Sócrates","title":"Sócrates","category":"História","gender":"M","birth":-470,"alive":0,"country":"Grécia","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Platão","title":"Platão","category":"História","gender":"M","birth":-428,"alive":0,"country":"Grécia","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Aristóteles","title":"Aristóteles","category":"História","gender":"M","birth":-384,"alive":0,"country":"Grécia","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Pitágoras","title":"Pitágoras","category":"História","gender":"M","birth":-570,"alive":0,"country":"Grécia","profession":"Matemático e filósofo","yes":["mathematician","philosopher"]}
+{"name":"Epicuro","title":"Epicuro","category":"História","gender":"M","birth":-341,"alive":0,"country":"Grécia","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Arquimedes","title":"Arquimedes","category":"História","gender":"M","birth":-287,"alive":0,"country":"Itália","profession":"Matemático e inventor","yes":["mathematician","inventor"]}
+{"name":"Euclides","title":"Euclides","category":"História","gender":"M","birth":-325,"alive":0,"country":"Egito","profession":"Matemático","yes":["mathematician"]}
+{"name":"Aristarco de Samos","title":"Aristarco de Samos","category":"História","gender":"M","birth":-310,"alive":0,"country":"Grécia","profession":"Astrônomo","yes":["scientist"]}
+{"name":"Hipócrates","title":"Hipócrates","category":"História","gender":"M","birth":-460,"alive":0,"country":"Grécia","profession":"Médico","yes":["scientist"]}
+{"name":"Heródoto","title":"Heródoto","category":"História","gender":"M","birth":-484,"alive":0,"country":"Turquia","profession":"Historiador","yes":["writer"]}
+{"name":"Homero","title":"Homero","category":"História","gender":"M","birth":-750,"alive":0,"country":"Grécia","profession":"Poeta épico","yes":["poet"]}
+{"name":"Safo","title":"Safo","category":"História","gender":"F","birth":-630,"alive":0,"country":"Grécia","profession":"Poeta","yes":["poet"]}
+{"name":"Ésquilo","title":"Ésquilo","category":"História","gender":"M","birth":-525,"alive":0,"country":"Grécia","profession":"Dramaturgo","yes":["writer"]}
+{"name":"Sófocles","title":"Sófocles","category":"História","gender":"M","birth":-497,"alive":0,"country":"Grécia","profession":"Dramaturgo","yes":["writer"]}
+{"name":"Eurípides","title":"Eurípides","category":"História","gender":"M","birth":-480,"alive":0,"country":"Grécia","profession":"Dramaturgo","yes":["writer"]}
+{"name":"Péricles","title":"Péricles","category":"História","gender":"M","birth":-495,"alive":0,"country":"Grécia","profession":"Estadista","yes":["politician"]}
+{"name":"Alexandre, o Grande","title":"Alexandre, o Grande","category":"História","gender":"M","birth":-356,"alive":0,"country":"Grécia","profession":"Rei da Macedônia","yes":["king","military"]}
+{"name":"Confúcio","title":"Confúcio","category":"História","gender":"M","birth":-551,"alive":0,"country":"China","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Lao-Tzé","title":"Lao-Tzé","category":"História","gender":"M","birth":-601,"alive":0,"country":"China","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Sun Tzu","title":"Sun Tzu","category":"História","gender":"M","birth":-544,"alive":0,"country":"China","profession":"General e estrategista","yes":["military","writer"]}
+{"name":"Qin Shi Huang","title":"Qin Shi Huang","category":"História","gender":"M","birth":-259,"alive":0,"country":"China","profession":"Imperador","yes":["emperor"]}
+{"name":"Asoca","title":"Asoca","category":"História","gender":"M","birth":-304,"alive":0,"country":"Índia","profession":"Imperador máuria","yes":["emperor"]}
+{"name":"Buda","title":"Sidarta Gautama","category":"História","gender":"M","birth":-563,"alive":0,"country":"Índia","profession":"Líder religioso","yes":["religious","philosopher"]}
+{"name":"Júlio César","title":"Júlio César","category":"História","gender":"M","birth":-100,"alive":0,"country":"Itália","profession":"Líder militar e político","yes":["military","politician"]}
+{"name":"Augusto","title":"Augusto","category":"História","gender":"M","birth":-63,"alive":0,"country":"Itália","profession":"Imperador romano","yes":["emperor"]}
+{"name":"Calígula","title":"Calígula","category":"História","gender":"M","birth":12,"alive":0,"country":"Itália","profession":"Imperador romano","yes":["emperor"]}
+{"name":"Nero","title":"Nero","category":"História","gender":"M","birth":37,"alive":0,"country":"Itália","profession":"Imperador romano","yes":["emperor"]}
+{"name":"Adriano","title":"Adriano","category":"História","gender":"M","birth":76,"alive":0,"country":"Itália","profession":"Imperador romano","yes":["emperor"]}
+{"name":"Marco Aurélio","title":"Marco Aurélio","category":"História","gender":"M","birth":121,"alive":0,"country":"Itália","profession":"Imperador e filósofo","yes":["emperor","philosopher"]}
+{"name":"Cícero","title":"Cícero","category":"História","gender":"M","birth":-106,"alive":0,"country":"Itália","profession":"Orador e político","yes":["politician","writer"]}
+{"name":"Espártaco","title":"Espártaco","category":"História","gender":"M","birth":-111,"alive":0,"country":"Itália","profession":"Líder rebelde","yes":["revolutionary","military"]}
+{"name":"Aníbal","title":"Aníbal","category":"História","gender":"M","birth":-247,"alive":0,"country":"Tunísia","profession":"General cartaginês","yes":["military"]}
+{"name":"Sêneca","title":"Sêneca","category":"História","gender":"M","birth":-4,"alive":0,"country":"Espanha","profession":"Filósofo e dramaturgo","yes":["philosopher","writer"]}
+{"name":"Virgílio","title":"Virgílio","category":"História","gender":"M","birth":-70,"alive":0,"country":"Itália","profession":"Poeta","yes":["poet"]}
+{"name":"Hipátia","title":"Hipátia","category":"História","gender":"F","birth":360,"alive":0,"country":"Egito","profession":"Matemática e filósofa","yes":["mathematician","philosopher"]}
+{"name":"Constantino, o Grande","title":"Constantino I","category":"História","gender":"M","birth":272,"alive":0,"country":"Sérvia","profession":"Imperador romano","yes":["emperor"]}
+{"name":"Clóvis I","title":"Clóvis I","category":"História","gender":"M","birth":466,"alive":0,"country":"França","profession":"Rei dos francos","yes":["king"]}
+{"name":"Canuto, o Grande","title":"Canuto, o Grande","category":"História","gender":"M","birth":995,"alive":0,"country":"Dinamarca","profession":"Rei da Inglaterra e da Dinamarca","yes":["king"]}
+{"name":"Carlos Magno","title":"Carlos Magno","category":"História","gender":"M","birth":742,"alive":0,"country":"França","profession":"Rei dos francos e imperador","yes":["king","emperor"]}
+{"name":"Carlos Martel","title":"Carlos Martel","category":"História","gender":"M","birth":688,"alive":0,"country":"Bélgica","profession":"Líder militar","yes":["military"]}
+{"name":"Alfredo, o Grande","title":"Alfredo, o Grande","category":"História","gender":"M","birth":849,"alive":0,"country":"Inglaterra","profession":"Rei de Wessex","yes":["king"]}
+{"name":"Guilherme, o Conquistador","title":"Guilherme, o Conquistador","category":"História","gender":"M","birth":1028,"alive":0,"country":"França","profession":"Rei da Inglaterra","yes":["king","military"]}
+{"name":"Ricardo Coração de Leão","title":"Ricardo I da Inglaterra","category":"História","gender":"M","birth":1157,"alive":0,"country":"Inglaterra","profession":"Rei da Inglaterra","yes":["king","military"]}
+{"name":"Leonor da Aquitânia","title":"Leonor da Aquitânia","category":"História","gender":"F","birth":1122,"alive":0,"country":"França","profession":"Rainha","yes":["queen"]}
+{"name":"Saladino","title":"Saladino","category":"História","gender":"M","birth":1137,"alive":0,"country":"Iraque","profession":"Sultão","yes":["military","king"]}
+{"name":"Gengis Khan","title":"Gengis Cã","category":"História","gender":"M","birth":1162,"alive":0,"country":"Mongólia","profession":"Imperador mongol","yes":["emperor"]}
+{"name":"Kublai Khan","title":"Kublai Cã","category":"História","gender":"M","birth":1215,"alive":0,"country":"Mongólia","profession":"Imperador mongol","yes":["emperor"]}
+{"name":"Mansa Musa","title":"Mansa Musa","category":"História","gender":"M","birth":1280,"alive":0,"country":"Mali","profession":"Imperador do Mali","yes":["king"]}
+{"name":"Marco Polo","title":"Marco Polo","category":"História","gender":"M","birth":1254,"alive":0,"country":"Itália","profession":"Explorador","yes":["explorer"]}
+{"name":"Ibn Battuta","title":"Ibn Battuta","category":"História","gender":"M","birth":1304,"alive":0,"country":"Marrocos","profession":"Viajante","yes":["explorer"]}
+{"name":"Leif Erikson","title":"Leif Erikson","category":"História","gender":"M","birth":970,"alive":0,"country":"Islândia","profession":"Explorador viking","yes":["explorer"]}
+{"name":"Erik, o Vermelho","title":"Erik, o Vermelho","category":"História","gender":"M","birth":950,"alive":0,"country":"Noruega","profession":"Explorador viking","yes":["explorer"]}
+{"name":"Joana d'Arc","title":"Joana d'Arc","category":"História","gender":"F","birth":1412,"alive":0,"country":"França","profession":"Heroína militar e santa","yes":["military","saint"]}
+{"name":"Maomé","title":"Maomé","category":"História","gender":"M","birth":570,"alive":0,"country":"Arábia Saudita","profession":"Profeta","yes":["religious"]}
+{"name":"Tomás de Aquino","title":"Tomás de Aquino","category":"História","gender":"M","birth":1225,"alive":0,"country":"Itália","profession":"Filósofo e teólogo","yes":["philosopher","saint"]}
+{"name":"Francisco de Assis","title":"Francisco de Assis","category":"História","gender":"M","birth":1181,"alive":0,"country":"Itália","profession":"Santo e fundador","yes":["saint","religious"]}
+{"name":"Clara de Assis","title":"Clara de Assis","category":"História","gender":"F","birth":1194,"alive":0,"country":"Itália","profession":"Santa e fundadora","yes":["saint","religious"]}
+{"name":"Hildegarda de Bingen","title":"Hildegarda de Bingen","category":"História","gender":"F","birth":1098,"alive":0,"country":"Alemanha","profession":"Abadessa e compositora","yes":["religious","composer"]}
+{"name":"Dante Alighieri","title":"Dante Alighieri","category":"História","gender":"M","birth":1265,"alive":0,"country":"Itália","profession":"Poeta","yes":["poet"]}
+{"name":"Giotto","title":"Giotto","category":"História","gender":"M","birth":1267,"alive":0,"country":"Itália","profession":"Pintor e arquiteto","yes":["painter","architect"]}
+{"name":"Chaucer","title":"Geoffrey Chaucer","category":"História","gender":"M","birth":1343,"alive":0,"country":"Inglaterra","profession":"Poeta","yes":["poet"]}
+{"name":"Petrarca","title":"Petrarca","category":"História","gender":"M","birth":1304,"alive":0,"country":"Itália","profession":"Poeta","yes":["poet"]}
+{"name":"Boccaccio","title":"Giovanni Boccaccio","category":"História","gender":"M","birth":1313,"alive":0,"country":"Itália","profession":"Escritor","yes":["writer"]}
+{"name":"Bento de Núrsia","title":"Bento de Núrsia","category":"História","gender":"M","birth":480,"alive":0,"country":"Itália","profession":"Santo e fundador","yes":["saint"]}
+{"name":"Domingos de Gusmão","title":"Domingos de Gusmão","category":"História","gender":"M","birth":1170,"alive":0,"country":"Espanha","profession":"Santo e fundador","yes":["saint","religious"]}
+{"name":"Tomás Becket","title":"Tomás Becket","category":"História","gender":"M","birth":1119,"alive":0,"country":"Inglaterra","profession":"Arcebispo e santo","yes":["saint","religious"]}
+{"name":"Gregório Magno","title":"Gregório Magno","category":"História","gender":"M","birth":540,"alive":0,"country":"Itália","profession":"Papa","yes":["pope","saint"]}
+{"name":"Papa Urbano II","title":"Urbano II","category":"História","gender":"M","birth":1035,"alive":0,"country":"França","profession":"Papa","yes":["pope"]}
+{"name":"Inocêncio III","title":"Inocêncio III","category":"História","gender":"M","birth":1160,"alive":0,"country":"Itália","profession":"Papa","yes":["pope"]}
+{"name":"Averróis","title":"Averróis","category":"História","gender":"M","birth":1126,"alive":0,"country":"Espanha","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Avicena","title":"Avicena","category":"História","gender":"M","birth":980,"alive":0,"country":"Uzbequistão","profession":"Médico e filósofo","yes":["scientist","philosopher"]}
+{"name":"Al-Khwarizmi","title":"Al-Khwarizmi","category":"História","gender":"M","birth":780,"alive":0,"country":"Uzbequistão","profession":"Matemático","yes":["mathematician"]}
+{"name":"Alhazen","title":"Alhazen","category":"História","gender":"M","birth":965,"alive":0,"country":"Iraque","profession":"Físico e astrônomo","yes":["scientist"]}
+{"name":"Omar Khayyam","title":"Omar Khayyam","category":"História","gender":"M","birth":1048,"alive":0,"country":"Irã","profession":"Poeta e matemático","yes":["poet","mathematician"]}
+{"name":"Leonardo Fibonacci","title":"Leonardo Fibonacci","category":"História","gender":"M","birth":1170,"alive":0,"country":"Itália","profession":"Matemático","yes":["mathematician"]}
+{"name":"Roger Bacon","title":"Roger Bacon","category":"História","gender":"M","birth":1214,"alive":0,"country":"Inglaterra","profession":"Filósofo e frade","yes":["philosopher","scientist"]}
+{"name":"Leonardo da Vinci","title":"Leonardo da Vinci","category":"História","gender":"M","birth":1452,"alive":0,"country":"Itália","profession":"Pintor, inventor e cientista","yes":["painter","inventor","scientist"]}
+{"name":"Michelangelo","title":"Michelangelo","category":"História","gender":"M","birth":1475,"alive":0,"country":"Itália","profession":"Escultor, pintor e arquiteto","yes":["sculptor","painter","architect"]}
+{"name":"Rafael Sanzio","title":"Rafael Sanzio","category":"História","gender":"M","birth":1483,"alive":0,"country":"Itália","profession":"Pintor","yes":["painter"]}
+{"name":"Donatello","title":"Donatello","category":"História","gender":"M","birth":1386,"alive":0,"country":"Itália","profession":"Escultor","yes":["sculptor"]}
+{"name":"Botticelli","title":"Sandro Botticelli","category":"História","gender":"M","birth":1445,"alive":0,"country":"Itália","profession":"Pintor","yes":["painter"]}
+{"name":"Ticiano","title":"Ticiano","category":"História","gender":"M","birth":1488,"alive":0,"country":"Itália","profession":"Pintor","yes":["painter"]}
+{"name":"Albrecht Dürer","title":"Albrecht Dürer","category":"História","gender":"M","birth":1471,"alive":0,"country":"Alemanha","profession":"Pintor e gravurista","yes":["painter"]}
+{"name":"Hieronymus Bosch","title":"Hieronymus Bosch","category":"História","gender":"M","birth":1450,"alive":0,"country":"Países Baixos","profession":"Pintor","yes":["painter"]}
+{"name":"Pieter Bruegel, o Velho","title":"Pieter Bruegel, o Velho","category":"História","gender":"M","birth":1525,"alive":0,"country":"Países Baixos","profession":"Pintor","yes":["painter"]}
+{"name":"El Greco","title":"El Greco","category":"História","gender":"M","birth":1541,"alive":0,"country":"Espanha","profession":"Pintor","yes":["painter"]}
+{"name":"Nicolau Copérnico","title":"Nicolau Copérnico","category":"História","gender":"M","birth":1473,"alive":0,"country":"Polônia","profession":"Astrônomo","yes":["scientist"]}
+{"name":"Martinho Lutero","title":"Martinho Lutero","category":"História","gender":"M","birth":1483,"alive":0,"country":"Alemanha","profession":"Teólogo e reformador","yes":["religious"]}
+{"name":"João Calvino","title":"João Calvino","category":"História","gender":"M","birth":1509,"alive":0,"country":"França","profession":"Teólogo e reformador","yes":["religious"]}
+{"name":"Erasmo de Roterdã","title":"Erasmo de Roterdã","category":"História","gender":"M","birth":1466,"alive":0,"country":"Países Baixos","profession":"Humanista","yes":["writer","philosopher"]}
+{"name":"Thomas More","title":"Thomas More","category":"História","gender":"M","birth":1478,"alive":0,"country":"Inglaterra","profession":"Humanista e político","yes":["writer","politician"]}
+{"name":"Nicolau Maquiavel","title":"Nicolau Maquiavel","category":"História","gender":"M","birth":1469,"alive":0,"country":"Itália","profession":"Filósofo político","yes":["philosopher","writer"]}
+{"name":"Henrique VIII","title":"Henrique VIII de Inglaterra","category":"História","gender":"M","birth":1491,"alive":0,"country":"Inglaterra","profession":"Rei da Inglaterra","yes":["king"]}
+{"name":"Isabel I de Inglaterra","title":"Isabel I de Inglaterra","category":"História","gender":"F","birth":1533,"alive":0,"country":"Inglaterra","profession":"Rainha da Inglaterra","yes":["queen"]}
+{"name":"Maria I da Escócia","title":"Maria I da Escócia","category":"História","gender":"F","birth":1542,"alive":0,"country":"Escócia","profession":"Rainha da Escócia","yes":["queen"]}
+{"name":"Carlos V","title":"Carlos V do Sacro Império Romano-Germânico","category":"História","gender":"M","birth":1500,"alive":0,"country":"Bélgica","profession":"Imperador","yes":["emperor","king"]}
+{"name":"Francisco I de França","title":"Francisco I de França","category":"História","gender":"M","birth":1494,"alive":0,"country":"França","profession":"Rei da França","yes":["king"]}
+{"name":"Catarina de Médici","title":"Catarina de Médici","category":"História","gender":"F","birth":1519,"alive":0,"country":"Itália","profession":"Rainha da França","yes":["queen"]}
+{"name":"Solimão, o Magnífico","title":"Solimão, o Magnífico","category":"História","gender":"M","birth":1494,"alive":0,"country":"Turquia","profession":"Sultão otomano","yes":["king"]}
+{"name":"Maomé II","title":"Maomé II","category":"História","gender":"M","birth":1432,"alive":0,"country":"Turquia","profession":"Sultão otomano","yes":["king","military"]}
+{"name":"Ivã, o Terrível","title":"Ivã IV da Rússia","category":"História","gender":"M","birth":1530,"alive":0,"country":"Rússia","profession":"Czar da Rússia","yes":["king"]}
+{"name":"Teresa de Ávila","title":"Teresa de Ávila","category":"História","gender":"F","birth":1515,"alive":0,"country":"Espanha","profession":"Santa e escritora","yes":["saint","writer"]}
+{"name":"João da Cruz","title":"João da Cruz","category":"História","gender":"M","birth":1542,"alive":0,"country":"Espanha","profession":"Santo e poeta","yes":["saint","poet"]}
+{"name":"Cristóvão Colombo","title":"Cristóvão Colombo","category":"História","gender":"M","birth":1451,"alive":0,"country":"Itália","profession":"Navegador","yes":["explorer"]}
+{"name":"Vasco da Gama","title":"Vasco da Gama","category":"História","gender":"M","birth":1469,"alive":0,"country":"Portugal","profession":"Navegador","yes":["explorer"]}
+{"name":"Fernão de Magalhães","title":"Fernão de Magalhães","category":"História","gender":"M","birth":1480,"alive":0,"country":"Portugal","profession":"Navegador","yes":["explorer"]}
+{"name":"Pedro Álvares Cabral","title":"Pedro Álvares Cabral","category":"História","gender":"M","birth":1467,"alive":0,"country":"Portugal","profession":"Navegador","yes":["explorer"]}
+{"name":"Hernán Cortés","title":"Hernán Cortés","category":"História","gender":"M","birth":1485,"alive":0,"country":"Espanha","profession":"Conquistador","yes":["explorer","military"]}
+{"name":"Francisco Pizarro","title":"Francisco Pizarro","category":"História","gender":"M","birth":1478,"alive":0,"country":"Espanha","profession":"Conquistador","yes":["explorer","military"]}
+{"name":"Luís de Camões","title":"Luís de Camões","category":"História","gender":"M","birth":1524,"alive":0,"country":"Portugal","profession":"Poeta","yes":["poet"]}
+{"name":"Miguel de Cervantes","title":"Miguel de Cervantes","category":"História","gender":"M","birth":1547,"alive":0,"country":"Espanha","profession":"Escritor","yes":["writer"]}
+{"name":"William Shakespeare","title":"William Shakespeare","category":"História","gender":"M","birth":1564,"alive":0,"country":"Inglaterra","profession":"Dramaturgo e poeta","yes":["writer","poet"]}
+{"name":"Johannes Gutenberg","title":"Johannes Gutenberg","category":"História","gender":"M","birth":1398,"alive":0,"country":"Alemanha","profession":"Inventor","yes":["inventor"]}
+{"name":"Filippo Brunelleschi","title":"Filippo Brunelleschi","category":"História","gender":"M","birth":1377,"alive":0,"country":"Itália","profession":"Arquiteto","yes":["architect"]}
+{"name":"Atahualpa","title":"Atahualpa","category":"História","gender":"M","birth":1497,"alive":0,"country":"Peru","profession":"Imperador inca","yes":["emperor"]}
+{"name":"Montezuma II","title":"Montezuma II","category":"História","gender":"M","birth":1466,"alive":0,"country":"México","profession":"Imperador asteca","yes":["emperor"]}
+{"name":"Galileu Galilei","title":"Galileu Galilei","category":"História","gender":"M","birth":1564,"alive":0,"country":"Itália","profession":"Astrônomo e físico","yes":["scientist"]}
+{"name":"Isaac Newton","title":"Isaac Newton","category":"História","gender":"M","birth":1643,"alive":0,"country":"Inglaterra","profession":"Físico e matemático","yes":["scientist","mathematician"]}
+{"name":"René Descartes","title":"René Descartes","category":"História","gender":"M","birth":1596,"alive":0,"country":"França","profession":"Filósofo e matemático","yes":["philosopher","mathematician"]}
+{"name":"Blaise Pascal","title":"Blaise Pascal","category":"História","gender":"M","birth":1623,"alive":0,"country":"França","profession":"Matemático e filósofo","yes":["mathematician","philosopher"]}
+{"name":"Johannes Kepler","title":"Johannes Kepler","category":"História","gender":"M","birth":1571,"alive":0,"country":"Alemanha","profession":"Astrônomo","yes":["scientist"]}
+{"name":"Tycho Brahe","title":"Tycho Brahe","category":"História","gender":"M","birth":1546,"alive":0,"country":"Dinamarca","profession":"Astrônomo","yes":["scientist"]}
+{"name":"Thomas Hobbes","title":"Thomas Hobbes","category":"História","gender":"M","birth":1588,"alive":0,"country":"Inglaterra","profession":"Filósofo","yes":["philosopher"]}
+{"name":"John Locke","title":"John Locke","category":"História","gender":"M","birth":1632,"alive":0,"country":"Inglaterra","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Baruch Espinosa","title":"Baruch Espinosa","category":"História","gender":"M","birth":1632,"alive":0,"country":"Países Baixos","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Gottfried Wilhelm Leibniz","title":"Gottfried Wilhelm Leibniz","category":"História","gender":"M","birth":1646,"alive":0,"country":"Alemanha","profession":"Filósofo e matemático","yes":["philosopher","mathematician"]}
+{"name":"Voltaire","title":"Voltaire","category":"História","gender":"M","birth":1694,"alive":0,"country":"França","profession":"Filósofo e escritor","yes":["philosopher","writer"]}
+{"name":"Jean-Jacques Rousseau","title":"Jean-Jacques Rousseau","category":"História","gender":"M","birth":1712,"alive":0,"country":"Suíça","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Montesquieu","title":"Montesquieu","category":"História","gender":"M","birth":1689,"alive":0,"country":"França","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Denis Diderot","title":"Denis Diderot","category":"História","gender":"M","birth":1713,"alive":0,"country":"França","profession":"Filósofo e enciclopedista","yes":["philosopher","writer"]}
+{"name":"Immanuel Kant","title":"Immanuel Kant","category":"História","gender":"M","birth":1724,"alive":0,"country":"Alemanha","profession":"Filósofo","yes":["philosopher"]}
+{"name":"David Hume","title":"David Hume","category":"História","gender":"M","birth":1711,"alive":0,"country":"Escócia","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Robert Hooke","title":"Robert Hooke","category":"História","gender":"M","birth":1635,"alive":0,"country":"Inglaterra","profession":"Cientista","yes":["scientist"]}
+{"name":"Carlos Lineu","title":"Carlos Lineu","category":"História","gender":"M","birth":1707,"alive":0,"country":"Suécia","profession":"Botânico","yes":["scientist"]}
+{"name":"Benjamin Franklin","title":"Benjamin Franklin","category":"História","gender":"M","birth":1706,"alive":0,"country":"Estados Unidos","profession":"Inventor e político","yes":["inventor","politician"]}
+{"name":"George Washington","title":"George Washington","category":"História","gender":"M","birth":1732,"alive":0,"country":"Estados Unidos","profession":"Militar e presidente","yes":["military","politician"]}
+{"name":"Luís XIV","title":"Luís XIV","category":"História","gender":"M","birth":1638,"alive":0,"country":"França","profession":"Rei da França","yes":["king"]}
+{"name":"Pedro, o Grande","title":"Pedro, o Grande","category":"História","gender":"M","birth":1672,"alive":0,"country":"Rússia","profession":"Czar da Rússia","yes":["king"]}
+{"name":"Catarina, a Grande","title":"Catarina, a Grande","category":"História","gender":"F","birth":1729,"alive":0,"country":"Rússia","profession":"Imperatriz da Rússia","yes":["queen"]}
+{"name":"Maria Teresa da Áustria","title":"Maria Teresa da Áustria","category":"História","gender":"F","birth":1717,"alive":0,"country":"Áustria","profession":"Imperatriz","yes":["queen"]}
+{"name":"Maria Antonieta","title":"Maria Antonieta","category":"História","gender":"F","birth":1755,"alive":0,"country":"Áustria","profession":"Rainha da França","yes":["queen"]}
+{"name":"Luís XVI","title":"Luís XVI","category":"História","gender":"M","birth":1754,"alive":0,"country":"França","profession":"Rei da França","yes":["king"]}
+{"name":"Marquês de Pombal","title":"Marquês de Pombal","category":"História","gender":"M","birth":1699,"alive":0,"country":"Portugal","profession":"Estadista","yes":["politician"]}
+{"name":"Rembrandt","title":"Rembrandt","category":"História","gender":"M","birth":1606,"alive":0,"country":"Países Baixos","profession":"Pintor e gravador","yes":["painter"]}
+{"name":"Johannes Vermeer","title":"Johannes Vermeer","category":"História","gender":"M","birth":1632,"alive":0,"country":"Países Baixos","profession":"Pintor","yes":["painter"]}
+{"name":"Padre António Vieira","title":"António Vieira","category":"História","gender":"M","birth":1608,"alive":0,"country":"Portugal","profession":"Padre e escritor","yes":["religious","writer"]}
+{"name":"Gregório de Matos","title":"Gregório de Matos","category":"História","gender":"M","birth":1636,"alive":0,"country":"Brasil","profession":"Poeta","yes":["poet"]}
+{"name":"Aleijadinho","title":"Aleijadinho","category":"História","gender":"M","birth":1738,"alive":0,"country":"Brasil","profession":"Escultor e arquiteto","yes":["sculptor","architect"]}
+{"name":"Tiradentes","title":"Tiradentes","category":"História","gender":"M","birth":1746,"alive":0,"country":"Brasil","profession":"Revolucionário","yes":["revolutionary","military"]}
+{"name":"Johann Sebastian Bach","title":"Johann Sebastian Bach","category":"História","gender":"M","birth":1685,"alive":0,"country":"Alemanha","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Georg Friedrich Händel","title":"Georg Friedrich Händel","category":"História","gender":"M","birth":1685,"alive":0,"country":"Alemanha","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Wolfgang Amadeus Mozart","title":"Wolfgang Amadeus Mozart","category":"História","gender":"M","birth":1756,"alive":0,"country":"Áustria","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Joseph Haydn","title":"Joseph Haydn","category":"História","gender":"M","birth":1732,"alive":0,"country":"Áustria","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Maximilien Robespierre","title":"Maximilien Robespierre","category":"História","gender":"M","birth":1758,"alive":0,"country":"França","profession":"Político revolucionário","yes":["revolutionary","politician"]}
+{"name":"Toussaint Louverture","title":"Toussaint Louverture","category":"História","gender":"M","birth":1743,"alive":0,"country":"Haiti","profession":"Líder revolucionário","yes":["revolutionary","military"]}
+{"name":"Marquês de La Fayette","title":"Marquês de La Fayette","category":"História","gender":"M","birth":1757,"alive":0,"country":"França","profession":"Militar e político","yes":["military","revolutionary"]}
+{"name":"Napoleão Bonaparte","title":"Napoleão Bonaparte","category":"História","gender":"M","birth":1769,"alive":0,"country":"França","profession":"Imperador","yes":["emperor","military"]}
+{"name":"Simón Bolívar","title":"Simón Bolívar","category":"História","gender":"M","birth":1783,"alive":0,"country":"Venezuela","profession":"Líder militar e revolucionário","yes":["revolutionary","military"]}
+{"name":"José de San Martín","title":"José de San Martín","category":"História","gender":"M","birth":1778,"alive":0,"country":"Argentina","profession":"Líder militar","yes":["military","revolutionary"]}
+{"name":"Dom João VI","title":"João VI de Portugal","category":"História","gender":"M","birth":1767,"alive":0,"country":"Portugal","profession":"Rei de Portugal","yes":["king"]}
+{"name":"Dom Pedro I","title":"Pedro I do Brasil","category":"História","gender":"M","birth":1798,"alive":0,"country":"Portugal","profession":"Imperador do Brasil","yes":["emperor","king"]}
+{"name":"Dom Pedro II","title":"Pedro II do Brasil","category":"História","gender":"M","birth":1825,"alive":0,"country":"Brasil","profession":"Imperador do Brasil","yes":["emperor"]}
+{"name":"Princesa Isabel","title":"Isabel do Brasil","category":"História","gender":"F","birth":1846,"alive":0,"country":"Brasil","profession":"Princesa imperial","yes":["queen"]}
+{"name":"Duque de Caxias","title":"Luís Alves de Lima e Silva, Duque de Caxias","category":"História","gender":"M","birth":1803,"alive":0,"country":"Brasil","profession":"Militar","yes":["military"]}
+{"name":"Marechal Deodoro","title":"Deodoro da Fonseca","category":"História","gender":"M","birth":1827,"alive":0,"country":"Brasil","profession":"Militar e presidente","yes":["military","politician"]}
+{"name":"Santos Dumont","title":"Alberto Santos-Dumont","category":"História","gender":"M","birth":1873,"alive":0,"country":"Brasil","profession":"Inventor e aviador","yes":["inventor"]}
+{"name":"Carlos Gomes","title":"Carlos Gomes","category":"História","gender":"M","birth":1836,"alive":0,"country":"Brasil","profession":"Compositor","yes":["composer"]}
+{"name":"Machado de Assis","title":"Machado de Assis","category":"História","gender":"M","birth":1839,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"José de Alencar","title":"José de Alencar","category":"História","gender":"M","birth":1829,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"Castro Alves","title":"Castro Alves","category":"História","gender":"M","birth":1847,"alive":0,"country":"Brasil","profession":"Poeta","yes":["poet"]}
+{"name":"Gonçalves Dias","title":"Gonçalves Dias","category":"História","gender":"M","birth":1823,"alive":0,"country":"Brasil","profession":"Poeta","yes":["poet"]}
+{"name":"Aluísio Azevedo","title":"Aluísio Azevedo","category":"História","gender":"M","birth":1857,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"Euclides da Cunha","title":"Euclides da Cunha","category":"História","gender":"M","birth":1866,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"Olavo Bilac","title":"Olavo Bilac","category":"História","gender":"M","birth":1865,"alive":0,"country":"Brasil","profession":"Poeta","yes":["poet"]}
+{"name":"Pedro Américo","title":"Pedro Américo","category":"História","gender":"M","birth":1843,"alive":0,"country":"Brasil","profession":"Pintor","yes":["painter"]}
+{"name":"Victor Meirelles","title":"Victor Meirelles","category":"História","gender":"M","birth":1832,"alive":0,"country":"Brasil","profession":"Pintor","yes":["painter"]}
+{"name":"Almeida Júnior","title":"Almeida Júnior","category":"História","gender":"M","birth":1850,"alive":0,"country":"Brasil","profession":"Pintor","yes":["painter"]}
+{"name":"Chiquinha Gonzaga","title":"Chiquinha Gonzaga","category":"História","gender":"F","birth":1847,"alive":0,"country":"Brasil","profession":"Compositora","yes":["composer","musician"]}
+{"name":"Charles Darwin","title":"Charles Darwin","category":"História","gender":"M","birth":1809,"alive":0,"country":"Inglaterra","profession":"Naturalista","yes":["scientist"]}
+{"name":"Karl Marx","title":"Karl Marx","category":"História","gender":"M","birth":1818,"alive":0,"country":"Alemanha","profession":"Filósofo e economista","yes":["philosopher","revolutionary"]}
+{"name":"Friedrich Nietzsche","title":"Friedrich Nietzsche","category":"História","gender":"M","birth":1844,"alive":0,"country":"Alemanha","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Søren Kierkegaard","title":"Søren Kierkegaard","category":"História","gender":"M","birth":1813,"alive":0,"country":"Dinamarca","profession":"Filósofo","yes":["philosopher"]}
+{"name":"Ludwig van Beethoven","title":"Ludwig van Beethoven","category":"História","gender":"M","birth":1770,"alive":0,"country":"Alemanha","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Frédéric Chopin","title":"Frédéric Chopin","category":"História","gender":"M","birth":1810,"alive":0,"country":"Polônia","profession":"Compositor e pianista","yes":["composer","musician"]}
+{"name":"Franz Liszt","title":"Franz Liszt","category":"História","gender":"M","birth":1811,"alive":0,"country":"Hungria","profession":"Compositor e pianista","yes":["composer","musician"]}
+{"name":"Richard Wagner","title":"Richard Wagner","category":"História","gender":"M","birth":1813,"alive":0,"country":"Alemanha","profession":"Compositor","yes":["composer"]}
+{"name":"Giuseppe Verdi","title":"Giuseppe Verdi","category":"História","gender":"M","birth":1813,"alive":0,"country":"Itália","profession":"Compositor","yes":["composer"]}
+{"name":"Franz Schubert","title":"Franz Schubert","category":"História","gender":"M","birth":1797,"alive":0,"country":"Áustria","profession":"Compositor","yes":["composer"]}
+{"name":"Tchaikovsky","title":"Piotr Ilitch Tchaikovski","category":"História","gender":"M","birth":1840,"alive":0,"country":"Rússia","profession":"Compositor","yes":["composer"]}
+{"name":"Vincent van Gogh","title":"Vincent van Gogh","category":"História","gender":"M","birth":1853,"alive":0,"country":"Países Baixos","profession":"Pintor","yes":["painter"]}
+{"name":"Claude Monet","title":"Claude Monet","category":"História","gender":"M","birth":1840,"alive":0,"country":"França","profession":"Pintor","yes":["painter"]}
+{"name":"Auguste Rodin","title":"Auguste Rodin","category":"História","gender":"M","birth":1840,"alive":0,"country":"França","profession":"Escultor","yes":["sculptor"]}
+{"name":"Louis Pasteur","title":"Louis Pasteur","category":"História","gender":"M","birth":1822,"alive":0,"country":"França","profession":"Cientista","yes":["scientist"]}
+{"name":"Marie Curie","title":"Marie Curie","category":"História","gender":"F","birth":1867,"alive":0,"country":"Polônia","profession":"Cientista","yes":["scientist"]}
+{"name":"Gregor Mendel","title":"Gregor Mendel","category":"História","gender":"M","birth":1822,"alive":0,"country":"Áustria","profession":"Frade e botânico","yes":["scientist","religious"]}
+{"name":"Júlio Verne","title":"Júlio Verne","category":"História","gender":"M","birth":1828,"alive":0,"country":"França","profession":"Escritor","yes":["writer"]}
+{"name":"Jane Austen","title":"Jane Austen","category":"História","gender":"F","birth":1775,"alive":0,"country":"Inglaterra","profession":"Escritora","yes":["writer"]}
+{"name":"Victor Hugo","title":"Victor Hugo","category":"História","gender":"M","birth":1802,"alive":0,"country":"França","profession":"Escritor","yes":["writer","poet"]}
+{"name":"Liev Tolstói","title":"Liev Tolstói","category":"História","gender":"M","birth":1828,"alive":0,"country":"Rússia","profession":"Escritor","yes":["writer"]}
+{"name":"Thomas Edison","title":"Thomas Edison","category":"História","gender":"M","birth":1847,"alive":0,"country":"Estados Unidos","profession":"Inventor","yes":["inventor"]}
+{"name":"Abraham Lincoln","title":"Abraham Lincoln","category":"História","gender":"M","birth":1809,"alive":0,"country":"Estados Unidos","profession":"Presidente","yes":["politician"]}
+{"name":"Albert Einstein","title":"Albert Einstein","category":"História","gender":"M","birth":1879,"alive":0,"country":"Alemanha","profession":"Físico","yes":["scientist"]}
+{"name":"Sigmund Freud","title":"Sigmund Freud","category":"História","gender":"M","birth":1856,"alive":0,"country":"Áustria","profession":"Psicanalista","yes":["scientist","writer"]}
+{"name":"Pablo Picasso","title":"Pablo Picasso","category":"História","gender":"M","birth":1881,"alive":0,"country":"Espanha","profession":"Pintor e escultor","yes":["painter","sculptor"]}
+{"name":"Salvador Dalí","title":"Salvador Dalí","category":"História","gender":"M","birth":1904,"alive":0,"country":"Espanha","profession":"Pintor","yes":["painter"]}
+{"name":"Frida Kahlo","title":"Frida Kahlo","category":"História","gender":"F","birth":1907,"alive":0,"country":"México","profession":"Pintora","yes":["painter"]}
+{"name":"Alan Turing","title":"Alan Turing","category":"História","gender":"M","birth":1912,"alive":0,"country":"Reino Unido","profession":"Matemático","yes":["mathematician","scientist"]}
+{"name":"Charlie Chaplin","title":"Charlie Chaplin","category":"História","gender":"M","birth":1889,"alive":0,"country":"Reino Unido","profession":"Ator e cineasta","yes":["actor"]}
+{"name":"Marilyn Monroe","title":"Marilyn Monroe","category":"História","gender":"F","birth":1926,"alive":0,"country":"Estados Unidos","profession":"Atriz","yes":["actor","singer"]}
+{"name":"Elvis Presley","title":"Elvis Presley","category":"História","gender":"M","birth":1935,"alive":0,"country":"Estados Unidos","profession":"Cantor","yes":["singer","musician"]}
+{"name":"Louis Armstrong","title":"Louis Armstrong","category":"História","gender":"M","birth":1901,"alive":0,"country":"Estados Unidos","profession":"Trompetista","yes":["musician"]}
+{"name":"Edith Piaf","title":"Édith Piaf","category":"História","gender":"F","birth":1915,"alive":0,"country":"França","profession":"Cantora","yes":["singer"]}
+{"name":"Jorge Luis Borges","title":"Jorge Luis Borges","category":"História","gender":"M","birth":1899,"alive":0,"country":"Argentina","profession":"Escritor","yes":["writer","poet"]}
+{"name":"Franz Kafka","title":"Franz Kafka","category":"História","gender":"M","birth":1883,"alive":0,"country":"Tchéquia","profession":"Escritor","yes":["writer"]}
+{"name":"Virginia Woolf","title":"Virginia Woolf","category":"História","gender":"F","birth":1882,"alive":0,"country":"Inglaterra","profession":"Escritora","yes":["writer"]}
+{"name":"Mahatma Gandhi","title":"Mahatma Gandhi","category":"História","gender":"M","birth":1869,"alive":0,"country":"Índia","profession":"Líder político e religioso","yes":["revolutionary","politician","religious"]}
+{"name":"Nelson Mandela","title":"Nelson Mandela","category":"História","gender":"M","birth":1918,"alive":0,"country":"África do Sul","profession":"Líder político","yes":["politician","revolutionary"]}
+{"name":"Martin Luther King","title":"Martin Luther King","category":"História","gender":"M","birth":1929,"alive":0,"country":"Estados Unidos","profession":"Líder dos direitos civis","yes":["revolutionary","religious"]}
+{"name":"Winston Churchill","title":"Winston Churchill","category":"História","gender":"M","birth":1874,"alive":0,"country":"Reino Unido","profession":"Primeiro-ministro","yes":["politician","writer"]}
+{"name":"Che Guevara","title":"Che Guevara","category":"História","gender":"M","birth":1928,"alive":0,"country":"Argentina","profession":"Revolucionário","yes":["revolutionary","military"]}
+{"name":"Yuri Gagarin","title":"Iuri Gagarin","category":"História","gender":"M","birth":1934,"alive":0,"country":"Rússia","profession":"Cosmonauta","yes":["explorer","scientist"]}
+{"name":"Anita Malfatti","title":"Anita Malfatti","category":"História","gender":"F","birth":1889,"alive":0,"country":"Brasil","profession":"Pintora","yes":["painter"]}
+{"name":"Tarsila do Amaral","title":"Tarsila do Amaral","category":"História","gender":"F","birth":1886,"alive":0,"country":"Brasil","profession":"Pintora","yes":["painter"]}
+{"name":"Cândido Portinari","title":"Cândido Portinari","category":"História","gender":"M","birth":1903,"alive":0,"country":"Brasil","profession":"Pintor","yes":["painter"]}
+{"name":"Oscar Niemeyer","title":"Oscar Niemeyer","category":"História","gender":"M","birth":1907,"alive":0,"country":"Brasil","profession":"Arquiteto","yes":["architect"]}
+{"name":"Villa-Lobos","title":"Heitor Villa-Lobos","category":"História","gender":"M","birth":1887,"alive":0,"country":"Brasil","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Pixinguinha","title":"Pixinguinha","category":"História","gender":"M","birth":1897,"alive":0,"country":"Brasil","profession":"Músico e compositor","yes":["musician","composer"]}
+{"name":"Noel Rosa","title":"Noel Rosa","category":"História","gender":"M","birth":1910,"alive":0,"country":"Brasil","profession":"Cantor e compositor","yes":["musician","composer","singer"]}
+{"name":"Carmen Miranda","title":"Carmen Miranda","category":"História","gender":"F","birth":1909,"alive":0,"country":"Portugal","profession":"Cantora e atriz","yes":["singer","actor"]}
+{"name":"Monteiro Lobato","title":"Monteiro Lobato","category":"História","gender":"M","birth":1882,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"Graciliano Ramos","title":"Graciliano Ramos","category":"História","gender":"M","birth":1892,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"Jorge Amado","title":"Jorge Amado","category":"História","gender":"M","birth":1912,"alive":0,"country":"Brasil","profession":"Escritor","yes":["writer"]}
+{"name":"Clarice Lispector","title":"Clarice Lispector","category":"História","gender":"F","birth":1920,"alive":0,"country":"Ucrânia","profession":"Escritora","yes":["writer"]}
+{"name":"Carlos Drummond de Andrade","title":"Carlos Drummond de Andrade","category":"História","gender":"M","birth":1902,"alive":0,"country":"Brasil","profession":"Poeta","yes":["poet","writer"]}
+{"name":"Cecília Meireles","title":"Cecília Meireles","category":"História","gender":"F","birth":1901,"alive":0,"country":"Brasil","profession":"Poeta","yes":["poet","writer"]}
+{"name":"Tom Jobim","title":"Tom Jobim","category":"História","gender":"M","birth":1927,"alive":0,"country":"Brasil","profession":"Compositor","yes":["composer","musician"]}
+{"name":"Luiz Gonzaga","title":"Luiz Gonzaga","category":"História","gender":"M","birth":1912,"alive":0,"country":"Brasil","profession":"Cantor e sanfoneiro","yes":["musician","singer"]}
+{"name":"Getúlio Vargas","title":"Getúlio Vargas","category":"História","gender":"M","birth":1882,"alive":0,"country":"Brasil","profession":"Presidente","yes":["politician"]}
+{"name":"Juscelino Kubitschek","title":"Juscelino Kubitschek","category":"História","gender":"M","birth":1902,"alive":0,"country":"Brasil","profession":"Presidente","yes":["politician"]}
+{"name":"Chico Mendes","title":"Chico Mendes","category":"História","gender":"M","birth":1944,"alive":0,"country":"Brasil","profession":"Ambientalista","yes":["revolutionary"]}
+{"name":"Grande Otelo","title":"Grande Otelo","category":"História","gender":"M","birth":1915,"alive":0,"country":"Brasil","profession":"Ator","yes":["actor"]}

@@ -13,10 +13,17 @@ final class QuemSouEuScreenshots: XCTestCase {
         let categoryScroll = app.scrollViews.firstMatch
         let artists = app.buttons["category.Artistas brasileiros"]
         XCTAssertTrue(categoryScroll.waitForExistence(timeout: 4))
-        for _ in 0..<4 where !artists.isHittable {
+        for _ in 0..<6 where !artists.isHittable {
+            categoryScroll.swipeUp()
+        }
+        for _ in 0..<6 where !artists.isHittable {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
+        if artists.frame.maxY > app.windows.firstMatch.frame.maxY - 240 {
+            categoryScroll.swipeUp()
+            sleep(1)
+        }
         artists.tap()
 
         let targetAnswers = [
@@ -67,7 +74,7 @@ final class QuemSouEuScreenshots: XCTestCase {
 
         var contradictedFirstAnswer = false
         var foundTarget = false
-        for _ in 0..<20 {
+        for _ in 0..<60 {
             let confirm = app.buttons["Acertou!"]
             if confirm.waitForExistence(timeout: 1.5) {
                 if app.staticTexts["Marília Mendonça"].exists {
@@ -84,11 +91,9 @@ final class QuemSouEuScreenshots: XCTestCase {
             }
             if app.staticTexts["Quase!"].exists { break }
 
+            // Perguntas sem resposta-alvo mapeada (categorias com mais perguntas) recebem "Não sei".
             let activeAttribute = targetAnswers.keys.first { app.staticTexts["question.\($0)"].exists }
-            guard let activeAttribute, let truth = targetAnswers[activeAttribute] else {
-                XCTFail("A rodada apresentou uma pergunta sem resposta-alvo mapeada")
-                break
-            }
+            let truth = activeAttribute.flatMap { targetAnswers[$0] } ?? "Não sei"
             var answer = truth
             if !contradictedFirstAnswer {
                 answer = truth == "Sim" ? "Não" : "Sim"
@@ -115,10 +120,17 @@ final class QuemSouEuScreenshots: XCTestCase {
         let categoryScroll = app.scrollViews.firstMatch
         let artists = app.buttons["category.Artistas brasileiros"]
         XCTAssertTrue(categoryScroll.waitForExistence(timeout: 4))
-        for _ in 0..<4 where !artists.isHittable {
+        for _ in 0..<6 where !artists.isHittable {
+            categoryScroll.swipeUp()
+        }
+        for _ in 0..<6 where !artists.isHittable {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
+        if artists.frame.maxY > app.windows.firstMatch.frame.maxY - 240 {
+            categoryScroll.swipeUp()
+            sleep(1)
+        }
         artists.tap()
 
         XCTAssertTrue(app.buttons["Sim"].waitForExistence(timeout: 8))
@@ -161,10 +173,17 @@ final class QuemSouEuScreenshots: XCTestCase {
         XCTAssertTrue(internationalMusic.waitForExistence(timeout: 8))
         capture(app, name: "quem-sou-eu-categorias-expansao")
         let artists = app.buttons["category.Artistas brasileiros"]
-        for _ in 0..<4 where !artists.isHittable {
+        for _ in 0..<6 where !artists.isHittable {
+            categoryScroll.swipeUp()
+        }
+        for _ in 0..<6 where !artists.isHittable {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
+        if artists.frame.maxY > app.windows.firstMatch.frame.maxY - 240 {
+            categoryScroll.swipeUp()
+            sleep(1)
+        }
         artists.tap()
         XCTAssertTrue(app.buttons["Sim"].waitForExistence(timeout: 8))
         capture(app, name: "quem-sou-eu-jogo-artistas-brasileiros")
@@ -215,13 +234,10 @@ final class QuemSouEuScreenshots: XCTestCase {
             "born_in_south": "Não",
         ]
 
-        for _ in 0..<24 {
+        for _ in 0..<60 {
             if app.staticTexts["Já tenho um palpite!"].exists { break }
             let activeAttribute = targetAnswers.keys.first { app.staticTexts["question.\($0)"].exists }
-            guard let activeAttribute, let answer = targetAnswers[activeAttribute] else {
-                XCTFail("Nenhuma pergunta mapeada para o personagem de screenshot apareceu")
-                break
-            }
+            let answer = activeAttribute.flatMap { targetAnswers[$0] } ?? "Não sei"
             let answerButton = app.buttons[answer].firstMatch
             XCTAssertTrue(answerButton.waitForExistence(timeout: 4))
             answerButton.tap()
@@ -285,13 +301,10 @@ final class QuemSouEuScreenshots: XCTestCase {
             "ioi_member": "Não",
         ]
 
-        for _ in 0..<24 {
+        for _ in 0..<60 {
             if app.staticTexts["Já tenho um palpite!"].exists { break }
             let activeAttribute = kpopTargetAnswers.keys.first { app.staticTexts["question.\($0)"].exists }
-            guard let activeAttribute, let answer = kpopTargetAnswers[activeAttribute] else {
-                XCTFail("Nenhuma pergunta mapeada para PSY apareceu")
-                break
-            }
+            let answer = activeAttribute.flatMap { kpopTargetAnswers[$0] } ?? "Não sei"
             let answerButton = app.buttons[answer].firstMatch
             XCTAssertTrue(answerButton.waitForExistence(timeout: 4))
             answerButton.tap()

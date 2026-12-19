@@ -1,0 +1,75 @@
+# K-pop
+# B=bts_member P=blackpink_member S=solo_artist R=rapper K=born_in_south_korea D=known_for_dance k=stray_kids_member t=twice_member e=exo_member h=shinee_member g=gidle_member a=aespa_member i=ive_member b=bigbang_member o=ioi_member G=girls_generation_member M=mamamoo_member L=group_leader s=seventeen_member A=kdrama_actor
+Suho|K e L A
+Chanyeol|K e R A
+D.O.|K e A
+Kai|K e D
+Chen|K e
+Jihyo|K t L
+Sana|t
+Dahyun|K t R
+Tzuyu|t
+Changbin|K k R
+Winter|K a D
+Ningning|a
+Liz|K? i
+S.Coups|K s R L
+Joshua|s
+Hoshi|K s D
+Vernon|s R
+Irene|K L R A
+Seulgi|K D
+Wendy|K
+Taeyeon|K G L
+Tiffany|G
+Hyoyeon|K G D R
+Leeteuk|K L
+Minho|K h R A
+Key|K h R? A?
+Seonghwa|K
+Yeonjun|K D R
+Sakura|o? 
+Moonbyul|K M R
+Solar|K M L
+Wheein|K M
+Jackson|R D
+BamBam|R D
+Dara|K A?
+Bom|K
+Hara|K A
+Taeyang|K b D
+T.O.P|K b R A
+Sunmi|K D
+Kang Daniel|K D R? S?
+Yuqi|g
+I.M|K R
+= antigos
+Jungkook|
+Jimin|
+V (Kim Taehyung)|A
+Suga|
+Jin|A?
+RM|L
+J-Hope|
+Lisa|
+Jennie|
+Rosé|
+Jisoo|A
+IU|A
+PSY|
+G-Dragon|L
+BoA|A?
+Taemin|
+Chungha|
+Baekhyun|A?
+Lee Know|
+Hyunjin|
+Bang Chan|L
+Nayeon|
+Momo|
+CL|L
+Rain|A
+Karina|L
+Jang Won-young|
+Jeon Soyeon|L
+*|

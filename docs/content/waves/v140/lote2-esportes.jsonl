@@ -1,0 +1,250 @@
+{"name":"Michael Jordan","title":"Michael Jordan","category":"Outros esportes","gender":"M","birth":1963,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"LeBron James","title":"LeBron James","category":"Outros esportes","gender":"M","birth":1984,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Kobe Bryant","title":"Kobe Bryant","category":"Outros esportes","gender":"M","birth":1978,"alive":0,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Magic Johnson","title":"Magic Johnson","category":"Outros esportes","gender":"M","birth":1959,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Shaquille O'Neal","title":"Shaquille O'Neal","category":"Outros esportes","gender":"M","birth":1972,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Oscar Schmidt","title":"Oscar Schmidt","category":"Outros esportes","gender":"M","birth":1958,"alive":1,"country":"Brasil","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Larry Bird","title":"Larry Bird","category":"Outros esportes","gender":"M","birth":1956,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Stephen Curry","title":"Stephen Curry","category":"Outros esportes","gender":"M","birth":1988,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Hortência","title":"Hortência Marcari","category":"Outros esportes","gender":"F","birth":1965,"alive":1,"country":"Brasil","profession":"Jogadora de basquete","yes":["basketball"]}
+{"name":"Giannis Antetokounmpo","title":"Giannis Antetokounmpo","category":"Outros esportes","gender":"M","birth":1994,"alive":1,"country":"Grécia","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Kareem Abdul-Jabbar","title":"Kareem Abdul-Jabbar","category":"Outros esportes","gender":"M","birth":1947,"alive":1,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Wilt Chamberlain","title":"Wilt Chamberlain","category":"Outros esportes","gender":"M","birth":1936,"alive":0,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Bill Russell","title":"Bill Russell","category":"Outros esportes","gender":"M","birth":1934,"alive":0,"country":"Estados Unidos","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Yao Ming","title":"Yao Ming","category":"Outros esportes","gender":"M","birth":1980,"alive":1,"country":"China","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Manu Ginóbili","title":"Manu Ginóbili","category":"Outros esportes","gender":"M","birth":1977,"alive":1,"country":"Argentina","profession":"Jogador de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Hakeem Olajuwon","title":"Hakeem Olajuwon","category":"Outros esportes","gender":"M","birth":1963,"alive":1,"country":"Nigéria","profession":"Jogador de basquete","yes":["basketball"]}
+{"name":"Diana Taurasi","title":"Diana Taurasi","category":"Outros esportes","gender":"F","birth":1982,"alive":1,"country":"Estados Unidos","profession":"Jogadora de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Lisa Leslie","title":"Lisa Leslie","category":"Outros esportes","gender":"F","birth":1972,"alive":1,"country":"Estados Unidos","profession":"Jogadora de basquete","yes":["basketball","olympic_champion"]}
+{"name":"Janeth Arcain","title":"Janeth Arcain","category":"Outros esportes","gender":"F","birth":1970,"alive":1,"country":"Brasil","profession":"Jogadora de basquete","yes":["basketball"]}
+{"name":"Roger Federer","title":"Roger Federer","category":"Outros esportes","gender":"M","birth":1981,"alive":1,"country":"Suíça","profession":"Tenista","yes":["tennis","olympic_medalist"]}
+{"name":"Rafael Nadal","title":"Rafael Nadal","category":"Outros esportes","gender":"M","birth":1986,"alive":1,"country":"Espanha","profession":"Tenista","yes":["tennis","olympic_medalist"]}
+{"name":"Serena Williams","title":"Serena Williams","category":"Outros esportes","gender":"F","birth":1981,"alive":1,"country":"Estados Unidos","profession":"Tenista","yes":["tennis","olympic_champion"]}
+{"name":"Novak Djokovic","title":"Novak Djokovic","category":"Outros esportes","gender":"M","birth":1987,"alive":1,"country":"Sérvia","profession":"Tenista","yes":["tennis","olympic_medalist"]}
+{"name":"Steffi Graf","title":"Steffi Graf","category":"Outros esportes","gender":"F","birth":1969,"alive":1,"country":"Alemanha","profession":"Tenista","yes":["tennis","olympic_champion"]}
+{"name":"Gustavo Kuerten","title":"Gustavo Kuerten","category":"Outros esportes","gender":"M","birth":1976,"alive":1,"country":"Brasil","profession":"Tenista","yes":["tennis","olympic_medalist"]}
+{"name":"Maria Esther Bueno","title":"Maria Esther Bueno","category":"Outros esportes","gender":"F","birth":1939,"alive":0,"country":"Brasil","profession":"Tenista","yes":["tennis"]}
+{"name":"Björn Borg","title":"Björn Borg","category":"Outros esportes","gender":"M","birth":1956,"alive":1,"country":"Suécia","profession":"Tenista","yes":["tennis"]}
+{"name":"John McEnroe","title":"John McEnroe","category":"Outros esportes","gender":"M","birth":1959,"alive":1,"country":"Estados Unidos","profession":"Tenista","yes":["tennis"]}
+{"name":"Pete Sampras","title":"Pete Sampras","category":"Outros esportes","gender":"M","birth":1971,"alive":1,"country":"Estados Unidos","profession":"Tenista","yes":["tennis"]}
+{"name":"Andre Agassi","title":"Andre Agassi","category":"Outros esportes","gender":"M","birth":1970,"alive":1,"country":"Estados Unidos","profession":"Tenista","yes":["tennis","olympic_champion"]}
+{"name":"Martina Navratilova","title":"Martina Navratilova","category":"Outros esportes","gender":"F","birth":1956,"alive":1,"country":"Estados Unidos","profession":"Tenista","yes":["tennis"]}
+{"name":"Chris Evert","title":"Chris Evert","category":"Outros esportes","gender":"F","birth":1954,"alive":1,"country":"Estados Unidos","profession":"Tenista","yes":["tennis"]}
+{"name":"Maria Sharapova","title":"Maria Sharapova","category":"Outros esportes","gender":"F","birth":1987,"alive":1,"country":"Rússia","profession":"Tenista","yes":["tennis"]}
+{"name":"Carlos Alcaraz","title":"Carlos Alcaraz","category":"Outros esportes","gender":"M","birth":2003,"alive":1,"country":"Espanha","profession":"Tenista","yes":["tennis"]}
+{"name":"Jannik Sinner","title":"Jannik Sinner","category":"Outros esportes","gender":"M","birth":2001,"alive":1,"country":"Itália","profession":"Tenista","yes":["tennis"]}
+{"name":"Michael Phelps","title":"Michael Phelps","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Estados Unidos","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Mark Spitz","title":"Mark Spitz","category":"Outros esportes","gender":"M","birth":1950,"alive":1,"country":"Estados Unidos","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Katie Ledecky","title":"Katie Ledecky","category":"Outros esportes","gender":"F","birth":1997,"alive":1,"country":"Estados Unidos","profession":"Nadadora","yes":["swimming","olympic_champion"]}
+{"name":"Ryan Lochte","title":"Ryan Lochte","category":"Outros esportes","gender":"M","birth":1984,"alive":1,"country":"Estados Unidos","profession":"Nadador","yes":["swimming","olympic_medalist"]}
+{"name":"Ian Thorpe","title":"Ian Thorpe","category":"Outros esportes","gender":"M","birth":1982,"alive":1,"country":"Austrália","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Johnny Weissmuller","title":"Johnny Weissmuller","category":"Outros esportes","gender":"M","birth":1904,"alive":0,"country":"Estados Unidos","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Janet Evans","title":"Janet Evans","category":"Outros esportes","gender":"F","birth":1971,"alive":1,"country":"Estados Unidos","profession":"Nadadora","yes":["swimming","olympic_champion"]}
+{"name":"Cesar Cielo","title":"Cesar Cielo","category":"Outros esportes","gender":"M","birth":1987,"alive":1,"country":"Brasil","profession":"Nadador","yes":["swimming"]}
+{"name":"Thiago Pereira","title":"Thiago Pereira","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Brasil","profession":"Nadador","yes":["swimming"]}
+{"name":"Gustavo Borges","title":"Gustavo Borges","category":"Outros esportes","gender":"M","birth":1975,"alive":1,"country":"Brasil","profession":"Nadador","yes":["swimming"]}
+{"name":"Sun Yang","title":"Sun Yang","category":"Outros esportes","gender":"M","birth":1991,"alive":1,"country":"China","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Adam Peaty","title":"Adam Peaty","category":"Outros esportes","gender":"M","birth":1994,"alive":1,"country":"Reino Unido","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Caeleb Dressel","title":"Caeleb Dressel","category":"Outros esportes","gender":"M","birth":1996,"alive":1,"country":"Estados Unidos","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Sarah Sjöström","title":"Sarah Sjöström","category":"Outros esportes","gender":"F","birth":1993,"alive":1,"country":"Suécia","profession":"Nadadora","yes":["swimming","olympic_medalist"]}
+{"name":"Natalie Coughlin","title":"Natalie Coughlin","category":"Outros esportes","gender":"F","birth":1982,"alive":1,"country":"Estados Unidos","profession":"Nadadora","yes":["swimming","olympic_medalist"]}
+{"name":"Aaron Peirsol","title":"Aaron Peirsol","category":"Outros esportes","gender":"M","birth":1982,"alive":1,"country":"Estados Unidos","profession":"Nadador","yes":["swimming","olympic_champion"]}
+{"name":"Usain Bolt","title":"Usain Bolt","category":"Outros esportes","gender":"M","birth":1986,"alive":1,"country":"Jamaica","profession":"Velocista","yes":["athletics","olympic_champion"]}
+{"name":"Carl Lewis","title":"Carl Lewis","category":"Outros esportes","gender":"M","birth":1961,"alive":1,"country":"Estados Unidos","profession":"Velocista e saltador","yes":["athletics","olympic_champion"]}
+{"name":"Jesse Owens","title":"Jesse Owens","category":"Outros esportes","gender":"M","birth":1913,"alive":0,"country":"Estados Unidos","profession":"Velocista","yes":["athletics","olympic_champion"]}
+{"name":"Michael Johnson","title":"Michael Johnson","category":"Outros esportes","gender":"M","birth":1967,"alive":1,"country":"Estados Unidos","profession":"Velocista","yes":["athletics","olympic_champion"]}
+{"name":"Eliud Kipchoge","title":"Eliud Kipchoge","category":"Outros esportes","gender":"M","birth":1984,"alive":1,"country":"Quênia","profession":"Maratonista","yes":["athletics"]}
+{"name":"Florence Griffith-Joyner","title":"Florence Griffith-Joyner","category":"Outros esportes","gender":"F","birth":1959,"alive":0,"country":"Estados Unidos","profession":"Velocista","yes":["athletics","olympic_champion"]}
+{"name":"Marion Jones","title":"Marion Jones","category":"Outros esportes","gender":"F","birth":1975,"alive":1,"country":"Estados Unidos","profession":"Velocista","yes":["athletics"]}
+{"name":"Haile Gebrselassie","title":"Haile Gebrselassie","category":"Outros esportes","gender":"M","birth":1973,"alive":1,"country":"Etiópia","profession":"Maratonista","yes":["athletics","olympic_champion"]}
+{"name":"Jackie Joyner-Kersee","title":"Jackie Joyner-Kersee","category":"Outros esportes","gender":"F","birth":1962,"alive":1,"country":"Estados Unidos","profession":"Heptatleta","yes":["athletics","olympic_champion"]}
+{"name":"Emil Zátopek","title":"Emil Zátopek","category":"Outros esportes","gender":"M","birth":1922,"alive":0,"country":"Tchecoslováquia","profession":"Atleta de fundo","yes":["athletics","olympic_champion"]}
+{"name":"Paavo Nurmi","title":"Paavo Nurmi","category":"Outros esportes","gender":"M","birth":1897,"alive":0,"country":"Finlândia","profession":"Atleta de fundo","yes":["athletics","olympic_champion"]}
+{"name":"Abebe Bikila","title":"Abebe Bikila","category":"Outros esportes","gender":"M","birth":1932,"alive":0,"country":"Etiópia","profession":"Maratonista","yes":["athletics","olympic_champion"]}
+{"name":"Sergey Bubka","title":"Sergey Bubka","category":"Outros esportes","gender":"M","birth":1963,"alive":1,"country":"Ucrânia","profession":"Saltador com vara","yes":["athletics","olympic_champion"]}
+{"name":"Mo Farah","title":"Mo Farah","category":"Outros esportes","gender":"M","birth":1983,"alive":1,"country":"Reino Unido","profession":"Atleta de fundo","yes":["athletics","olympic_champion"]}
+{"name":"Vanderlei Cordeiro de Lima","title":"Vanderlei Cordeiro de Lima","category":"Outros esportes","gender":"M","birth":1969,"alive":1,"country":"Brasil","profession":"Maratonista","yes":["athletics","olympic_medalist"]}
+{"name":"Maurren Maggi","title":"Maurren Maggi","category":"Outros esportes","gender":"F","birth":1972,"alive":1,"country":"Brasil","profession":"Saltadora em distância","yes":["athletics","olympic_champion"]}
+{"name":"Joaquim Cruz","title":"Joaquim Cruz","category":"Outros esportes","gender":"M","birth":1963,"alive":1,"country":"Brasil","profession":"Meio-fundista","yes":["athletics","olympic_champion"]}
+{"name":"Adhemar Ferreira da Silva","title":"Adhemar Ferreira da Silva","category":"Outros esportes","gender":"M","birth":1927,"alive":0,"country":"Brasil","profession":"Saltador triplo","yes":["athletics","olympic_champion"]}
+{"name":"Ayrton Senna","title":"Ayrton Senna","category":"Outros esportes","gender":"M","birth":1960,"alive":0,"country":"Brasil","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Michael Schumacher","title":"Michael Schumacher","category":"Outros esportes","gender":"M","birth":1969,"alive":1,"country":"Alemanha","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Lewis Hamilton","title":"Lewis Hamilton","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Reino Unido","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Juan Manuel Fangio","title":"Juan Manuel Fangio","category":"Outros esportes","gender":"M","birth":1911,"alive":0,"country":"Argentina","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Nelson Piquet","title":"Nelson Piquet","category":"Outros esportes","gender":"M","birth":1952,"alive":1,"country":"Brasil","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Emerson Fittipaldi","title":"Emerson Fittipaldi","category":"Outros esportes","gender":"M","birth":1946,"alive":1,"country":"Brasil","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Alain Prost","title":"Alain Prost","category":"Outros esportes","gender":"M","birth":1955,"alive":1,"country":"França","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Fernando Alonso","title":"Fernando Alonso","category":"Outros esportes","gender":"M","birth":1981,"alive":1,"country":"Espanha","profession":"Piloto de Fórmula 1","yes":["formula_1"]}
+{"name":"Rubens Barrichello","title":"Rubens Barrichello","category":"Outros esportes","gender":"M","birth":1972,"alive":1,"country":"Brasil","profession":"Piloto de Fórmula 1","yes":["formula_1"]}
+{"name":"Felipe Massa","title":"Felipe Massa","category":"Outros esportes","gender":"M","birth":1981,"alive":1,"country":"Brasil","profession":"Piloto de Fórmula 1","yes":["formula_1"]}
+{"name":"Max Verstappen","title":"Max Verstappen","category":"Outros esportes","gender":"M","birth":1997,"alive":1,"country":"Países Baixos","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Sebastian Vettel","title":"Sebastian Vettel","category":"Outros esportes","gender":"M","birth":1987,"alive":1,"country":"Alemanha","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Jackie Stewart","title":"Jackie Stewart","category":"Outros esportes","gender":"M","birth":1939,"alive":1,"country":"Escócia","profession":"Piloto de Fórmula 1","yes":["formula_1","world_champion"]}
+{"name":"Hélio Castroneves","title":"Hélio Castroneves","category":"Outros esportes","gender":"M","birth":1975,"alive":1,"country":"Brasil","profession":"Piloto de automobilismo","yes":["motorsport"]}
+{"name":"Valentino Rossi","title":"Valentino Rossi","category":"Outros esportes","gender":"M","birth":1979,"alive":1,"country":"Itália","profession":"Piloto de motociclismo","yes":["motorcycling","world_champion"]}
+{"name":"Marc Márquez","title":"Marc Márquez","category":"Outros esportes","gender":"M","birth":1993,"alive":1,"country":"Espanha","profession":"Piloto de motociclismo","yes":["motorcycling","world_champion"]}
+{"name":"Giacomo Agostini","title":"Giacomo Agostini","category":"Outros esportes","gender":"M","birth":1942,"alive":1,"country":"Itália","profession":"Piloto de motociclismo","yes":["motorcycling","world_champion"]}
+{"name":"Alex Barros","title":"Alex Barros","category":"Outros esportes","gender":"M","birth":1971,"alive":1,"country":"Brasil","profession":"Piloto de motociclismo","yes":["motorcycling"]}
+{"name":"Casey Stoner","title":"Casey Stoner","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Austrália","profession":"Piloto de motociclismo","yes":["motorcycling","world_champion"]}
+{"name":"Mike Hailwood","title":"Mike Hailwood","category":"Outros esportes","gender":"M","birth":1940,"alive":0,"country":"Reino Unido","profession":"Piloto de motociclismo","yes":["motorcycling","world_champion"]}
+{"name":"Muhammad Ali","title":"Muhammad Ali","category":"Outros esportes","gender":"M","birth":1942,"alive":0,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","olympic_champion"]}
+{"name":"Mike Tyson","title":"Mike Tyson","category":"Outros esportes","gender":"M","birth":1966,"alive":1,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Floyd Mayweather Jr.","title":"Floyd Mayweather Jr.","category":"Outros esportes","gender":"M","birth":1977,"alive":1,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Manny Pacquiao","title":"Manny Pacquiao","category":"Outros esportes","gender":"M","birth":1978,"alive":1,"country":"Filipinas","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Éder Jofre","title":"Éder Jofre","category":"Outros esportes","gender":"M","birth":1936,"alive":0,"country":"Brasil","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Joe Louis","title":"Joe Louis","category":"Outros esportes","gender":"M","birth":1914,"alive":0,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Sugar Ray Robinson","title":"Sugar Ray Robinson","category":"Outros esportes","gender":"M","birth":1921,"alive":0,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Rocky Marciano","title":"Rocky Marciano","category":"Outros esportes","gender":"M","birth":1923,"alive":0,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"Lennox Lewis","title":"Lennox Lewis","category":"Outros esportes","gender":"M","birth":1965,"alive":1,"country":"Reino Unido","profession":"Boxeador","yes":["boxing","olympic_champion"]}
+{"name":"Oscar De La Hoya","title":"Óscar De La Hoya","category":"Outros esportes","gender":"M","birth":1973,"alive":1,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","olympic_champion"]}
+{"name":"Popó","title":"Acelino Freitas","category":"Outros esportes","gender":"M","birth":1975,"alive":1,"country":"Brasil","profession":"Boxeador","yes":["boxing","world_champion"]}
+{"name":"George Foreman","title":"George Foreman","category":"Outros esportes","gender":"M","birth":1949,"alive":1,"country":"Estados Unidos","profession":"Boxeador","yes":["boxing","olympic_champion"]}
+{"name":"Karch Kiraly","title":"Karch Kiraly","category":"Outros esportes","gender":"M","birth":1960,"alive":1,"country":"Estados Unidos","profession":"Jogador de vôlei","yes":["volleyball","olympic_champion"]}
+{"name":"Giba","title":"Giba","category":"Outros esportes","gender":"M","birth":1977,"alive":1,"country":"Brasil","profession":"Jogador de vôlei","yes":["volleyball","olympic_champion"]}
+{"name":"Nalbert","title":"Nalbert Bitencourt","category":"Outros esportes","gender":"M","birth":1975,"alive":1,"country":"Brasil","profession":"Jogador de vôlei","yes":["volleyball","olympic_medalist"]}
+{"name":"Lang Ping","title":"Lang Ping","category":"Outros esportes","gender":"F","birth":1960,"alive":1,"country":"China","profession":"Jogadora de vôlei","yes":["volleyball","olympic_champion"]}
+{"name":"Kim Yeon-koung","title":"Kim Yeon-koung","category":"Outros esportes","gender":"F","birth":1989,"alive":1,"country":"Coreia do Sul","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Ana Moser","title":"Ana Moser","category":"Outros esportes","gender":"F","birth":1968,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Fernanda Venturini","title":"Fernanda Venturini","category":"Outros esportes","gender":"F","birth":1968,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Hélia","title":"Hélia Souza","category":"Outros esportes","gender":"F","birth":1958,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Paula Pequeno","title":"Paula Pequeno","category":"Outros esportes","gender":"F","birth":1978,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Sheilla Castro","title":"Sheilla Castro","category":"Outros esportes","gender":"F","birth":1980,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Walewska","title":"Walewska Oliveira","category":"Outros esportes","gender":"F","birth":1983,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Jaqueline Carvalho","title":"Jaqueline Carvalho","category":"Outros esportes","gender":"F","birth":1985,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei","yes":["volleyball"]}
+{"name":"Simone Biles","title":"Simone Biles","category":"Outros esportes","gender":"F","birth":1997,"alive":1,"country":"Estados Unidos","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Rebeca Andrade","title":"Rebeca Andrade","category":"Outros esportes","gender":"F","birth":1998,"alive":1,"country":"Brasil","profession":"Ginasta","yes":["gymnastics","olympic_medalist"]}
+{"name":"Daiane dos Santos","title":"Daiane dos Santos","category":"Outros esportes","gender":"F","birth":1983,"alive":1,"country":"Brasil","profession":"Ginasta","yes":["gymnastics","world_champion"]}
+{"name":"Arthur Zanetti","title":"Arthur Zanetti","category":"Outros esportes","gender":"M","birth":1991,"alive":1,"country":"Brasil","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Nadia Comăneci","title":"Nadia Comăneci","category":"Outros esportes","gender":"F","birth":1961,"alive":1,"country":"Romênia","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Olga Korbut","title":"Olga Korbut","category":"Outros esportes","gender":"F","birth":1955,"alive":1,"country":"Bielorrússia","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Kohei Uchimura","title":"Kohei Uchimura","category":"Outros esportes","gender":"M","birth":1989,"alive":1,"country":"Japão","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Aly Raisman","title":"Aly Raisman","category":"Outros esportes","gender":"F","birth":1994,"alive":1,"country":"Estados Unidos","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Diego Hypólito","title":"Diego Hypólito","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Brasil","profession":"Ginasta","yes":["gymnastics","olympic_medalist"]}
+{"name":"Nastia Liukin","title":"Nastia Liukin","category":"Outros esportes","gender":"F","birth":1989,"alive":1,"country":"Estados Unidos","profession":"Ginasta","yes":["gymnastics","olympic_champion"]}
+{"name":"Rafaela Silva","title":"Rafaela Silva","category":"Outros esportes","gender":"F","birth":1991,"alive":1,"country":"Brasil","profession":"Judoca","yes":["judo","olympic_champion"]}
+{"name":"Teddy Riner","title":"Teddy Riner","category":"Outros esportes","gender":"M","birth":1988,"alive":1,"country":"França","profession":"Judoca","yes":["judo","olympic_champion"]}
+{"name":"Yasuhiro Yamashita","title":"Yasuhiro Yamashita","category":"Outros esportes","gender":"M","birth":1957,"alive":1,"country":"Japão","profession":"Judoca","yes":["judo","olympic_champion"]}
+{"name":"Ryoko Tani","title":"Ryoko Tani","category":"Outros esportes","gender":"F","birth":1973,"alive":1,"country":"Japão","profession":"Judoca","yes":["judo","olympic_champion"]}
+{"name":"Flávio Canto","title":"Flávio Canto","category":"Outros esportes","gender":"M","birth":1978,"alive":1,"country":"Brasil","profession":"Judoca","yes":["judo","olympic_medalist"]}
+{"name":"Kayla Harrison","title":"Kayla Harrison","category":"Outros esportes","gender":"F","birth":1992,"alive":1,"country":"Estados Unidos","profession":"Judoca","yes":["judo","olympic_champion"]}
+{"name":"Sarah Menezes","title":"Sarah Menezes","category":"Outros esportes","gender":"F","birth":1989,"alive":1,"country":"Brasil","profession":"Judoca","yes":["judo","olympic_champion"]}
+{"name":"Mayra Aguiar","title":"Mayra Aguiar","category":"Outros esportes","gender":"F","birth":1989,"alive":1,"country":"Brasil","profession":"Judoca","yes":["judo","olympic_medalist"]}
+{"name":"Bruce Lee","title":"Bruce Lee","category":"Outros esportes","gender":"M","birth":1940,"alive":0,"country":"Estados Unidos","profession":"Artista marcial","yes":["martial_arts"]}
+{"name":"Steven López","title":"Steven López","category":"Outros esportes","gender":"M","birth":1991,"alive":1,"country":"Estados Unidos","profession":"Taekwondista","yes":["martial_arts"]}
+{"name":"Anderson Silva","title":"Anderson Silva","category":"Outros esportes","gender":"M","birth":1975,"alive":1,"country":"Brasil","profession":"Lutador de MMA","yes":["mma"]}
+{"name":"Royce Gracie","title":"Royce Gracie","category":"Outros esportes","gender":"M","birth":1966,"alive":1,"country":"Brasil","profession":"Lutador de MMA","yes":["mma"]}
+{"name":"Georges St-Pierre","title":"Georges St-Pierre","category":"Outros esportes","gender":"M","birth":1981,"alive":1,"country":"Canadá","profession":"Lutador de MMA","yes":["mma"]}
+{"name":"Jon Jones","title":"Jon Jones","category":"Outros esportes","gender":"M","birth":1987,"alive":1,"country":"Estados Unidos","profession":"Lutador de MMA","yes":["mma"]}
+{"name":"Conor McGregor","title":"Conor McGregor","category":"Outros esportes","gender":"M","birth":1988,"alive":1,"country":"Irlanda","profession":"Lutador de MMA","yes":["mma"]}
+{"name":"Ronda Rousey","title":"Ronda Rousey","category":"Outros esportes","gender":"F","birth":1987,"alive":1,"country":"Estados Unidos","profession":"Lutadora de MMA","yes":["mma","olympic_medalist"]}
+{"name":"José Aldo","title":"José Aldo","category":"Outros esportes","gender":"M","birth":1986,"alive":1,"country":"Brasil","profession":"Lutador de MMA","yes":["mma"]}
+{"name":"Amanda Nunes","title":"Amanda Nunes","category":"Outros esportes","gender":"F","birth":1988,"alive":1,"country":"Brasil","profession":"Lutadora de MMA","yes":["mma"]}
+{"name":"Kelly Slater","title":"Kelly Slater","category":"Outros esportes","gender":"M","birth":1972,"alive":1,"country":"Estados Unidos","profession":"Surfista","yes":["surfing","world_champion"]}
+{"name":"Gabriel Medina","title":"Gabriel Medina","category":"Outros esportes","gender":"M","birth":1993,"alive":1,"country":"Brasil","profession":"Surfista","yes":["surfing","world_champion"]}
+{"name":"Ítalo Ferreira","title":"Ítalo Ferreira","category":"Outros esportes","gender":"M","birth":1992,"alive":1,"country":"Brasil","profession":"Surfista","yes":["surfing","olympic_champion"]}
+{"name":"Carissa Moore","title":"Carissa Moore","category":"Outros esportes","gender":"F","birth":1992,"alive":1,"country":"Estados Unidos","profession":"Surfista","yes":["surfing","olympic_champion"]}
+{"name":"Stephanie Gilmore","title":"Stephanie Gilmore","category":"Outros esportes","gender":"F","birth":1988,"alive":1,"country":"Austrália","profession":"Surfista","yes":["surfing","world_champion"]}
+{"name":"Layne Beachley","title":"Layne Beachley","category":"Outros esportes","gender":"F","birth":1972,"alive":1,"country":"Austrália","profession":"Surfista","yes":["surfing","world_champion"]}
+{"name":"Mick Fanning","title":"Mick Fanning","category":"Outros esportes","gender":"M","birth":1981,"alive":1,"country":"Austrália","profession":"Surfista","yes":["surfing","world_champion"]}
+{"name":"Andy Irons","title":"Andy Irons","category":"Outros esportes","gender":"M","birth":1978,"alive":0,"country":"Estados Unidos","profession":"Surfista","yes":["surfing","world_champion"]}
+{"name":"Filipe Toledo","title":"Filipe Toledo","category":"Outros esportes","gender":"M","birth":1996,"alive":1,"country":"Brasil","profession":"Surfista","yes":["surfing"]}
+{"name":"Mineirinho","title":"Adriano de Souza","category":"Outros esportes","gender":"M","birth":1986,"alive":1,"country":"Brasil","profession":"Surfista","yes":["surfing"]}
+{"name":"Kerri Walsh Jennings","title":"Kerri Walsh Jennings","category":"Outros esportes","gender":"F","birth":1978,"alive":1,"country":"Estados Unidos","profession":"Jogadora de vôlei de praia","yes":["beach_volleyball","olympic_champion"]}
+{"name":"Misty May-Treanor","title":"Misty May-Treanor","category":"Outros esportes","gender":"F","birth":1977,"alive":1,"country":"Estados Unidos","profession":"Jogadora de vôlei de praia","yes":["beach_volleyball","olympic_champion"]}
+{"name":"Emanuel Rego","title":"Emanuel Rego","category":"Outros esportes","gender":"M","birth":1978,"alive":1,"country":"Brasil","profession":"Jogador de vôlei de praia","yes":["beach_volleyball"]}
+{"name":"Ricardo Santos","title":"Ricardo Santos","category":"Outros esportes","gender":"M","birth":1971,"alive":1,"country":"Brasil","profession":"Jogador de vôlei de praia","yes":["beach_volleyball"]}
+{"name":"Ágatha","title":"Ágatha Bednarczuk","category":"Outros esportes","gender":"F","birth":1989,"alive":1,"country":"Brasil","profession":"Jogadora de vôlei de praia","yes":["beach_volleyball"]}
+{"name":"Alison Cerutti","title":"Alison Cerutti","category":"Outros esportes","gender":"M","birth":1982,"alive":1,"country":"Brasil","profession":"Jogador de vôlei de praia","yes":["beach_volleyball"]}
+{"name":"Pedro Solberg","title":"Pedro Solberg","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Brasil","profession":"Jogador de vôlei de praia","yes":["beach_volleyball"]}
+{"name":"Tony Hawk","title":"Tony Hawk","category":"Outros esportes","gender":"M","birth":1968,"alive":1,"country":"Estados Unidos","profession":"Skatista","yes":["skateboarding"]}
+{"name":"Rodney Mullen","title":"Rodney Mullen","category":"Outros esportes","gender":"M","birth":1966,"alive":1,"country":"Estados Unidos","profession":"Skatista","yes":["skateboarding"]}
+{"name":"Tony Alva","title":"Tony Alva","category":"Outros esportes","gender":"M","birth":1957,"alive":1,"country":"Estados Unidos","profession":"Skatista","yes":["skateboarding"]}
+{"name":"Rayssa Leal","title":"Rayssa Leal","category":"Outros esportes","gender":"F","birth":2008,"alive":1,"country":"Brasil","profession":"Skatista","yes":["skateboarding","olympic_medalist"]}
+{"name":"Letícia Bufoni","title":"Letícia Bufoni","category":"Outros esportes","gender":"F","birth":1995,"alive":1,"country":"Brasil","profession":"Skatista","yes":["skateboarding"]}
+{"name":"Nyjah Huston","title":"Nyjah Huston","category":"Outros esportes","gender":"M","birth":1995,"alive":1,"country":"Estados Unidos","profession":"Skatista","yes":["skateboarding"]}
+{"name":"Momiji Nishiya","title":"Momiji Nishiya","category":"Outros esportes","gender":"F","birth":2006,"alive":1,"country":"Japão","profession":"Skatista","yes":["skateboarding","olympic_champion"]}
+{"name":"Tiger Woods","title":"Tiger Woods","category":"Outros esportes","gender":"M","birth":1975,"alive":1,"country":"Estados Unidos","profession":"Golfista","yes":["golf"]}
+{"name":"Jack Nicklaus","title":"Jack Nicklaus","category":"Outros esportes","gender":"M","birth":1940,"alive":1,"country":"Estados Unidos","profession":"Golfista","yes":["golf"]}
+{"name":"Arnold Palmer","title":"Arnold Palmer","category":"Outros esportes","gender":"M","birth":1929,"alive":0,"country":"Estados Unidos","profession":"Golfista","yes":["golf"]}
+{"name":"Gary Player","title":"Gary Player","category":"Outros esportes","gender":"M","birth":1935,"alive":1,"country":"África do Sul","profession":"Golfista","yes":["golf"]}
+{"name":"Annika Sörenstam","title":"Annika Sörenstam","category":"Outros esportes","gender":"F","birth":1970,"alive":1,"country":"Suécia","profession":"Golfista","yes":["golf"]}
+{"name":"Rory McIlroy","title":"Rory McIlroy","category":"Outros esportes","gender":"M","birth":1989,"alive":1,"country":"Irlanda do Norte","profession":"Golfista","yes":["golf"]}
+{"name":"Ernie Els","title":"Ernie Els","category":"Outros esportes","gender":"M","birth":1969,"alive":1,"country":"África do Sul","profession":"Golfista","yes":["golf"]}
+{"name":"Adilson da Silva","title":"Adilson da Silva","category":"Outros esportes","gender":"M","birth":1978,"alive":1,"country":"Brasil","profession":"Golfista","yes":["golf"]}
+{"name":"Eddy Merckx","title":"Eddy Merckx","category":"Outros esportes","gender":"M","birth":1945,"alive":1,"country":"Bélgica","profession":"Ciclista","yes":["cycling","world_champion"]}
+{"name":"Miguel Indurain","title":"Miguel Indurain","category":"Outros esportes","gender":"M","birth":1964,"alive":1,"country":"Espanha","profession":"Ciclista","yes":["cycling","olympic_champion"]}
+{"name":"Bernard Hinault","title":"Bernard Hinault","category":"Outros esportes","gender":"M","birth":1954,"alive":1,"country":"França","profession":"Ciclista","yes":["cycling","world_champion"]}
+{"name":"Greg LeMond","title":"Greg LeMond","category":"Outros esportes","gender":"M","birth":1961,"alive":1,"country":"Estados Unidos","profession":"Ciclista","yes":["cycling","world_champion"]}
+{"name":"Lance Armstrong","title":"Lance Armstrong","category":"Outros esportes","gender":"M","birth":1971,"alive":1,"country":"Estados Unidos","profession":"Ciclista","yes":["cycling"]}
+{"name":"Marianne Vos","title":"Marianne Vos","category":"Outros esportes","gender":"F","birth":1987,"alive":1,"country":"Países Baixos","profession":"Ciclista","yes":["cycling","world_champion"]}
+{"name":"Henrique Avancini","title":"Henrique Avancini","category":"Outros esportes","gender":"M","birth":1990,"alive":1,"country":"Brasil","profession":"Ciclista","yes":["cycling"]}
+{"name":"Jan Ullrich","title":"Jan Ullrich","category":"Outros esportes","gender":"M","birth":1973,"alive":1,"country":"Alemanha","profession":"Ciclista","yes":["cycling"]}
+{"name":"Hermann Maier","title":"Hermann Maier","category":"Outros esportes","gender":"M","birth":1972,"alive":1,"country":"Áustria","profession":"Esquiador","yes":["winter_sports","olympic_champion"]}
+{"name":"Lindsey Vonn","title":"Lindsey Vonn","category":"Outros esportes","gender":"F","birth":1984,"alive":1,"country":"Estados Unidos","profession":"Esquiadora","yes":["winter_sports","olympic_medalist"]}
+{"name":"Mikaela Shiffrin","title":"Mikaela Shiffrin","category":"Outros esportes","gender":"F","birth":1995,"alive":1,"country":"Estados Unidos","profession":"Esquiadora","yes":["winter_sports","olympic_champion"]}
+{"name":"Ingemar Stenmark","title":"Ingemar Stenmark","category":"Outros esportes","gender":"M","birth":1956,"alive":1,"country":"Suécia","profession":"Esquiador","yes":["winter_sports"]}
+{"name":"Bjørn Dæhlie","title":"Bjørn Dæhlie","category":"Outros esportes","gender":"M","birth":1967,"alive":1,"country":"Noruega","profession":"Esquiador de fundo","yes":["winter_sports","olympic_champion"]}
+{"name":"Marit Bjørgen","title":"Marit Bjørgen","category":"Outros esportes","gender":"F","birth":1980,"alive":1,"country":"Noruega","profession":"Esquiadora de fundo","yes":["winter_sports","olympic_champion"]}
+{"name":"Jean-Claude Killy","title":"Jean-Claude Killy","category":"Outros esportes","gender":"M","birth":1943,"alive":1,"country":"França","profession":"Esquiador","yes":["winter_sports","olympic_champion"]}
+{"name":"Apolo Anton Ohno","title":"Apolo Anton Ohno","category":"Outros esportes","gender":"M","birth":1982,"alive":1,"country":"Estados Unidos","profession":"Patinador de velocidade","yes":["winter_sports","olympic_medalist"]}
+{"name":"Yuna Kim","title":"Kim Yuna","category":"Outros esportes","gender":"F","birth":1990,"alive":1,"country":"Coreia do Sul","profession":"Patinadora artística","yes":["winter_sports","olympic_champion"]}
+{"name":"Eric Heiden","title":"Eric Heiden","category":"Outros esportes","gender":"M","birth":1958,"alive":1,"country":"Estados Unidos","profession":"Patinador de velocidade","yes":["winter_sports","olympic_champion"]}
+{"name":"Steve Redgrave","title":"Steve Redgrave","category":"Outros esportes","gender":"M","birth":1962,"alive":1,"country":"Reino Unido","profession":"Remador","yes":["rowing","olympic_champion"]}
+{"name":"Matthew Pinsent","title":"Matthew Pinsent","category":"Outros esportes","gender":"M","birth":1970,"alive":1,"country":"Reino Unido","profession":"Remador","yes":["rowing","olympic_champion"]}
+{"name":"Katherine Grainger","title":"Katherine Grainger","category":"Outros esportes","gender":"F","birth":1975,"alive":1,"country":"Reino Unido","profession":"Remadora","yes":["rowing","olympic_champion"]}
+{"name":"Mahé Drysdale","title":"Mahé Drysdale","category":"Outros esportes","gender":"M","birth":1979,"alive":1,"country":"Nova Zelândia","profession":"Remador","yes":["rowing"]}
+{"name":"Helen Glover","title":"Helen Glover","category":"Outros esportes","gender":"F","birth":1984,"alive":1,"country":"Reino Unido","profession":"Remadora","yes":["rowing","olympic_champion"]}
+{"name":"Fabiana Beltrame","title":"Fabiana Beltrame","category":"Outros esportes","gender":"F","birth":1983,"alive":1,"country":"Brasil","profession":"Remadora","yes":["rowing"]}
+{"name":"Robert Scheidt","title":"Robert Scheidt","category":"Outros esportes","gender":"M","birth":1973,"alive":1,"country":"Brasil","profession":"Velejador","yes":["sailing","olympic_medalist"]}
+{"name":"Torben Grael","title":"Torben Grael","category":"Outros esportes","gender":"M","birth":1960,"alive":1,"country":"Brasil","profession":"Velejador","yes":["sailing","olympic_medalist"]}
+{"name":"Ben Ainslie","title":"Ben Ainslie","category":"Outros esportes","gender":"M","birth":1977,"alive":1,"country":"Reino Unido","profession":"Velejador","yes":["sailing","olympic_champion"]}
+{"name":"Paul Elvstrøm","title":"Paul Elvstrøm","category":"Outros esportes","gender":"M","birth":1928,"alive":0,"country":"Dinamarca","profession":"Velejador","yes":["sailing","olympic_champion"]}
+{"name":"Martine Grael","title":"Martine Grael","category":"Outros esportes","gender":"F","birth":1992,"alive":1,"country":"Brasil","profession":"Velejadora","yes":["sailing","olympic_champion"]}
+{"name":"Kahena Kunze","title":"Kahena Kunze","category":"Outros esportes","gender":"F","birth":1988,"alive":1,"country":"Brasil","profession":"Velejadora","yes":["sailing","olympic_champion"]}
+{"name":"Ma Long","title":"Ma Long","category":"Outros esportes","gender":"M","birth":1988,"alive":1,"country":"China","profession":"Jogador de tênis de mesa","yes":["table_tennis","olympic_champion"]}
+{"name":"Zhang Jike","title":"Zhang Jike","category":"Outros esportes","gender":"M","birth":1988,"alive":1,"country":"China","profession":"Jogador de tênis de mesa","yes":["table_tennis","olympic_champion"]}
+{"name":"Deng Yaping","title":"Deng Yaping","category":"Outros esportes","gender":"F","birth":1973,"alive":1,"country":"China","profession":"Jogadora de tênis de mesa","yes":["table_tennis","olympic_champion"]}
+{"name":"Jan-Ove Waldner","title":"Jan-Ove Waldner","category":"Outros esportes","gender":"M","birth":1966,"alive":1,"country":"Suécia","profession":"Jogador de tênis de mesa","yes":["table_tennis","olympic_champion"]}
+{"name":"Hugo Calderano","title":"Hugo Calderano","category":"Outros esportes","gender":"M","birth":1997,"alive":1,"country":"Brasil","profession":"Jogador de tênis de mesa","yes":["table_tennis"]}
+{"name":"Xu Xin","title":"Xu Xin","category":"Outros esportes","gender":"M","birth":1991,"alive":1,"country":"China","profession":"Jogador de tênis de mesa","yes":["table_tennis"]}
+{"name":"Nikola Karabatić","title":"Nikola Karabatić","category":"Outros esportes","gender":"M","birth":1984,"alive":1,"country":"França","profession":"Jogador de handebol","yes":["handball","olympic_champion"]}
+{"name":"Mikkel Hansen","title":"Mikkel Hansen","category":"Outros esportes","gender":"M","birth":1987,"alive":1,"country":"Dinamarca","profession":"Jogador de handebol","yes":["handball","olympic_champion"]}
+{"name":"Lars Christiansen","title":"Lars Christiansen","category":"Outros esportes","gender":"M","birth":1971,"alive":1,"country":"Dinamarca","profession":"Jogador de handebol","yes":["handball"]}
+{"name":"Duda Amorim","title":"Duda Amorim","category":"Outros esportes","gender":"F","birth":1982,"alive":1,"country":"Brasil","profession":"Jogadora de handebol","yes":["handball"]}
+{"name":"Kari Aalvik Grimsbø","title":"Kari Aalvik Grimsbø","category":"Outros esportes","gender":"F","birth":1982,"alive":1,"country":"Noruega","profession":"Jogadora de handebol","yes":["handball"]}
+{"name":"Wayne Gretzky","title":"Wayne Gretzky","category":"Outros esportes","gender":"M","birth":1961,"alive":1,"country":"Canadá","profession":"Jogador de hóquei no gelo","yes":["ice_hockey"]}
+{"name":"Mario Lemieux","title":"Mario Lemieux","category":"Outros esportes","gender":"M","birth":1965,"alive":1,"country":"Canadá","profession":"Jogador de hóquei no gelo","yes":["ice_hockey"]}
+{"name":"Alexander Ovechkin","title":"Aleksandr Ovechkin","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Rússia","profession":"Jogador de hóquei no gelo","yes":["ice_hockey"]}
+{"name":"Sidney Crosby","title":"Sidney Crosby","category":"Outros esportes","gender":"M","birth":1987,"alive":1,"country":"Canadá","profession":"Jogador de hóquei no gelo","yes":["ice_hockey","olympic_champion"]}
+{"name":"Bobby Orr","title":"Bobby Orr","category":"Outros esportes","gender":"M","birth":1948,"alive":1,"country":"Canadá","profession":"Jogador de hóquei no gelo","yes":["ice_hockey"]}
+{"name":"Hayley Wickenheiser","title":"Hayley Wickenheiser","category":"Outros esportes","gender":"F","birth":1978,"alive":1,"country":"Canadá","profession":"Jogadora de hóquei no gelo","yes":["ice_hockey","olympic_champion"]}
+{"name":"Jonah Lomu","title":"Jonah Lomu","category":"Outros esportes","gender":"M","birth":1975,"alive":0,"country":"Nova Zelândia","profession":"Jogador de rugby","yes":["rugby"]}
+{"name":"Richie McCaw","title":"Richie McCaw","category":"Outros esportes","gender":"M","birth":1980,"alive":1,"country":"Nova Zelândia","profession":"Jogador de rugby","yes":["rugby","world_champion"]}
+{"name":"Dan Carter","title":"Dan Carter","category":"Outros esportes","gender":"M","birth":1982,"alive":1,"country":"Nova Zelândia","profession":"Jogador de rugby","yes":["rugby","world_champion"]}
+{"name":"Jonny Wilkinson","title":"Jonny Wilkinson","category":"Outros esportes","gender":"M","birth":1979,"alive":1,"country":"Reino Unido","profession":"Jogador de rugby","yes":["rugby","world_champion"]}
+{"name":"François Pienaar","title":"François Pienaar","category":"Outros esportes","gender":"M","birth":1967,"alive":1,"country":"África do Sul","profession":"Jogador de rugby","yes":["rugby","world_champion"]}
+{"name":"Sonny Bill Williams","title":"Sonny Bill Williams","category":"Outros esportes","gender":"M","birth":1985,"alive":1,"country":"Nova Zelândia","profession":"Jogador de rugby","yes":["rugby","world_champion"]}
+{"name":"Babe Ruth","title":"Babe Ruth","category":"Outros esportes","gender":"M","birth":1895,"alive":0,"country":"Estados Unidos","profession":"Jogador de beisebol","yes":["baseball"]}
+{"name":"Hank Aaron","title":"Hank Aaron","category":"Outros esportes","gender":"M","birth":1934,"alive":0,"country":"Estados Unidos","profession":"Jogador de beisebol","yes":["baseball"]}
+{"name":"Ichiro Suzuki","title":"Ichiro Suzuki","category":"Outros esportes","gender":"M","birth":1973,"alive":1,"country":"Japão","profession":"Jogador de beisebol","yes":["baseball"]}
+{"name":"Derek Jeter","title":"Derek Jeter","category":"Outros esportes","gender":"M","birth":1974,"alive":1,"country":"Estados Unidos","profession":"Jogador de beisebol","yes":["baseball"]}
+{"name":"Barry Bonds","title":"Barry Bonds","category":"Outros esportes","gender":"M","birth":1964,"alive":1,"country":"Estados Unidos","profession":"Jogador de beisebol","yes":["baseball"]}
+{"name":"Sadaharu Oh","title":"Sadaharu Oh","category":"Outros esportes","gender":"M","birth":1940,"alive":1,"country":"Japão","profession":"Jogador de beisebol","yes":["baseball"]}
+{"name":"Sachin Tendulkar","title":"Sachin Tendulkar","category":"Outros esportes","gender":"M","birth":1973,"alive":1,"country":"Índia","profession":"Jogador de críquete","yes":["cricket"]}
+{"name":"Don Bradman","title":"Don Bradman","category":"Outros esportes","gender":"M","birth":1908,"alive":0,"country":"Austrália","profession":"Jogador de críquete","yes":["cricket"]}
+{"name":"Virat Kohli","title":"Virat Kohli","category":"Outros esportes","gender":"M","birth":1988,"alive":1,"country":"Índia","profession":"Jogador de críquete","yes":["cricket"]}
+{"name":"Brian Lara","title":"Brian Lara","category":"Outros esportes","gender":"M","birth":1968,"alive":1,"country":"Trinidad e Tobago","profession":"Jogador de críquete","yes":["cricket"]}
+{"name":"Tom Brady","title":"Tom Brady","category":"Outros esportes","gender":"M","birth":1977,"alive":1,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Joe Montana","title":"Joe Montana","category":"Outros esportes","gender":"M","birth":1956,"alive":1,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Jerry Rice","title":"Jerry Rice","category":"Outros esportes","gender":"M","birth":1962,"alive":1,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Peyton Manning","title":"Peyton Manning","category":"Outros esportes","gender":"M","birth":1976,"alive":1,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Patrick Mahomes","title":"Patrick Mahomes","category":"Outros esportes","gender":"M","birth":1995,"alive":1,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Jim Brown","title":"Jim Brown","category":"Outros esportes","gender":"M","birth":1936,"alive":0,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Walter Payton","title":"Walter Payton","category":"Outros esportes","gender":"M","birth":1954,"alive":0,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Lawrence Taylor","title":"Lawrence Taylor","category":"Outros esportes","gender":"M","birth":1959,"alive":1,"country":"Estados Unidos","profession":"Jogador de futebol americano","yes":["american_football"]}
+{"name":"Hulk Hogan","title":"Hulk Hogan","category":"Outros esportes","gender":"M","birth":1953,"alive":0,"country":"Estados Unidos","profession":"Lutador de luta livre","yes":["wrestling"]}
+{"name":"John Cena","title":"John Cena","category":"Outros esportes","gender":"M","birth":1977,"alive":1,"country":"Estados Unidos","profession":"Lutador de luta livre","yes":["wrestling"]}
+{"name":"The Rock","title":"Dwayne Johnson","category":"Outros esportes","gender":"M","birth":1972,"alive":1,"country":"Estados Unidos","profession":"Lutador de luta livre","yes":["wrestling"]}
+{"name":"Stone Cold Steve Austin","title":"Steve Austin","category":"Outros esportes","gender":"M","birth":1964,"alive":1,"country":"Estados Unidos","profession":"Lutador de luta livre","yes":["wrestling"]}
+{"name":"André the Giant","title":"André, o Gigante","category":"Outros esportes","gender":"M","birth":1946,"alive":0,"country":"França","profession":"Lutador de luta livre","yes":["wrestling"]}
+{"name":"Ric Flair","title":"Ric Flair","category":"Outros esportes","gender":"M","birth":1949,"alive":1,"country":"Estados Unidos","profession":"Lutador de luta livre","yes":["wrestling"]}

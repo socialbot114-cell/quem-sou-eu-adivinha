@@ -1,0 +1,80 @@
+name: New modes screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: new-modes-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        working-directory: iosApp
+        run: xcodegen generate --spec project.yml
+
+      - name: Select available iPhone simulator
+        run: |
+          set -euo pipefail
+          simulator_udid="$(
+            xcrun simctl list devices available -j | python3 -c '
+          import json
+          import re
+          import sys
+
+          devices_by_runtime = json.load(sys.stdin)["devices"]
+          candidates = []
+          for runtime, devices in devices_by_runtime.items():
+              match = re.search(r"iOS-(\d+)(?:-(\d+))?(?:-(\d+))?$", runtime)
+              version = tuple(map(int, match.groups(default="0"))) if match else (0, 0, 0)
+              for device in devices:
+                  name = device.get("name", "")
+                  if device.get("isAvailable") and name.startswith("iPhone"):
+                      # Na versão mais nova do iOS, prefere o iPhone 17 Pro; senão, qualquer iPhone.
+                      candidates.append((version, name == "iPhone 17 Pro", name, device["udid"]))
+
+          if not candidates:
+              raise SystemExit("No available iPhone simulator was found")
+          version, _, name, udid = max(candidates)
+          version_text = ".".join(map(str, version))
+          print(udid)
+          print(f"Selected {name} on iOS {version_text}", file=sys.stderr)
+          '
+          )"
+          test -n "$simulator_udid"
+          printf 'SIMULATOR_UDID=%s\n' "$simulator_udid" >> "$GITHUB_ENV"
+
+      - name: Capture new modes screenshots
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shots"
+          xcodebuild test \
+            -project iosApp/QuemSouEu.xcodeproj \
+            -scheme QuemSouEu \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -only-testing:QuemSouEuUITests/NewModesScreenshots \
+            CODE_SIGNING_ALLOWED=NO \
+            TEST_RUNNER_SCREENSHOT_DIR="$RUNNER_TEMP/shots"
+          ls -la "$RUNNER_TEMP/shots"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-modes-screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 3
+          if-no-files-found: warn
