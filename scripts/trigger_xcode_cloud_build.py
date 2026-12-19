@@ -19,7 +19,7 @@ BUNDLE_ID = "br.com.quemsoueu.adivinha"
 APP_SKU = "quem-sou-eu-adivinha-001"
 REPOSITORY_OWNER = "socialbot114-cell"
 REPOSITORY_NAME = "quem-sou-eu-adivinha"
-MARKETING_VERSION = "1.2.4"
+MARKETING_VERSION = "1.5.0"
 BUILD_NUMBER = "42"
 
 
