@@ -106,6 +106,86 @@ final class NewModesScreenshots: XCTestCase {
         }
     }
 
+    /// Passa o celular: 01 lobby, 02 primeira entrega, 03-N carta virada de cada jogador, 04 discussão,
+    /// 05 votação, 06 último palpite (só se o impostor for pego), 07 resultado.
+    /// A face da carta não é fotografada: `press(forDuration:)` só volta quando o dedo solta, e a carta esconde ao soltar.
+    func testCapturePassPlayMode() {
+        launchApp()
+
+        let opened = openMode("spy")
+        let passSegment = segment("Passa o celular")
+        let setupReady = opened && passSegment.waitForExistence(timeout: 10)
+        guard setupReady, tap(passSegment, in: .modal, "modo Passa o celular") else {
+            skip("passplay-01-lobby", reason: "segmento 'Passa o celular' não apareceu ou não tocou")
+            return
+        }
+
+        let startButton = button("Começar partida", exact: true)
+        let lobbyReady = startButton.waitForExistence(timeout: 10)
+        capture("passplay-01-lobby", when: lobbyReady, reason: "lobby sem 'Começar partida'", settle: 1)
+        guard lobbyReady, tap(startButton, in: .modal, "Começar partida") else { return }
+
+        // Uma volta por jogador: entrega (só a primeira é fotografada), carta virada, segurar e esconder.
+        // Para quando a discussão aparece; o limite de 8 é o máximo de jogadores do modo.
+        var players = 0
+        while players < 8 && !staticText("Hora de conversar").exists {
+            let ready = button("Estou pronto", exact: true)
+            guard ready.waitForExistence(timeout: players == 0 ? 10 : 8) else { break }
+            players += 1
+            if players == 1 {
+                capture("passplay-02-handoff", settle: 1)
+            }
+            guard tap(ready, in: .modal, "Estou pronto \(players)") else { return }
+
+            let card = anyElement(labelContaining: "Carta virada")
+            let cardReady = card.waitForExistence(timeout: 6)
+            capture(
+                "passplay-03-card-\(players)",
+                when: cardReady,
+                reason: "carta virada não apareceu (jogador \(players))",
+                settle: 0.6
+            )
+            guard cardReady else { return }
+            // Segurar por mais de 0,5 s abre a carta; ao soltar ela volta a ficar escondida.
+            card.press(forDuration: 0.8)
+            guard tap(button("Ocultar e continuar", exact: true), in: .modal, "Ocultar e continuar \(players)") else {
+                return
+            }
+        }
+
+        let discussion = staticText("Hora de conversar")
+        let discussionReady = discussion.waitForExistence(timeout: 10)
+        capture("passplay-04-discussion", when: discussionReady, reason: "discussão não apareceu depois do último jogador", settle: 1)
+        guard discussionReady else { return }
+
+        // "Ir para votação" abre uma confirmação com "Ir para a votação". O botão do diálogo fica no rodapé,
+        // fora da faixa que `reveal` aceita, então é tocado direto.
+        guard tap(button("Ir para votação", exact: true), in: .modal, "Ir para votação"),
+              tapDirectly(button("Ir para a votação", exact: true), "confirmar Ir para a votação") else { return }
+
+        let voteHeader = staticText("Quem é o impostor?")
+        let voteReady = voteHeader.waitForExistence(timeout: 8)
+        capture("passplay-05-vote", when: voteReady, reason: "votação não apareceu", settle: 1)
+        guard voteReady else { return }
+
+        // Vota no "Jogador 1" (o lobby começa sempre com os nomes padrão) e confirma.
+        guard tap(button("Jogador 1", exact: true), in: .modal, "voto em Jogador 1"),
+              tap(button("Confirmar voto", exact: true), in: .modal, "Confirmar voto") else { return }
+
+        // Depois do voto: se o impostor for pego, vem o palpite do local; senão, o resultado direto.
+        let guessHeader = staticText("Última chance")
+        let resultHeader = staticText("Resultado da rodada")
+        if waitForAny([guessHeader, resultHeader], timeout: 12) == 0 {
+            capture("passplay-06-guess", settle: 1)
+            let confirmGuess = button("Confirmar palpite", exact: true)
+            guard pickFirstChoice(below: staticText("Escolha o local"), above: confirmGuess, name: "local do palpite"),
+                  tap(confirmGuess, in: .modal, "Confirmar palpite") else { return }
+        }
+
+        let resultReady = resultHeader.waitForExistence(timeout: 12)
+        capture("passplay-07-result", when: resultReady, reason: "resultado não apareceu depois do voto", settle: 1.5)
+    }
+
     /// 07 setup (lista de casos), 08 caso aberto, 09 depois de revelar uma pista, 09b depois de uma pergunta.
     func testCaptureGeoMode() {
         launchApp()
@@ -215,6 +295,41 @@ final class NewModesScreenshots: XCTestCase {
             .firstMatch
     }
 
+    // MARK: Passa o celular
+
+    /// Espera até um dos elementos aparecer e devolve a posição dele na lista. Nil se nenhum aparecer no prazo.
+    private func waitForAny(_ candidates: [XCUIElement], timeout: TimeInterval) -> Int? {
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            if let index = candidates.firstIndex(where: { $0.exists }) {
+                return index
+            }
+            pause(0.3)
+        } while Date() < end
+        return nil
+    }
+
+    /// Toca a primeira opção (botão) entre um marco de cima e outro de baixo. Para escolhas com rótulo que o roteiro não conhece,
+    /// como os locais do palpite. Ignora os botões de fora dessa faixa.
+    private func pickFirstChoice(below top: XCUIElement, above bottom: XCUIElement, name: String) -> Bool {
+        guard top.waitForExistence(timeout: 5), bottom.exists else {
+            log("\(name): sem marcos na tela")
+            return false
+        }
+        let lower = top.frame.maxY
+        let upper = bottom.frame.minY
+        let choices = app.buttons.allElementsBoundByIndex.filter { element in
+            guard element.exists else { return false }
+            let frame = element.frame
+            return frame.height > 0 && frame.minY >= lower && frame.maxY <= upper
+        }
+        guard let first = choices.min(by: { $0.frame.minY < $1.frame.minY }) else {
+            log("\(name): nenhuma opção entre os marcos")
+            return false
+        }
+        return tap(first, in: .modal, name)
+    }
+
     // MARK: Abrir modos
 
     /// Abre um modo pelo cartão da aba Jogar (`mode.<kind>`) ou, se ele não aparecer, pelo da Início (`home.<kind>`).
@@ -246,6 +361,11 @@ final class NewModesScreenshots: XCTestCase {
     /// Qualquer elemento com este identificador, do tipo que for (cartões de modo não expõem traço de botão).
     private func anyElement(id identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    /// Qualquer elemento cujo rótulo contém o texto (cartão da carta secreta não expõe traço de botão).
+    private func anyElement(labelContaining text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[cd] %@", text)).firstMatch
     }
 
     /// Botão cujo rótulo contém o texto (ou é igual, com `exact`). Sem diferenciar maiúsculas nem acentos.
@@ -304,6 +424,18 @@ final class NewModesScreenshots: XCTestCase {
             dy = min(max((targetY - frame.minY) / frame.height, 0.05), 0.95)
         }
         element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
+        log("toquei \(name)")
+        return true
+    }
+
+    /// Toca direto no elemento quando ele está tocável. Para botões de diálogo, que ficam fora da faixa de `reveal`.
+    @discardableResult
+    private func tapDirectly(_ element: XCUIElement, _ name: String, timeout: TimeInterval = 5) -> Bool {
+        guard element.waitForExistence(timeout: timeout), element.isHittable else {
+            log("toque em \(name): o elemento não existe ou não está tocável")
+            return false
+        }
+        element.tap()
         log("toquei \(name)")
         return true
     }
