@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Abertura do caso: número, título neutro (sem revelar a resposta), cena curta e a pergunta do modo.
+/// Abertura do caso, como a capa de um dossiê: número, carimbo CONFIDENCIAL, título neutro (sem revelar a resposta),
+/// cena curta e a pergunta do modo.
 struct CaseIntroCard: View {
     let caseNumber: Int
     /// Título neutro, como "Países · Fácil". Não pode citar o lugar secreto.
@@ -10,27 +11,46 @@ struct CaseIntroCard: View {
     let question: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Caso \(caseNumber)")
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 8) {
+                Text("Caso \(caseNumber)")
+                    .font(.system(.caption, design: .monospaced).weight(.bold))
+                    .tracking(1.5)
+                    .foregroundStyle(GeoTheme.inkSoft)
+                Spacer(minLength: 8)
+                GeoStamp(text: "CONFIDENCIAL", rotation: -6)
+            }
             Text(caseTitle)
-                .font(.system(.title2, design: .rounded, weight: .black))
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(GeoTheme.headingFont)
+                .foregroundStyle(GeoTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text(scene)
-                .font(.body)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.body, design: .serif))
+                .foregroundStyle(GeoTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Divider()
+            GeoDashedRule()
             Label(question, systemImage: "questionmark.bubble.fill")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.accent)
+                .font(.system(.headline, design: .serif))
+                .foregroundStyle(GeoTheme.stamp)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper(padding: 20)
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// Linha tracejada, como o picote de um bilhete.
+struct GeoDashedRule: View {
+    var body: some View {
+        GeometryReader { proxy in
+            Path { path in
+                path.move(to: CGPoint(x: 0, y: 0.5))
+                path.addLine(to: CGPoint(x: proxy.size.width, y: 0.5))
+            }
+            .stroke(GeoTheme.paperEdge, style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
+        }
+        .frame(height: 1)
+        .accessibilityHidden(true)
     }
 }

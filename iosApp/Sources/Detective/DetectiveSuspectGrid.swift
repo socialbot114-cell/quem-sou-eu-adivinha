@@ -9,7 +9,7 @@ struct DetectiveSuspect: Identifiable, Equatable {
     let isEliminated: Bool
 }
 
-/// Grade de suspeitos. Descartados aparecem riscados e não podem ser escolhidos.
+/// Grade de suspeitos, como fichas de procurados. Descartados aparecem riscados, com carimbo, e não podem ser escolhidos.
 /// Sem `onSelect`, a grade é só leitura (como no caderno).
 struct DetectiveSuspectGrid: View {
     let suspects: [DetectiveSuspect]
@@ -59,24 +59,24 @@ private struct DetectiveSuspectTile: View {
                     .accessibilityHidden(true)
             }
             Text(suspect.name)
-                .font(.footnote.weight(.bold))
+                .font(.system(.footnote, design: .serif).weight(.bold))
                 .multilineTextAlignment(.center)
-                .strikethrough(suspect.isEliminated, color: DesignSystem.Palette.coral)
-                .foregroundStyle(suspect.isEliminated ? Color.secondary : DesignSystem.Palette.ink)
+                .strikethrough(suspect.isEliminated, color: GeoTheme.stamp)
+                .foregroundStyle(suspect.isEliminated ? GeoTheme.inkSoft : GeoTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if suspect.isEliminated {
-                Label("Descartado", systemImage: "xmark.circle.fill")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                GeoStamp(text: "DESCARTADO", rotation: -5)
+                    .scaleEffect(0.85)
             }
         }
         .frame(maxWidth: .infinity, minHeight: 84)
         .padding(.horizontal, 6)
-        .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(.vertical, 8)
+        .background(GeoTheme.paperDeep, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(isSelected ? DesignSystem.Palette.accent : Color.clear, lineWidth: 2)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(isSelected ? GeoTheme.stamp : GeoTheme.paperEdge.opacity(0.35), lineWidth: isSelected ? 2.5 : 1)
         }
-        .opacity(suspect.isEliminated ? 0.5 : 1)
+        .opacity(suspect.isEliminated ? 0.55 : 1)
     }
 }

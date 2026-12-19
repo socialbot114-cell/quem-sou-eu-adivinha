@@ -33,29 +33,38 @@ enum DetectiveClueKind: Equatable {
     }
 }
 
-/// Cartão de uma pista revelada. Mostra o tipo, o número e o texto.
+/// Anotação de pista no caderno: número em destaque, ícone do tipo e o texto, numa folha de papel.
 struct DetectiveClueCard: View {
     let number: Int
     let kind: DetectiveClueKind
     let text: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("\(kind.title) \(number)", systemImage: kind.symbol)
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
-            Text(text)
-                .font(.body)
-                .foregroundStyle(DesignSystem.Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
+        HStack(alignment: .top, spacing: 12) {
+            Text("\(number)")
+                .font(.system(.title, design: .serif).weight(.black))
+                .foregroundStyle(GeoTheme.stamp)
+                .frame(width: 34, alignment: .center)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Image(systemName: kind.symbol)
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(GeoTheme.stamp)
+                    Text(kind.title.uppercased())
+                        .font(.caption.weight(.black))
+                        .tracking(1.2)
+                        .foregroundStyle(GeoTheme.inkSoft)
+                }
+                .accessibilityHidden(true)
+                Text(text)
+                    .font(.system(.body, design: .serif))
+                    .foregroundStyle(GeoTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(DesignSystem.Palette.hairline, lineWidth: 1)
-        }
+        .geoPaper(padding: 14)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(kind.title) \(number): \(text)")
     }

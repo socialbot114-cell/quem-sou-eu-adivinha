@@ -27,38 +27,42 @@ struct GeoCaseListView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             GeoIntroCard()
+                .geoEntrance(0)
             GeoRankCard(solvedHere: solvedHere, total: cases.count, rank: rank, solvedTotal: solvedTotal)
+                .geoEntrance(1)
             GeoKindCard(kind: $kind)
+                .geoEntrance(2)
             Button {
                 onOpen(openNumber)
             } label: {
                 Label("Abrir caso \(openNumber)", systemImage: "folder.fill")
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(GeoStampButtonStyle())
             .disabled(cases.isEmpty)
+            .geoEntrance(3)
             GeoCaseQueue(cases: cases, starsByCase: starsByCase, unlocked: unlocked, onOpen: onOpen)
+                .geoEntrance(4)
         }
     }
 }
 
 private struct GeoIntroCard: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             Label(GameModeKind.geo.title, systemImage: "globe.americas.fill")
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
+                .font(.system(.caption, design: .serif).weight(.black))
+                .foregroundStyle(GeoTheme.brass)
             Text("Você consegue descobrir a verdade com informações incompletas?")
-                .font(.system(.title2, design: .rounded, weight: .black))
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(GeoTheme.headingFont)
+                .foregroundStyle(GeoTheme.onNavy)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text("Cada lugar secreto é um caso. Examine as pistas, faça perguntas, confira o caderno e acuse com confiança.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GeoTheme.onNavySoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoMapPanel()
     }
 }
 
@@ -69,14 +73,13 @@ private struct GeoRankCard: View {
     let solvedTotal: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("Casos resolvidos aqui: \(solvedHere) de \(total)")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.subheadline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.onNavy)
             DetectiveRankProgress(rank: rank, solvedTotal: solvedTotal)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoMapPanel()
     }
 }
 
@@ -86,20 +89,21 @@ private struct GeoKindCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Tipo de lugar")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.headline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.onNavy)
             Picker("Tipo de lugar", selection: $kind) {
                 ForEach(GeoKind.allCases) { option in
                     Text(option.title).tag(option)
                 }
             }
             .pickerStyle(.segmented)
+            .tint(GeoTheme.stamp)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoMapPanel()
     }
 }
 
+/// Dossiê com a fila de casos: cada caso é uma pasta, na ordem de liberação.
 private struct GeoCaseQueue: View {
     let cases: [GeoPlace]
     let starsByCase: [Int]
@@ -109,8 +113,8 @@ private struct GeoCaseQueue: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Casos")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.headline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(cases.enumerated()), id: \.offset) { item in
                 let number = item.offset + 1
@@ -122,8 +126,7 @@ private struct GeoCaseQueue: View {
                 )
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 
     private func state(for number: Int) -> GeoCaseState {
@@ -151,20 +154,30 @@ private struct GeoCaseRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Caso \(number) · \(GeoRules.tierTitle(level: place.level))")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(DesignSystem.Palette.ink)
+                        .font(.system(.subheadline, design: .serif).weight(.bold))
+                        .foregroundStyle(GeoTheme.ink)
                     Text(detail)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(GeoTheme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
+                if let stars {
+                    GeoStarsMini(count: stars)
+                }
             }
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }
-        .buttonStyle(AnswerButtonStyle())
+        .buttonStyle(GeoPaperRowStyle())
         .disabled(state == .locked)
         .accessibilityLabel(accessibilityText)
+    }
+
+    private var stars: Int? {
+        if case .solved(let count) = state {
+            return count
+        }
+        return nil
     }
 
     private var symbol: String {
@@ -177,9 +190,9 @@ private struct GeoCaseRow: View {
 
     private var tint: Color {
         switch state {
-        case .locked: return Color.secondary
-        case .open: return DesignSystem.Palette.accent
-        case .solved: return DesignSystem.Palette.amber
+        case .locked: return GeoTheme.inkSoft
+        case .open: return GeoTheme.stamp
+        case .solved: return GeoTheme.amberInk
         }
     }
 
@@ -197,5 +210,21 @@ private struct GeoCaseRow: View {
         case .open: return "Caso \(number), \(GeoRules.tierTitle(level: place.level)), disponível"
         case .solved(let stars): return "Caso \(number), \(place.name), \(stars) de 3 estrelas"
         }
+    }
+}
+
+/// Três estrelas pequenas, cheias conforme o resultado. Só decorativas: a linha já diz o número.
+private struct GeoStarsMini: View {
+    let count: Int
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(1...3, id: \.self) { index in
+                Image(systemName: index <= count ? "star.fill" : "star")
+                    .font(.caption)
+                    .foregroundStyle(index <= count ? GeoTheme.amberInk : GeoTheme.inkSoft)
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

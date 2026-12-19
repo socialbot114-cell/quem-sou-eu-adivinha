@@ -55,51 +55,75 @@ struct DetectiveNotebook: Equatable {
     }
 }
 
-/// Lista do caderno. Começa vazia; cada linha mostra ícone, texto, passo e hora.
+/// Caderno do Detetive em papel pautado: cada anotação é numerada, com ícone por tipo, uma linha embaixo
+/// e uma margem vermelha à esquerda. Começa vazio.
 struct DetectiveNotebookView: View {
     let entries: [DetectiveNotebookEntry]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Caderno do Detetive", systemImage: "book.closed.fill")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.headline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             if entries.isEmpty {
                 Text("Ainda não há anotações. Examine as pistas e faça perguntas para preencher o caderno.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(GeoTheme.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                ForEach(entries) { entry in
-                    DetectiveNotebookRow(entry: entry)
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(entries.enumerated()), id: \.element.id) { item in
+                        DetectiveNotebookRow(number: item.offset + 1, entry: item.element)
+                    }
+                }
+                .overlay(alignment: .leading) {
+                    Rectangle()
+                        .fill(GeoTheme.paperMargin)
+                        .frame(width: 1)
+                        .padding(.leading, 34)
+                        .accessibilityHidden(true)
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 }
 
 private struct DetectiveNotebookRow: View {
+    let number: Int
     let entry: DetectiveNotebookEntry
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
+        HStack(alignment: .firstTextBaseline, spacing: 14) {
+            Text("\(number)")
+                .font(.system(.subheadline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.inkSoft)
+                .frame(width: 22, alignment: .trailing)
+                .accessibilityHidden(true)
             Image(systemName: entry.symbol)
                 .foregroundStyle(tint)
-                .frame(width: 24)
+                .frame(width: 20)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.text)
-                    .font(.subheadline)
-                    .foregroundStyle(DesignSystem.Palette.ink)
+                    .font(.system(.subheadline, design: .serif))
+                    .foregroundStyle(GeoTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("\(entry.kindLabel) · Passo \(entry.step) · \(entry.timestamp.formatted(date: .omitted, time: .shortened))")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(GeoTheme.inkSoft)
             }
             Spacer(minLength: 0)
+        }
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(GeoTheme.paperRule)
+                .frame(height: 1)
+                .accessibilityHidden(true)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(entry.kindLabel), passo \(entry.step): \(entry.text)")
@@ -107,9 +131,9 @@ private struct DetectiveNotebookRow: View {
 
     private var tint: Color {
         switch entry.kind {
-        case .clue: return DesignSystem.Palette.azure
-        case .contradiction: return DesignSystem.Palette.amber
-        case .eliminated: return DesignSystem.Palette.coral
+        case .clue: return GeoTheme.blueInk
+        case .contradiction: return GeoTheme.amberInk
+        case .eliminated: return GeoTheme.stamp
         }
     }
 }

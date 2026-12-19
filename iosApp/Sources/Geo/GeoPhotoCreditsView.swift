@@ -11,25 +11,33 @@ struct GeoPhotoCreditsView: View {
     }
 
     var body: some View {
-        List {
-            Section {
-                Text("As fotos vêm do Wikimedia Commons, sob licenças livres. Os arquivos foram redimensionados e recomprimidos para o app; o conteúdo da imagem não foi alterado.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            Section("Países") {
-                ForEach(countries) { entry in
-                    GeoPhotoCreditRow(entry: entry)
+        GeoBackground {
+            List {
+                Section {
+                    Text("As fotos vêm do Wikimedia Commons, sob licenças livres. Os arquivos foram redimensionados e recomprimidos para o app; o conteúdo da imagem não foi alterado.")
+                        .font(.footnote)
+                        .foregroundStyle(GeoTheme.inkSoft)
+                        .geoPaper(padding: 14)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                        .listRowSeparator(.hidden)
+                }
+                Section("Países") {
+                    ForEach(countries) { entry in
+                        GeoPhotoCreditRow(entry: entry)
+                    }
+                }
+                Section("Cidades") {
+                    ForEach(cities) { entry in
+                        GeoPhotoCreditRow(entry: entry)
+                    }
                 }
             }
-            Section("Cidades") {
-                ForEach(cities) { entry in
-                    GeoPhotoCreditRow(entry: entry)
-                }
-            }
+            .scrollContentBackground(.hidden)
         }
         .navigationTitle("Fotos de lugares")
         .navigationBarTitleDisplayMode(.inline)
+        .geoNavigationChrome()
     }
 
     private func entries(prefix: String) -> [GeoPhotoEntry] {
@@ -47,28 +55,36 @@ private extension GeoPhotoEntry {
     }
 }
 
+/// Cartão de crédito de uma foto, como uma ficha de arquivo sobre o mapa.
 private struct GeoPhotoCreditRow: View {
     let entry: GeoPhotoEntry
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(entry.placeName)
-                .font(.headline)
+                .font(.system(.headline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
             Text("Autor: \(entry.author)")
                 .font(.subheadline)
+                .foregroundStyle(GeoTheme.ink)
             if let licenseURL = Self.url(entry.licenseUrl) {
                 Link("Licença: \(entry.license)", destination: licenseURL)
                     .font(.caption.weight(.semibold))
             } else {
                 Text("Licença: \(entry.license)")
                     .font(.caption.weight(.semibold))
+                    .foregroundStyle(GeoTheme.inkSoft)
             }
             if let commonsURL = Self.url(entry.commonsPage) {
                 Link("Página da foto no Wikimedia Commons", destination: commonsURL)
                     .font(.caption.weight(.semibold))
             }
         }
-        .padding(.vertical, 5)
+        .tint(GeoTheme.stamp)
+        .geoPaper(padding: 16)
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+        .listRowSeparator(.hidden)
     }
 
     /// Lê o link do manifest. Se houver caractere fora do ASCII, ele é codificado antes.

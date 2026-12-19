@@ -49,9 +49,10 @@ enum DetectiveScoring {
     }
 }
 
-/// Painel de acusação: mostra quem foi escolhido e tem um botão para cada nível de certeza.
+/// Painel de acusação: mostra quem foi escolhido e oferece cada nível de certeza como um cartão colorido.
+/// Vermelho é o palpite arriscado ("Tenho certeza"); âmbar é o palpite comum ("Acho que é").
 struct ConfidenceAccusePanel: View {
-    /// Suspeito escolhido na grade. Sem escolha, os dois botões ficam desativados.
+    /// Suspeito escolhido na grade. Sem escolha, as duas opções ficam desativadas.
     let suspectName: String?
     /// Linha de pontos, por exemplo "Se acertar: 150 com certeza, 100 com palpite."
     var scoreLine: String?
@@ -60,20 +61,20 @@ struct ConfidenceAccusePanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Acusar")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.title3, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text(selectionText)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GeoTheme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             if let scoreLine {
                 Text(scoreLine)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(DesignSystem.Palette.amber)
+                    .foregroundStyle(GeoTheme.amberInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
                 ConfidenceButton(confidence: .certain, isEnabled: suspectName != nil) {
                     onAccuse(.certain)
                 }
@@ -83,7 +84,7 @@ struct ConfidenceAccusePanel: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 
     private var selectionText: String {
@@ -97,29 +98,35 @@ private struct ConfidenceButton: View {
     let isEnabled: Bool
     let action: () -> Void
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if confidence == .certain {
-                Button(action: action) {
-                    buttonLabel
-                }
-                .buttonStyle(PrimaryButtonStyle())
-            } else {
-                Button(action: action) {
-                    buttonLabel
-                }
-                .buttonStyle(SecondaryButtonStyle())
-            }
-            Text(confidence.summary)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .disabled(!isEnabled)
-        .accessibilityHint(confidence.summary)
+    /// Cor do nível: "Tenho certeza" é vermelho (arrisca mais), "Acho que é" é âmbar (mais calmo).
+    private var tint: Color {
+        confidence == .certain ? GeoTheme.stamp : GeoTheme.amberInk
     }
 
-    private var buttonLabel: some View {
-        Label(confidence.title, systemImage: confidence.symbol)
+    var body: some View {
+        Button(action: action) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: confidence.symbol)
+                    .font(.title2)
+                    .foregroundStyle(tint)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(confidence.title)
+                        .font(.system(.headline, design: .serif).weight(.bold))
+                        .foregroundStyle(GeoTheme.ink)
+                    Text(confidence.summary)
+                        .font(.caption)
+                        .foregroundStyle(GeoTheme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+        }
+        .buttonStyle(GeoChoiceButtonStyle(tint: tint))
+        .disabled(!isEnabled)
+        .accessibilityLabel(confidence.title)
+        .accessibilityHint(confidence.summary)
     }
 }

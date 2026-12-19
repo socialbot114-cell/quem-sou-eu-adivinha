@@ -22,13 +22,16 @@ enum GeoStage: String, CaseIterable, Identifiable {
 
 // MARK: - Foto
 
-/// Foto do lugar, borrada até as pistas revelarem o suficiente. Com a foto, mostra a linha de crédito embaixo.
+/// Foto do lugar como polaroid: borrada e desbotada até as pistas revelarem o suficiente, depois nítida.
 struct GeoPhotoSlot: View {
     /// Id do lugar (ex.: "country-Brasil"). A foto e o crédito vêm do `GeoPhotoStore`.
     let placeID: String
     let cluesShown: Int
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Pistas necessárias para a foto ficar nítida.
+    private static let sharpClues = 5
 
     private var photo: UIImage? {
         GeoPhotoStore.image(for: placeID)
@@ -42,31 +45,25 @@ struct GeoPhotoSlot: View {
 
     /// Raio do desfoque: 24 com uma pista, 18 com duas, e 0 a partir de cinco.
     static func blurRadius(cluesShown: Int) -> CGFloat {
-        CGFloat(max(0, 6 * (5 - cluesShown)))
+        CGFloat(max(0, 6 * (sharpClues - cluesShown)))
+    }
+
+    /// Cor volta aos poucos, como uma revelação fotográfica.
+    private var saturation: Double {
+        min(1, 0.35 + 0.16 * Double(cluesShown))
+    }
+
+    private var caption: String {
+        cluesShown >= Self.sharpClues ? "Foto nítida" : "Revelando… pista \(cluesShown) de \(Self.sharpClues)"
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            ZStack {
-                if let photo {
-                    Image(uiImage: photo)
-                        .resizable()
-                        .scaledToFill()
-                        .clipped()
-                        .blur(radius: Self.blurRadius(cluesShown: cluesShown))
-                } else {
-                    placeholder
-                }
-            }
-            .frame(maxWidth: .infinity, minHeight: 160)
-            .background(DesignSystem.Palette.surface)
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: cluesShown)
-
+        VStack(alignment: .leading, spacing: 8) {
+            polaroid
             if let creditLine {
                 Text(creditLine)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(GeoTheme.onNavySoft)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,16 +78,55 @@ struct GeoPhotoSlot: View {
         return "Foto do lugar. Fica mais nítida a cada pista. \(creditLine)"
     }
 
+    private var polaroid: some View {
+        VStack(spacing: 10) {
+            // A área tem tamanho fixo e a imagem fica em overlay: assim a foto natural não estica o layout.
+            Color.clear
+                .frame(maxWidth: .infinity, minHeight: 200)
+                .background(Color(red: 0.90, green: 0.88, blue: 0.84))
+                .overlay {
+                    if let photo {
+                        Image(uiImage: photo)
+                            .resizable()
+                            .scaledToFill()
+                            .blur(radius: Self.blurRadius(cluesShown: cluesShown))
+                            .saturation(saturation)
+                    } else {
+                        placeholder
+                    }
+                }
+                .clipped()
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.9), value: cluesShown)
+
+            if photo != nil {
+                Text(caption)
+                    .font(.system(.footnote, design: .serif).italic())
+                    .foregroundStyle(Color(red: 0.22, green: 0.19, blue: 0.16))
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .environment(\.colorScheme, .light)
+        .padding(.horizontal, 10)
+        .padding(.top, 10)
+        .padding(.bottom, 14)
+        .background(Color(red: 0.99, green: 0.99, blue: 0.98), in: RoundedRectangle(cornerRadius: 4, style: .continuous))
+        .shadow(color: .black.opacity(0.45), radius: 12, y: 8)
+        .rotationEffect(.degrees(-1.5))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+    }
+
     private var placeholder: some View {
         VStack(spacing: 8) {
             Image(systemName: "photo.fill")
                 .font(.largeTitle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(red: 0.45, green: 0.42, blue: 0.38))
             Text("Foto do lugar em breve")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                .font(.system(.footnote, design: .serif).italic())
+                .foregroundStyle(Color(red: 0.33, green: 0.30, blue: 0.27))
         }
-        .frame(maxWidth: .infinity, minHeight: 160)
+        .frame(maxWidth: .infinity, minHeight: 200)
+        .background(Color(red: 0.90, green: 0.88, blue: 0.84))
     }
 }
 
@@ -103,36 +139,46 @@ struct GeoCluesStage: View {
     let onReveal: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             GeoPhotoSlot(placeID: investigation.target.id, cluesShown: investigation.cluesShown)
             Text("Pistas \(investigation.cluesShown) de \(investigation.target.clues.count)")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(DesignSystem.Palette.accent)
+                .font(.system(.subheadline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.brass)
             GeoClueCards(investigation: investigation, rephrased: rephrased)
             Button(action: onReveal) {
                 Label("Mostrar próxima pista", systemImage: "plus.circle.fill")
             }
-            .buttonStyle(SecondaryButtonStyle())
+            .buttonStyle(GeoStampButtonStyle())
             .disabled(!investigation.canRevealClue)
             .accessibilityHint("Custa \(GeoRules.pointsPerExtraClue) pontos.")
         }
     }
 }
 
+/// Pistas reveladas, como anotações numeradas. A nova pista desliza para dentro.
 private struct GeoClueCards: View {
     let investigation: GeoInvestigation
     let rephrased: [Int: String]
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             ForEach(Array(investigation.revealedClues.enumerated()), id: \.offset) { item in
                 DetectiveClueCard(
                     number: item.offset + 1,
                     kind: GeoInvestigation.clueKind(index: item.offset, text: item.element),
                     text: rephrased[item.offset] ?? item.element
                 )
+                .transition(appearance)
             }
         }
+        .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.82), value: investigation.cluesShown)
+    }
+
+    /// Entrada de cada pista: desliza de baixo, ou só aparece quando Reduzir Movimento está ligado.
+    private var appearance: AnyTransition {
+        reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity)
     }
 }
 
@@ -151,12 +197,12 @@ struct GeoQuestionsStage: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Faça uma pergunta de sim ou não. Cada uma custa \(GeoRules.pointsPerQuestion) pontos e descarta os suspeitos que não combinam com a resposta.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GeoTheme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             if questions.isEmpty {
                 Text("Não há mais perguntas que separem os suspeitos restantes. Mostre outra pista ou acuse.")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(DesignSystem.Palette.ink)
+                    .font(.system(.subheadline, design: .serif).weight(.semibold))
+                    .foregroundStyle(GeoTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(questions, id: \.self) { attribute in
@@ -164,14 +210,15 @@ struct GeoQuestionsStage: View {
                         onAsk(attribute)
                     } label: {
                         Label(attribute.question, systemImage: "questionmark.bubble")
+                            .labelStyle(GeoPaperLabelStyle())
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .buttonStyle(SecondaryButtonStyle())
+                    .buttonStyle(GeoPaperRowStyle())
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 }
 
@@ -182,7 +229,7 @@ struct GeoNotebookStage: View {
     let investigation: GeoInvestigation
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             DetectiveNotebookView(entries: investigation.notebook.entries)
             GeoSuspectsCard(investigation: investigation)
         }
@@ -195,16 +242,16 @@ private struct GeoSuspectsCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Suspeitos")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.headline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("\(investigation.remainingSuspects.count) de \(investigation.suspects.count) ainda estão de pé.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GeoTheme.inkSoft)
             DetectiveSuspectGrid(suspects: investigation.suspectTiles(investigation.suspects))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 }
 
@@ -230,7 +277,7 @@ struct GeoAccuseStage: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             if investigation.suspects.count > 6 {
                 GeoSearchField(text: $searchText)
             }
@@ -254,14 +301,14 @@ private struct GeoSuspectPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(investigation.target.kind.question)
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.headline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if places.isEmpty {
                 Text("Nenhum suspeito encontrado.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(GeoTheme.inkSoft)
             } else {
                 DetectiveSuspectGrid(
                     suspects: investigation.suspectTiles(places),
@@ -271,7 +318,7 @@ private struct GeoSuspectPicker: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 }
 
@@ -281,14 +328,17 @@ private struct GeoSearchField: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GeoTheme.inkSoft)
                 .accessibilityHidden(true)
             TextField("Buscar suspeito", text: $text)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .foregroundStyle(GeoTheme.ink)
+                .tint(GeoTheme.stamp)
                 .accessibilityLabel("Buscar suspeito")
         }
         .padding(12)
-        .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(GeoTheme.paper, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .environment(\.colorScheme, .light)
     }
 }

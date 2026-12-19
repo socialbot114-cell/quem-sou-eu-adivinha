@@ -16,14 +16,14 @@ struct CaseExplanationView: View {
             CaseClueSection(
                 title: "Pistas que apontavam para isso",
                 symbol: "checkmark.seal.fill",
-                tint: DesignSystem.Palette.accent,
+                tint: GeoTheme.verdictGreen,
                 emptyText: "Nenhuma pista foi revelada.",
                 clues: pointedClues
             )
             CaseClueSection(
                 title: "O que você deixou passar",
                 symbol: "eye.slash.fill",
-                tint: DesignSystem.Palette.amber,
+                tint: GeoTheme.amberInk,
                 emptyText: "Você viu todas as pistas. Nada ficou para trás.",
                 clues: missedClues
             )
@@ -32,6 +32,7 @@ struct CaseExplanationView: View {
     }
 }
 
+/// Ficha da verdade, com o carimbo CORRETO assentado embaixo do nome.
 private struct CaseTruthCard: View {
     let title: String
     let badge: String?
@@ -39,25 +40,29 @@ private struct CaseTruthCard: View {
     var body: some View {
         VStack(spacing: 8) {
             Text("A verdade")
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
+                .font(.system(.caption, design: .serif).weight(.black))
+                .tracking(2)
+                .foregroundStyle(GeoTheme.stamp)
             if let badge {
                 Text(badge)
                     .font(.largeTitle)
                     .accessibilityHidden(true)
             }
             Text(title)
-                .font(.system(.title, design: .rounded, weight: .black))
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .font(.system(.title, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+            GeoVerdictSeal(verdict: .correct)
+                .padding(.top, 6)
         }
         .frame(maxWidth: .infinity)
-        .dsCard(padding: 20)
+        .geoPaper(padding: 22)
     }
 }
 
+/// Lista de pistas de um tipo (apontavam para a verdade, ou foram perdidas), numa folha de papel.
 private struct CaseClueSection: View {
     let title: String
     let symbol: String
@@ -68,25 +73,25 @@ private struct CaseClueSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: symbol)
-                .font(.headline)
+                .font(.system(.headline, design: .serif).weight(.bold))
                 .foregroundStyle(tint)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if clues.isEmpty {
                 Text(emptyText)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(GeoTheme.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ForEach(Array(clues.enumerated()), id: \.offset) { item in
                     Text(item.element)
-                        .font(.body)
-                        .foregroundStyle(DesignSystem.Palette.ink)
+                        .font(.system(.body, design: .serif))
+                        .foregroundStyle(GeoTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+        .geoPaper()
     }
 }

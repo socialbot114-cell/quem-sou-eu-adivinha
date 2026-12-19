@@ -19,6 +19,8 @@ struct GeoGameView: View {
     @State private var selectedSuspectID: String?
     @State private var searchText = ""
     @State private var feedback = ""
+    /// Resultado da última acusação errada, para carimbar "ERRADO" junto da resposta. Nil nas outras situações.
+    @State private var verdict: GeoVerdict?
     /// Nome do caso liberado pela última vitória. Nil quando nada novo foi liberado.
     @State private var justUnlocked: String?
     /// Pistas reescritas pela IA, por índice. Vazio quando a IA está desligada.
@@ -48,7 +50,7 @@ struct GeoGameView: View {
 
     var body: some View {
         NavigationStack {
-            DSDecorativeBackground {
+            GeoBackground {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         content
@@ -58,6 +60,7 @@ struct GeoGameView: View {
                     .frame(maxWidth: .infinity)
                     .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: phase)
                     .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: stage)
+                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: feedback)
                     .sensoryFeedback(.success, trigger: successCount)
                     .sensoryFeedback(.error, trigger: missCount)
                     .sensoryFeedback(.selection, trigger: revealedCount)
@@ -65,6 +68,7 @@ struct GeoGameView: View {
             }
             .navigationTitle(GameModeKind.geo.title)
             .navigationBarTitleDisplayMode(.inline)
+            .geoNavigationChrome()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(phase == .list ? "Sair" : "Casos") {
@@ -84,6 +88,7 @@ struct GeoGameView: View {
                 GeoRulesSheet()
             }
         }
+        .tint(GeoTheme.brass)
     }
 
     @ViewBuilder private var content: some View {
@@ -120,12 +125,15 @@ struct GeoGameView: View {
                 scene: GeoInvestigation.scene(for: current.target),
                 question: GameModeKind.geo.subtitle
             )
+            .geoEntrance(0)
             Picker("Etapa do caso", selection: $stage) {
                 ForEach(GeoStage.allCases) { option in
                     Text(option.title).tag(option)
                 }
             }
             .pickerStyle(.segmented)
+            .tint(GeoTheme.stamp)
+            .geoEntrance(1)
             feedbackView
             stageContent(current)
         }
@@ -135,10 +143,13 @@ struct GeoGameView: View {
         switch stage {
         case .clues:
             GeoCluesStage(investigation: current, rephrased: rephrasedClues, onReveal: revealClue)
+                .geoEntrance(2)
         case .questions:
             GeoQuestionsStage(investigation: current, onAsk: ask)
+                .geoEntrance(2)
         case .notebook:
             GeoNotebookStage(investigation: current)
+                .geoEntrance(2)
         case .accuse:
             GeoAccuseStage(
                 investigation: current,
@@ -146,18 +157,27 @@ struct GeoGameView: View {
                 selectedID: $selectedSuspectID,
                 onAccuse: accuse
             )
+            .geoEntrance(2)
         }
     }
 
+    /// Bilhete com a resposta da última pergunta ou acusação. Acusação errada ganha o carimbo "ERRADO".
     @ViewBuilder private var feedbackView: some View {
         if !feedback.isEmpty {
-            Text(feedback)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(DesignSystem.Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(14)
-                .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            VStack(alignment: .leading, spacing: 10) {
+                Text(feedback)
+                    .font(.system(.subheadline, design: .serif).weight(.semibold))
+                    .foregroundStyle(GeoTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if verdict == .wrong {
+                    GeoVerdictSeal(verdict: .wrong)
+                        .id(missCount)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            }
+            .geoPaper(padding: 16)
+            .transition(.move(edge: .top).combined(with: .opacity))
         }
     }
 
@@ -167,11 +187,13 @@ struct GeoGameView: View {
         if let current = investigation, current.isSolved {
             if let photo = GeoPhotoStore.entry(for: current.target.id) {
                 GeoPhotoSlot(placeID: current.target.id, cluesShown: 5)
+                    .geoEntrance(0)
                 Text(photo.description)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.system(.footnote, design: .serif).italic())
+                    .foregroundStyle(GeoTheme.onNavySoft)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .geoEntrance(1)
             }
             CaseExplanationView(
                 answerTitle: current.target.name,
@@ -179,6 +201,7 @@ struct GeoGameView: View {
                 pointedClues: current.revealedClues,
                 missedClues: current.hiddenClues
             )
+            .geoEntrance(2)
             DetectiveRewardView(
                 stars: GeoRules.stars(misses: current.misses),
                 points: current.finalPoints ?? 0,
@@ -189,6 +212,7 @@ struct GeoGameView: View {
                 continueTitle: caseNumber >= cases.count ? "Voltar aos casos" : "Próximo caso",
                 onContinue: continueAfterCase
             )
+            .geoEntrance(3)
         }
     }
 
@@ -224,6 +248,7 @@ struct GeoGameView: View {
         selectedSuspectID = nil
         searchText = ""
         feedback = ""
+        verdict = nil
         justUnlocked = nil
         rephrasedClues = [:]
         roundToken += 1
@@ -244,6 +269,7 @@ struct GeoGameView: View {
         guard var current = investigation else { return }
         let outcome = current.ask(attribute)
         investigation = current
+        verdict = nil
         feedback = feedbackText(for: outcome)
         announce(feedback)
     }
@@ -270,6 +296,7 @@ struct GeoGameView: View {
             finishCase(stars: GeoRules.stars(misses: current.misses))
         } else {
             missCount += 1
+            verdict = .wrong
             feedback = wrongAccusationText(outcome)
             announce(feedback)
         }
@@ -362,12 +389,13 @@ private struct GeoRulesSheet: View {
 
     var body: some View {
         NavigationStack {
-            DSDecorativeBackground {
+            GeoBackground {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Cada lugar secreto é um caso. Você recebe uma cena e descobre onde está com as pistas, as perguntas e o caderno.")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(GeoTheme.onNavySoft)
+                            .fixedSize(horizontal: false, vertical: true)
                         ruleCard("magnifyingglass", "Pistas", [
                             "A primeira pista é um cartão-postal. Cada pista nova custa \(GeoRules.pointsPerExtraClue) pontos.",
                             "A foto do lugar fica mais nítida a cada pista."
@@ -396,34 +424,412 @@ private struct GeoRulesSheet: View {
             }
             .navigationTitle("Como jogar")
             .navigationBarTitleDisplayMode(.inline)
+            .geoNavigationChrome()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fechar") { dismiss() }
                 }
             }
         }
+        .tint(GeoTheme.brass)
     }
 
     private func ruleCard(_ icon: String, _ title: String, _ lines: [String]) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundStyle(DesignSystem.Palette.accent)
+                .foregroundStyle(GeoTheme.stamp)
                 .frame(width: 30)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title)
-                    .font(.headline)
+                    .font(.system(.headline, design: .serif).weight(.bold))
+                    .foregroundStyle(GeoTheme.ink)
                     .accessibilityAddTraits(.isHeader)
                 ForEach(lines, id: \.self) { line in
                     Text(line)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(GeoTheme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .dsCard()
+        .geoPaper()
+    }
+}
+
+// MARK: - Tema
+
+/// Cores e tipografia do Onde Estou?: um mapa noturno em azul-marinho, papel de dossiê e carimbos.
+/// As cores são fixas e não mudam com o modo claro ou escuro: o fundo é sempre marinho e o papel é sempre claro,
+/// então o texto de cada superfície tem o contraste certo nos dois modos.
+enum GeoTheme {
+    // Mapa
+    static let navyTop = Color(red: 0.04, green: 0.09, blue: 0.18)
+    static let navyBottom = Color(red: 0.08, green: 0.18, blue: 0.33)
+    static let mapLine = Color.white.opacity(0.06)
+    static let routeLine = Color(red: 0.85, green: 0.67, blue: 0.33).opacity(0.28)
+    static let brass = Color(red: 0.87, green: 0.70, blue: 0.38)
+    static let onNavy = Color.white
+    static let onNavySoft = Color.white.opacity(0.74)
+
+    // Papel
+    static let paper = Color(red: 0.97, green: 0.93, blue: 0.84)
+    static let paperDeep = Color(red: 0.93, green: 0.86, blue: 0.72)
+    static let paperEdge = Color(red: 0.72, green: 0.61, blue: 0.43)
+    static let paperRule = Color(red: 0.42, green: 0.56, blue: 0.72).opacity(0.35)
+    static let paperMargin = Color(red: 0.74, green: 0.22, blue: 0.20).opacity(0.55)
+    static let ink = Color(red: 0.13, green: 0.10, blue: 0.08)
+    static let inkSoft = Color(red: 0.33, green: 0.27, blue: 0.21)
+
+    // Carimbos e acentos sobre o papel (contraste de pelo menos 4,5:1)
+    static let stamp = Color(red: 0.70, green: 0.13, blue: 0.12)
+    static let verdictGreen = Color(red: 0.11, green: 0.40, blue: 0.23)
+    static let amberInk = Color(red: 0.52, green: 0.33, blue: 0.02)
+    static let blueInk = Color(red: 0.10, green: 0.27, blue: 0.48)
+
+    static let cornerRadius: CGFloat = 18
+    /// Títulos em serifa, como num dossiê datilografado. Acompanha o Dynamic Type.
+    static let headingFont = Font.system(.title2, design: .serif).weight(.bold)
+}
+
+/// Fundo de mapa: gradiente marinho com uma grade de latitude e longitude e uma rota tracejada.
+struct GeoBackground<Content: View>: View {
+    let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [GeoTheme.navyTop, GeoTheme.navyBottom], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+            GeoMapLines()
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+            content
+        }
+        .environment(\.colorScheme, .dark)
+    }
+}
+
+/// Grade e rota desenhadas à mão, bem leves, só para dar a sensação de mapa.
+struct GeoMapLines: View {
+    var body: some View {
+        Canvas { context, size in
+            var grid = Path()
+            let step: CGFloat = 56
+            var x: CGFloat = 0
+            while x <= size.width {
+                grid.move(to: CGPoint(x: x, y: 0))
+                grid.addLine(to: CGPoint(x: x, y: size.height))
+                x += step
+            }
+            var y: CGFloat = 0
+            while y <= size.height {
+                grid.move(to: CGPoint(x: 0, y: y))
+                grid.addLine(to: CGPoint(x: size.width, y: y))
+                y += step
+            }
+            context.stroke(grid, with: .color(GeoTheme.mapLine), lineWidth: 1)
+
+            var route = Path()
+            route.move(to: CGPoint(x: size.width * 0.08, y: size.height * 0.18))
+            route.addQuadCurve(
+                to: CGPoint(x: size.width * 0.92, y: size.height * 0.46),
+                control: CGPoint(x: size.width * 0.45, y: size.height * 0.02)
+            )
+            route.addQuadCurve(
+                to: CGPoint(x: size.width * 0.30, y: size.height * 0.86),
+                control: CGPoint(x: size.width * 1.02, y: size.height * 0.80)
+            )
+            context.stroke(
+                route,
+                with: .color(GeoTheme.routeLine),
+                style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [2, 7])
+            )
+        }
+    }
+}
+
+/// Folha de papel de dossiê: creme, com borda dupla e sombra. O texto dentro fica sempre escuro.
+struct GeoPaperModifier: ViewModifier {
+    var padding: CGFloat = 18
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.colorScheme, .light)
+            .foregroundStyle(GeoTheme.ink)
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous)
+                        .fill(GeoTheme.paper)
+                    RoundedRectangle(cornerRadius: GeoTheme.cornerRadius - 6, style: .continuous)
+                        .strokeBorder(GeoTheme.paperEdge.opacity(0.45), lineWidth: 1)
+                        .padding(6)
+                }
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous)
+                    .stroke(GeoTheme.paperEdge.opacity(0.7), lineWidth: 0.8)
+            }
+            .shadow(color: .black.opacity(0.35), radius: 14, y: 8)
+    }
+}
+
+/// Painel escuro e translúcido sobre o mapa, com filete dourado. Para informação que não é do dossiê.
+struct GeoMapPanelModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous)
+                    .stroke(GeoTheme.brass.opacity(0.35), lineWidth: 1)
+            }
+    }
+}
+
+/// Barra de navegação com a cor do mapa e texto claro, nas telas do Onde Estou?.
+struct GeoNavigationChromeModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .toolbarBackground(GeoTheme.navyTop, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+    }
+}
+
+/// Carimbo de texto, levemente inclinado, com borda dupla. Decorativo: quem lê é o texto ao lado.
+struct GeoStamp: View {
+    let text: String
+    var tint: Color = GeoTheme.stamp
+    var rotation: Double = -7
+
+    var body: some View {
+        Text(text)
+            .font(.system(.caption, design: .serif).weight(.black))
+            .tracking(2)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .foregroundStyle(tint)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .overlay {
+                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                    .strokeBorder(tint, lineWidth: 2.5)
+            }
+            .opacity(0.88)
+            .rotationEffect(.degrees(rotation))
+            .accessibilityHidden(true)
+    }
+}
+
+/// Resultado da acusação, mostrado como carimbo.
+enum GeoVerdict: Equatable {
+    case correct
+    case wrong
+
+    var title: String {
+        switch self {
+        case .correct: return "CORRETO"
+        case .wrong: return "ERRADO"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .correct: return GeoTheme.verdictGreen
+        case .wrong: return GeoTheme.stamp
+        }
+    }
+}
+
+/// Selo de CORRETO ou ERRADO. Cai com escala e rotação; com Reduzir Movimento aparece já assentado.
+struct GeoVerdictSeal: View {
+    let verdict: GeoVerdict
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var stamped = false
+
+    private var isStamped: Bool {
+        stamped || reduceMotion
+    }
+
+    var body: some View {
+        Text(verdict.title)
+            .tracking(3)
+            .font(.system(.title3, design: .serif).weight(.black))
+            .foregroundStyle(verdict.tint)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .overlay {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(verdict.tint, lineWidth: 3)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                    .strokeBorder(verdict.tint, lineWidth: 1)
+                    .padding(4)
+            }
+            .rotationEffect(.degrees(isStamped ? -9 : -26))
+            .scaleEffect(isStamped ? 1 : 1.7)
+            .opacity(isStamped ? 0.92 : 0)
+            .onAppear {
+                guard !stamped else { return }
+                if reduceMotion {
+                    stamped = true
+                } else {
+                    withAnimation(.spring(response: 0.36, dampingFraction: 0.6)) {
+                        stamped = true
+                    }
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(verdict == .correct ? "Resposta correta" : "Resposta errada")
+    }
+}
+
+/// Título de detetive em medalhão de papel dourado.
+struct GeoRankBadge: View {
+    let rank: DetectiveRank
+
+    var body: some View {
+        Label(rank.title, systemImage: "rosette")
+            .font(.system(.subheadline, design: .serif).weight(.bold))
+            .foregroundStyle(GeoTheme.ink)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(GeoTheme.brass, in: Capsule())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(rank.title)
+    }
+}
+
+/// Botão em forma de carimbo. Principal: vermelho com texto branco. Secundário: contorno dourado.
+struct GeoStampButtonStyle: ButtonStyle {
+    var prominent = true
+
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return configuration.label
+            .font(.system(.headline, design: .serif).weight(.bold))
+            .foregroundStyle(prominent ? Color.white : GeoTheme.brass)
+            .frame(maxWidth: .infinity, minHeight: DesignSystem.Metric.controlHeight)
+            .padding(.horizontal, 18)
+            .background(prominent ? GeoTheme.stamp : Color.white.opacity(0.06), in: shape)
+            .overlay {
+                shape.stroke(GeoTheme.brass.opacity(prominent ? 0 : 0.7), lineWidth: 1.5)
+            }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.18), value: configuration.isPressed)
+            .contentShape(shape)
+    }
+}
+
+/// Linha de opção sobre o papel: tira de papel mais escura, com borda fina.
+struct GeoPaperRowStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return configuration.label
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(GeoTheme.paperDeep, in: shape)
+            .overlay {
+                shape.stroke(GeoTheme.paperEdge.opacity(0.8), lineWidth: 1)
+            }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.99 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.15), value: configuration.isPressed)
+            .contentShape(shape)
+    }
+}
+
+/// Opção de certeza na acusação: cartão tingido pela cor do nível (vermelho = arriscado, âmbar = palpite).
+struct GeoChoiceButtonStyle: ButtonStyle {
+    let tint: Color
+
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return configuration.label
+            .background(tint.opacity(0.10), in: shape)
+            .overlay {
+                shape.stroke(tint.opacity(0.75), lineWidth: 1.5)
+            }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.15), value: configuration.isPressed)
+            .contentShape(shape)
+    }
+}
+
+/// Ícone e texto de uma pergunta sobre o papel. O ícone ganha a cor do carimbo; o texto segue a pergunta.
+struct GeoPaperLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            configuration.icon
+                .foregroundStyle(GeoTheme.stamp)
+                .accessibilityHidden(true)
+            configuration.title
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// Entrada escalonada: cada bloco sobe e aparece um pouco depois do anterior. Sem Reduzir Movimento, o bloco já aparece.
+struct GeoEntranceModifier: ViewModifier {
+    let order: Int
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || reduceMotion ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 16)
+            .onAppear {
+                guard !shown, !reduceMotion else { return }
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.86).delay(Double(min(order, 5)) * 0.07)) {
+                    shown = true
+                }
+            }
+    }
+}
+
+extension View {
+    /// Folha de papel de dossiê, com texto escuro e sombra.
+    func geoPaper(padding: CGFloat = 18) -> some View {
+        modifier(GeoPaperModifier(padding: padding))
+    }
+
+    /// Painel translúcido sobre o mapa, para informação do menu e do progresso.
+    func geoMapPanel() -> some View {
+        modifier(GeoMapPanelModifier())
+    }
+
+    /// Barra de navegação no tom do mapa, com texto claro.
+    func geoNavigationChrome() -> some View {
+        modifier(GeoNavigationChromeModifier())
+    }
+
+    /// Entrada escalonada do bloco na posição `order` (0 é o primeiro).
+    func geoEntrance(_ order: Int = 0) -> some View {
+        modifier(GeoEntranceModifier(order: order))
     }
 }
