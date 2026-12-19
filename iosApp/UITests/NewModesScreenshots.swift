@@ -80,6 +80,7 @@ final class NewModesScreenshots: XCTestCase {
         let setupReady = opened && distribute.waitForExistence(timeout: 10)
         capture("03-spy-setup", when: setupReady, reason: "botão 'Distribuir cartas' não apareceu", settle: 1)
         guard setupReady, tap(distribute, in: .modal, "Distribuir cartas") else { return }
+        pause(1.2)
 
         let card = button("Carta virada")
         var cardRevealed = false
@@ -90,6 +91,7 @@ final class NewModesScreenshots: XCTestCase {
         capture("04-spy-card", when: cardRevealed, reason: "a carta não mudou depois do toque", settle: 0.3)
 
         guard tap(button("Começar as pistas"), in: .modal, "Começar as pistas") else { return }
+        pause(1.5)
         playSpyRounds()
 
         if !captured.contains("05-spy-clues") {
