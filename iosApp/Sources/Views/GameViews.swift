@@ -66,6 +66,11 @@ struct CategoryView: View {
                         CategoryCard(category: category, count: count(for: category))
                     }
                     .buttonStyle(AnswerButtonStyle())
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(category.rawValue), \(count(for: category)) personalidades")
+                    .accessibilityHint("Inicia uma partida")
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityIdentifier("category.\(category.rawValue)")
                     .modeEntrance(delay: min(Double(index) * 0.04, 0.32))
                 }
             }
@@ -168,10 +173,6 @@ private struct CategoryCard: View {
         .padding(16)
         .background { cardBackground }
         .shadow(color: (colors.last ?? .black).opacity(0.22), radius: 12, y: 7)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(category.rawValue), \(count) personalidades")
-        .accessibilityHint("Inicia uma partida")
-        .accessibilityIdentifier("category.\(category.rawValue)")
     }
 
     /// Gradiente com um brilho suave no canto superior direito e uma borda fina.
