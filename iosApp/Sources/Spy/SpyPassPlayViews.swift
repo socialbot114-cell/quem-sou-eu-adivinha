@@ -88,7 +88,7 @@ struct SpyPassLobbyForm: View {
 
     private func nameRow(_ index: Int) -> some View {
         HStack(spacing: DS.Space.s) {
-            SpyPassAvatar(name: game.displayName(index), size: 36)
+            SpyPassAvatar(name: game.displayName(index), size: 36, colorIndex: index)
             TextField("Jogador \(index + 1)", text: nameBinding(index))
                 .textInputAutocapitalization(.words)
                 .autocorrectionDisabled()
@@ -275,7 +275,7 @@ private struct SpyHandoffView: View {
                 .font(.system(.headline, design: .rounded, weight: .semibold))
                 .foregroundStyle(DS.Color.textSecondaryDark)
                 .padding(.top, DS.Space.l)
-            SpyPassAvatar(name: game.displayName(index), size: 104, ring: DS.Color.accentLime, ringWidth: 3, glow: true)
+            SpyPassAvatar(name: game.displayName(index), size: 104, ring: DS.Color.accentLime, ringWidth: 3, glow: true, colorIndex: index)
                 .padding(.vertical, DS.Space.m)
             Text(game.displayName(index))
                 .font(.system(size: 32, weight: .bold, design: .rounded))
@@ -661,7 +661,8 @@ private struct SpyDiscussionStage: View {
                 name: game.displayName(game.firstAskerIndex),
                 size: 56,
                 ring: DS.Color.accentLime,
-                ringWidth: 2.5
+                ringWidth: 2.5,
+                colorIndex: game.firstAskerIndex
             )
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 DSMicroLabel("Pergunta primeiro")
@@ -745,7 +746,8 @@ private struct SpyVoteStage: View {
                 voteCard(
                     .player(index),
                     title: game.displayName(index),
-                    avatarName: game.displayName(index)
+                    avatarName: game.displayName(index),
+                    colorIndex: index
                 )
             }
             voteCard(.nobody, title: "Ninguém foi acusado", avatarName: nil)
@@ -762,7 +764,7 @@ private struct SpyVoteStage: View {
         .sensoryFeedback(.selection, trigger: selected)
     }
 
-    private func voteCard(_ choice: SpyVoteChoice, title: String, avatarName: String?) -> some View {
+    private func voteCard(_ choice: SpyVoteChoice, title: String, avatarName: String?, colorIndex: Int = 0) -> some View {
         let isSelected = selected == choice
         return Button {
             guard !submitting else { return }
@@ -770,7 +772,7 @@ private struct SpyVoteStage: View {
         } label: {
             HStack(spacing: DS.Space.m) {
                 if let avatarName {
-                    SpyPassAvatar(name: avatarName, size: 44)
+                    SpyPassAvatar(name: avatarName, size: 44, colorIndex: colorIndex)
                 } else {
                     Image(systemName: "person.fill.questionmark")
                         .font(.title3)
@@ -1002,7 +1004,7 @@ private struct SpyPassResultStage: View {
     private func summaryCard(_ outcome: SpyPassOutcome) -> some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
             HStack(spacing: DS.Space.m) {
-                SpyPassAvatar(name: game.impostorName, size: 72, ring: DS.Color.accentCoral, ringWidth: 2.5)
+                SpyPassAvatar(name: game.impostorName, size: 72, ring: DS.Color.accentCoral, ringWidth: 2.5, colorIndex: game.impostorIndex)
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
                     SpyPassPill(text: "IMPOSTOR", fill: DS.Color.accentCoral, textColor: DS.Color.textOnLime)
                     Text(game.impostorName)
@@ -1103,24 +1105,60 @@ private struct SpyPassStatusBadge: View {
 
 // MARK: - Peças compartilhadas
 
-/// Avatar com a inicial do nome. Com `ring`, ganha um anel; com `glow`, um halo roxo.
+/// Paleta calma das peças de jogador, por posição (até 8). Sem vermelho nem verde: essas cores ficam para impostor e sucesso.
+private enum SpyAvatarPalette {
+    static let hexes: [UInt32] = [
+        0x6D4AB8, // violeta
+        0x2F5FB3, // azul
+        0x0F766E, // petróleo
+        0xB45309, // âmbar
+        0xA33F8F, // ameixa
+        0x475569, // ardósia
+        0x92622B, // castanho
+        0x7C5E10  // ocre
+    ]
+
+    static func color(at index: Int) -> Color {
+        let hex = hexes[index % hexes.count]
+        return Color(
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255
+        )
+    }
+}
+
+/// Avatar com a letra inicial do nome; em "Jogador N", o número. Com `ring`, ganha um anel; com `glow`, um halo.
+/// `colorIndex` é a posição do jogador e escolhe a cor da peça.
 struct SpyPassAvatar: View {
     let name: String
     var size: CGFloat = 104
     var ring: Color?
     var ringWidth: CGFloat = 3
     var glow = false
+    var colorIndex = 0
 
-    private var initial: String {
+    private var label: String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let defaultPrefix = "Jogador "
+        if trimmed.hasPrefix(defaultPrefix) {
+            let number = trimmed.dropFirst(defaultPrefix.count).trimmingCharacters(in: .whitespaces)
+            if !number.isEmpty, number.allSatisfy({ $0.isNumber }) {
+                return number
+            }
+        }
         return String(trimmed.prefix(1)).uppercased()
+    }
+
+    private var tint: Color {
+        SpyAvatarPalette.color(at: colorIndex)
     }
 
     var body: some View {
         ZStack {
             if glow {
                 Circle()
-                    .fill(DS.Color.brandPurple.opacity(0.55))
+                    .fill(tint.opacity(0.55))
                     .frame(width: size * 1.35, height: size * 1.35)
                     .blur(radius: size * 0.22)
             }
@@ -1130,18 +1168,14 @@ struct SpyPassAvatar: View {
                     .frame(width: size + ringWidth * 2 + 8, height: size + ringWidth * 2 + 8)
             }
             Circle()
-                .fill(
-                    LinearGradient(
-                        colors: [DS.Color.brandPurple, DS.Color.brandPurpleDeep],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(tint)
                 .frame(width: size, height: size)
                 .overlay {
-                    Text(initial)
+                    Text(label)
                         .font(.system(size: size * 0.42, weight: .heavy, design: .rounded))
                         .foregroundStyle(DS.Color.textPrimaryDark)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                 }
         }
         .accessibilityHidden(true)

@@ -175,21 +175,25 @@ private struct CategoryCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DS.Space.m) {
-            CardIconTile(symbol: category.symbol, accent: category.cardAccent)
-            Text(category.rawValue)
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.lightInk)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            Text("\(count) personalidades")
-                .font(.subheadline.monospacedDigit())
-                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
-            CategoryProgressBar(fraction: fraction)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 12) {
+                CardIconTile(symbol: category.symbol, accent: category.cardAccent)
+                Text(category.rawValue)
+                    .font(.headline)
+                    .foregroundStyle(DesignSystem.Palette.lightInk)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("\(count) personalidades")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+                CategoryProgressBar(fraction: fraction)
+            }
         }
-        .frame(maxWidth: .infinity, minHeight: 184, alignment: .leading)
-        .dsCard(dark: false, padding: 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .dsCard(dark: false, padding: 14)
     }
 }
 
