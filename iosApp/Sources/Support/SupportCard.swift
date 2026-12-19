@@ -69,7 +69,8 @@ struct SupportCard: View {
                         .disabled(store.state == .purchasing)
                     }
                 }
-                .dsCard()
+                .dsCard(dark: false)
+                .environment(\.colorScheme, .light)
             }
         }
         .task { await store.load() }

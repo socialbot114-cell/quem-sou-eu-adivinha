@@ -76,6 +76,7 @@ private struct GeoRankCard: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Casos resolvidos aqui: \(solvedHere) de \(total)")
                 .font(.system(.subheadline, design: .serif).weight(.bold))
+                .monospacedDigit()
                 .foregroundStyle(GeoTheme.onNavy)
             DetectiveRankProgress(rank: rank, solvedTotal: solvedTotal)
         }
@@ -89,7 +90,7 @@ private struct GeoKindCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Tipo de lugar")
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.onNavy)
             GeoAdaptivePicker(
                 title: "Tipo de lugar",
@@ -112,7 +113,7 @@ private struct GeoCaseQueue: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Casos")
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(cases.enumerated()), id: \.offset) { item in
@@ -154,9 +155,11 @@ private struct GeoCaseRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Caso \(number) · \(GeoRules.tierTitle(level: place.level))")
                         .font(.system(.subheadline, design: .serif).weight(.bold))
+                        .monospacedDigit()
                         .foregroundStyle(GeoTheme.ink)
                     Text(detail)
-                        .font(.footnote)
+                        .font(.caption)
+                        .monospacedDigit()
                         .foregroundStyle(GeoTheme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -200,8 +203,8 @@ private struct GeoCaseRow: View {
     private var tint: Color {
         switch state {
         case .locked: return GeoTheme.inkSoft
-        case .open: return GeoTheme.stamp
-        case .solved: return GeoTheme.amberInk
+        case .open: return GeoTheme.blueInk
+        case .solved: return GeoTheme.verdictGreen
         }
     }
 
@@ -230,7 +233,8 @@ private struct GeoStarsMini: View {
         HStack(spacing: 2) {
             ForEach(1...3, id: \.self) { index in
                 Image(systemName: index <= count ? "star.fill" : "star")
-                    .font(.caption)
+                    .font(.caption.weight(.semibold))
+                    .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(index <= count ? GeoTheme.amberInk : GeoTheme.inkSoft)
             }
         }

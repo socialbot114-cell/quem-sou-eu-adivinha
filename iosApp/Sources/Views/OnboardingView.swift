@@ -42,7 +42,7 @@ struct OnboardingView: View {
                 } label: {
                     Label(page == 0 ? "Conhecer a missão" : "Escolher categoria", systemImage: "arrow.right")
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(DSPrimaryButtonStyle())
                 .accessibilityHint(page == 0 ? "Mostra como começar" : "Abre as categorias do jogo")
 
                 HStack(spacing: 8) {

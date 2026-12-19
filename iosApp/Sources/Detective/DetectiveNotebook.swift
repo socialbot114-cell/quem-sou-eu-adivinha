@@ -63,7 +63,8 @@ struct DetectiveNotebookView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Caderno do Detetive", systemImage: "book.closed.fill")
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .symbolRenderingMode(.hierarchical)
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             if entries.isEmpty {
@@ -99,10 +100,12 @@ private struct DetectiveNotebookRow: View {
         HStack(alignment: .firstTextBaseline, spacing: 14) {
             Text("\(number)")
                 .font(.system(.subheadline, design: .serif).weight(.bold))
+                .monospacedDigit()
                 .foregroundStyle(GeoTheme.inkSoft)
                 .frame(width: 22, alignment: .trailing)
                 .accessibilityHidden(true)
             Image(systemName: entry.symbol)
+                .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(tint)
                 .frame(width: 20)
                 .accessibilityHidden(true)
@@ -113,6 +116,7 @@ private struct DetectiveNotebookRow: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text("\(entry.kindLabel) · Passo \(entry.step) · \(entry.timestamp.formatted(date: .omitted, time: .shortened))")
                     .font(.caption)
+                    .monospacedDigit()
                     .foregroundStyle(GeoTheme.inkSoft)
             }
             Spacer(minLength: 0)
@@ -133,7 +137,7 @@ private struct DetectiveNotebookRow: View {
         switch entry.kind {
         case .clue: return GeoTheme.blueInk
         case .contradiction: return GeoTheme.amberInk
-        case .eliminated: return GeoTheme.stamp
+        case .eliminated: return GeoTheme.inkSoft
         }
     }
 }

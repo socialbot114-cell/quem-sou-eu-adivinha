@@ -15,7 +15,7 @@ struct GeoPhotoCreditsView: View {
             List {
                 Section {
                     Text("As fotos vêm do Wikimedia Commons, sob licenças livres. Os arquivos foram redimensionados e recomprimidos para o app; o conteúdo da imagem não foi alterado.")
-                        .font(.footnote)
+                        .font(.caption)
                         .foregroundStyle(GeoTheme.inkSoft)
                         .geoPaper(padding: 14)
                         .listRowBackground(Color.clear)
@@ -47,7 +47,7 @@ struct GeoPhotoCreditsView: View {
     /// Cabeçalho de seção sobre o mapa escuro, com o texto secundário de 84% de opacidade.
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
-            .font(.footnote.weight(.semibold))
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(GeoTheme.onNavySoft)
     }
 
@@ -73,7 +73,7 @@ private struct GeoPhotoCreditRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(entry.placeName)
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
             Text("Autor: \(entry.author)")
                 .font(.subheadline)
@@ -91,7 +91,7 @@ private struct GeoPhotoCreditRow: View {
                     .font(.caption.weight(.semibold))
             }
         }
-        .tint(GeoTheme.stamp)
+        .tint(GeoTheme.blueInk)
         .geoPaper(padding: 16)
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))

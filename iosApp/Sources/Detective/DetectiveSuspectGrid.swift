@@ -4,7 +4,7 @@ import SwiftUI
 struct DetectiveSuspect: Identifiable, Equatable {
     let id: String
     let name: String
-    /// Símbolo curto acima do nome, como uma bandeira. Nil quando não há.
+    /// Marca curta acima do nome (hoje, a bandeira do país). Nil quando não há. A tela mostra um ícone, nunca o emoji.
     let badge: String?
     let isEliminated: Bool
 }
@@ -36,7 +36,7 @@ struct DetectiveSuspectGrid: View {
             } label: {
                 DetectiveSuspectTile(suspect: suspect, isSelected: isSelected)
             }
-            .buttonStyle(AnswerButtonStyle())
+            .buttonStyle(DetectiveTileButtonStyle())
             .accessibilityLabel(suspect.name)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
         } else {
@@ -47,25 +47,40 @@ struct DetectiveSuspectGrid: View {
     }
 }
 
+/// Toque na ficha de suspeito: escala de 0,98 em 150 ms, sem o estilo genérico do app.
+private struct DetectiveTileButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? GeoMotion.pressScale : 1)
+            .animation(reduceMotion ? nil : GeoMotion.micro, value: configuration.isPressed)
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
 private struct DetectiveSuspectTile: View {
     let suspect: DetectiveSuspect
     let isSelected: Bool
 
     var body: some View {
         VStack(spacing: 6) {
-            if let badge = suspect.badge {
-                Text(badge)
-                    .font(.title2)
+            if suspect.badge != nil {
+                Image(systemName: "flag.fill")
+                    .font(.title3)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(GeoTheme.inkSoft)
                     .accessibilityHidden(true)
             }
             Text(suspect.name)
-                .font(.system(.footnote, design: .serif).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .multilineTextAlignment(.center)
-                .strikethrough(suspect.isEliminated, color: GeoTheme.stamp)
+                .strikethrough(suspect.isEliminated, color: GeoTheme.inkSoft)
                 .foregroundStyle(suspect.isEliminated ? GeoTheme.inkSoft : GeoTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if suspect.isEliminated {
-                GeoStamp(text: "DESCARTADO", rotation: -5)
+                GeoStamp(text: "DESCARTADO", tint: GeoTheme.inkSoft, rotation: -5)
                     .scaleEffect(0.85)
             }
         }
@@ -76,7 +91,7 @@ private struct DetectiveSuspectTile: View {
         .background(suspect.isEliminated ? GeoTheme.paper : GeoTheme.paperDeep, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(isSelected ? GeoTheme.stamp : GeoTheme.paperEdge.opacity(0.35), lineWidth: isSelected ? 2.5 : 1)
+                .stroke(isSelected ? GeoTheme.blueInk : GeoTheme.paperEdge.opacity(0.35), lineWidth: isSelected ? 2.5 : 1)
         }
     }
 }

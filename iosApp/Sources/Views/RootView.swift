@@ -94,7 +94,7 @@ private struct HomeModesSection: View {
     let geo: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: DS.Space.m) {
             ModeSectionHeader(title: "Modos de jogo")
             GameModeCard(kind: .classic, identifier: "home.classic", action: play)
                 .modeEntrance(delay: 0.06)
@@ -113,19 +113,19 @@ private struct BottomNavigation: View {
         HStack(spacing: 4) {
             ForEach(AppTab.allCases) { tab in
                 Button {
-                    withAnimation(.snappy) { selected = tab }
+                    withAnimation(DS.Motion.fast) { selected = tab }
                 } label: {
-                    VStack(spacing: 4) {
+                    VStack(spacing: DS.Space.xs) {
                         Image(systemName: tab.symbol)
-                            .font(.system(size: 19, weight: .bold))
+                            .dsSymbolStyle(.system(size: 19))
                         Text(tab.rawValue)
-                            .font(.caption2.weight(.bold))
+                            .font(.caption2.weight(.semibold))
                     }
-                    .foregroundStyle(selected == tab ? DesignSystem.Palette.accent : .secondary)
+                    .foregroundStyle(selected == tab ? DS.Color.brandPurple : DesignSystem.Palette.lightInkMuted)
                     .frame(maxWidth: .infinity, minHeight: 52)
                     .background {
                         if selected == tab {
-                            Capsule().fill(DesignSystem.Palette.violet.opacity(0.1)).padding(.horizontal, 5)
+                            Capsule().fill(DS.Color.brandPurple.opacity(0.12)).padding(.horizontal, 5)
                         }
                     }
                 }
@@ -136,7 +136,7 @@ private struct BottomNavigation: View {
         }
         .padding(.horizontal, 10)
         .padding(.top, 8)
-        .background(.ultraThinMaterial)
+        .background(DS.Color.surfaceLight.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Divider().opacity(0.45) }
     }
 }
@@ -151,38 +151,36 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack {
-            DSDecorativeBackground {
+            DSLightCanvas {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("QUEM SOU EU?")
-                                .font(.caption.weight(.black))
-                                .tracking(2.2)
-                                .foregroundStyle(DesignSystem.Palette.accent)
+                    VStack(alignment: .leading, spacing: DS.Space.xl) {
+                        VStack(alignment: .leading, spacing: DS.Space.s) {
+                            DSMicroLabel("Quem sou eu?", color: DS.Color.brandPurple)
                             Text("Sua próxima investigação começa aqui.")
-                                .font(.system(.largeTitle, design: .rounded, weight: .black))
-                                .foregroundStyle(DesignSystem.Palette.ink)
+                                .font(.system(.title, design: .rounded, weight: .bold))
+                                .foregroundStyle(DesignSystem.Palette.lightInk)
+                                .accessibilityAddTraits(.isHeader)
                         }
 
-                        HStack(spacing: 8) {
+                        HStack(spacing: DS.Space.s) {
                             DSStatChip(asset: .streakFlame, value: "\(progress.streak)", label: "sequência")
                             DSStatChip(asset: .achievementTrophy, value: "\(progress.wins)", label: "acertos")
                         }
 
-                        VStack(spacing: 8) {
+                        VStack(spacing: DS.Space.s) {
                             DSMascotView(size: 238)
                             Text("Pense em alguém. Eu sigo as pistas!")
-                                .font(.title3.weight(.bold))
+                                .font(.headline)
                                 .multilineTextAlignment(.center)
-                                .foregroundStyle(DesignSystem.Palette.ink)
+                                .foregroundStyle(DesignSystem.Palette.lightInk)
                         }
                         .frame(maxWidth: .infinity)
-                        .dsCard(padding: 18)
+                        .dsCard(dark: false, padding: 18)
 
                         Button(action: play) {
                             Label("Jogar agora", systemImage: "arrow.right")
                         }
-                        .buttonStyle(PrimaryButtonStyle())
+                        .buttonStyle(DSPrimaryButtonStyle())
                         .accessibilityIdentifier("home.play")
 
                         HomeModesSection(play: play, spy: spy, geo: geo)
@@ -191,25 +189,34 @@ struct HomeView: View {
                             Button(action: resume) {
                                 Label("Continuar investigação", systemImage: "arrow.clockwise")
                             }
-                            .buttonStyle(SecondaryButtonStyle())
+                            .buttonStyle(DSGhostButtonStyle(dark: false))
                         }
 
                         Button(action: showCollection) {
                             HStack(spacing: 14) {
                                 Image(DesignSystem.Asset.achievementTrophy.rawValue)
-                                    .resizable().scaledToFit().frame(width: 54, height: 54)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 54, height: 54)
+                                    .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text("Sua coleção").font(.headline.weight(.bold))
+                                    Text("Sua coleção")
+                                        .font(.headline)
+                                        .foregroundStyle(DesignSystem.Palette.lightInk)
                                     Text("\(progress.discoveredPersonIDs.count) personalidades descobertas")
-                                        .font(.subheadline).foregroundStyle(.secondary)
+                                        .font(.subheadline.monospacedDigit())
+                                        .foregroundStyle(DesignSystem.Palette.lightInkMuted)
                                 }
                                 Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                                Image(systemName: "chevron.right")
+                                    .dsSymbolStyle(.subheadline)
+                                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+                                    .accessibilityHidden(true)
                             }
-                            .foregroundStyle(DesignSystem.Palette.ink)
-                            .dsCard()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .dsCard(dark: false, padding: 16)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(AnswerButtonStyle())
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
                     .padding(20)

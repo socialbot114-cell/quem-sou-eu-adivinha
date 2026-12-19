@@ -28,6 +28,10 @@ enum DesignSystem {
         static let canvas = Color(uiColor: .systemGroupedBackground)
         static let surface = Color(uiColor: .secondarySystemBackground)
         static let hairline = Color.primary.opacity(0.10)
+        /// Texto escuro fixo para cartões e fundos claros do design 2.0 (não muda com o modo escuro do sistema).
+        static let lightInk = Color(red: 0.08, green: 0.06, blue: 0.15)
+        /// Texto secundário fixo sobre cartão branco e canvasLight (cerca de 6:1).
+        static let lightInkMuted = Color(red: 0.36, green: 0.33, blue: 0.44)
     }
 
     enum Gradient {
@@ -71,18 +75,19 @@ enum DesignSystem {
     }
 }
 
+/// Legacy card. Same 2.0 geometry (radius 24, 1pt low-opacity border, two soft shadows); colours stay adaptive
+/// for the screens that still rely on them. New code uses `.dsCard(dark:padding:)` from DSTokens.swift.
 struct DSCardModifier: ViewModifier {
     var padding: CGFloat = DesignSystem.Metric.spacingM
 
     func body(content: Content) -> some View {
-        content
+        let shape = RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
+        return content
             .padding(padding)
-            .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: DesignSystem.Metric.cornerRadius, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: DesignSystem.Metric.cornerRadius, style: .continuous)
-                    .stroke(DesignSystem.Palette.hairline, lineWidth: 1)
-            }
-            .shadow(color: .black.opacity(0.08), radius: 18, y: 8)
+            .background(DesignSystem.Palette.surface, in: shape)
+            .overlay { shape.strokeBorder(DesignSystem.Palette.hairline, lineWidth: 1) }
+            .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
+            .shadow(color: .black.opacity(0.10), radius: 20, y: 10)
     }
 }
 
@@ -90,11 +95,14 @@ struct DSCardModifier: ViewModifier {
 /// so their content is drawn with the light palette; otherwise `.label` turns white on white in dark mode.
 struct DSGameCardModifier: ViewModifier {
     func body(content: Content) -> some View {
-        content
+        let shape = RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
+        return content
             .environment(\.colorScheme, .light)
             .padding(24)
-            .background(.white, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-            .shadow(color: .black.opacity(0.2), radius: 24, y: 12)
+            .background(DS.Color.surfaceLight, in: shape)
+            .overlay { shape.strokeBorder(Color.black.opacity(0.06), lineWidth: 1) }
+            .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
+            .shadow(color: .black.opacity(0.18), radius: 20, y: 10)
     }
 }
 
@@ -106,18 +114,24 @@ extension View {
     func dsGameCard() -> some View {
         modifier(DSGameCardModifier())
     }
+
+    /// SF Symbol of the 2.0 design: semibold weight and hierarchical rendering.
+    func dsSymbolStyle(_ font: Font = .headline) -> some View {
+        self
+            .font(font.weight(.semibold))
+            .symbolRenderingMode(.hierarchical)
+    }
 }
 
-/// Answer tiles press in slightly, like the primary buttons, unless Reduce Motion is on.
+/// Answer tiles and cards press in to 0.98 unless Reduce Motion is on.
 struct AnswerButtonStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .opacity(configuration.isPressed ? 0.8 : 1)
-            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
-            .animation(reduceMotion ? nil : .snappy(duration: 0.15), value: configuration.isPressed)
-            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : DS.Motion.fast, value: configuration.isPressed)
+            .contentShape(RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous))
     }
 }
 
@@ -175,17 +189,19 @@ struct DSStatChip: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(value)
-                    .font(.headline.weight(.bold))
-                    .foregroundStyle(DesignSystem.Palette.ink)
+                    .font(.headline.monospacedDigit())
+                    .foregroundStyle(DesignSystem.Palette.lightInk)
                 Text(label)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline)
+                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, DesignSystem.Metric.spacingM)
         .padding(.vertical, DesignSystem.Metric.spacingS)
-        .background(.thinMaterial, in: Capsule())
+        .background(DS.Color.surfaceLight, in: Capsule())
+        .overlay { Capsule().strokeBorder(Color.black.opacity(0.06), lineWidth: 1) }
+        .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label): \(value)")
     }
@@ -218,6 +234,25 @@ struct DSDecorativeBackground<Content: View>: View {
             }
             .ignoresSafeArea()
             .accessibilityHidden(true)
+
+            content
+        }
+    }
+}
+
+/// Fundo claro lilás do design 2.0 (DS.Color.canvasLight) para Início, Jogar, Coleção e Perfil.
+/// Os textos dessas telas usam Palette.lightInk / lightInkMuted, então o modo escuro do sistema não os afeta.
+struct DSLightCanvas<Content: View>: View {
+    let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    var body: some View {
+        ZStack {
+            DS.Color.canvasLight
+                .ignoresSafeArea()
 
             content
         }

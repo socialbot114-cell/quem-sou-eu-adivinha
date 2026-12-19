@@ -23,16 +23,17 @@ struct DetectiveRewardView: View {
             Text("Caso resolvido")
                 .font(.system(.caption, design: .serif).weight(.black))
                 .tracking(2)
-                .foregroundStyle(GeoTheme.stamp)
+                .foregroundStyle(GeoTheme.verdictGreen)
             DetectiveStarRow(count: stars, tint: GeoTheme.amberInk)
             Text("+\(points) pontos")
                 .font(.system(.title2, design: .serif).weight(.black))
+                .monospacedDigit()
                 .foregroundStyle(GeoTheme.amberInk)
                 .multilineTextAlignment(.center)
             DetectiveRankProgress(
                 rank: rank,
                 solvedTotal: solvedTotal,
-                tint: GeoTheme.stamp,
+                tint: GeoTheme.blueInk,
                 titleColor: GeoTheme.ink,
                 secondaryColor: GeoTheme.inkSoft
             )
@@ -86,7 +87,8 @@ struct DetectiveStarRow: View {
         HStack(spacing: 12) {
             ForEach(1...total, id: \.self) { index in
                 Image(systemName: index <= lit ? "star.fill" : "star")
-                    .font(.title)
+                    .font(.title.weight(.semibold))
+                    .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(index <= lit ? tint : GeoTheme.inkSoft)
                     .scaleEffect(index <= lit ? 1 : 0.8)
                     .accessibilityHidden(true)
@@ -108,7 +110,7 @@ struct DetectiveStarRow: View {
         for step in 0..<count {
             try? await Task.sleep(nanoseconds: 350_000_000)
             guard !Task.isCancelled else { return }
-            withAnimation(.spring(response: 0.32, dampingFraction: 0.55)) {
+            withAnimation(GeoMotion.micro) {
                 lit = step + 1
             }
         }
@@ -147,6 +149,7 @@ struct DetectiveRankProgress: View {
                     .accessibilityValue("\(solvedTotal) de \(next.requiredSolved) casos")
                 Text("\(solvedTotal) de \(next.requiredSolved) casos para \(next.title)")
                     .font(.caption)
+                    .monospacedDigit()
                     .foregroundStyle(secondaryColor)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -161,7 +164,7 @@ struct DetectiveRankProgress: View {
 
     private var rankLabel: some View {
         Text("Título de detetive")
-            .font(.footnote)
+            .font(.caption)
             .foregroundStyle(titleColor)
             .fixedSize(horizontal: false, vertical: true)
     }

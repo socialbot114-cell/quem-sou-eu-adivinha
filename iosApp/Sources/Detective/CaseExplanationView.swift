@@ -3,8 +3,8 @@ import SwiftUI
 /// Fechamento do caso: a verdade, as pistas que apontavam para ela e as que o jogador deixou passar.
 struct CaseExplanationView: View {
     let answerTitle: String
-    /// Símbolo do lugar (bandeira), se houver.
-    let answerBadge: String?
+    /// Símbolo do SF Symbols que representa o lugar (bandeira ou prédio). Nil quando não há. Nunca emoji.
+    let answerSymbol: String?
     /// Pistas que o jogador viu. Todas apontavam para a resposta.
     let pointedClues: [String]
     /// Pistas que o jogador não mostrou.
@@ -12,7 +12,7 @@ struct CaseExplanationView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            CaseTruthCard(title: answerTitle, badge: answerBadge)
+            CaseTruthCard(title: answerTitle, symbol: answerSymbol)
             CaseClueSection(
                 title: "Pistas que apontavam para isso",
                 symbol: "checkmark.seal.fill",
@@ -35,21 +35,23 @@ struct CaseExplanationView: View {
 /// Ficha da verdade, com o carimbo CORRETO assentado embaixo do nome.
 private struct CaseTruthCard: View {
     let title: String
-    let badge: String?
+    let symbol: String?
 
     var body: some View {
         VStack(spacing: 8) {
             Text("A verdade")
                 .font(.system(.caption, design: .serif).weight(.black))
                 .tracking(2)
-                .foregroundStyle(GeoTheme.stamp)
-            if let badge {
-                Text(badge)
-                    .font(.largeTitle)
+                .foregroundStyle(GeoTheme.blueInk)
+            if let symbol {
+                Image(systemName: symbol)
+                    .font(.title2.weight(.semibold))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(GeoTheme.inkSoft)
                     .accessibilityHidden(true)
             }
             Text(title)
-                .font(.system(.title, design: .serif).weight(.bold))
+                .font(.system(.title2, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -73,7 +75,8 @@ private struct CaseClueSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: symbol)
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .symbolRenderingMode(.hierarchical)
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(tint)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -85,7 +88,7 @@ private struct CaseClueSection: View {
             } else {
                 ForEach(Array(clues.enumerated()), id: \.offset) { item in
                     Text(item.element)
-                        .font(.system(.body, design: .serif))
+                        .font(.system(.subheadline, design: .serif))
                         .foregroundStyle(GeoTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }

@@ -1,7 +1,49 @@
 import SwiftUI
 
+/// Cor sólida a partir de RGB hexadecimal (0xRRGGBB). Usada só para acentos de ícone, com contraste de ícone (3:1 ou mais) sobre branco.
+private func calmHex(_ value: UInt32) -> Color {
+    Color(
+        red: Double((value >> 16) & 0xFF) / 255,
+        green: Double((value >> 8) & 0xFF) / 255,
+        blue: Double(value & 0xFF) / 255
+    )
+}
+
+/// Acento de cada categoria. Aparece só no ícone; o cartão fica neutro. Vermelho e verde ficam reservados ao impostor e ao sucesso.
+private extension Category {
+    var cardAccent: Color {
+        switch self {
+        case .creators, .internationalMusic, .all: DS.Color.brandPurple
+        case .kpop, .fashion: calmHex(0xA33F8F)
+        case .football, .otherSports: calmHex(0x0F766E)
+        case .artists, .tvBrazil: calmHex(0xB45309)
+        case .politicians, .cinema: calmHex(0x4F46E5)
+        case .history, .animals: calmHex(0x92622B)
+        case .world: calmHex(0x5B4B8A)
+        case .technology: calmHex(0x475569)
+        }
+    }
+}
+
+/// Ícone de categoria ou modo: tile suave com o símbolo na cor de acento. É o único lugar com cor de acento no cartão.
+private struct CardIconTile: View {
+    let symbol: String
+    let accent: Color
+    @ScaledMetric(relativeTo: .body) private var side: CGFloat = 46
+
+    var body: some View {
+        Image(systemName: symbol)
+            .dsSymbolStyle(.title3)
+            .foregroundStyle(accent)
+            .frame(width: side, height: side)
+            .background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
 struct CategoryView: View {
     private let base = KnowledgeStore.shared.base
+    @EnvironmentObject private var progress: ProgressStore
     let onSelect: (Category) -> Void
     var onSpy: (() -> Void)? = nil
     var onGeo: (() -> Void)? = nil
@@ -12,7 +54,7 @@ struct CategoryView: View {
 
     var body: some View {
         NavigationStack {
-            DSDecorativeBackground {
+            DSLightCanvas {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
                         intro
@@ -31,15 +73,15 @@ struct CategoryView: View {
     }
 
     private var intro: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("ESCOLHA SEU UNIVERSO")
-                .font(.caption.weight(.black)).tracking(1.8)
-                .foregroundStyle(DesignSystem.Palette.accent)
+        VStack(alignment: .leading, spacing: DS.Space.s) {
+            DSMicroLabel("Escolha seu universo", color: DS.Color.brandPurple)
             Text("Quem está na sua cabeça?")
-                .font(.system(.largeTitle, design: .rounded, weight: .black))
+                .font(.system(.title, design: .rounded, weight: .bold))
+                .foregroundStyle(DesignSystem.Palette.lightInk)
                 .accessibilityAddTraits(.isHeader)
             Text("Categorias menores deixam minhas pistas mais certeiras.")
-                .font(.body.weight(.medium)).foregroundStyle(.secondary)
+                .font(.subheadline)
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
         }
     }
 
@@ -61,13 +103,18 @@ struct CategoryView: View {
         VStack(alignment: .leading, spacing: 12) {
             ModeSectionHeader(title: "Categorias")
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
-                ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                ForEach(categories) { category in
                     Button { onSelect(category) } label: {
-                        CategoryCard(category: category, count: count(for: category))
+                        CategoryCard(
+                            category: category,
+                            count: count(for: category),
+                            discovered: discoveredCount(for: category)
+                        )
                     }
                     .buttonStyle(AnswerButtonStyle())
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(category.rawValue), \(count(for: category)) personalidades")
+                    .accessibilityValue("\(discoveredCount(for: category)) descobertas")
                     .accessibilityHint("Inicia uma partida")
                     .accessibilityAddTraits(.isButton)
                     .accessibilityIdentifier("category.\(category.rawValue)")
@@ -80,6 +127,10 @@ struct CategoryView: View {
     private func count(for category: Category) -> Int {
         base.people.filter { $0.categories.contains(category) }.count
     }
+
+    private func discoveredCount(for category: Category) -> Int {
+        base.people.filter { $0.categories.contains(category) && progress.discoveredPersonIDs.contains($0.id) }.count
+    }
 }
 
 /// Modo livre: todas as personalidades, em destaque abaixo das categorias.
@@ -89,102 +140,74 @@ private struct FreeModeCard: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 16) {
-                Image(systemName: Category.all.symbol)
-                    .font(.title2.weight(.black))
-                    .foregroundStyle(DesignSystem.Palette.onBright)
-                    .padding(14)
-                    .background(DesignSystem.Palette.lime, in: Circle())
-                    .accessibilityHidden(true)
+            HStack(spacing: DS.Space.m) {
+                CardIconTile(symbol: Category.all.symbol, accent: DS.Color.brandPurple)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Modo livre").font(.title3.weight(.black))
+                    Text("Modo livre")
+                        .font(.headline)
+                        .foregroundStyle(DesignSystem.Palette.lightInk)
                     Text("Todas as \(count) personalidades")
-                        .font(.subheadline).opacity(0.92)
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(DesignSystem.Palette.lightInkMuted)
                 }
-                Spacer(minLength: 8)
+                Spacer(minLength: DS.Space.s)
                 Image(systemName: "arrow.right.circle.fill")
-                    .font(.title2)
+                    .dsSymbolStyle(.title3)
+                    .foregroundStyle(DS.Color.brandPurple)
                     .accessibilityHidden(true)
             }
-            .foregroundStyle(.white)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(18)
-            .background(DesignSystem.Gradient.primary, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .shadow(color: DesignSystem.Palette.violet.opacity(0.25), radius: 12, y: 7)
+            .dsCard(dark: false, padding: 16)
         }
         .buttonStyle(AnswerButtonStyle())
         .accessibilityIdentifier("category.all")
     }
 }
 
-/// Cores em RGB 0–255. Cada parada de gradiente fica com pelo menos 5.6:1 contra branco (WCAG AA com folga).
-private func rgb255(_ red: Double, _ green: Double, _ blue: Double) -> Color {
-    Color(red: red / 255, green: green / 255, blue: blue / 255)
-}
-
+/// Cartão de categoria: superfície neutra, acento só no ícone, nome, contagem e uma barra fina de progresso.
 private struct CategoryCard: View {
     let category: Category
     let count: Int
+    let discovered: Int
 
-    private var colors: [Color] {
-        switch category {
-        case .creators: [rgb255(197, 35, 66), rgb255(100, 31, 240)]
-        case .football: [rgb255(30, 117, 53), rgb255(31, 113, 128)]
-        case .artists: [rgb255(135, 97, 11), rgb255(151, 88, 0)]
-        case .politicians: [rgb255(88, 86, 214), rgb255(100, 31, 240)]
-        case .history: [rgb255(122, 100, 71), rgb255(151, 88, 0)]
-        case .world: [rgb255(0, 99, 209), rgb255(31, 110, 146)]
-        case .otherSports: [rgb255(30, 117, 53), rgb255(31, 113, 128)]
-        case .internationalMusic: [rgb255(197, 35, 66), rgb255(100, 31, 240)]
-        case .kpop: [rgb255(197, 35, 66), rgb255(144, 68, 184)]
-        case .cinema: [rgb255(88, 86, 214), rgb255(0, 99, 209)]
-        case .tvBrazil: [rgb255(0, 99, 209), rgb255(144, 68, 184)]
-        case .fashion: [rgb255(151, 88, 0), rgb255(197, 35, 66)]
-        case .technology: [rgb255(31, 110, 146), rgb255(100, 31, 240)]
-        case .animals: [rgb255(0, 116, 110), rgb255(122, 100, 71)]
-        case .all: [DesignSystem.Palette.violet, DesignSystem.Palette.violetLight]
-        }
+    private var fraction: Double {
+        count > 0 ? min(1, Double(discovered) / Double(count)) : 0
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top) {
-                Image(systemName: category.symbol)
-                    .font(.title2.weight(.black))
-                    .padding(10)
-                    .background(.white.opacity(0.18), in: Circle())
-                Spacer(minLength: 8)
-                Text("\(count)")
-                    .font(.caption.weight(.black))
-                    .padding(.horizontal, 9).padding(.vertical, 5)
-                    .background(.black.opacity(0.22), in: Capsule())
-            }
-            Spacer(minLength: 8)
+        VStack(alignment: .leading, spacing: DS.Space.m) {
+            CardIconTile(symbol: category.symbol, accent: category.cardAccent)
             Text(category.rawValue)
-                .font(.system(.headline, design: .rounded, weight: .black))
+                .font(.headline)
+                .foregroundStyle(DesignSystem.Palette.lightInk)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Começar investigação")
-                .font(.caption.weight(.semibold)).opacity(0.92)
+            Spacer(minLength: 0)
+            Text("\(count) personalidades")
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+            CategoryProgressBar(fraction: fraction)
         }
-        .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, minHeight: 150, alignment: .leading)
-        .padding(16)
-        .background { cardBackground }
-        .shadow(color: (colors.last ?? .black).opacity(0.22), radius: 12, y: 7)
+        .frame(maxWidth: .infinity, minHeight: 184, alignment: .leading)
+        .dsCard(dark: false, padding: 16)
     }
+}
 
-    /// Gradiente com um brilho suave no canto superior direito e uma borda fina.
-    private var cardBackground: some View {
-        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
-        return shape
-            .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
-            .overlay {
-                shape.fill(RadialGradient(colors: [.white.opacity(0.16), .clear], center: .topTrailing, startRadius: 0, endRadius: 160))
+/// Barra fina de progresso: trilha lilás e preenchimento roxo da marca.
+private struct CategoryProgressBar: View {
+    let fraction: Double
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .leading) {
+                Capsule().fill(DS.Color.brandPurple.opacity(0.14))
+                Capsule()
+                    .fill(DS.Color.brandPurple)
+                    .frame(width: proxy.size.width * fraction)
             }
-            .overlay {
-                shape.stroke(Color.white.opacity(0.16), lineWidth: 1)
-            }
+        }
+        .frame(height: 4)
+        .accessibilityHidden(true)
     }
 }
 
@@ -216,19 +239,17 @@ enum GameModeKind {
         }
     }
 
-    /// Gradiente de dois tons do ícone. O tom inicial também tinge o fundo do cartão.
-    var colors: [Color] {
+    /// Acento do ícone. Vermelho fica só com o impostor, que é acusação.
+    var accent: Color {
         switch self {
-        case .classic: [Color(red: 0.49, green: 0.23, blue: 0.93), DesignSystem.Palette.violet]
-        case .spy: [rgb255(197, 35, 66), rgb255(144, 68, 184)]
-        case .geo: [rgb255(0, 99, 209), rgb255(31, 110, 146)]
+        case .classic: DS.Color.brandPurple
+        case .spy: calmHex(0xC2413B)
+        case .geo: calmHex(0x0F766E)
         }
     }
 
     /// "Novo" marca os modos recém-lançados.
     var badge: String? { self == .classic ? nil : "Novo" }
-
-    var tint: Color { colors[0] }
 
     var accessibilityLabel: String {
         var label = "\(title), \(subtitle)"
@@ -237,7 +258,7 @@ enum GameModeKind {
     }
 }
 
-/// Cartão de modo: ícone em círculo com gradiente, título, uma linha de descrição e um toque de pressão.
+/// Cartão de modo: ícone em tile com o acento do modo, título, uma linha de descrição e um toque de pressão.
 struct GameModeCard: View {
     let kind: GameModeKind
     let identifier: String
@@ -260,12 +281,13 @@ private struct GameModeCardContent: View {
     let kind: GameModeKind
 
     var body: some View {
-        HStack(spacing: 14) {
-            GameModeIcon(symbol: kind.symbol, colors: kind.colors)
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 8) {
+        HStack(spacing: DS.Space.m) {
+            CardIconTile(symbol: kind.symbol, accent: kind.accent)
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
+                HStack(spacing: DS.Space.s) {
                     Text(kind.title)
-                        .font(.headline.weight(.black))
+                        .font(.headline)
+                        .foregroundStyle(DesignSystem.Palette.lightInk)
                         .fixedSize(horizontal: false, vertical: true)
                     if let badge = kind.badge {
                         GameModeBadge(text: badge)
@@ -273,36 +295,17 @@ private struct GameModeCardContent: View {
                 }
                 Text(kind.subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(.secondary)
+                .dsSymbolStyle(.subheadline)
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
                 .accessibilityHidden(true)
         }
-        .foregroundStyle(DesignSystem.Palette.ink)
-        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-        .padding(14)
-        .background { GameModeCardBackground(tint: kind.tint) }
-        .shadow(color: kind.tint.opacity(0.14), radius: 14, y: 8)
-    }
-}
-
-private struct GameModeIcon: View {
-    let symbol: String
-    let colors: [Color]
-    @ScaledMetric(relativeTo: .body) private var diameter: CGFloat = 56
-
-    var body: some View {
-        Image(systemName: symbol)
-            .font(.title2.weight(.black))
-            .foregroundStyle(.white)
-            .frame(width: diameter, height: diameter)
-            .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
-            .shadow(color: (colors.last ?? .black).opacity(0.3), radius: 8, y: 4)
-            .accessibilityHidden(true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard(dark: false, padding: 16)
     }
 }
 
@@ -311,27 +314,11 @@ private struct GameModeBadge: View {
 
     var body: some View {
         Text(text)
-            .font(.caption2.weight(.black))
-            .foregroundStyle(DesignSystem.Palette.onBright)
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(DS.Color.textOnLime)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .background(DesignSystem.Palette.lime, in: Capsule())
-    }
-}
-
-private struct GameModeCardBackground: View {
-    let tint: Color
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: DesignSystem.Metric.cornerRadius, style: .continuous)
-        return shape
-            .fill(DesignSystem.Palette.surface)
-            .overlay {
-                shape.fill(LinearGradient(colors: [tint.opacity(0.16), .clear], startPoint: .topLeading, endPoint: .bottomTrailing))
-            }
-            .overlay {
-                shape.stroke(DesignSystem.Palette.hairline, lineWidth: 1)
-            }
+            .background(DS.Color.accentLime, in: Capsule())
     }
 }
 
@@ -341,8 +328,8 @@ struct ModeSectionHeader: View {
 
     var body: some View {
         Text(title)
-            .font(.system(.title3, design: .rounded, weight: .black))
-            .foregroundStyle(DesignSystem.Palette.ink)
+            .font(.system(.headline, design: .rounded, weight: .bold))
+            .foregroundStyle(DesignSystem.Palette.lightInk)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
     }
@@ -440,10 +427,23 @@ struct GameView: View {
         )
     }
 
+    /// Troca de pergunta como uma pilha de cartões: a nova entra por baixo, um pouco menor, e a antiga desvanece.
+    private var questionTransition: AnyTransition {
+        reduceMotion ? .opacity : .asymmetric(
+            insertion: .scale(scale: 0.94).combined(with: .opacity).combined(with: .offset(y: 16)),
+            removal: .scale(scale: 0.98).combined(with: .opacity)
+        )
+    }
+
+    /// Duração máxima de 280 ms na troca de pergunta. Com Reduzir movimento, a troca é instantânea.
+    private var questionAnimation: Animation? {
+        reduceMotion ? nil : DS.Motion.screen
+    }
+
     var body: some View {
         ZStack {
             DesignSystem.Gradient.primary.ignoresSafeArea()
-            Circle().fill(DesignSystem.Palette.lime.opacity(0.13)).frame(width: 340).blur(radius: 50).offset(x: 180, y: -320)
+            Circle().fill(DS.Color.accentLime.opacity(0.13)).frame(width: 340).blur(radius: 50).offset(x: 180, y: -320)
 
             ScrollView {
                 VStack(spacing: 18) {
@@ -476,26 +476,33 @@ struct GameView: View {
                     persistRound()
                     dismiss()
                 } label: {
-                    Image(systemName: "xmark").font(.headline.weight(.black))
-                        .frame(width: 44, height: 44).background(.white.opacity(0.16), in: Circle())
+                    Image(systemName: "xmark")
+                        .dsSymbolStyle(.headline)
+                        .frame(width: 44, height: 44)
+                        .background(.white.opacity(0.16), in: Circle())
                 }
                 .accessibilityLabel("Sair e salvar partida")
                 Spacer()
                 VStack(spacing: 2) {
-                    Text(category.rawValue).font(.caption.weight(.bold)).opacity(0.92)
-                    Text("Pergunta \(max(1, questionNumber + 1))").font(.headline.weight(.black))
+                    Text(category.rawValue)
+                        .font(.subheadline.weight(.semibold))
+                        .opacity(0.92)
+                    Text("Pergunta \(max(1, questionNumber + 1))")
+                        .font(.headline.monospacedDigit())
                 }
                 Spacer()
                 Button { showingHelp = true } label: {
-                    Image(systemName: "questionmark").font(.headline.weight(.black))
-                        .frame(width: 44, height: 44).background(.white.opacity(0.16), in: Circle())
+                    Image(systemName: "questionmark")
+                        .dsSymbolStyle(.headline)
+                        .frame(width: 44, height: 44)
+                        .background(.white.opacity(0.16), in: Circle())
                 }
                 .accessibilityLabel("Como jogar")
             }
             .foregroundStyle(.white)
 
             ProgressView(value: Double(questionNumber), total: Double(max(questionLimit, 1)))
-                .tint(DesignSystem.Palette.lime)
+                .tint(DS.Color.accentLime)
                 .accessibilityLabel("Progresso da investigação")
                 .accessibilityValue("\(questionNumber) perguntas respondidas")
         }
@@ -504,21 +511,22 @@ struct GameView: View {
     @ViewBuilder private var content: some View {
         switch phase {
         case .loading:
-            ProgressView("Organizando as pistas…").tint(DesignSystem.Palette.lime).foregroundStyle(.white).padding(50)
+            ProgressView("Organizando as pistas…").tint(DS.Color.accentLime).foregroundStyle(.white).padding(50)
         case .asking:
             if let question {
                 QuestionCard(question: question, answer: { respond($0, to: question) }, interpretWords: wordsInterpreter(for: question))
-                    .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
+                    .id(question.id)
+                    .transition(questionTransition)
                 if let reading = wordsReading, reading.questionID == answers.last?.questionID {
                     Label("Entendi: \(reading.answer.rawValue)", systemImage: "text.bubble.fill")
-                        .font(.subheadline.weight(.bold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
                         .accessibilityIdentifier("game.understood")
                 }
                 if !answers.isEmpty {
                     Button(action: undoLastAnswer) {
                         Label("Desfazer última resposta", systemImage: "arrow.uturn.backward")
-                            .font(.subheadline.weight(.bold))
+                            .font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 18)
                             .frame(minHeight: 44)
                             .background(.white.opacity(0.16), in: Capsule())
@@ -528,9 +536,9 @@ struct GameView: View {
                     .accessibilityHint("Volta para a pergunta anterior para corrigir a resposta")
                 }
                 Text("Não existe resposta errada. Use “Não sei” quando tiver dúvida.")
-                    .foregroundStyle(.white.opacity(0.92)).font(.footnote.weight(.medium)).multilineTextAlignment(.center)
+                    .foregroundStyle(.white.opacity(0.92)).font(.subheadline.weight(.medium)).multilineTextAlignment(.center)
             } else {
-                ProgressView("Organizando as pistas…").tint(DesignSystem.Palette.lime).foregroundStyle(.white).padding(50)
+                ProgressView("Organizando as pistas…").tint(DS.Color.accentLime).foregroundStyle(.white).padding(50)
             }
         case .confirming(let person):
             ResultCard(person: person, questions: questionNumber, mode: .confirmation, confirm: confirmGuess, reject: { reject(person) }, playAgain: resetRound, otherCategory: playAnotherCategory)
@@ -590,7 +598,7 @@ struct GameView: View {
         if questionNumber >= questionLimit || shouldPresentGuess {
             presentBestGuess()
         } else {
-            withAnimation(.snappy) { advance() }
+            withAnimation(questionAnimation) { advance() }
         }
         // Salva depois da transição: a pergunta respondida não pode ficar como atual.
         persistRound()
@@ -626,7 +634,7 @@ struct GameView: View {
         questionNumber = answers.count
         if let previous = engine.questions.first(where: { $0.id == last.questionID }) {
             engine.markAsked(previous)
-            withAnimation(.snappy) { question = previous }
+            withAnimation(questionAnimation) { question = previous }
         } else {
             advance()
         }
@@ -730,29 +738,31 @@ private struct QuestionCard: View {
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
     var body: some View {
-        VStack(spacing: 22) {
+        VStack(spacing: DS.Space.xl) {
             Image(DesignSystem.Asset.hintIdea.rawValue)
                 .resizable().scaledToFit().frame(height: 104).accessibilityHidden(true)
             Text(question.text)
-                .font(.system(.title, design: .rounded, weight: .black))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .foregroundStyle(DesignSystem.Palette.lightInk)
                 .padding(.horizontal, 6)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("question.\(question.attribute)")
 
             LazyVGrid(columns: columns, spacing: 10) {
-                AnswerButton(title: "Sim", symbol: "checkmark", color: DesignSystem.Palette.lime) { answer(.yes) }
-                AnswerButton(title: "Provavelmente", symbol: "hand.thumbsup.fill", color: .green.opacity(0.28)) { answer(.probablyYes) }
-                AnswerButton(title: "Não sei", symbol: "questionmark", color: .gray.opacity(0.2)) { answer(.unknown) }
-                AnswerButton(title: "Acho que não", symbol: "hand.thumbsdown.fill", color: .orange.opacity(0.25)) { answer(.probablyNo) }
+                AnswerButton(title: "Sim", symbol: "checkmark", tint: DS.Color.accentLime.opacity(0.62)) { answer(.yes) }
+                AnswerButton(title: "Provavelmente", symbol: "hand.thumbsup.fill", tint: DS.Color.accentLime.opacity(0.26)) { answer(.probablyYes) }
+                AnswerButton(title: "Não sei", symbol: "questionmark", tint: DS.Color.canvasLight) { answer(.unknown) }
+                AnswerButton(title: "Acho que não", symbol: "hand.thumbsdown.fill", tint: DS.Color.accentCoral.opacity(0.16)) { answer(.probablyNo) }
             }
             Button { answer(.no) } label: {
-                Label("Não", systemImage: "xmark").frame(maxWidth: .infinity, minHeight: 48)
+                Label("Não", systemImage: "xmark")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(DS.Color.textOnLime)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(DS.Color.accentCoral.opacity(0.26), in: RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous))
             }
-            .font(.headline.weight(.bold))
-            .foregroundStyle(Color(red: 0.72, green: 0.13, blue: 0.11))
-            .background(.red.opacity(0.11), in: Capsule())
+            .buttonStyle(AnswerButtonStyle())
             if let interpretWords {
                 WordsAnswerField(interpret: interpretWords)
                     .id(question.id)
@@ -785,12 +795,12 @@ private struct WordsAnswerField: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(DS.Color.canvasLight, in: RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous))
 
             if let notice {
                 Text(notice)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(DesignSystem.Palette.ink)
+                    .foregroundStyle(DesignSystem.Palette.lightInk)
                     .accessibilityIdentifier("game.words.notice")
             }
         }
@@ -807,10 +817,10 @@ private struct WordsAnswerField: View {
         } else {
             Button(action: submit) {
                 Image(systemName: "paperplane.fill")
-                    .font(.headline.weight(.black))
-                    .foregroundStyle(DesignSystem.Palette.onBright)
+                    .dsSymbolStyle(.headline)
+                    .foregroundStyle(DS.Color.textOnLime)
                     .frame(width: 44, height: 44)
-                    .background(DesignSystem.Palette.lime, in: Circle())
+                    .background(DS.Color.accentLime, in: Circle())
             }
             .disabled(!canSubmit)
             .accessibilityLabel("Enviar resposta")
@@ -836,21 +846,27 @@ private struct WordsAnswerField: View {
     }
 }
 
+/// Opção de resposta: tile com cor suave por significado. O texto é sempre escuro (sobre lima ou tom claro).
 private struct AnswerButton: View {
     let title: String
     let symbol: String
-    let color: Color
+    let tint: Color
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 7) {
-                Image(systemName: symbol).font(.title3.weight(.black))
-                Text(title).font(.subheadline.weight(.bold)).multilineTextAlignment(.center)
+            VStack(spacing: DS.Space.s) {
+                Image(systemName: symbol)
+                    .dsSymbolStyle(.title3)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .multilineTextAlignment(.center)
             }
-            .foregroundStyle(DesignSystem.Palette.ink)
+            .foregroundStyle(DS.Color.textOnLime)
             .frame(maxWidth: .infinity, minHeight: 72)
-            .background(color, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(.horizontal, 8)
+            .background(tint, in: RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous))
         }
         .buttonStyle(AnswerButtonStyle())
     }
@@ -870,35 +886,45 @@ private struct ResultCard: View {
     var body: some View {
         VStack(spacing: 17) {
             Image(assetName).resizable().scaledToFit().frame(height: mode == .confirmation ? 76 : 96).accessibilityHidden(true)
-            Text(title).font(.system(.title, design: .rounded, weight: .black)).foregroundStyle(DesignSystem.Palette.ink)
+            Text(title)
+                .font(.system(.title, design: .rounded, weight: .bold))
+                .foregroundStyle(DesignSystem.Palette.lightInk)
             if let person {
                 CharacterPortrait(person: person)
-                Text(person.name).font(.system(.largeTitle, design: .rounded, weight: .black)).multilineTextAlignment(.center)
-                Text("\(person.country) • \(person.profession)").multilineTextAlignment(.center).foregroundStyle(.secondary)
+                Text(person.name)
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(DesignSystem.Palette.lightInk)
+                Text("\(person.country) • \(person.profession)")
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
             }
-            Text(message).font(.headline).multilineTextAlignment(.center).foregroundStyle(DesignSystem.Palette.ink)
+            Text(message)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(DesignSystem.Palette.lightInk)
 
             if let confirm {
-                Button("Acertou!", action: confirm).buttonStyle(PrimaryButtonStyle())
+                Button("Acertou!", action: confirm).buttonStyle(DSPrimaryButtonStyle())
                 if let reject {
-                    Button("Não foi dessa vez", action: reject).buttonStyle(SecondaryButtonStyle())
+                    Button("Não foi dessa vez", action: reject).buttonStyle(DSGhostButtonStyle(dark: false))
                 }
             } else {
                 if mode == .won, let person {
-                    HStack(spacing: 8) {
-                        Label("\(questions) pistas", systemImage: "questionmark.circle.fill")
-                        Label("+20 moedas", systemImage: "sparkles")
+                    HStack(spacing: DS.Space.s) {
+                        DSChip("\(questions) pistas", systemImage: "questionmark.circle.fill", tint: DS.Color.brandPurple)
+                        DSChip("+20 moedas", systemImage: "sparkles", tint: DS.Color.brandPurple)
                     }
-                    .font(.caption.weight(.bold)).foregroundStyle(DesignSystem.Palette.accent)
 
                     ShareLink(item: "A Princesa Detetive descobriu \(person.name) em \(questions) pistas no Quem Sou Eu? Adivinha!") {
                         Label("Compartilhar resultado", systemImage: "square.and.arrow.up")
                     }
-                    .buttonStyle(SecondaryButtonStyle())
+                    .buttonStyle(DSGhostButtonStyle(dark: false))
                 }
-                Button("Jogar novamente", action: playAgain).buttonStyle(PrimaryButtonStyle())
+                Button("Jogar novamente", action: playAgain).buttonStyle(DSPrimaryButtonStyle())
                 Button("Escolher outra categoria", action: otherCategory)
-                    .font(.subheadline.weight(.bold)).foregroundStyle(DesignSystem.Palette.accent)
+                    .buttonStyle(DSGhostButtonStyle(dark: false))
             }
         }
         .dsGameCard()
@@ -924,13 +950,20 @@ private struct ResultCard: View {
 private struct UnavailableCard: View {
     let dismiss: () -> Void
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "person.2.slash").font(.system(size: 48)).foregroundStyle(DesignSystem.Palette.accent)
-            Text("Categoria em preparação").font(.title2.bold())
-            Text("Ainda não há pistas suficientes para uma partida justa.").multilineTextAlignment(.center).foregroundStyle(.secondary)
-            Button("Voltar às categorias", action: dismiss).buttonStyle(PrimaryButtonStyle())
+        VStack(spacing: DS.Space.l) {
+            Image(systemName: "person.2.slash")
+                .dsSymbolStyle(.system(size: 48))
+                .foregroundStyle(DS.Color.brandPurple)
+            Text("Categoria em preparação")
+                .font(.system(.title, design: .rounded, weight: .bold))
+                .foregroundStyle(DesignSystem.Palette.lightInk)
+            Text("Ainda não há pistas suficientes para uma partida justa.")
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+            Button("Voltar às categorias", action: dismiss).buttonStyle(DSPrimaryButtonStyle())
         }
-        .padding(28).background(.white, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .dsGameCard()
     }
 }
 
@@ -938,21 +971,26 @@ private struct GameHelpView: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                DSMascotView(size: 190)
-                Text("Como investigar").font(.system(.title, design: .rounded, weight: .black))
-                VStack(alignment: .leading, spacing: 14) {
-                    HelpRow(number: "1", text: "Pense em alguém da categoria escolhida.")
-                    HelpRow(number: "2", text: "Responda com sinceridade. Não existe resposta errada.")
-                    HelpRow(number: "3", text: "Use “Não sei” quando estiver em dúvida.")
-                    HelpRow(number: "4", text: "Respondeu errado? Toque em “Desfazer última resposta”.")
-                    HelpRow(number: "5", text: "Espere o palpite da Princesa Detetive.")
-                }.dsCard()
-                Button("Continuar jogando") { dismiss() }.buttonStyle(PrimaryButtonStyle())
-                Spacer()
+            DSLightCanvas {
+                VStack(spacing: DS.Space.l) {
+                    DSMascotView(size: 190)
+                    Text("Como investigar")
+                        .font(.system(.title, design: .rounded, weight: .bold))
+                        .foregroundStyle(DesignSystem.Palette.lightInk)
+                    VStack(alignment: .leading, spacing: 14) {
+                        HelpRow(number: "1", text: "Pense em alguém da categoria escolhida.")
+                        HelpRow(number: "2", text: "Responda com sinceridade. Não existe resposta errada.")
+                        HelpRow(number: "3", text: "Use “Não sei” quando estiver em dúvida.")
+                        HelpRow(number: "4", text: "Respondeu errado? Toque em “Desfazer última resposta”.")
+                        HelpRow(number: "5", text: "Espere o palpite da Princesa Detetive.")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .dsCard(dark: false)
+                    Button("Continuar jogando") { dismiss() }.buttonStyle(DSPrimaryButtonStyle())
+                    Spacer()
+                }
+                .padding(22)
             }
-            .padding(22)
-            .background(DesignSystem.Gradient.background.ignoresSafeArea())
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Fechar") { dismiss() } } }
         }
         .presentationDetents([.large])
@@ -963,10 +1001,15 @@ private struct HelpRow: View {
     let number: String
     let text: String
     var body: some View {
-        HStack(spacing: 12) {
-            Text(number).font(.headline.weight(.black)).foregroundStyle(.white)
-                .frame(width: 34, height: 34).background(DesignSystem.Palette.violet, in: Circle())
-            Text(text).font(.body.weight(.medium))
+        HStack(spacing: DS.Space.m) {
+            Text(number)
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(DS.Color.brandPurple, in: Circle())
+            Text(text)
+                .font(.body.weight(.medium))
+                .foregroundStyle(DesignSystem.Palette.lightInk)
         }
     }
 }
@@ -981,36 +1024,59 @@ struct ProgressViewScreen: View {
 
     var body: some View {
         NavigationStack {
-            DSDecorativeBackground {
+            DSLightCanvas {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
-                        Text("Sua coleção").font(.system(.largeTitle, design: .rounded, weight: .black))
+                        Text("Sua coleção")
+                            .font(.system(.title, design: .rounded, weight: .bold))
+                            .foregroundStyle(DesignSystem.Palette.lightInk)
+                            .accessibilityAddTraits(.isHeader)
                         HStack(spacing: 10) {
-                            MetricCard(value: "\(progress.wins)", label: "acertos", color: DesignSystem.Palette.accent)
-                            MetricCard(value: "\(progress.streak)", label: "dias", color: DesignSystem.Palette.amber)
-                            MetricCard(value: "\(progress.points)", label: "pontos", color: DesignSystem.Palette.azure)
+                            MetricCard(value: "\(progress.wins)", label: "acertos", color: DS.Color.brandPurple)
+                            MetricCard(value: "\(progress.streak)", label: "dias", color: calmHex(0xB45309))
+                            MetricCard(value: "\(progress.points)", label: "pontos", color: calmHex(0x4F46E5))
                         }
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Descobertas").font(.title2.weight(.black))
-                            Text("\(discovered.count) de \(people.count) personalidades").foregroundStyle(.secondary)
+                            Text("Descobertas")
+                                .font(.headline)
+                                .foregroundStyle(DesignSystem.Palette.lightInk)
+                            Text("\(discovered.count) de \(people.count) personalidades")
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
                         }
 
                         if discovered.isEmpty {
                             VStack(spacing: 14) {
-                                Image(DesignSystem.Asset.achievementTrophy.rawValue).resizable().scaledToFit().frame(height: 120)
-                                Text("Sua primeira descoberta aparecerá aqui.").font(.headline).multilineTextAlignment(.center)
+                                Image(DesignSystem.Asset.achievementTrophy.rawValue)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(height: 120)
+                                    .accessibilityHidden(true)
+                                Text("Sua primeira descoberta aparecerá aqui.")
+                                    .font(.headline)
+                                    .multilineTextAlignment(.center)
+                                    .foregroundStyle(DesignSystem.Palette.lightInk)
                             }
-                            .frame(maxWidth: .infinity).dsCard()
+                            .frame(maxWidth: .infinity)
+                            .dsCard(dark: false)
                         } else {
                             LazyVGrid(columns: [GridItem(.adaptive(minimum: 138))], spacing: 14) {
                                 ForEach(discovered) { person in
                                     VStack(spacing: 9) {
                                         CharacterPortrait(person: person, size: 112)
-                                        Text(person.name).font(.subheadline.weight(.bold)).multilineTextAlignment(.center).lineLimit(2)
-                                        Text(person.profession).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                        Text(person.name)
+                                            .font(.subheadline.weight(.semibold))
+                                            .multilineTextAlignment(.center)
+                                            .lineLimit(2)
+                                            .foregroundStyle(DesignSystem.Palette.lightInk)
+                                        Text(person.profession)
+                                            .font(.subheadline)
+                                            .lineLimit(1)
+                                            .foregroundStyle(DesignSystem.Palette.lightInkMuted)
                                     }
-                                    .frame(maxWidth: .infinity).dsCard(padding: 12)
+                                    .frame(maxWidth: .infinity)
+                                    .dsCard(dark: false, padding: 12)
                                 }
                             }
                         }
@@ -1029,11 +1095,16 @@ private struct MetricCard: View {
     let label: String
     let color: Color
     var body: some View {
-        VStack(spacing: 5) {
-            Text(value).font(.title2.weight(.black)).foregroundStyle(color)
-            Text(label).font(.caption).foregroundStyle(.secondary)
+        VStack(spacing: 4) {
+            Text(value)
+                .font(.title.monospacedDigit().weight(.bold))
+                .foregroundStyle(color)
+            Text(label)
+                .font(.subheadline)
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
         }
-        .frame(maxWidth: .infinity).padding(.vertical, 15).dsCard(padding: 8)
+        .frame(maxWidth: .infinity)
+        .dsCard(dark: false, padding: 12)
         .accessibilityElement(children: .combine)
     }
 }
@@ -1045,10 +1116,13 @@ struct ProfileView: View {
 
     var body: some View {
         NavigationStack {
-            DSDecorativeBackground {
+            DSLightCanvas {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        Text("Perfil e ajustes").font(.system(.largeTitle, design: .rounded, weight: .black))
+                        Text("Perfil e ajustes")
+                            .font(.system(.title, design: .rounded, weight: .bold))
+                            .foregroundStyle(DesignSystem.Palette.lightInk)
+                            .accessibilityAddTraits(.isHeader)
                         ProfileRow(icon: "questionmark.circle.fill", title: "Como jogar", subtitle: "Rever a missão da Princesa Detetive", action: showOnboarding)
                         NavigationLink { CreditsView() } label: {
                             ProfileRowLabel(icon: "photo.on.rectangle.angled", title: "Créditos das imagens", subtitle: "Autores, fontes e licenças")
@@ -1058,15 +1132,22 @@ struct ProfileView: View {
                         }.buttonStyle(.plain)
 
                         VStack(alignment: .leading, spacing: 8) {
-                            Label("Jogue sem internet", systemImage: "wifi.slash").font(.headline)
+                            Label("Jogue sem internet", systemImage: "wifi.slash")
+                                .font(.headline)
+                                .foregroundStyle(DesignSystem.Palette.lightInk)
                             Text("Sem cadastro, anúncios ou rastreamento. O progresso é salvo localmente.")
-                                .foregroundStyle(.secondary)
-                        }.dsCard()
+                                .font(.subheadline)
+                                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .dsCard(dark: false)
 
                         SupportCard()
 
                         Text("Versão \(version) (\(build))")
-                            .font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
+                            .font(.subheadline)
+                            .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+                            .frame(maxWidth: .infinity)
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
                     .padding(20).frame(maxWidth: .infinity)
@@ -1082,7 +1163,12 @@ private struct ProfileRow: View {
     let title: String
     let subtitle: String
     let action: () -> Void
-    var body: some View { Button(action: action) { ProfileRowLabel(icon: icon, title: title, subtitle: subtitle) }.buttonStyle(.plain) }
+    var body: some View {
+        Button(action: action) {
+            ProfileRowLabel(icon: icon, title: title, subtitle: subtitle)
+        }
+        .buttonStyle(AnswerButtonStyle())
+    }
 }
 
 private struct ProfileRowLabel: View {
@@ -1091,14 +1177,23 @@ private struct ProfileRowLabel: View {
     let subtitle: String
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: icon).font(.title2.weight(.bold)).foregroundStyle(DesignSystem.Palette.accent).frame(width: 38)
+            CardIconTile(symbol: icon, accent: DS.Color.brandPurple)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.headline).foregroundStyle(DesignSystem.Palette.ink)
-                Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(DesignSystem.Palette.lightInk)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
             }
             Spacer()
-            Image(systemName: "chevron.right").foregroundStyle(.secondary)
-        }.dsCard()
+            Image(systemName: "chevron.right")
+                .dsSymbolStyle(.subheadline)
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+                .accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard(dark: false, padding: 16)
     }
 }
 
@@ -1106,7 +1201,7 @@ private struct PrivacyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Privacidade em primeiro lugar").font(.system(.title, design: .rounded, weight: .black))
+                Text("Privacidade em primeiro lugar").font(.system(.title, design: .rounded, weight: .bold))
                 Text("Quem Sou Eu? Adivinha não exige conta e não coleta, transmite ou vende dados pessoais. Partidas, coleção e preferências ficam somente neste aparelho.")
                 Text("O aplicativo funciona offline e não utiliza publicidade nem ferramentas de rastreamento.")
             }.padding(22)

@@ -42,15 +42,17 @@ struct DetectiveClueCard: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Text("\(number)")
-                .font(.system(.title, design: .serif).weight(.black))
-                .foregroundStyle(GeoTheme.stamp)
+                .font(.system(.title2, design: .serif).weight(.black))
+                .monospacedDigit()
+                .foregroundStyle(GeoTheme.blueInk)
                 .frame(width: 34, alignment: .center)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
                     Image(systemName: kind.symbol)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(GeoTheme.stamp)
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(GeoTheme.blueInk)
                     Text(kind.title.uppercased())
                         .font(.caption.weight(.black))
                         .tracking(1.2)
@@ -58,7 +60,7 @@ struct DetectiveClueCard: View {
                 }
                 .accessibilityHidden(true)
                 Text(text)
-                    .font(.system(.body, design: .serif))
+                    .font(.system(.subheadline, design: .serif))
                     .foregroundStyle(GeoTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }

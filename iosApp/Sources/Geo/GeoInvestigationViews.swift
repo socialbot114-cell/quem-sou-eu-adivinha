@@ -62,7 +62,7 @@ struct GeoPhotoSlot: View {
             polaroid
             if let creditLine {
                 Text(creditLine)
-                    .font(.caption2)
+                    .font(.caption)
                     .foregroundStyle(GeoTheme.onNavySoft)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -104,7 +104,8 @@ struct GeoPhotoSlot: View {
 
             if photo != nil {
                 Text(caption)
-                    .font(.system(.footnote, design: .serif).italic())
+                    .font(.system(.caption, design: .serif).italic())
+                    .monospacedDigit()
                     .foregroundStyle(GeoTheme.ink)
                     .frame(maxWidth: .infinity)
             }
@@ -126,7 +127,7 @@ struct GeoPhotoSlot: View {
                 .font(.largeTitle)
                 .foregroundStyle(Color(red: 0.45, green: 0.42, blue: 0.38))
             Text("Foto do lugar em breve")
-                .font(.system(.footnote, design: .serif).italic())
+                .font(.system(.caption, design: .serif).italic())
                 .foregroundStyle(GeoTheme.inkSoft)
         }
         .frame(maxWidth: .infinity, minHeight: 200)
@@ -175,7 +176,7 @@ private struct GeoClueCards: View {
                 .transition(appearance)
             }
         }
-        .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.82), value: investigation.cluesShown)
+        .animation(reduceMotion ? nil : GeoMotion.transition, value: investigation.cluesShown)
     }
 
     /// Entrada de cada pista: desliza de baixo, ou só aparece quando Reduzir Movimento está ligado.
@@ -244,11 +245,12 @@ private struct GeoSuspectsCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Suspeitos")
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("\(investigation.remainingSuspects.count) de \(investigation.suspects.count) ainda estão de pé.")
-                .font(.footnote)
+                .font(.caption)
+                .monospacedDigit()
                 .foregroundStyle(GeoTheme.inkSoft)
             DetectiveSuspectGrid(suspects: investigation.suspectTiles(investigation.suspects))
         }
@@ -303,13 +305,13 @@ private struct GeoSuspectPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(investigation.target.kind.question)
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.subheadline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if places.isEmpty {
                 Text("Nenhum suspeito encontrado.")
-                    .font(.footnote)
+                    .font(.subheadline)
                     .foregroundStyle(GeoTheme.inkSoft)
             } else {
                 DetectiveSuspectGrid(
@@ -330,13 +332,15 @@ private struct GeoSearchField: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
+                .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(GeoTheme.inkSoft)
                 .accessibilityHidden(true)
             TextField("Buscar suspeito", text: $text)
+                .font(.subheadline)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .foregroundStyle(GeoTheme.ink)
-                .tint(GeoTheme.stamp)
+                .tint(GeoTheme.blueInk)
                 .accessibilityLabel("Buscar suspeito")
         }
         .padding(12)

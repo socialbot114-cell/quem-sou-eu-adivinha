@@ -8,5 +8,5 @@ import SwiftUI
         Task.detached(priority: .userInitiated) { _ = KnowledgeStore.shared }
     }
 
-    var body: some Scene { WindowGroup { RootView().environmentObject(progress) } }
+    var body: some Scene { WindowGroup { RootView().environmentObject(progress).privacyShield() } }
 }

@@ -61,7 +61,7 @@ struct ConfidenceAccusePanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Acusar")
-                .font(.system(.title3, design: .serif).weight(.bold))
+                .font(.system(.title2, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text(selectionText)
@@ -70,7 +70,8 @@ struct ConfidenceAccusePanel: View {
                 .fixedSize(horizontal: false, vertical: true)
             if let scoreLine {
                 Text(scoreLine)
-                    .font(.footnote.weight(.semibold))
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
                     .foregroundStyle(GeoTheme.amberInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -108,11 +109,12 @@ private struct ConfidenceButton: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: confidence.symbol)
                     .font(.title2)
+                    .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(tint)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(confidence.title)
-                        .font(.system(.headline, design: .serif).weight(.bold))
+                        .font(.system(.subheadline, design: .serif).weight(.bold))
                         .foregroundStyle(GeoTheme.ink)
                     Text(confidence.summary)
                         .font(.caption)
