@@ -131,6 +131,7 @@ jobs:
 
           record_mode testCaptureSpyMode quem-e-o-impostor.mp4 || overall=1
           record_mode testCaptureGeoMode onde-estou.mp4 || overall=1
+          record_mode testCapturePassPlayMode passa-o-celular.mp4 || overall=1
           exit "$overall"
       - name: Upload new modes videos artifact
         uses: actions/upload-artifact@v4
