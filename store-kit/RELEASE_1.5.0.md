@@ -8,7 +8,7 @@ Branch: `feature/quem-e-o-espiao`. Este arquivo não foi commitado.
 Limite da App Store: 4000 caracteres. Este texto tem 846 caracteres.
 
 ```text
-Dois modos novos para jogar em grupo ou sozinho:
+Dois modos novos:
 
 Quem é o Impostor?
 Um local secreto, um impostor que não sabe onde está e bots que digitam, reagem e desconfiam. Dê pistas, interrogue, vote e desmascare o impostor antes que ele escape.
