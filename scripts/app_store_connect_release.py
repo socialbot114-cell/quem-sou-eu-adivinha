@@ -75,6 +75,7 @@ Não é necessário criar uma conta, fazer login, conceder permissões ou conect
 Obrigado."""
 
 TOKEN: str | None = None
+TOKEN_CREATED = 0.0
 
 
 class ReleaseError(RuntimeError):
@@ -97,9 +98,10 @@ def make_token() -> str:
 
 
 def api_token() -> str:
-    global TOKEN
-    if TOKEN is None:
+    global TOKEN, TOKEN_CREATED
+    if TOKEN is None or time.monotonic() - TOKEN_CREATED > 10 * 60:
         TOKEN = make_token()
+        TOKEN_CREATED = time.monotonic()
     return TOKEN
 
 
