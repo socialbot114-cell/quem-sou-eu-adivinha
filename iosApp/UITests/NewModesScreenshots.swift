@@ -92,10 +92,13 @@ final class NewModesScreenshots: XCTestCase {
         guard tap(button("Começar as pistas"), in: .modal, "Começar as pistas") else { return }
         playSpyRounds()
 
+        if !captured.contains("05-spy-clues") {
+            skip("05-spy-clues", reason: "digitação de bot não apareceu depois das pistas")
+        }
         if !captured.contains("06d-spy-result") {
             skip("06d-spy-result", reason: "resultado não apareceu no prazo")
         }
-        let optional = ["05-spy-clues", "06-spy-clues-later", "06b-spy-interrogation", "06c-spy-vote"]
+        let optional = ["06-spy-clues-later", "06b-spy-interrogation", "06c-spy-vote"]
         for name in optional where !captured.contains(name) {
             log("sem captura nesta execução: \(name)")
         }
@@ -160,13 +163,15 @@ final class NewModesScreenshots: XCTestCase {
                 if humanClues >= 1 {
                     capture("06-spy-clues-later", settle: 1)
                 }
-                if !captured.contains("05-spy-clues") {
-                    log("digitação dos bots não foi vista: 05 sai na vez do humano")
-                    capture("05-spy-clues")
-                }
                 if tap(button("“"), in: .modal, "pista \(humanClues + 1)") {
                     humanClues += 1
                     lastHumanClue = Date()
+                    // Depois da pista, os bots reagem ou jogam: a digitação dura ~2 s, então a espera é apertada.
+                    if waitForBotTyping(timeout: 12) {
+                        capture("05-spy-clues")
+                    } else {
+                        log("bots não digitaram em 12 s depois da pista \(humanClues)")
+                    }
                 }
             } else {
                 if !captured.contains("05-spy-clues"), botSpeakingButton().exists || typingCaption().exists {
@@ -179,6 +184,19 @@ final class NewModesScreenshots: XCTestCase {
             pause(0.7)
         }
         log("espião: prazo de 300 s sem resultado")
+    }
+
+    /// Espera, de perto, até um bot aparecer digitando na faixa de jogadores. Devolve false se não aparecer no prazo.
+    private func waitForBotTyping(timeout: TimeInterval) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end {
+            if botSpeakingButton().exists {
+                log("bot digitando")
+                return true
+            }
+            pause(0.1)
+        }
+        return false
     }
 
     /// Botão de um bot na faixa de jogadores com "vez de falar" (ele digita ou é a vez dele). Consulta barata.
@@ -295,7 +313,8 @@ final class NewModesScreenshots: XCTestCase {
         if area == .tabBar {
             return element.exists
         }
-        let top = app.frame.minY + 120
+        // Em tela cheia o botão "Sair" fica logo abaixo da barra de status, por isso o topo é mais baixo.
+        let top = app.frame.minY + (area == .modal ? 40 : 120)
         let covered = coveredTop(in: area)
         func isVisible(_ frame: CGRect) -> Bool {
             frame.height > 0 && frame.midY >= top && frame.minY + 12 <= covered
