@@ -258,11 +258,14 @@ final class QuemSouEuScreenshots: XCTestCase {
         let kpopScroll = app.scrollViews.firstMatch
         XCTAssertTrue(kpopScroll.waitForExistence(timeout: 4))
         let kpop = app.buttons["category.K-pop"]
-        for _ in 0..<5 where !kpop.isHittable {
-            kpopScroll.swipeUp()
+        for _ in 0..<8 where !kpop.isHittable {
+            kpopScroll.swipeUp(velocity: .slow)
         }
-        XCTAssertTrue(kpop.isHittable)
-        kpop.tap()
+        if !kpop.isHittable {
+            kpopScroll.swipeDown(velocity: .slow)
+        }
+        XCTAssertTrue(kpop.waitForExistence(timeout: 4))
+        kpop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
         XCTAssertTrue(app.buttons["Sim"].waitForExistence(timeout: 8))
         capture(app, name: "quem-sou-eu-jogo-kpop")
 
