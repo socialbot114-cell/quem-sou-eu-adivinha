@@ -22,20 +22,22 @@ enum GeoStage: String, CaseIterable, Identifiable {
 
 // MARK: - Foto
 
-/// Foto do lugar, borrada até as pistas revelarem o suficiente. Só aparece se o recurso "geo-<id>" existir.
+/// Foto do lugar, borrada até as pistas revelarem o suficiente. Com a foto, mostra a linha de crédito embaixo.
 struct GeoPhotoSlot: View {
-    /// Id do lugar (ex.: "country-Brasil"). A foto é o recurso "geo-<id>" do catálogo de imagens.
+    /// Id do lugar (ex.: "country-Brasil"). A foto e o crédito vêm do `GeoPhotoStore`.
     let placeID: String
     let cluesShown: Int
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var assetName: String {
-        "geo-\(placeID)"
+    private var photo: UIImage? {
+        GeoPhotoStore.image(for: placeID)
     }
 
-    private var hasPhoto: Bool {
-        UIImage(named: assetName) != nil
+    /// Autor, licença e origem da foto. Não traz o título nem a descrição, porque o nome do lugar pode aparecer neles.
+    private var creditLine: String? {
+        guard photo != nil, let entry = GeoPhotoStore.entry(for: placeID) else { return nil }
+        return "Foto: \(entry.authorForCase) · \(entry.license) · Wikimedia Commons"
     }
 
     /// Raio do desfoque: 24 com uma pista, 18 com duas, e 0 a partir de cinco.
@@ -44,23 +46,39 @@ struct GeoPhotoSlot: View {
     }
 
     var body: some View {
-        ZStack {
-            if hasPhoto {
-                Image(assetName)
-                    .resizable()
-                    .scaledToFill()
-                    .clipped()
-                    .blur(radius: Self.blurRadius(cluesShown: cluesShown))
-            } else {
-                placeholder
+        VStack(alignment: .leading, spacing: 6) {
+            ZStack {
+                if let photo {
+                    Image(uiImage: photo)
+                        .resizable()
+                        .scaledToFill()
+                        .clipped()
+                        .blur(radius: Self.blurRadius(cluesShown: cluesShown))
+                } else {
+                    placeholder
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 160)
+            .background(DesignSystem.Palette.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: cluesShown)
+
+            if let creditLine {
+                Text(creditLine)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 160)
-        .background(DesignSystem.Palette.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: cluesShown)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(hasPhoto ? "Foto do lugar. Fica mais nítida a cada pista." : "Foto do lugar ainda não disponível.")
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private var accessibilityText: String {
+        guard let creditLine else { return "Foto do lugar ainda não disponível." }
+        return "Foto do lugar. Fica mais nítida a cada pista. \(creditLine)"
     }
 
     private var placeholder: some View {

@@ -71,7 +71,6 @@ struct CategoryView: View {
                     .accessibilityHint("Inicia uma partida")
                     .accessibilityAddTraits(.isButton)
                     .accessibilityIdentifier("category.\(category.rawValue)")
-                    .modeEntrance(delay: min(Double(index) * 0.04, 0.32))
                 }
             }
             FreeModeCard(count: base.pool(for: .all).people.count) { onSelect(.all) }
@@ -1134,15 +1133,29 @@ private struct CreditsView: View {
         return manifest.items
     }
     var body: some View {
-        List(credits) { credit in
-            VStack(alignment: .leading, spacing: 5) {
-                Text(credit.name).font(.headline)
-                Text("Autor: \(credit.author)").font(.subheadline)
-                Link("\(credit.license) • Ver fonte", destination: credit.url).font(.caption.weight(.semibold))
-                Text("Modificações: \(credit.modifications)")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }.padding(.vertical, 5)
+        List {
+            Section {
+                ForEach(credits) { credit in
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(credit.name).font(.headline)
+                        Text("Autor: \(credit.author)").font(.subheadline)
+                        Link("\(credit.license) • Ver fonte", destination: credit.url).font(.caption.weight(.semibold))
+                        Text("Modificações: \(credit.modifications)")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }.padding(.vertical, 5)
+                }
+            }
+            Section("Fotos de lugares") {
+                NavigationLink { GeoPhotoCreditsView() } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Autores e licenças das fotos").font(.headline)
+                        Text("\(GeoPhotoStore.allEntries.count) fotos do modo Onde Estou?")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
         }
         .navigationTitle("Créditos")
         .navigationBarTitleDisplayMode(.inline)

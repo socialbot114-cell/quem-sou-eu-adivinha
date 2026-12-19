@@ -21,6 +21,9 @@ targets:
       - path: Resources/Characters
         type: folder
         buildPhase: resources
+      - path: Resources/GeoImages
+        type: folder
+        buildPhase: resources
       - path: ../docs/content/image-credits.json
         buildPhase: resources
       - path: Resources/PrivacyInfo.xcprivacy

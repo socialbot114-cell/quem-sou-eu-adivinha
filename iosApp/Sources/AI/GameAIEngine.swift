@@ -40,7 +40,7 @@ enum GameAIEngine {
         guard candidates.count > 1 else { return candidates.isEmpty ? nil : 0 }
 
         var lines: [String] = [
-            "Você está numa rodada de 'Quem é o espião?' e vai dar a sua pista agora.",
+            "Você está numa rodada de 'Quem é o Impostor?' e vai dar a sua pista agora.",
             "Seu jeito de falar: \(persona).",
         ]
         if !isSpy, let place = location {
@@ -97,7 +97,7 @@ enum GameAIEngine {
         let instructions: String
         if let place = knownPlace {
             instructions = """
-            Você joga 'Quem é o espião?' e CONHECE o local secreto: \(place).
+            Você joga 'Quem é o Impostor?' e CONHECE o local secreto: \(place).
             Responda à pergunta de forma verdadeira, mas sutil. Até 20 palavras, em português do Brasil, informal.
             NUNCA diga o nome do local (\(place)) nem palavras que o entreguem de graça.
             Não diga que você é agente. Responda só com a resposta.
@@ -105,7 +105,7 @@ enum GameAIEngine {
             lines.append("Você sabe onde estão, mas não pode entregar o local.")
         } else {
             instructions = """
-            Você joga 'Quem é o espião?' e NÃO conhece o local secreto.
+            Você joga 'Quem é o Impostor?' e NÃO conhece o local secreto.
             Blefe com vagueza: responda de forma genérica, sem contradizer as pistas já ditas. Até 20 palavras, em português do Brasil, informal.
             Não diga que é o espião nem que não sabe o local. Responda só com a resposta.
             """

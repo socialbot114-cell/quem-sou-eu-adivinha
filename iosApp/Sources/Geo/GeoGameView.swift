@@ -165,6 +165,14 @@ struct GeoGameView: View {
 
     @ViewBuilder private var closedContent: some View {
         if let current = investigation, current.isSolved {
+            if let photo = GeoPhotoStore.entry(for: current.target.id) {
+                GeoPhotoSlot(placeID: current.target.id, cluesShown: 5)
+                Text(photo.description)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             CaseExplanationView(
                 answerTitle: current.target.name,
                 answerBadge: current.target.flag.isEmpty ? nil : current.target.flag,

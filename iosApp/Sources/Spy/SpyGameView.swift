@@ -96,7 +96,7 @@ struct SpyGameView: View {
                 }
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.6), value: spyTinted)
             }
-            .navigationTitle("Quem é o espião?")
+            .navigationTitle("Quem é o Impostor?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -957,7 +957,7 @@ struct SpyGameView: View {
 
     private func voteCard(_ game: SpyGame) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Quem é o espião?")
+            Text("Quem é o Impostor?")
                 .font(.title2.weight(.black))
                 .accessibilityAddTraits(.isHeader)
             Text("Vote em quem você acha que não sabe o local.")

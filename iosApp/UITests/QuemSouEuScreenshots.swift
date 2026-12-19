@@ -20,6 +20,10 @@ final class QuemSouEuScreenshots: XCTestCase {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
+        if artists.frame.maxY > app.windows.firstMatch.frame.maxY - 240 {
+            categoryScroll.swipeUp()
+            sleep(1)
+        }
         artists.tap()
 
         let targetAnswers = [
@@ -123,6 +127,10 @@ final class QuemSouEuScreenshots: XCTestCase {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
+        if artists.frame.maxY > app.windows.firstMatch.frame.maxY - 240 {
+            categoryScroll.swipeUp()
+            sleep(1)
+        }
         artists.tap()
 
         XCTAssertTrue(app.buttons["Sim"].waitForExistence(timeout: 8))
@@ -172,6 +180,10 @@ final class QuemSouEuScreenshots: XCTestCase {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
+        if artists.frame.maxY > app.windows.firstMatch.frame.maxY - 240 {
+            categoryScroll.swipeUp()
+            sleep(1)
+        }
         artists.tap()
         XCTAssertTrue(app.buttons["Sim"].waitForExistence(timeout: 8))
         capture(app, name: "quem-sou-eu-jogo-artistas-brasileiros")
