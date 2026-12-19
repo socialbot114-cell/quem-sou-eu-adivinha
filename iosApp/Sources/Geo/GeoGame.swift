@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - Tipos
 
-/// O que o jogador precisa descobrir nesta partida.
+/// O que o jogador precisa descobrir: um país ou uma cidade. Cada tipo é uma fila de casos.
 enum GeoKind: String, CaseIterable, Identifiable, Hashable {
     case country
     case city
@@ -24,59 +24,53 @@ enum GeoKind: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
-/// A dificuldade controla quantas opções aparecem e quais lugares podem ser sorteados.
-enum GeoDifficulty: String, CaseIterable, Identifiable, Hashable {
-    case easy
-    case normal
-    case hard
+/// Região citada nas pistas. O nome aparece na frase "Fica na …".
+enum GeoRegion: String, CaseIterable, Hashable {
+    case americaDoSul
+    case americaCentral
+    case americaDoNorte
+    case europa
+    case asia
+    case africa
+    case oceania
 
-    var id: String { rawValue }
-
-    var title: String {
+    var label: String {
         switch self {
-        case .easy: return "Fácil"
-        case .normal: return "Normal"
-        case .hard: return "Difícil"
-        }
-    }
-
-    var summary: String {
-        switch self {
-        case .easy: return "4 opções, só com lugares muito conhecidos."
-        case .normal: return "6 opções, com lugares conhecidos."
-        case .hard: return "Sem opções prontas: busque na lista de todos os lugares."
-        }
-    }
-
-    /// Número de opções de múltipla escolha. Nil no Difícil, que usa a lista pesquisável.
-    var optionCount: Int? {
-        switch self {
-        case .easy: return 4
-        case .normal: return 6
-        case .hard: return nil
-        }
-    }
-
-    /// Nível máximo dos lugares sorteados (1 = mais conhecidos, 3 = todos).
-    var maxLevel: Int {
-        switch self {
-        case .easy: return 1
-        case .normal: return 2
-        case .hard: return 3
+        case .americaDoSul: return "América do Sul"
+        case .americaCentral: return "América Central"
+        case .americaDoNorte: return "América do Norte"
+        case .europa: return "Europa"
+        case .asia: return "Ásia"
+        case .africa: return "África"
+        case .oceania: return "Oceania"
         }
     }
 }
 
-/// Um lugar secreto. As pistas vão do vago ao específico; a última traz só a letra inicial.
+/// Fatos de um lugar, todos tirados do texto das pistas. Conjunto vazio ou nil quer dizer que as pistas não informam.
+struct GeoFacts: Hashable {
+    /// Regiões da primeira pista. A Turquia cita duas ("entre a Europa e a Ásia").
+    var regions: Set<GeoRegion> = []
+    /// Idiomas citados como principais ou oficiais. Só países.
+    var languages: Set<String> = []
+    /// Localização do país, como aparece na pista ("na Espanha"). Só cidades.
+    var countryPhrase: String? = nil
+}
+
+/// Um lugar secreto e as pistas do seu caso. As pistas vão do vago ao específico; a última traz só a letra inicial.
 struct GeoPlace: Identifiable, Hashable {
     let name: String
     let kind: GeoKind
-    /// 1 = mais conhecido, 3 = menos conhecido.
+    /// 1 = mais conhecido, 3 = menos conhecido. Define a ordem dos casos e o número de suspeitos.
     let level: Int
     /// Código ISO 3166-1 alfa-2, usado para montar o emoji da bandeira. Nil para cidades.
     let isoCode: String?
     /// Pistas ordenadas do vago para o específico.
     let clues: [String]
+    /// Outros nomes aceitos na busca dos suspeitos (ex.: "EUA" para Estados Unidos).
+    var aliases: [String] = []
+    /// Fatos usados nas perguntas de sim ou não.
+    var facts = GeoFacts()
 
     var id: String { "\(kind.rawValue)-\(name)" }
 
@@ -94,50 +88,53 @@ struct GeoPlace: Identifiable, Hashable {
     }
 }
 
-/// Resultado de um lugar já descoberto numa partida.
-struct GeoRoundResult: Identifiable {
-    let place: GeoPlace
-    let points: Int
-    let cluesUsed: Int
-    let misses: Int
-
-    var id: String { place.id }
-}
-
 // MARK: - Regras
 
 enum GeoRules {
-    static let roundsPerMatch = 5
     static let basePoints = 100
     static let pointsPerExtraClue = 12
+    static let pointsPerQuestion = 4
     static let pointsPerMiss = 8
     static let minimumPoints = 10
+    /// Perguntas oferecidas de cada vez. Só entram as que separam os suspeitos restantes.
+    static let questionsOffered = 6
 
-    /// Pontos de um lugar acertado: a primeira pista vale o total, cada pista extra e cada palpite errado tiram pontos.
-    static func points(cluesUsed: Int, wrongGuesses: Int) -> Int {
-        let extraClues = max(0, cluesUsed - 1)
-        let value = basePoints - extraClues * pointsPerExtraClue - wrongGuesses * pointsPerMiss
-        return max(minimumPoints, value)
+    /// Suspeitos na grade: 4 no nível 1, 6 no nível 2 e 8 no nível 3.
+    static func suspectCount(level: Int) -> Int {
+        switch level {
+        case 1: return 4
+        case 2: return 6
+        default: return 8
+        }
     }
 
-    /// Lugares que podem ser sorteados no nível de dificuldade escolhido.
-    static func pool(kind: GeoKind, difficulty: GeoDifficulty) -> [GeoPlace] {
-        GeoCatalog.places(kind: kind).filter { $0.level <= difficulty.maxLevel }
+    static func tierTitle(level: Int) -> String {
+        switch level {
+        case 1: return "Fácil"
+        case 2: return "Médio"
+        default: return "Difícil"
+        }
     }
 
-    /// Sorteia os lugares de uma partida, sem repetição.
-    static func deck(kind: GeoKind, difficulty: GeoDifficulty) -> [GeoPlace] {
-        Array(pool(kind: kind, difficulty: difficulty).shuffled().prefix(roundsPerMatch))
+    /// 3 estrelas sem erro de acusação, 2 com um erro e 1 com dois ou mais.
+    static func stars(misses: Int) -> Int {
+        switch misses {
+        case 0: return 3
+        case 1: return 2
+        default: return 1
+        }
     }
 
-    /// Opções de múltipla escolha: o lugar certo mais outros do mesmo tipo, embaralhados.
-    static func options(for target: GeoPlace, difficulty: GeoDifficulty) -> [GeoPlace] {
-        guard let count = difficulty.optionCount, count > 1 else { return [] }
-        let decoys = pool(kind: target.kind, difficulty: difficulty)
-            .filter { $0.id != target.id }
-            .shuffled()
-            .prefix(count - 1)
-        return ([target] + Array(decoys)).shuffled()
+    /// Suspeitos do caso: o lugar secreto e outros do mesmo tipo. Até metade dos outros vem da mesma região.
+    static func suspects(for target: GeoPlace, pool: [GeoPlace]) -> [GeoPlace] {
+        let count = suspectCount(level: target.level)
+        let others = pool.filter { $0.id != target.id }.shuffled()
+        let shared = others.filter { !$0.facts.regions.isDisjoint(with: target.facts.regions) }
+        let distant = others.filter { $0.facts.regions.isDisjoint(with: target.facts.regions) }
+        let sharedPicks = Array(shared.prefix((count - 1) / 2))
+        let restPool = Array(shared.dropFirst(sharedPicks.count)) + distant
+        let restPicks = Array(restPool.prefix(count - 1 - sharedPicks.count))
+        return ([target] + sharedPicks + restPicks).shuffled()
     }
 }
 
@@ -150,12 +147,136 @@ enum GeoCatalog {
         return list.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
     }
 
+    /// Casos de um tipo, na ordem da campanha: nível 1 primeiro, depois 2 e 3; dentro de cada nível, por nome.
+    static func cases(kind: GeoKind) -> [GeoPlace] {
+        let byName = places(kind: kind)
+        return [1, 2, 3].flatMap { level in byName.filter { $0.level == level } }
+    }
+
+    /// Nomes alternativos mais comuns. O nome oficial continua valendo; estes são só atalhos de busca.
+    private static let aliasTable: [String: [String]] = [
+        "Estados Unidos": ["EUA", "USA"],
+        "Reino Unido": ["UK", "Grã-Bretanha"],
+        "Países Baixos": ["Holanda"],
+        "Nova York": ["Nova Iorque"],
+        "Madri": ["Madrid"],
+        "Amsterdã": ["Amsterdam"],
+        "Tóquio": ["Tokyo"],
+        "Pequim": ["Beijing"],
+        "Nova Délhi": ["Nova Deli"],
+        "Sydney": ["Sidney"],
+        "São Paulo": ["Sampa"],
+        "Rio de Janeiro": ["Rio"],
+        "Belo Horizonte": ["BH"],
+        "Florianópolis": ["Floripa"],
+        "Porto Alegre": ["POA"]
+    ]
+
+    /// Fatos de cada lugar, tirados do texto das pistas (ver `countries` e `cities`).
+    /// Região: a primeira pista ("Fica na …"). Idiomas: os citados como principais ou oficiais.
+    /// Localização do país (cidades): a pista "Fica …" que nomeia o país.
+    private static let factTable: [String: GeoFacts] = [
+        "Brasil": countryFacts([.americaDoSul], ["português"]),
+        "Argentina": countryFacts([.americaDoSul], ["espanhol"]),
+        "Uruguai": countryFacts([.americaDoSul], ["espanhol"]),
+        "Paraguai": countryFacts([.americaDoSul], ["espanhol", "guarani"]),
+        "Chile": countryFacts([.americaDoSul], ["espanhol"]),
+        "Peru": countryFacts([.americaDoSul], ["espanhol"]),
+        "Colômbia": countryFacts([.americaDoSul], ["espanhol"]),
+        "Equador": countryFacts([.americaDoSul], ["espanhol"]),
+        "Estados Unidos": countryFacts([.americaDoNorte], ["inglês"]),
+        "Canadá": countryFacts([.americaDoNorte], ["inglês", "francês"]),
+        "México": countryFacts([.americaDoNorte], ["espanhol"]),
+        "Cuba": countryFacts([], ["espanhol"]),
+        "Costa Rica": countryFacts([.americaCentral], ["espanhol"]),
+        "França": countryFacts([.europa], ["francês"]),
+        "Itália": countryFacts([.europa], ["italiano"]),
+        "Alemanha": countryFacts([.europa], ["alemão"]),
+        "Portugal": countryFacts([.europa], ["português"]),
+        "Espanha": countryFacts([.europa], ["espanhol"]),
+        "Reino Unido": countryFacts([.europa], ["inglês"]),
+        "Irlanda": countryFacts([.europa], ["irlandês", "inglês"]),
+        "Países Baixos": countryFacts([.europa], ["neerlandês"]),
+        "Bélgica": countryFacts([.europa], ["neerlandês", "francês", "alemão"]),
+        "Suíça": countryFacts([.europa], ["alemão", "francês", "italiano", "romanche"]),
+        "Áustria": countryFacts([.europa], ["alemão"]),
+        "Grécia": countryFacts([.europa], ["grego"]),
+        "Noruega": countryFacts([.europa], ["norueguês"]),
+        "Suécia": countryFacts([.europa], ["sueco"]),
+        "Finlândia": countryFacts([.europa], ["finlandês", "sueco"]),
+        "Islândia": countryFacts([.europa], ["islandês"]),
+        "Polônia": countryFacts([.europa], ["polonês"]),
+        "Turquia": countryFacts([.europa, .asia], ["turco"]),
+        "Egito": countryFacts([.africa], ["árabe"]),
+        "Marrocos": countryFacts([.africa], ["árabe"]),
+        "Quênia": countryFacts([.africa], ["suaíli", "inglês"]),
+        "Nigéria": countryFacts([.africa], ["inglês"]),
+        "África do Sul": countryFacts([.africa], []),
+        "Japão": countryFacts([.asia], ["japonês"]),
+        "China": countryFacts([.asia], ["mandarim"]),
+        "Índia": countryFacts([.asia], ["hindi", "inglês"]),
+        "Coreia do Sul": countryFacts([.asia], ["coreano"]),
+        "Tailândia": countryFacts([.asia], ["tailandês"]),
+        "Indonésia": countryFacts([.asia], ["indonésio"]),
+        "Filipinas": countryFacts([.asia], ["filipino", "inglês"]),
+        "Austrália": countryFacts([.oceania], ["inglês"]),
+        "Nova Zelândia": countryFacts([.oceania], ["inglês", "māori"]),
+        "São Paulo": cityFacts([.americaDoSul], "no Brasil"),
+        "Rio de Janeiro": cityFacts([.americaDoSul], "no Brasil"),
+        "Salvador": cityFacts([.americaDoSul], "no Brasil"),
+        "Brasília": cityFacts([.americaDoSul], "no Brasil"),
+        "Fortaleza": cityFacts([.americaDoSul], "no Brasil"),
+        "Recife": cityFacts([.americaDoSul], "no Brasil"),
+        "Manaus": cityFacts([.americaDoSul], "no Brasil"),
+        "Curitiba": cityFacts([.americaDoSul], "no Brasil"),
+        "Porto Alegre": cityFacts([.americaDoSul], "no Brasil"),
+        "Belo Horizonte": cityFacts([.americaDoSul], "no Brasil"),
+        "Florianópolis": cityFacts([.americaDoSul], "no Brasil"),
+        "Nova York": cityFacts([.americaDoNorte], "nos Estados Unidos"),
+        "Cidade do México": cityFacts([.americaDoNorte], "no México"),
+        "Buenos Aires": cityFacts([.americaDoSul], "na Argentina"),
+        "Santiago": cityFacts([.americaDoSul], "no Chile"),
+        "Lima": cityFacts([.americaDoSul], "no Peru"),
+        "Bogotá": cityFacts([.americaDoSul], "na Colômbia"),
+        "Montevidéu": cityFacts([.americaDoSul], "no Uruguai"),
+        "Paris": cityFacts([.europa], "na França"),
+        "Roma": cityFacts([.europa], "na Itália"),
+        "Londres": cityFacts([.europa], "no Reino Unido"),
+        "Lisboa": cityFacts([.europa], "em Portugal"),
+        "Madri": cityFacts([.europa], "na Espanha"),
+        "Berlim": cityFacts([.europa], "na Alemanha"),
+        "Tóquio": cityFacts([.asia], "no Japão"),
+        "Pequim": cityFacts([.asia], "na China"),
+        "Cairo": cityFacts([.africa], "no Egito"),
+        "Sydney": cityFacts([.oceania], "na Austrália"),
+        "Nova Délhi": cityFacts([.asia], "na Índia"),
+        "Bangcoc": cityFacts([.asia], "na Tailândia"),
+        "Cidade do Cabo": cityFacts([.africa], "na África do Sul"),
+        "Amsterdã": cityFacts([.europa], "nos Países Baixos"),
+        "Atenas": cityFacts([.europa], "na Grécia"),
+        "Viena": cityFacts([.europa], "na Áustria"),
+        "Barcelona": cityFacts([.europa], "na Espanha")
+    ]
+
+    private static func countryFacts(_ regions: Set<GeoRegion>, _ languages: Set<String>) -> GeoFacts {
+        GeoFacts(regions: regions, languages: languages, countryPhrase: nil)
+    }
+
+    private static func cityFacts(_ regions: Set<GeoRegion>, _ countryPhrase: String) -> GeoFacts {
+        GeoFacts(regions: regions, languages: [], countryPhrase: countryPhrase)
+    }
+
+    /// Texto sem diferença de maiúsculas e acentos, para comparar nomes e buscas.
+    static func searchKey(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+    }
+
     private static func country(_ name: String, _ iso: String, _ level: Int, _ clues: [String]) -> GeoPlace {
-        GeoPlace(name: name, kind: .country, level: level, isoCode: iso, clues: clues)
+        GeoPlace(name: name, kind: .country, level: level, isoCode: iso, clues: clues, aliases: aliasTable[name] ?? [], facts: factTable[name] ?? GeoFacts())
     }
 
     private static func city(_ name: String, _ level: Int, _ clues: [String]) -> GeoPlace {
-        GeoPlace(name: name, kind: .city, level: level, isoCode: nil, clues: clues)
+        GeoPlace(name: name, kind: .city, level: level, isoCode: nil, clues: clues, aliases: aliasTable[name] ?? [], facts: factTable[name] ?? GeoFacts())
     }
 
     private static let countries: [GeoPlace] = [
@@ -512,7 +633,7 @@ enum GeoCatalog {
         country("África do Sul", "ZA", 1, [
             "Fica no extremo sul da África.",
             "Tem savanas, desertos e costas no Oceano Atlântico e no Índico.",
-            "Tem onze idiomas oficiais.",
+            "Tem mais de dez idiomas oficiais.",
             "A moeda usada é o rand.",
             "Um prato típico é o braai, um churrasco.",
             "Um ponto famoso é o Parque Nacional Kruger.",
@@ -602,7 +723,7 @@ enum GeoCatalog {
         country("Nova Zelândia", "NZ", 2, [
             "Fica na Oceania, no Oceano Pacífico Sul.",
             "Tem duas ilhas principais e muitas ilhas menores.",
-            "Os idiomas oficiais são o inglês, o māori e a língua de sinais.",
+            "Os idiomas mais falados são o inglês e o māori.",
             "A moeda usada é o dólar neozelandês.",
             "Um prato típico é o hangi, cozido num forno de terra.",
             "Um ponto famoso é o fiorde de Milford Sound.",

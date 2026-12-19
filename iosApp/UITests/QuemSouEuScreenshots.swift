@@ -13,7 +13,10 @@ final class QuemSouEuScreenshots: XCTestCase {
         let categoryScroll = app.scrollViews.firstMatch
         let artists = app.buttons["category.Artistas brasileiros"]
         XCTAssertTrue(categoryScroll.waitForExistence(timeout: 4))
-        for _ in 0..<4 where !artists.isHittable {
+        for _ in 0..<6 where !artists.isHittable {
+            categoryScroll.swipeUp()
+        }
+        for _ in 0..<6 where !artists.isHittable {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
@@ -113,7 +116,10 @@ final class QuemSouEuScreenshots: XCTestCase {
         let categoryScroll = app.scrollViews.firstMatch
         let artists = app.buttons["category.Artistas brasileiros"]
         XCTAssertTrue(categoryScroll.waitForExistence(timeout: 4))
-        for _ in 0..<4 where !artists.isHittable {
+        for _ in 0..<6 where !artists.isHittable {
+            categoryScroll.swipeUp()
+        }
+        for _ in 0..<6 where !artists.isHittable {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)
@@ -159,7 +165,10 @@ final class QuemSouEuScreenshots: XCTestCase {
         XCTAssertTrue(internationalMusic.waitForExistence(timeout: 8))
         capture(app, name: "quem-sou-eu-categorias-expansao")
         let artists = app.buttons["category.Artistas brasileiros"]
-        for _ in 0..<4 where !artists.isHittable {
+        for _ in 0..<6 where !artists.isHittable {
+            categoryScroll.swipeUp()
+        }
+        for _ in 0..<6 where !artists.isHittable {
             categoryScroll.swipeDown()
         }
         XCTAssertTrue(artists.isHittable)

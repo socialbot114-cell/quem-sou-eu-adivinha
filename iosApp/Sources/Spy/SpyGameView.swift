@@ -2,13 +2,24 @@ import Foundation
 import SwiftUI
 import UIKit
 
+@MainActor
 struct SpyGameView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private enum Phase: Equatable {
-        case setup, reveal, clues, vote, guess, result
+        case setup, reveal, clues, interrogation, vote, tally, guess, result
     }
+
+    /// Etapas do interrogatório entre a rodada 1 e a 2.
+    private enum InterroStep: Equatable {
+        case askingBot, replying, free, busy, finished
+    }
+
+    /// Prazo para a IA responder. Passado isso, vale a fala de reserva do engine.
+    private static let aiDeadline: Double = 4
+    /// Âncora no fim da tela: a rolagem desce até ela quando surge fala nova.
+    private static let feedEndID = "spy.feed.end"
 
     @State private var botCount = 4
     @State private var game: SpyGame?
@@ -16,13 +27,25 @@ struct SpyGameView: View {
     @State private var round = 1
     @State private var turnIndex = 0
     @State private var options: [SpyClueOption] = []
-    @State private var botThinking = false
     @State private var votes: [Int: Int] = [:]
     @State private var outcome: SpyOutcome?
     @State private var cardHidden = true
     @State private var cluesDone = false
     @State private var suspects: Set<Int> = []
     @State private var showRules = false
+    /// Fluxo da partida (turnos dos bots, interrogatório, apuração). Cancelado ao recomeçar.
+    @State private var flow: Task<Void, Never>?
+    /// Bot que está com as bolinhas aparecendo (fala em preparação).
+    @State private var typingSpeakerID: Int?
+    /// Fala que está sendo revelada letra por letra e quantas letras já apareceram.
+    @State private var revealID: UUID?
+    @State private var revealCount = 0
+    @State private var interroStep = InterroStep.askingBot
+    @State private var replyChoices: [SpyClueOption] = []
+    @State private var targetBotID: Int?
+    @State private var freeQuestion = ""
+    @State private var pendingOutcome: SpyOutcome?
+    @State private var tallyStep = 3
     @AppStorage("spy.difficulty") private var difficultyRaw = SpyDifficulty.normal.rawValue
     @AppStorage("spy.games") private var gamesPlayed = 0
     @AppStorage("spy.winsAgent") private var winsAgent = 0
@@ -33,6 +56,20 @@ struct SpyGameView: View {
     /// Com o humano como espião, o fundo ganha um leve tom coral.
     private var spyTinted: Bool { game?.humanIsSpy ?? false }
 
+    /// Bot falando (bolinhas ou revelação): o humano espera, então não pode abrir o chute.
+    private var botBusy: Bool { typingSpeakerID != nil || revealID != nil }
+
+    /// Quando isso muda, a tela desce até a fala mais nova.
+    private var feedSignature: [Int] {
+        [game?.clues.count ?? 0, revealCount, typingSpeakerID ?? -1, options.count, replyChoices.count]
+    }
+
+    /// Quem está com a palavra: o bot que digita ou, na rodada, quem tem a vez.
+    private var speakingID: Int? {
+        if let id = typingSpeakerID { return id }
+        return phase == .clues ? currentPlayer?.id : nil
+    }
+
     var body: some View {
         NavigationStack {
             DSDecorativeBackground {
@@ -42,13 +79,19 @@ struct SpyGameView: View {
                             .ignoresSafeArea()
                             .transition(.opacity)
                     }
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 18) {
-                            content
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 18) {
+                                content
+                                Color.clear.frame(height: 1).id(Self.feedEndID)
+                            }
+                            .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
+                            .padding(20)
+                            .frame(maxWidth: .infinity)
                         }
-                        .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
-                        .padding(20)
-                        .frame(maxWidth: .infinity)
+                        .onChange(of: feedSignature) { _, _ in
+                            scrollToEnd(proxy)
+                        }
                     }
                 }
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.6), value: spyTinted)
@@ -79,7 +122,9 @@ struct SpyGameView: View {
         case .setup: setup
         case .reveal: reveal
         case .clues: clues
+        case .interrogation: interrogation
         case .vote: vote
+        case .tally: tally
         case .guess: guess
         case .result: result
         }
@@ -90,6 +135,17 @@ struct SpyGameView: View {
         UIAccessibility.post(notification: .announcement, argument: text)
     }
 
+    /// Desce a tela até a fala mais nova (com animação, a não ser que "Reduzir movimento" esteja ligado).
+    private func scrollToEnd(_ proxy: ScrollViewProxy) {
+        if reduceMotion {
+            proxy.scrollTo(Self.feedEndID, anchor: .bottom)
+        } else {
+            withAnimation(.easeOut(duration: 0.2)) {
+                proxy.scrollTo(Self.feedEndID, anchor: .bottom)
+            }
+        }
+    }
+
     // MARK: Preparação
 
     private var setup: some View {
@@ -97,6 +153,9 @@ struct SpyGameView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Novo desafio", systemImage: "eye.slash.fill")
                     .font(.caption.weight(.black)).foregroundStyle(DesignSystem.Palette.accent)
+                if GameAI.shared.isAvailable {
+                    aiBadge
+                }
                 Text("Todos sabem onde estão, menos o espião.")
                     .font(.system(.title, design: .rounded, weight: .black))
                     .accessibilityAddTraits(.isHeader)
@@ -136,6 +195,17 @@ struct SpyGameView: View {
         }
     }
 
+    /// Selo discreto: a partida usa a IA do próprio aparelho para escolher pistas e falas.
+    private var aiBadge: some View {
+        Label("IA no aparelho", systemImage: "sparkles")
+            .font(.caption2.weight(.bold))
+            .foregroundStyle(DesignSystem.Palette.violet)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .background(DesignSystem.Palette.violet.opacity(0.12), in: Capsule())
+            .accessibilityLabel("Inteligência artificial ativa neste aparelho")
+    }
+
     private var statTiles: some View {
         HStack(spacing: 10) {
             statTile("\(gamesPlayed)", "partidas")
@@ -156,6 +226,7 @@ struct SpyGameView: View {
     }
 
     private func start() {
+        flow?.cancel()
         game = SpyGame(botCount: botCount, difficulty: difficulty)
         suspects = []
         round = 1
@@ -164,6 +235,16 @@ struct SpyGameView: View {
         outcome = nil
         cardHidden = true
         cluesDone = false
+        options = []
+        typingSpeakerID = nil
+        revealID = nil
+        revealCount = 0
+        interroStep = .askingBot
+        replyChoices = []
+        targetBotID = nil
+        freeQuestion = ""
+        pendingOutcome = nil
+        tallyStep = 3
         phase = .reveal
     }
 
@@ -226,7 +307,7 @@ struct SpyGameView: View {
         if let game {
             clueHeader(game)
             playerStrip(game)
-            transcript(game)
+            feed(game)
             currentTurn
             if game.humanIsSpy {
                 Button {
@@ -235,6 +316,7 @@ struct SpyGameView: View {
                     Label("Revelar e chutar o local", systemImage: "eye.fill")
                 }
                 .buttonStyle(SecondaryButtonStyle())
+                .disabled(botBusy)
             }
         }
     }
@@ -259,13 +341,10 @@ struct SpyGameView: View {
         }
     }
 
+    /// Só a vez do humano aparece aqui. As falas dos bots surgem na transcrição.
     @ViewBuilder private var currentTurn: some View {
-        if let player = currentPlayer {
-            if player.isHuman {
-                humanTurn
-            } else {
-                typingRow(player)
-            }
+        if currentPlayer?.isHuman == true, !options.isEmpty {
+            humanTurn
         }
     }
 
@@ -300,18 +379,35 @@ struct SpyGameView: View {
         .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    /// Bolha de "está pensando" com as três bolinhas, ao lado do avatar do bot.
+    /// Transcrição e, logo abaixo, as bolinhas de quem está preparando a fala.
+    private func feed(_ game: SpyGame) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            transcript(game)
+            if let speakerID = typingSpeakerID {
+                typingRow(game.player(speakerID))
+            }
+        }
+    }
+
+    /// Bolinhas de quem está preparando a fala, com uma legenda do humor do bot.
     private func typingRow(_ player: SpyPlayer) -> some View {
-        HStack(alignment: .bottom, spacing: 10) {
+        let caption = Self.thinkingCaption(for: player.name)
+        return HStack(alignment: .bottom, spacing: 10) {
             avatar(player, size: 34)
-            TypingDotsView()
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            VStack(alignment: .leading, spacing: 4) {
+                TypingDotsView()
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                Text(caption)
+                    .font(.caption.italic())
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, 6)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(player.name) está pensando")
+        .accessibilityLabel(caption)
     }
 
     /// Mesa: quem fala agora fica destacado; tocar num bot marca suspeita (só para você).
@@ -319,7 +415,7 @@ struct SpyGameView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 12) {
                 ForEach(game.players) { p in
-                    let speaking = phase == .clues && currentPlayer?.id == p.id
+                    let speaking = speakingID == p.id
                     let marked = suspects.contains(p.id)
                     Button {
                         guard !p.isHuman else { return }
@@ -391,68 +487,414 @@ struct SpyGameView: View {
 
     private func clueRow(_ clue: SpyClue, _ game: SpyGame) -> some View {
         let player = game.player(clue.playerID)
+        let revealing = clue.id == revealID
+        let shown = revealing ? String(clue.text.prefix(revealCount)) : clue.text
         return HStack(alignment: .top, spacing: 10) {
             avatar(player, size: clue.isReaction ? 26 : 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(player.name).font(.caption.weight(.bold)).foregroundStyle(.secondary)
-                if clue.isReaction {
-                    Text(clue.text).font(.subheadline.italic()).foregroundStyle(.secondary)
-                } else {
-                    Text("“\(clue.text)”").font(.body.weight(.medium))
-                }
+                messageText(clue, shown: shown, finished: !revealing)
             }
         }
         .padding(.leading, clue.isReaction ? 24 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(player.name). \(clue.text)")
+    }
+
+    /// Texto de uma fala. Durante a revelação, mostra só o começo e ainda sem a aspa de fechamento.
+    @ViewBuilder private func messageText(_ clue: SpyClue, shown: String, finished: Bool) -> some View {
+        switch clue.kind {
+        case .reaction:
+            Text(shown)
+                .font(.subheadline.italic())
+                .foregroundStyle(.secondary)
+        case .question:
+            Text(finished ? "“\(shown)”" : "“\(shown)")
+                .font(.body.weight(.bold))
+        case .answer, .clue:
+            Text(finished ? "“\(shown)”" : "“\(shown)")
+                .font(.body.weight(.medium))
+        }
     }
 
     private func give(_ text: String) {
+        guard game != nil, currentPlayer?.isHuman == true else { return }
         game?.record(text, by: 0)
-        if let last = game?.clues.last { game?.botReaction(to: last) }
+        options = []
         turnIndex += 1
+        let last = game?.clues.last
+        flow?.cancel()
+        flow = Task { @MainActor in
+            if let clue = last {
+                await reactionTurn(after: clue)
+            }
+            guard !Task.isCancelled else { return }
+            await runTurns()
+        }
+    }
+
+    // MARK: Fluxo da partida (bots falam sozinhos, com bolinhas e revelação)
+
+    /// Retoma o fluxo a partir de `turnIndex`.
+    private func advanceTurn() {
+        flow?.cancel()
+        flow = Task { @MainActor in
+            await runTurns()
+        }
+    }
+
+    /// Turnos dos bots, até a vez do humano ou o fim da rodada.
+    private func runTurns() async {
+        while let current = game, outcome == nil, !Task.isCancelled {
+            guard turnIndex < current.players.count else {
+                await endRound(current)
+                return
+            }
+            let player = current.players[turnIndex]
+            if player.isHuman {
+                options = current.humanOptions()
+                announce("Sua vez de dar uma pista.")
+                return
+            }
+            guard await botTurn(player) else { return }
+            turnIndex += 1
+        }
+    }
+
+    /// Fim de rodada: depois da 1 vem o interrogatório; depois da 2, o espião bot pode se revelar ou começa a votação.
+    private func endRound(_ current: SpyGame) async {
+        if round < SpyGame.rounds {
+            await runInterrogation()
+            return
+        }
+        // Espião bot confiante pode se revelar antes da votação.
+        if !current.humanIsSpy, let guess = current.bestGuess(excluding: current.spyID),
+           current.spokenClues.filter({ $0.playerID != current.spyID })
+            .reduce(0, { $0 + SpyGame.score($1.text, guess) }) >= current.difficulty.revealThreshold {
+            finish(.spyGuessed(right: guess == current.location))
+            return
+        }
+        cluesDone = true
+        if phase == .clues {
+            phase = .vote
+            announce("Hora da votação. Escolha quem você acha que é o espião.")
+        }
+    }
+
+    /// Vez de um bot dar pista. A IA escolhe entre candidatos válidos enquanto as bolinhas aparecem.
+    private func botTurn(_ bot: SpyPlayer) async -> Bool {
+        guard let current = game else { return false }
+        let isSpy = bot.id == current.spyID
+        let candidates = current.clueCandidates(for: bot.id)
+        let fallback = current.fallbackClue(for: bot.id)
+        let persona = SpyGame.persona(for: bot.name)
+        let location: String? = isSpy ? nil : current.location.name
+        let heard = current.spokenClues.map(\.text)
+        let spoken = await botSpeaks(bot, kind: .clue) {
+            guard GameAI.shared.isAvailable, !candidates.isEmpty else { return fallback }
+            let picked = await withDeadline(Self.aiDeadline) {
+                await GameAI.shared.pickClue(persona: persona, isSpy: isSpy, location: location, heard: heard, candidates: candidates)
+            }
+            // A IA só devolve o índice; o texto sempre vem da lista de candidatos.
+            guard let index = picked, candidates.indices.contains(index) else { return fallback }
+            return candidates[index]
+        }
+        if let clue = spoken {
+            await reactionTurn(after: clue)
+        }
+        return !Task.isCancelled
+    }
+
+    /// Comentário de um bot agente sobre a última pista (só às vezes, ver `reactionPlan`).
+    /// A IA não recebe o nome do local, e a fala dela é descartada se citar o local.
+    private func reactionTurn(after clue: SpyClue) async {
+        guard let current = game, let plan = current.reactionPlan(to: clue) else { return }
+        let speaker = current.player(plan.speakerID)
+        let persona = SpyGame.persona(for: speaker.name)
+        let target = plan.target ?? ""
+        let clueText = clue.text
+        let forbidden = current.locationTerms
+        _ = await botSpeaks(speaker, kind: .reaction) {
+            // Sem IA se ela não estiver ligada, ou se a própria pista citar o local (ex.: "A bibliotecária..." na Biblioteca).
+            guard GameAI.shared.isAvailable, !AITextRules.mentions(clueText, any: forbidden) else { return plan.fallback }
+            let line = await withDeadline(Self.aiDeadline) {
+                await GameAI.shared.reaction(persona: persona, speaker: speaker.name, target: target, clue: clueText, verdict: plan.verdict)
+            }
+            return Self.safeAIText(line, avoiding: forbidden) ?? plan.fallback
+        }
+    }
+
+    /// Resposta de um bot a uma pergunta do humano: IA se disponível, senão a resposta de reserva.
+    private func answerTurn(botID: Int, question: String) async {
+        guard let current = game else { return }
+        let bot = current.player(botID)
+        let isSpy = botID == current.spyID
+        let persona = SpyGame.persona(for: bot.name)
+        let location: String? = isSpy ? nil : current.location.name
+        let heard = current.spokenClues.map(\.text)
+        let forbidden = current.locationTerms
+        let canned = current.cannedAnswer(isSpy: isSpy)
+        _ = await botSpeaks(bot, kind: .answer) {
+            guard GameAI.shared.isAvailable else { return canned }
+            let reply = await withDeadline(Self.aiDeadline) {
+                await GameAI.shared.answerQuestion(persona: persona, isSpy: isSpy, location: location, question: question, heard: heard)
+            }
+            return Self.safeAIText(reply, avoiding: forbidden) ?? canned
+        }
+    }
+
+    /// Uma fala de bot. As bolinhas ficam enquanto `decide` roda (IA com prazo, ou a fala de reserva)
+    /// e pelo tempo do texto. Depois a fala entra na transcrição e é revelada letra por letra.
+    /// Devolve a fala publicada, ou nil se não houve (partida cancelada ou texto vazio).
+    private func botSpeaks(_ speaker: SpyPlayer, kind: SpyMessageKind, decide: @escaping () async -> String) async -> SpyClue? {
+        guard game != nil else { return nil }
+        typingSpeakerID = speaker.id
+        let started = Date()
+        let text = await decide()
+        if !reduceMotion {
+            let remaining = Self.typingDelay(for: text) - Date().timeIntervalSince(started)
+            if remaining > 0 {
+                try? await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000))
+            }
+        }
+        typingSpeakerID = nil
+        guard !Task.isCancelled, !text.isEmpty, game != nil else { return nil }
+        game?.say(text, by: speaker.id, kind: kind)
+        guard let message = game?.clues.last else { return nil }
+        if !reduceMotion {
+            await revealText(message.id, total: text.count)
+        }
+        return message
+    }
+
+    /// Revela uma fala letra por letra, cerca de 18 ms por letra.
+    private func revealText(_ id: UUID, total: Int) async {
+        revealID = id
+        revealCount = 0
+        while revealCount < total {
+            try? await Task.sleep(nanoseconds: 18_000_000)
+            if Task.isCancelled { break }
+            revealCount += 1
+        }
+        revealID = nil
+        revealCount = 0
+    }
+
+    /// Interrogatório: um bot pergunta ao humano (que escolhe a resposta) e o humano pode perguntar a um bot.
+    private func runInterrogation() async {
+        guard let current = game else { return }
+        interroStep = .askingBot
+        replyChoices = []
+        targetBotID = nil
+        freeQuestion = ""
+        phase = .interrogation
+        announce("Interrogatório. Um bot tem uma pergunta para você.")
+        guard let asker = current.bots.randomElement(), let question = SpyCatalog.botQuestions.randomElement() else {
+            interroStep = .finished
+            return
+        }
+        _ = await botSpeaks(asker, kind: .question) { question }
+        guard !Task.isCancelled else { return }
+        replyChoices = game?.replyOptions() ?? []
+        interroStep = replyChoices.isEmpty ? .free : .replying
+    }
+
+    /// O humano escolheu a resposta: ela vira pista dele, e um bot pode comentar.
+    private func chooseReply(_ option: SpyClueOption) {
+        guard interroStep == .replying else { return }
+        game?.say(option.text, by: 0, kind: .clue)
+        replyChoices = []
+        interroStep = .busy
+        let last = game?.clues.last
+        flow?.cancel()
+        flow = Task { @MainActor in
+            if let clue = last {
+                await reactionTurn(after: clue)
+            }
+            guard !Task.isCancelled else { return }
+            interroStep = .free
+        }
+    }
+
+    /// Pergunta única do humano a um bot escolhido.
+    private func askBot(_ raw: String) {
+        let question = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard interroStep == .free, let botID = targetBotID, !question.isEmpty else { return }
+        game?.say(question, by: 0, kind: .question)
+        freeQuestion = ""
+        interroStep = .busy
+        flow?.cancel()
+        flow = Task { @MainActor in
+            await answerTurn(botID: botID, question: question)
+            guard !Task.isCancelled else { return }
+            interroStep = .finished
+        }
+    }
+
+    /// Sai do interrogatório e começa a rodada seguinte.
+    private func startNextRound() {
+        round += 1
+        turnIndex = 0
+        phase = .clues
         advanceTurn()
     }
 
-    /// Passa a vez: bots falam sozinhos com uma pausa curta; no fim das rodadas vai para a votação.
-    private func advanceTurn() {
-        guard let current = game, outcome == nil else { return }
-        if turnIndex >= current.players.count {
-            if round < SpyGame.rounds {
-                round += 1
-                turnIndex = 0
-            } else {
-                // Espião bot confiante pode se revelar antes da votação.
-                if !current.humanIsSpy, let guess = current.bestGuess(excluding: current.spyID),
-                   current.spokenClues.filter({ $0.playerID != current.spyID })
-                    .reduce(0, { $0 + SpyGame.score($1.text, guess) }) >= current.difficulty.revealThreshold {
-                    finish(.spyGuessed(right: guess == current.location))
-                    return
+    // MARK: Interrogatório
+
+    @ViewBuilder private var interrogation: some View {
+        if let game {
+            interrogationHeader(game)
+            playerStrip(game)
+            feed(game)
+            interrogationPanel(game)
+        }
+    }
+
+    private func interrogationHeader(_ game: SpyGame) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Interrogatório", systemImage: "questionmark.bubble.fill")
+                .font(.caption.weight(.black))
+                .foregroundStyle(DesignSystem.Palette.accent)
+                .accessibilityAddTraits(.isHeader)
+            Text("Fim da rodada \(round). Antes da rodada \(round + 1), um bot pergunta a você. Depois, você pode perguntar a um bot.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            cardPeek(game)
+        }
+    }
+
+    @ViewBuilder private func interrogationPanel(_ game: SpyGame) -> some View {
+        switch interroStep {
+        case .askingBot:
+            waitingNote("Um bot está pensando na pergunta…")
+        case .replying:
+            replyCard
+        case .free:
+            askCard(game)
+        case .busy:
+            waitingNote("Aguarde a resposta…")
+        case .finished:
+            Button("Seguir para a rodada \(round + 1)") {
+                startNextRound()
+            }
+            .buttonStyle(PrimaryButtonStyle())
+        }
+    }
+
+    private func waitingNote(_ text: String) -> some View {
+        HStack(spacing: 8) {
+            ProgressView()
+            Text(text)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard()
+    }
+
+    /// Três respostas possíveis para a pergunta do bot.
+    private var replyCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Escolha sua resposta")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(replyChoices) { option in
+                Button {
+                    chooseReply(option)
+                } label: {
+                    clueOptionLabel(option)
                 }
-                cluesDone = true
-                if phase == .clues {
-                    phase = .vote
-                    announce("Hora da votação. Escolha quem você acha que é o espião.")
-                }
-                return
+                .buttonStyle(AnswerButtonStyle())
+                .foregroundStyle(DesignSystem.Palette.ink)
+                .accessibilityHint(option.hint ?? "")
             }
         }
-        let player = current.players[turnIndex]
-        if player.isHuman {
-            options = current.humanOptions()
-            announce("Sua vez de dar uma pista.")
-            return
+        .dsCard()
+    }
+
+    /// Pergunta única do humano: escolhe o bot, depois a pergunta (sugerida ou livre, com IA).
+    private func askCard(_ game: SpyGame) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Quer perguntar a alguém?")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Escolha um bot e uma pergunta. Você tem uma só.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            targetChips(game)
+            ForEach(SpyCatalog.suggestedQuestions, id: \.self) { question in
+                Button {
+                    askBot(question)
+                } label: {
+                    Text("“\(question)”")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(AnswerButtonStyle())
+                .foregroundStyle(DesignSystem.Palette.ink)
+                .disabled(targetBotID == nil)
+            }
+            if GameAI.shared.isAvailable {
+                freeQuestionField
+            }
+            Button("Pular interrogatório") {
+                interroStep = .finished
+            }
+            .buttonStyle(SecondaryButtonStyle())
         }
-        botThinking = true
-        Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 900_000_000)
-            guard var latest = game, outcome == nil else { return }
-            latest.botClue(for: player.id)
-            if let last = latest.clues.last { latest.botReaction(to: last) }
-            game = latest
-            botThinking = false
-            turnIndex += 1
-            advanceTurn()
+        .dsCard()
+    }
+
+    private func targetChips(_ game: SpyGame) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(game.bots) { bot in
+                    targetChip(bot)
+                }
+            }
+        }
+    }
+
+    private func targetChip(_ bot: SpyPlayer) -> some View {
+        let selected = targetBotID == bot.id
+        return Button {
+            targetBotID = bot.id
+        } label: {
+            Text(bot.name)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(selected ? Color.white : DesignSystem.Palette.ink)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(selected ? DesignSystem.Palette.violet : DesignSystem.Palette.canvas, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Perguntar para \(bot.name)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    /// Campo de pergunta livre; só aparece com a IA no aparelho. Limite de 120 letras.
+    private var freeQuestionField: some View {
+        HStack(spacing: 8) {
+            TextField("Pergunte o que quiser", text: $freeQuestion)
+                .textFieldStyle(.roundedBorder)
+                .submitLabel(.send)
+                .onSubmit { askBot(freeQuestion) }
+                .onChange(of: freeQuestion) { _, value in
+                    if value.count > 120 {
+                        freeQuestion = String(value.prefix(120))
+                    }
+                }
+            Button {
+                askBot(freeQuestion)
+            } label: {
+                Image(systemName: "paperplane.fill")
+                    .font(.title3)
+            }
+            .disabled(freeQuestion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || targetBotID == nil)
+            .accessibilityLabel("Enviar pergunta")
         }
     }
 
@@ -557,16 +999,90 @@ struct SpyGameView: View {
         )
     }
 
+    /// Registra os votos e vai para a apuração (contagem 3-2-1 e barras); o resultado sai no fim.
     private func castVotes(human target: Int) {
-        guard let game else { return }
+        guard let game, outcome == nil else { return }
         var all: [Int: Int] = [0: target]
         for bot in game.bots { all[bot.id] = game.botVote(bot.id) }
         votes = all
-        guard let accused = SpyGame.tally(all) else {
-            finish(.noMajority)
-            return
+        pendingOutcome = Self.resultOf(all, game)
+        tallyStep = 3
+        phase = .tally
+        flow?.cancel()
+        flow = Task { @MainActor in
+            await runTally()
         }
-        finish(accused == game.spyID ? .spyCaught : .innocentAccused(accused))
+    }
+
+    /// Contagem regressiva 3-2-1, depois as barras da apuração, e por fim o resultado.
+    private func runTally() async {
+        for next in [2, 1] {
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            guard !Task.isCancelled else { return }
+            tallyStep = next
+        }
+        try? await Task.sleep(nanoseconds: 900_000_000)
+        guard !Task.isCancelled else { return }
+        tallyStep = 0
+        try? await Task.sleep(nanoseconds: 2_000_000_000)
+        guard !Task.isCancelled, let decided = pendingOutcome else { return }
+        finish(decided)
+    }
+
+    private static func resultOf(_ votes: [Int: Int], _ game: SpyGame) -> SpyOutcome {
+        guard let accused = SpyGame.tally(votes) else { return .noMajority }
+        return accused == game.spyID ? .spyCaught : .innocentAccused(accused)
+    }
+
+    @ViewBuilder private var tally: some View {
+        if let game {
+            VStack(alignment: .leading, spacing: 14) {
+                if tallyStep > 0 {
+                    countdown
+                } else {
+                    tallyBars(game)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .dsCard()
+        }
+    }
+
+    private var countdown: some View {
+        VStack(spacing: 6) {
+            Text("\(tallyStep)")
+                .font(.system(size: 80, weight: .black, design: .rounded))
+                .foregroundStyle(DesignSystem.Palette.coral)
+                .contentTransition(.numericText(countsDown: true))
+                .animation(reduceMotion ? nil : .snappy, value: tallyStep)
+                .sensoryFeedback(.impact(weight: .light), trigger: tallyStep)
+            Text("Revelando o voto…")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func tallyBars(_ game: SpyGame) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Apuração")
+                .font(.title2.weight(.black))
+                .accessibilityAddTraits(.isHeader)
+            ForEach(Array(game.players.enumerated()), id: \.element.id) { index, player in
+                VoteBar(
+                    name: player.name,
+                    count: voteCount(for: player.id),
+                    total: max(votes.count, 1),
+                    delay: Double(index) * 0.12
+                )
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func voteCount(for id: Int) -> Int {
+        votes.values.filter { $0 == id }.count
     }
 
     // MARK: Palpite do espião humano
@@ -792,6 +1308,33 @@ struct SpyGameView: View {
             return right ? "\(spy) se revelou e acertou o local." : "\(spy) se revelou, mas errou o local."
         }
     }
+
+    // MARK: Auxiliares
+
+    /// Tempo de bolinhas para um texto: 0,6 s mais 25 ms por letra, no máximo 2,2 s.
+    private static func typingDelay(for text: String) -> Double {
+        min(0.6 + 0.025 * Double(text.count), 2.2)
+    }
+
+    /// Legenda de "pensando", com o humor do bot.
+    private static func thinkingCaption(for name: String) -> String {
+        let phrase: String
+        switch SpyGame.persona(for: name) {
+        case "Desconfiada": phrase = "desconfiando de alguém"
+        case "Tagarela": phrase = "com mil coisas para dizer"
+        case "Brincalhão": phrase = "armando alguma coisa"
+        case "Analítica": phrase = "juntando as pistas"
+        case "Tímido": phrase = "criando coragem"
+        default: phrase = "pensando com calma"
+        }
+        return "\(name) está \(phrase)…"
+    }
+
+    /// Texto da IA se for uma fala limpa e sem citar o local; nil para cair na fala de reserva.
+    private static func safeAIText(_ raw: String?, avoiding terms: [String]) -> String? {
+        guard let text = AITextRules.clean(raw), !AITextRules.mentions(text, any: terms) else { return nil }
+        return text
+    }
 }
 
 // MARK: - Como jogar
@@ -820,6 +1363,10 @@ private struct SpyRulesSheet: View {
                             "Sutil: prova que você conhece o local sem entregar.",
                             "Óbvia: convence os agentes, mas ajuda o espião a adivinhar.",
                             "Vaga: serve para qualquer lugar e pode parecer de espião."
+                        ])
+                        ruleCard("questionmark.bubble.fill", "Interrogatório", [
+                            "Entre a rodada 1 e a 2, um bot pergunta a você. Escolha uma resposta.",
+                            "Depois você pode fazer uma pergunta a um bot. Uma só."
                         ])
                         ruleCard("hand.raised.fill", "Votação", [
                             "Ao fim de \(SpyGame.rounds) rodadas, todos votam em quem acham que é o espião.",
@@ -928,6 +1475,56 @@ private struct TypingDotsView: View {
     }
 }
 
+/// Barra de votos: cresce quando aparece, com atraso por jogador.
+private struct VoteBar: View {
+    let name: String
+    let count: Int
+    let total: Int
+    let delay: Double
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var filled = false
+
+    private var fraction: CGFloat {
+        guard filled else { return 0 }
+        return CGFloat(count) / CGFloat(max(total, 1))
+    }
+
+    private var label: String {
+        let noun = count == 1 ? "voto" : "votos"
+        return "\(name): \(count) \(noun)"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(name)
+                    .font(.subheadline.weight(.bold))
+                Spacer(minLength: 8)
+                Text("\(count)")
+                    .font(.subheadline.weight(.black))
+                    .monospacedDigit()
+            }
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(DesignSystem.Palette.canvas)
+                    Capsule()
+                        .fill(DesignSystem.Palette.violet.gradient)
+                        .frame(width: geo.size.width * fraction)
+                }
+            }
+            .frame(height: 12)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.8).delay(delay)) {
+                filled = true
+            }
+        }
+    }
+}
+
 /// Revelação do espião: avatar grande entrando com mola, rótulo "ERA O ESPIÃO" e nome.
 private struct SpyRevealBadge: View {
     let player: SpyPlayer
@@ -960,6 +1557,29 @@ private struct SpyRevealBadge: View {
                     shown = true
                 }
             }
+        }
+    }
+}
+
+// MARK: - Auxiliar de prazo
+
+/// Espera `work` por no máximo `seconds`. Passado o prazo devolve nil e quem chamou usa a fala de reserva.
+/// O trabalho que sobrar continua, mas o resultado dele é descartado.
+@MainActor
+private func withDeadline<T>(_ seconds: Double, _ work: @escaping @MainActor () async -> T?) async -> T? {
+    await withCheckedContinuation { (continuation: CheckedContinuation<T?, Never>) in
+        var finished = false
+        let finish: @MainActor (T?) -> Void = { value in
+            guard !finished else { return }
+            finished = true
+            continuation.resume(returning: value)
+        }
+        Task { @MainActor in
+            finish(await work())
+        }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            finish(nil)
         }
     }
 }

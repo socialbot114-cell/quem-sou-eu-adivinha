@@ -39,6 +39,24 @@ enum SpyCatalog {
         "Isso muda de pessoa para pessoa.",
     ]
 
+    /// Perguntas que um bot faz ao humano no interrogatório (o humano escolhe uma resposta).
+    static let botQuestions: [String] = [
+        "E você, costuma vir aqui sozinho?",
+        "Qual foi a última vez que você esteve aqui?",
+        "Você veio até aqui a pé ou de carro?",
+        "O que mais te chamou atenção por aqui?",
+        "Quanto tempo você costuma ficar por aqui?",
+        "Você já se sentiu perdido por aqui?",
+    ]
+
+    /// Sugestões de pergunta do humano a um bot no interrogatório.
+    static let suggestedQuestions: [String] = [
+        "O que você costuma fazer aqui?",
+        "Com quem você viria aqui?",
+        "Que roupa você usaria aqui?",
+        "Em que horário você vem?",
+    ]
+
     /// Local de reserva: nunca é sorteado de fato, existe só para evitar force unwrap.
     static let fallbackLocation = SpyLocation(id: "local", name: "Local", symbol: "questionmark.circle", subtle: [], obvious: [])
 
@@ -190,12 +208,29 @@ struct SpyPlayer: Identifiable, Hashable {
     let isHuman: Bool
 }
 
+/// Tipo de fala na mesa. Só `.clue` entra na dedução (a resposta do humano a uma pergunta também é `.clue`).
+enum SpyMessageKind: Hashable {
+    case clue, reaction, question, answer
+}
+
 struct SpyClue: Identifiable, Hashable {
     let id = UUID()
     let playerID: Int
     let text: String
-    /// Comentário de bot sobre a pista anterior (não conta como pista).
-    var isReaction = false
+    var kind: SpyMessageKind = .clue
+
+    var isReaction: Bool { kind == .reaction }
+}
+
+/// Comentário de bot já sorteado: a view pode trocar a fala pela versão da IA.
+struct SpyReactionPlan {
+    let speakerID: Int
+    /// Nome a quem o comentário se dirige; nil quando a pista é do humano.
+    let target: String?
+    /// Veredito para a IA: "óbvia", "vaga", "fora do lugar" ou "boa".
+    let verdict: String
+    /// Fala de reserva (sem IA), já com o nome preenchido.
+    let fallback: String
 }
 
 struct SpyClueOption: Identifiable, Hashable {
@@ -260,11 +295,22 @@ struct SpyGame {
 
     var humanIsSpy: Bool { spyID == 0 }
     var bots: [SpyPlayer] { players.filter { !$0.isHuman } }
+
+    /// Termos que a IA não pode citar numa fala: o nome do local e as palavras longas dele.
+    var locationTerms: [String] {
+        let words = location.name
+            .split(whereSeparator: { !$0.isLetter })
+            .map(String.init)
+            .filter { $0.count > 3 }
+        return [location.name] + words
+    }
     func player(_ id: Int) -> SpyPlayer {
         players.first { $0.id == id } ?? SpyPlayer(id: id, name: "Jogador", isHuman: false)
     }
-    func clues(of id: Int) -> [SpyClue] { clues.filter { $0.playerID == id && !$0.isReaction } }
-    var spokenClues: [SpyClue] { clues.filter { !$0.isReaction } }
+    /// Pistas de um jogador (inclui a resposta do humano a uma pergunta, que conta como pista).
+    func clues(of id: Int) -> [SpyClue] { clues.filter { $0.playerID == id && $0.kind == .clue } }
+    /// Todas as pistas ditas até agora.
+    var spokenClues: [SpyClue] { clues.filter { $0.kind == .clue } }
 
     // MARK: Pistas
 
@@ -295,14 +341,66 @@ struct SpyGame {
     }
 
     mutating func record(_ text: String, by playerID: Int) {
-        usedTexts.insert(text)
-        clues.append(SpyClue(playerID: playerID, text: text))
+        say(text, by: playerID, kind: .clue)
     }
 
-    /// Pista escolhida por um bot.
-    mutating func botClue(for playerID: Int) {
-        let text = playerID == spyID ? spyClueText(for: playerID) : agentClueText()
-        record(text, by: playerID)
+    /// Publica uma fala na mesa. Pistas e respostas ficam marcadas como ditas, para não se repetirem.
+    mutating func say(_ text: String, by playerID: Int, kind: SpyMessageKind) {
+        if kind == .clue || kind == .answer { usedTexts.insert(text) }
+        clues.append(SpyClue(playerID: playerID, text: text, kind: kind))
+    }
+
+    /// Pista de reserva de um bot, escolhida pelo próprio engine (usada sem IA ou se a IA falhar).
+    func fallbackClue(for playerID: Int) -> String {
+        playerID == spyID ? spyClueText(for: playerID) : agentClueText()
+    }
+
+    /// Textos que um bot pode dizer. Todos vêm do catálogo e ainda não foram ditos,
+    /// então a IA só escolhe entre opções válidas e nunca escreve a pista.
+    func clueCandidates(for playerID: Int) -> [String] {
+        var pool: [String] = []
+        if playerID == spyID {
+            if spokenClues.count >= 2 {
+                let guesses: [SpyLocation] = difficulty == .dificil
+                    ? Array(sharedLocations(excluding: playerID).prefix(3))
+                    : (bestGuess(excluding: playerID).map { [$0] } ?? [])
+                for loc in guesses { pool += unusedSample(loc.subtle, 1) }
+            }
+            pool += unusedSample(SpyCatalog.generic, 1)
+        } else {
+            pool += unusedSample(location.subtle, 2)
+            if difficulty != .dificil { pool += unusedSample(location.obvious, 1) }
+            pool += unusedSample(SpyCatalog.generic, 1)
+        }
+        var seen: Set<String> = []
+        return pool.filter { seen.insert($0).inserted }
+    }
+
+    /// Até `count` textos do grupo que ainda não foram ditos, em ordem aleatória.
+    private func unusedSample(_ pool: [String], _ count: Int) -> [String] {
+        Array(pool.filter { !usedTexts.contains($0) }.shuffled().prefix(count))
+    }
+
+    /// Três respostas para a pergunta de um bot. Agente: sutil, óbvia e vaga. Espião: uma mistura de locais.
+    func replyOptions() -> [SpyClueOption] {
+        if humanIsSpy {
+            let shuffled = SpyCatalog.locations.shuffled()
+            let texts = unusedSample(shuffled.first?.subtle ?? [], 1)
+                + unusedSample(shuffled.dropFirst().first?.obvious ?? [], 1)
+                + unusedSample(SpyCatalog.generic, 1)
+            return texts.map { SpyClueOption(text: $0, hint: nil) }
+        }
+        return [
+            unusedSample(location.subtle, 1).first.map { SpyClueOption(text: $0, hint: "Sutil") },
+            unusedSample(location.obvious, 1).first.map { SpyClueOption(text: $0, hint: "Óbvia: ajuda o espião") },
+            unusedSample(SpyCatalog.generic, 1).first.map { SpyClueOption(text: $0, hint: "Vaga: pode parecer espião") },
+        ].compactMap { $0 }
+    }
+
+    /// Resposta de reserva a uma pergunta: o agente cita uma pista sutil ainda não dita; o espião diz algo genérico.
+    func cannedAnswer(isSpy: Bool) -> String {
+        if !isSpy, let subtle = unusedSample(location.subtle, 1).first { return subtle }
+        return unusedSample(SpyCatalog.generic, 1).first ?? "Hum, deixa eu pensar."
     }
 
     /// Pista de um agente bot. Quanto mais difícil, menos ele entrega a óbvia (ver `agentChances`).
@@ -364,10 +462,11 @@ struct SpyGame {
 
     /// Às vezes um bot agente comenta a última pista: vaga demais, óbvia demais ou fora do lugar.
     /// Chance total de comentário: cerca de 40%. O tom depende do estilo do bot.
-    mutating func botReaction(to clue: SpyClue) {
-        guard !clue.isReaction, Double.random(in: 0...1) < 0.4 else { return }
+    /// Devolve o plano (quem fala, veredito para a IA e a fala de reserva); nil se ninguém comenta.
+    func reactionPlan(to clue: SpyClue) -> SpyReactionPlan? {
+        guard clue.kind == .clue, Double.random(in: 0...1) < 0.4 else { return nil }
         let speakers = players.filter { !$0.isHuman && $0.id != clue.playerID && $0.id != spyID }
-        guard let speaker = speakers.randomElement() else { return }
+        guard let speaker = speakers.randomElement() else { return nil }
         let kind: ReactionKind
         if location.obvious.contains(clue.text) {
             kind = .tooObvious
@@ -383,9 +482,22 @@ struct SpyGame {
         let target: String? = author.isHuman ? nil : author.name
         let lines = Self.reactionLines(kind, tone: Self.tone(of: speaker.name))
             .filter { target != nil || !$0.contains("{alvo}") }
-        guard let line = lines.randomElement() else { return }
-        let text = line.replacingOccurrences(of: "{alvo}", with: target ?? "")
-        clues.append(SpyClue(playerID: speaker.id, text: text, isReaction: true))
+        guard let line = lines.randomElement() else { return nil }
+        return SpyReactionPlan(
+            speakerID: speaker.id,
+            target: target,
+            verdict: Self.verdict(kind),
+            fallback: line.replacingOccurrences(of: "{alvo}", with: target ?? "")
+        )
+    }
+
+    private static func verdict(_ kind: ReactionKind) -> String {
+        switch kind {
+        case .tooObvious: "óbvia"
+        case .tooVague: "vaga"
+        case .offTopic: "fora do lugar"
+        case .fits: "boa"
+        }
     }
 
     private static func tone(of name: String) -> ReactionTone {

@@ -194,17 +194,17 @@ enum GameModeKind {
 
     var title: String {
         switch self {
-        case .classic: "Quem sou eu?"
-        case .spy: "Quem é o espião?"
-        case .geo: "Descubra o lugar"
+        case .classic: "Quem Sou Eu?"
+        case .spy: "Quem é o Impostor?"
+        case .geo: "Onde Estou?"
         }
     }
 
     var subtitle: String {
         switch self {
-        case .classic: "Pense em alguém e eu descubro com perguntas"
-        case .spy: "Blefe e dedução contra bots, offline"
-        case .geo: "Adivinhe o país ou a cidade pelas pistas"
+        case .classic: "Quem é a pessoa ou personagem?"
+        case .spy: "Quem está mentindo?"
+        case .geo: "Qual é o país ou cidade?"
         }
     }
 
@@ -384,6 +384,25 @@ private enum GamePhase {
     case unavailable
 }
 
+/// Resposta dada com as próprias palavras e entendida pela IA. A nota "Entendi" some quando outra resposta vem depois.
+private struct WordsReading: Equatable {
+    let questionID: String
+    let answer: Answer
+}
+
+/// Traduz a leitura da IA para a resposta de botão correspondente.
+private extension Answer {
+    init(_ reading: AIAnswer) {
+        switch reading {
+        case .yes: self = .yes
+        case .probablyYes: self = .probablyYes
+        case .unknown: self = .unknown
+        case .probablyNo: self = .probablyNo
+        case .no: self = .no
+        }
+    }
+}
+
 struct GameView: View {
     let category: Category
     let playAnotherCategory: () -> Void
@@ -402,6 +421,7 @@ struct GameView: View {
     @State private var showingHelp = false
     @State private var successFeedback = 0
     @State private var failureFeedback = 0
+    @State private var wordsReading: WordsReading?
 
     init(category: Category, playAnotherCategory: @escaping () -> Void) {
         self.category = category
@@ -486,8 +506,14 @@ struct GameView: View {
             ProgressView("Organizando as pistas…").tint(DesignSystem.Palette.lime).foregroundStyle(.white).padding(50)
         case .asking:
             if let question {
-                QuestionCard(question: question, answer: { respond($0, to: question) })
+                QuestionCard(question: question, answer: { respond($0, to: question) }, interpretWords: wordsInterpreter(for: question))
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
+                if let reading = wordsReading, reading.questionID == answers.last?.questionID {
+                    Label("Entendi: \(reading.answer.rawValue)", systemImage: "text.bubble.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .accessibilityIdentifier("game.understood")
+                }
                 if !answers.isEmpty {
                     Button(action: undoLastAnswer) {
                         Label("Desfazer última resposta", systemImage: "arrow.uturn.backward")
@@ -568,6 +594,28 @@ struct GameView: View {
         // Salva depois da transição: a pergunta respondida não pode ficar como atual.
         persistRound()
         isTransitioning = false
+    }
+
+    /// Com a IA ligada, devolve o interpretador de respostas livres desta pergunta. Sem IA, nil: a tela fica como antes.
+    private func wordsInterpreter(for question: Question) -> ((String) async -> Bool)? {
+        guard GameAI.shared.isAvailable else { return nil }
+        return { reply in await self.answerInWords(reply, to: question) }
+    }
+
+    /// Entende a resposta em palavras e a aplica pelo mesmo caminho do botão correspondente.
+    /// Devolve false quando a IA não entendeu ou a pergunta já mudou.
+    @MainActor
+    private func answerInWords(_ reply: String, to question: Question) async -> Bool {
+        guard let reading = await GameAI.shared.interpretAnswer(question: question.text, reply: reply) else {
+            return false
+        }
+        guard !completed, !isTransitioning, self.question?.id == question.id else { return false }
+        guard case .asking = phase else { return false }
+        let answer = Answer(reading)
+        wordsReading = WordsReading(questionID: question.id, answer: answer)
+        AccessibilityNotification.Announcement("Entendi: \(answer.rawValue)").post()
+        respond(answer, to: question)
+        return true
     }
 
     private func undoLastAnswer() {
@@ -675,6 +723,8 @@ struct GameView: View {
 private struct QuestionCard: View {
     let question: Question
     let answer: (Answer) -> Void
+    /// Nil com a IA desligada: o campo de palavras não aparece e a tela fica como antes.
+    let interpretWords: ((String) async -> Bool)?
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
@@ -702,8 +752,86 @@ private struct QuestionCard: View {
             .font(.headline.weight(.bold))
             .foregroundStyle(Color(red: 0.72, green: 0.13, blue: 0.11))
             .background(.red.opacity(0.11), in: Capsule())
+            if let interpretWords {
+                WordsAnswerField(interpret: interpretWords)
+                    .id(question.id)
+            }
         }
         .dsGameCard()
+    }
+}
+
+/// Campo "Responder com suas palavras". A IA lê a frase; a resposta segue o mesmo caminho dos botões.
+private struct WordsAnswerField: View {
+    let interpret: (String) async -> Bool
+    @State private var draft = ""
+    @State private var isWaiting = false
+    @State private var notice: String?
+
+    private var canSubmit: Bool {
+        !isWaiting && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                TextField("Responder com suas palavras", text: $draft)
+                    .disabled(isWaiting)
+                    .submitLabel(.send)
+                    .onSubmit(submit)
+                    .accessibilityIdentifier("game.words")
+                submitControl
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+            if let notice {
+                Text(notice)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(DesignSystem.Palette.ink)
+                    .accessibilityIdentifier("game.words.notice")
+            }
+        }
+        .onChange(of: draft) { _, _ in
+            notice = nil
+        }
+    }
+
+    @ViewBuilder private var submitControl: some View {
+        if isWaiting {
+            ProgressView()
+                .frame(width: 44, height: 44)
+                .accessibilityLabel("Entendendo sua resposta")
+        } else {
+            Button(action: submit) {
+                Image(systemName: "paperplane.fill")
+                    .font(.headline.weight(.black))
+                    .foregroundStyle(DesignSystem.Palette.onBright)
+                    .frame(width: 44, height: 44)
+                    .background(DesignSystem.Palette.lime, in: Circle())
+            }
+            .disabled(!canSubmit)
+            .accessibilityLabel("Enviar resposta")
+        }
+    }
+
+    private func submit() {
+        let reply = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !reply.isEmpty, !isWaiting else { return }
+        isWaiting = true
+        notice = nil
+        Task { @MainActor in
+            let applied = await interpret(reply)
+            isWaiting = false
+            if applied {
+                draft = ""
+            } else {
+                let message = "Não entendi, toque numa das opções"
+                notice = message
+                AccessibilityNotification.Announcement(message).post()
+            }
+        }
     }
 }
 

@@ -1,57 +1,49 @@
 import SwiftUI
 import UIKit
 
+/// Onde Estou?: cada lugar é um caso de detetive. Examine as pistas, faça perguntas, confira o caderno e acuse com confiança.
 struct GeoGameView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    @AppStorage("geo.best") private var best = 0
-    @AppStorage("geo.streak") private var streak = 0
+    @AppStorage(CaseProgressStore.storageKey) private var progressJSON = ""
 
     private enum Phase: Equatable {
-        case setup, playing, finished
+        case list, investigating, closed
     }
 
-    @State private var phase = Phase.setup
+    @State private var phase = Phase.list
     @State private var kind = GeoKind.country
-    @State private var difficulty = GeoDifficulty.normal
-    @State private var deck: [GeoPlace] = []
-    @State private var roundIndex = 0
-    @State private var cluesShown = 1
-    @State private var misses = 0
-    @State private var triedIDs: Set<String> = []
-    @State private var options: [GeoPlace] = []
-    @State private var solved = false
-    @State private var results: [GeoRoundResult] = []
-    @State private var newRecord = false
-    @State private var feedback = ""
+    @State private var caseNumber = 1
+    @State private var investigation: GeoInvestigation?
+    @State private var stage = GeoStage.clues
+    @State private var selectedSuspectID: String?
     @State private var searchText = ""
+    @State private var feedback = ""
+    /// Nome do caso liberado pela última vitória. Nil quando nada novo foi liberado.
+    @State private var justUnlocked: String?
+    /// Pistas reescritas pela IA, por índice. Vazio quando a IA está desligada.
+    @State private var rephrasedClues: [Int: String] = [:]
+    /// Muda a cada caso: uma resposta da IA que chega tarde não cai no caso seguinte.
+    @State private var roundToken = 0
     @State private var showRules = false
     @State private var successCount = 0
     @State private var missCount = 0
 
-    private var currentPlace: GeoPlace? {
-        deck.indices.contains(roundIndex) ? deck[roundIndex] : nil
+    private var cases: [GeoPlace] {
+        GeoCatalog.cases(kind: kind)
     }
 
-    private var currentClueCount: Int {
-        currentPlace?.clues.count ?? 0
+    /// Chave do modo no progresso: cada tipo de lugar tem sua fila.
+    private var modeKey: String {
+        "onde-estou.\(kind.rawValue)"
     }
 
-    private var isLastRound: Bool {
-        roundIndex + 1 >= deck.count
+    private var unlocked: Int {
+        min(CaseProgressStore.unlockedCount(in: progressJSON, mode: modeKey), max(cases.count, 1))
     }
 
-    private var matchTotal: Int {
-        results.reduce(0) { $0 + $1.points }
-    }
-
-    private var livePoints: Int {
-        GeoRules.points(cluesUsed: cluesShown, wrongGuesses: misses)
-    }
-
-    private var hasStats: Bool {
-        best > 0 || streak > 0
+    private var revealedCount: Int {
+        investigation?.cluesShown ?? 0
     }
 
     var body: some View {
@@ -65,18 +57,19 @@ struct GeoGameView: View {
                     .padding(20)
                     .frame(maxWidth: .infinity)
                     .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: phase)
-                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: solved)
-                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: cluesShown)
+                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: stage)
                     .sensoryFeedback(.success, trigger: successCount)
                     .sensoryFeedback(.error, trigger: missCount)
-                    .sensoryFeedback(.selection, trigger: cluesShown)
+                    .sensoryFeedback(.selection, trigger: revealedCount)
                 }
             }
-            .navigationTitle("Descubra o lugar")
+            .navigationTitle(GameModeKind.geo.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Sair") { dismiss() }
+                    Button(phase == .list ? "Sair" : "Casos") {
+                        leave()
+                    }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -95,171 +88,65 @@ struct GeoGameView: View {
 
     @ViewBuilder private var content: some View {
         switch phase {
-        case .setup: setup
-        case .playing: playing
-        case .finished: finished
+        case .list:
+            GeoCaseListView(
+                kind: $kind,
+                cases: cases,
+                unlocked: unlocked,
+                starsByCase: starsByCase,
+                solvedHere: CaseProgressStore.solvedCount(in: progressJSON, mode: modeKey),
+                rank: CaseProgressStore.rank(in: progressJSON),
+                solvedTotal: CaseProgressStore.solvedCount(in: progressJSON),
+                onOpen: openCase
+            )
+        case .investigating:
+            investigationContent
+        case .closed:
+            closedContent
         }
     }
 
-    // MARK: Preparação
-
-    private var setup: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            introCard
-            kindCard
-            difficultyCard
-            if hasStats {
-                statTiles
-            }
-            Button {
-                startMatch()
-            } label: {
-                Label("Começar partida", systemImage: "map.fill")
-            }
-            .buttonStyle(PrimaryButtonStyle())
-        }
+    private var starsByCase: [Int] {
+        cases.indices.map { CaseProgressStore.stars(in: progressJSON, mode: modeKey, caseNumber: $0 + 1) }
     }
 
-    private var introCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("Novo desafio", systemImage: "globe.americas.fill")
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
-            Text("Descubra o lugar secreto")
-                .font(.system(.title, design: .rounded, weight: .black))
-                .accessibilityAddTraits(.isHeader)
-            Text("As pistas aparecem uma de cada vez, do vago ao específico. Quanto menos pistas você usar, mais pontos ganha.")
-                .foregroundStyle(.secondary)
-        }
-        .dsCard()
-    }
+    // MARK: Caso aberto
 
-    private var kindCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("O que adivinhar")
-                .font(.headline)
-            Picker("O que adivinhar", selection: $kind) {
-                ForEach(GeoKind.allCases) { option in
+    @ViewBuilder private var investigationContent: some View {
+        if let current = investigation {
+            CaseIntroCard(
+                caseNumber: caseNumber,
+                caseTitle: caseTitle(for: current.target),
+                scene: GeoInvestigation.scene(for: current.target),
+                question: GameModeKind.geo.subtitle
+            )
+            Picker("Etapa do caso", selection: $stage) {
+                ForEach(GeoStage.allCases) { option in
                     Text(option.title).tag(option)
                 }
             }
             .pickerStyle(.segmented)
-        }
-        .dsCard()
-    }
-
-    private var difficultyCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Dificuldade")
-                .font(.headline)
-            Picker("Dificuldade", selection: $difficulty) {
-                ForEach(GeoDifficulty.allCases) { option in
-                    Text(option.title).tag(option)
-                }
-            }
-            .pickerStyle(.segmented)
-            Text(difficulty.summary)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .dsCard()
-    }
-
-    private var statTiles: some View {
-        HStack(spacing: 10) {
-            statTile("\(best)", "melhor partida")
-            statTile("\(streak)", "sequência")
-        }
-    }
-
-    private func statTile(_ value: String, _ label: String) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.title2.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
-            Text(label)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .accessibilityElement(children: .combine)
-    }
-
-    // MARK: Partida
-
-    @ViewBuilder private var playing: some View {
-        if let place = currentPlace {
-            roundHeader
-            clueCard(place)
-            if !solved {
-                revealButton
-            }
             feedbackView
-            if solved {
-                solvedCard(place)
-            } else {
-                answerSection
-            }
+            stageContent(current)
         }
     }
 
-    private var roundHeader: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Lugar \(roundIndex + 1) de \(deck.count)")
-                    .font(.headline)
-                Spacer(minLength: 8)
-                Text("\(matchTotal) pontos")
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(DesignSystem.Palette.amber)
-            }
-            ProgressView(value: Double(roundIndex), total: Double(max(deck.count, 1)))
-                .tint(DesignSystem.Palette.accent)
-                .accessibilityLabel("Progresso da partida")
-                .accessibilityValue("Lugar \(roundIndex + 1) de \(deck.count)")
+    @ViewBuilder private func stageContent(_ current: GeoInvestigation) -> some View {
+        switch stage {
+        case .clues:
+            GeoCluesStage(investigation: current, rephrased: rephrasedClues, onReveal: revealClue)
+        case .questions:
+            GeoQuestionsStage(investigation: current, onAsk: ask)
+        case .notebook:
+            GeoNotebookStage(investigation: current)
+        case .accuse:
+            GeoAccuseStage(
+                investigation: current,
+                searchText: $searchText,
+                selectedID: $selectedSuspectID,
+                onAccuse: accuse
+            )
         }
-    }
-
-    private func clueCard(_ place: GeoPlace) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Pistas \(cluesShown) de \(place.clues.count)", systemImage: "lightbulb.fill")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(DesignSystem.Palette.accent)
-            ForEach(Array(place.clues.prefix(cluesShown).enumerated()), id: \.offset) { item in
-                clueRow(number: item.offset + 1, text: item.element)
-            }
-        }
-        .dsCard()
-    }
-
-    private func clueRow(number: Int, text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text("\(number)")
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.onBright)
-                .frame(minWidth: 26, minHeight: 26)
-                .background(DesignSystem.Palette.lime, in: Circle())
-            Text(text)
-                .font(.body)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .transition(.opacity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Pista \(number): \(text)")
-    }
-
-    private var revealButton: some View {
-        Button {
-            revealNextClue()
-        } label: {
-            Label("Mostrar próxima pista", systemImage: "plus.circle.fill")
-        }
-        .buttonStyle(SecondaryButtonStyle())
-        .disabled(cluesShown >= currentClueCount)
-        .accessibilityHint("Revela a próxima pista. Cada pista extra diminui os pontos deste lugar.")
     }
 
     @ViewBuilder private var feedbackView: some View {
@@ -267,362 +154,194 @@ struct GeoGameView: View {
             Text(feedback)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(DesignSystem.Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(14)
                 .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
     }
 
-    @ViewBuilder private var answerSection: some View {
-        if difficulty.optionCount != nil {
-            optionsSection
-        } else {
-            searchSection
+    // MARK: Fechamento
+
+    @ViewBuilder private var closedContent: some View {
+        if let current = investigation, current.isSolved {
+            CaseExplanationView(
+                answerTitle: current.target.name,
+                answerBadge: current.target.flag.isEmpty ? nil : current.target.flag,
+                pointedClues: current.revealedClues,
+                missedClues: current.hiddenClues
+            )
+            DetectiveRewardView(
+                stars: GeoRules.stars(misses: current.misses),
+                points: current.finalPoints ?? 0,
+                rank: CaseProgressStore.rank(in: progressJSON),
+                solvedTotal: CaseProgressStore.solvedCount(in: progressJSON),
+                nextCaseTitle: justUnlocked,
+                queueFinished: caseNumber >= cases.count,
+                continueTitle: caseNumber >= cases.count ? "Voltar aos casos" : "Próximo caso",
+                onContinue: continueAfterCase
+            )
         }
-    }
-
-    // MARK: Respostas com opções
-
-    private var optionsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(kind.question)
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                ForEach(options) { option in
-                    optionButton(option)
-                }
-            }
-            livePointsLabel
-        }
-        .dsCard()
-    }
-
-    private func optionButton(_ option: GeoPlace) -> some View {
-        let tried = triedIDs.contains(option.id)
-        return Button {
-            guess(option)
-        } label: {
-            optionLabel(option, tried: tried)
-        }
-        .buttonStyle(AnswerButtonStyle())
-        .disabled(tried)
-        .accessibilityLabel(tried ? "\(option.name), já tentado" : option.name)
-    }
-
-    private func optionLabel(_ option: GeoPlace, tried: Bool) -> some View {
-        VStack(spacing: 6) {
-            if !option.flag.isEmpty {
-                Text(option.flag)
-                    .font(.title2)
-                    .accessibilityHidden(true)
-            }
-            Text(option.name)
-                .font(.footnote.weight(.bold))
-                .multilineTextAlignment(.center)
-                .foregroundStyle(tried ? Color.secondary : DesignSystem.Palette.ink)
-        }
-        .frame(maxWidth: .infinity, minHeight: 78)
-        .padding(.horizontal, 6)
-        .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .opacity(tried ? 0.6 : 1)
-    }
-
-    // MARK: Respostas com busca (Difícil)
-
-    private var searchSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(kind.question)
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            searchField
-            searchResults
-            livePointsLabel
-        }
-        .dsCard()
-    }
-
-    private var searchField: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            TextField("Buscar lugar", text: $searchText)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .accessibilityLabel("Buscar lugar")
-        }
-        .padding(12)
-        .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-
-    private var searchResults: some View {
-        let matches = filteredPlaces
-        return VStack(alignment: .leading, spacing: 8) {
-            if matches.isEmpty {
-                Text("Nenhum lugar encontrado.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            ForEach(matches) { place in
-                searchRow(place)
-            }
-        }
-    }
-
-    private var filteredPlaces: [GeoPlace] {
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        let all = GeoCatalog.places(kind: kind)
-        guard !query.isEmpty else { return all }
-        return all.filter { $0.name.localizedStandardContains(query) }
-    }
-
-    private func searchRow(_ place: GeoPlace) -> some View {
-        let tried = triedIDs.contains(place.id)
-        return Button {
-            guess(place)
-        } label: {
-            searchRowLabel(place, tried: tried)
-        }
-        .buttonStyle(AnswerButtonStyle())
-        .disabled(tried)
-        .accessibilityLabel(tried ? "\(place.name), já tentado" : place.name)
-    }
-
-    private func searchRowLabel(_ place: GeoPlace, tried: Bool) -> some View {
-        HStack(spacing: 10) {
-            if !place.flag.isEmpty {
-                Text(place.flag)
-                    .accessibilityHidden(true)
-            }
-            Text(place.name)
-                .font(.body)
-                .foregroundStyle(tried ? Color.secondary : DesignSystem.Palette.ink)
-                .multilineTextAlignment(.leading)
-            Spacer(minLength: 8)
-            if tried {
-                Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        .padding(.horizontal, 12)
-        .background(DesignSystem.Palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-
-    private var livePointsLabel: some View {
-        Text("Acertar agora vale \(livePoints) pontos.")
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
-    }
-
-    // MARK: Lugar descoberto
-
-    private func solvedCard(_ place: GeoPlace) -> some View {
-        VStack(spacing: 12) {
-            Image(systemName: "checkmark.seal.fill")
-                .font(.largeTitle)
-                .foregroundStyle(DesignSystem.Palette.accent)
-                .accessibilityHidden(true)
-            if !place.flag.isEmpty {
-                Text(place.flag)
-                    .font(.largeTitle)
-                    .accessibilityHidden(true)
-            }
-            Text(place.name)
-                .font(.system(.title2, design: .rounded, weight: .black))
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-            Text("+\(results.last?.points ?? 0) pontos")
-                .font(.headline)
-                .foregroundStyle(DesignSystem.Palette.amber)
-            Button {
-                nextRound()
-            } label: {
-                Label(isLastRound ? "Ver resultado" : "Próximo lugar", systemImage: "arrow.right.circle.fill")
-            }
-            .buttonStyle(PrimaryButtonStyle())
-        }
-        .frame(maxWidth: .infinity)
-        .dsCard(padding: 20)
-        .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.scale(scale: 0.92).combined(with: .opacity))
-    }
-
-    // MARK: Resultado
-
-    private var finished: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            summaryCard
-            roundList
-            statTiles
-            Button {
-                startMatch()
-            } label: {
-                Label("Jogar de novo", systemImage: "arrow.clockwise")
-            }
-            .buttonStyle(PrimaryButtonStyle())
-            Button("Mudar tipo ou dificuldade") {
-                phase = .setup
-            }
-            .buttonStyle(SecondaryButtonStyle())
-            Button("Sair") { dismiss() }
-                .buttonStyle(SecondaryButtonStyle())
-        }
-    }
-
-    private var summaryCard: some View {
-        VStack(spacing: 8) {
-            Text(newRecord ? "Novo recorde!" : "Partida concluída")
-                .font(.caption.weight(.black))
-                .foregroundStyle(DesignSystem.Palette.accent)
-            Text("\(matchTotal)")
-                .font(.system(.largeTitle, design: .rounded, weight: .black))
-                .foregroundStyle(DesignSystem.Palette.amber)
-                .contentTransition(.numericText())
-            Text("pontos em \(results.count) lugares")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .dsCard(padding: 20)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Total: \(matchTotal) pontos em \(results.count) lugares")
-    }
-
-    private var roundList: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Resumo")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(results) { result in
-                roundRow(result)
-            }
-        }
-        .dsCard()
-    }
-
-    private func roundRow(_ result: GeoRoundResult) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            if !result.place.flag.isEmpty {
-                Text(result.place.flag)
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(result.place.name)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(DesignSystem.Palette.ink)
-                Text("Pistas usadas: \(result.cluesUsed) · Erros: \(result.misses)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Text("\(result.points)")
-                .font(.headline.monospacedDigit())
-                .foregroundStyle(DesignSystem.Palette.amber)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(result.place.name): \(result.points) pontos, \(result.cluesUsed) pistas usadas, \(result.misses) erros")
     }
 
     // MARK: Ações
 
-    private func startMatch() {
-        let picked = GeoRules.deck(kind: kind, difficulty: difficulty)
-        guard !picked.isEmpty else { return }
-        deck = picked
-        roundIndex = 0
-        results = []
-        newRecord = false
-        phase = .playing
-        prepareRound()
+    private func caseTitle(for place: GeoPlace) -> String {
+        "\(kind.title) · \(GeoRules.tierTitle(level: place.level))"
     }
 
-    private func prepareRound() {
-        cluesShown = 1
-        misses = 0
-        triedIDs = []
-        solved = false
-        feedback = ""
+    private func caseLabel(number: Int) -> String {
+        let place = cases[number - 1]
+        return "Caso \(number) · \(GeoRules.tierTitle(level: place.level))"
+    }
+
+    private func leave() {
+        if phase == .list {
+            dismiss()
+        } else {
+            phase = .list
+        }
+    }
+
+    private func openCase(_ number: Int) {
+        let list = cases
+        guard list.indices.contains(number - 1) else { return }
+        let place = list[number - 1]
+        caseNumber = number
+        investigation = GeoInvestigation(
+            target: place,
+            suspects: GeoRules.suspects(for: place, pool: GeoCatalog.places(kind: kind))
+        )
+        stage = .clues
+        selectedSuspectID = nil
         searchText = ""
-        if let place = currentPlace {
-            options = GeoRules.options(for: place, difficulty: difficulty)
-        } else {
-            options = []
-        }
+        feedback = ""
+        justUnlocked = nil
+        rephrasedClues = [:]
+        roundToken += 1
+        phase = .investigating
+        rephraseClue(at: 0, of: place)
     }
 
-    private func revealNextClue() {
-        guard !solved, let place = currentPlace, cluesShown < place.clues.count else { return }
-        cluesShown += 1
-        if let clue = place.clues.prefix(cluesShown).last {
-            announce("Pista \(cluesShown): \(clue)")
-        }
+    private func revealClue() {
+        guard var current = investigation else { return }
+        guard current.revealClue() else { return }
+        investigation = current
+        let index = current.cluesShown - 1
+        rephraseClue(at: index, of: current.target)
+        announce("Pista \(current.cluesShown): \(current.target.clues[index])")
     }
 
-    private func guess(_ option: GeoPlace) {
-        guard !solved, let target = currentPlace else { return }
-        if option.id == target.id {
-            solveRound(target)
-        } else {
-            registerMiss(option)
-        }
-    }
-
-    private func registerMiss(_ option: GeoPlace) {
-        triedIDs.insert(option.id)
-        misses += 1
-        missCount += 1
-        streak = 0
-        let penalty = GeoRules.pointsPerMiss
-        if cluesShown < currentClueCount {
-            cluesShown += 1
-            feedback = "\(option.name) não é o lugar. Você perdeu \(penalty) pontos, zerou a sequência e uma pista extra foi revelada."
-        } else {
-            feedback = "\(option.name) não é o lugar. Você perdeu \(penalty) pontos e zerou a sequência. Não há mais pistas."
-        }
+    private func ask(_ attribute: GeoAttribute) {
+        guard var current = investigation else { return }
+        let outcome = current.ask(attribute)
+        investigation = current
+        feedback = feedbackText(for: outcome)
         announce(feedback)
     }
 
-    private func solveRound(_ target: GeoPlace) {
-        solved = true
-        let points = GeoRules.points(cluesUsed: cluesShown, wrongGuesses: misses)
-        if misses == 0 {
-            streak += 1
+    private func feedbackText(for outcome: GeoQuestionOutcome) -> String {
+        let answer = "«\(outcome.attribute.question)» \(outcome.answer.word)."
+        let cost = "Custou \(GeoRules.pointsPerQuestion) pontos."
+        guard !outcome.eliminated.isEmpty else {
+            return "\(answer) Nenhum suspeito foi descartado. \(cost)"
         }
-        results.append(GeoRoundResult(place: target, points: points, cluesUsed: cluesShown, misses: misses))
-        successCount += 1
-        announce("Isso mesmo: \(target.name). \(points) pontos.")
+        let names = outcome.eliminated.map { $0.name }.joined(separator: ", ")
+        return "\(answer) Descartados: \(names). \(cost)"
     }
 
-    private func nextRound() {
-        guard solved else { return }
-        if isLastRound {
-            finishMatch()
+    private func accuse(_ confidence: AccusationConfidence) {
+        guard var current = investigation,
+              let suspectID = selectedSuspectID,
+              let suspect = current.suspects.first(where: { $0.id == suspectID }),
+              !current.isEliminated(suspect) else { return }
+        let outcome = current.accuse(suspect, confidence: confidence)
+        investigation = current
+        selectedSuspectID = nil
+        if outcome.correct {
+            finishCase(stars: GeoRules.stars(misses: current.misses))
         } else {
-            roundIndex += 1
-            prepareRound()
+            missCount += 1
+            feedback = wrongAccusationText(outcome)
+            announce(feedback)
         }
     }
 
-    private func finishMatch() {
-        let total = matchTotal
-        newRecord = best > 0 && total > best
-        if total > best {
-            best = total
+    private func wrongAccusationText(_ outcome: GeoAccusationOutcome) -> String {
+        let penalty = -outcome.delta
+        let certainty = outcome.confidence == .certain ? " Você tinha certeza, então a penalidade foi dobrada." : ""
+        return "Não é \(outcome.suspect.name). Você perdeu \(penalty) pontos e \(outcome.suspect.name) foi descartado.\(certainty)"
+    }
+
+    /// Grava a vitória, libera o próximo caso e mostra o fechamento.
+    private func finishCase(stars: Int) {
+        let before = CaseProgressStore.unlockedCount(in: progressJSON, mode: modeKey)
+        progressJSON = CaseProgressStore.recordWin(
+            in: progressJSON,
+            mode: modeKey,
+            caseNumber: caseNumber,
+            stars: stars,
+            totalCases: cases.count
+        )
+        let after = CaseProgressStore.unlockedCount(in: progressJSON, mode: modeKey)
+        let next = caseNumber + 1
+        justUnlocked = (after > before && cases.indices.contains(next - 1)) ? caseLabel(number: next) : nil
+        successCount += 1
+        phase = .closed
+        announce("Acusação certeira. Caso resolvido com \(stars) de 3 estrelas.")
+    }
+
+    private func continueAfterCase() {
+        let next = caseNumber + 1
+        if cases.indices.contains(next - 1) {
+            openCase(next)
+        } else {
+            phase = .list
         }
-        phase = .finished
-        let message = newRecord
-            ? "Partida encerrada com \(total) pontos. Novo recorde!"
-            : "Partida encerrada com \(total) pontos."
+    }
+
+    /// Pede à IA uma versão mais animada da pista revelada. A original já aparece; a troca só acontece se a IA
+    /// responder algo que não cite o lugar. A pista final ("Começa com a letra") nunca é reescrita.
+    private func rephraseClue(at index: Int, of place: GeoPlace) {
+        guard GameAI.shared.isAvailable, place.clues.indices.contains(index) else { return }
+        let original = place.clues[index]
+        guard !original.hasPrefix("Começa com a letra") else { return }
+        let terms = forbiddenTerms(for: place)
+        let token = roundToken
         Task { @MainActor in
-            try? await Task.sleep(nanoseconds: 600_000_000)
-            announce(message)
+            guard let rewritten = await GameAI.shared.rephrase(original, style: "narrador de quiz animado", forbidden: terms) else {
+                return
+            }
+            let text = rewritten.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty, !mentionsAny(text, of: terms) else { return }
+            guard token == roundToken, investigation?.target.id == place.id else { return }
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) {
+                rephrasedClues[index] = text
+            }
         }
     }
 
-    /// Anúncio para VoiceOver quando algo muda na partida.
+    /// Nome do lugar, apelidos e as palavras do nome com mais de 3 letras. Nada disso pode aparecer na pista reescrita.
+    private func forbiddenTerms(for place: GeoPlace) -> [String] {
+        let longWords = place.name.split(separator: " ").map { String($0) }.filter { $0.count > 3 }
+        var terms: [String] = []
+        for term in [place.name] + place.aliases + longWords where !terms.contains(term) {
+            terms.append(term)
+        }
+        return terms
+    }
+
+    /// Confere, sem diferença de maiúsculas e acentos, se o texto cita algum termo (palavra inteira ou nome composto).
+    private func mentionsAny(_ text: String, of terms: [String]) -> Bool {
+        let folded = GeoCatalog.searchKey(text)
+        let words = Set(folded.split { !$0.isLetter }.map { String($0) })
+        return terms.contains { term in
+            let key = GeoCatalog.searchKey(term)
+            return key.contains(" ") ? folded.contains(key) : words.contains(key)
+        }
+    }
+
+    /// Anúncio para VoiceOver quando algo muda no caso.
     private func announce(_ text: String) {
         UIAccessibility.post(notification: .announcement, argument: text)
     }
@@ -638,28 +357,28 @@ private struct GeoRulesSheet: View {
             DSDecorativeBackground {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("Um lugar secreto é sorteado. As pistas aparecem uma de cada vez, do vago ao específico.")
+                        Text("Cada lugar secreto é um caso. Você recebe uma cena e descobre onde está com as pistas, as perguntas e o caderno.")
                             .font(.body)
                             .foregroundStyle(.secondary)
-                        ruleCard("globe.americas.fill", "Objetivo", [
-                            "Descubra o país ou a cidade secreta.",
-                            "Cada partida tem \(GeoRules.roundsPerMatch) lugares."
+                        ruleCard("magnifyingglass", "Pistas", [
+                            "A primeira pista é um cartão-postal. Cada pista nova custa \(GeoRules.pointsPerExtraClue) pontos.",
+                            "A foto do lugar fica mais nítida a cada pista."
                         ])
-                        ruleCard("lightbulb.fill", "Pistas", [
-                            "Começam vagas, como continente e clima, e ficam específicas, como bandeira e letra inicial.",
-                            "Você pode mostrar a próxima pista quando quiser."
+                        ruleCard("questionmark.bubble.fill", "Perguntas", [
+                            "Pergunte se o lugar tem uma característica, como região ou idioma. A resposta vem das pistas.",
+                            "Cada pergunta custa \(GeoRules.pointsPerQuestion) pontos e descarta os suspeitos que não combinam com a resposta."
                         ])
-                        ruleCard("list.bullet", "Respostas", [
-                            "Fácil: 4 opções. Normal: 6 opções. Difícil: busque na lista de todos os lugares.",
-                            "Um palpite errado custa \(GeoRules.pointsPerMiss) pontos, zera a sequência e revela a próxima pista."
+                        ruleCard("book.closed.fill", "Caderno", [
+                            "O caderno anota pistas, contradições e suspeitos descartados, com o passo de cada anotação.",
+                            "Os suspeitos descartados aparecem riscados na grade."
                         ])
-                        ruleCard("star.fill", "Pontuação", [
-                            "Acertar com a primeira pista vale \(GeoRules.basePoints) pontos.",
-                            "Cada pista extra tira \(GeoRules.pointsPerExtraClue) pontos. Cada lugar vale no mínimo \(GeoRules.minimumPoints) pontos."
+                        ruleCard("checkmark.seal.fill", "Acusação", [
+                            "Escolha um suspeito e diga se tem certeza. «Tenho certeza» soma \(DetectiveScoring.certainBonusPercent)% se acertar e perde o dobro se errar.",
+                            "«Acho que é» vale o normal. Um erro custa \(GeoRules.pointsPerMiss) pontos e descarta o suspeito."
                         ])
-                        ruleCard("flame.fill", "Sequência e recorde", [
-                            "Sequência: lugares acertados seguidos, sem nenhum palpite errado.",
-                            "A melhor partida fica salva no aparelho."
+                        ruleCard("star.fill", "Pontuação e estrelas", [
+                            "Um caso começa com \(GeoRules.basePoints) pontos. Cada pista extra e cada pergunta tiram pontos. O mínimo é \(GeoRules.minimumPoints).",
+                            "3 estrelas sem erro de acusação, 2 com um erro, 1 com dois ou mais. Cada caso resolvido libera o próximo."
                         ])
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
@@ -692,6 +411,7 @@ private struct GeoRulesSheet: View {
                     Text(line)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
