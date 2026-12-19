@@ -251,6 +251,7 @@ struct GameModeCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(kind.accessibilityLabel)
         .accessibilityHint("Inicia uma partida")
+        .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifier)
     }
 }
