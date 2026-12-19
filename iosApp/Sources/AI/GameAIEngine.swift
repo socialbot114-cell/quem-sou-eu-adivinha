@@ -46,7 +46,7 @@ enum GameAIEngine {
         if !isSpy, let place = location {
             lines.append("Você sabe o local secreto: \(place). Escolha a pista mais sutil: prova que você conhece o lugar sem entregá-lo de graça.")
         } else {
-            lines.append("Você é o espião e não sabe o local. Escolha a pista que soe como de quem conhece o lugar, sem se entregar.")
+            lines.append("Você é o impostor e não sabe o local. Escolha a pista que soe como de quem conhece o lugar, sem se entregar.")
         }
         if !heard.isEmpty {
             lines.append("Pistas já ditas: \(heard.suffix(8).joined(separator: " | ")).")
@@ -107,7 +107,7 @@ enum GameAIEngine {
             instructions = """
             Você joga 'Quem é o Impostor?' e NÃO conhece o local secreto.
             Blefe com vagueza: responda de forma genérica, sem contradizer as pistas já ditas. Até 20 palavras, em português do Brasil, informal.
-            Não diga que é o espião nem que não sabe o local. Responda só com a resposta.
+            Não diga que é o impostor nem que não sabe o local. Responda só com a resposta.
             """
             if !heard.isEmpty {
                 lines.append("Pistas já ditas na mesa: \(heard.suffix(8).joined(separator: " | ")).")

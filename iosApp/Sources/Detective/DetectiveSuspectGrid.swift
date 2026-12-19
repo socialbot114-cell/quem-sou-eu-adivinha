@@ -72,11 +72,11 @@ private struct DetectiveSuspectTile: View {
         .frame(maxWidth: .infinity, minHeight: 84)
         .padding(.horizontal, 6)
         .padding(.vertical, 8)
-        .background(GeoTheme.paperDeep, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        // Descartado fica num papel mais claro, sem apagar o texto: o nome continua legível (contraste AA).
+        .background(suspect.isEliminated ? GeoTheme.paper : GeoTheme.paperDeep, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .stroke(isSelected ? GeoTheme.stamp : GeoTheme.paperEdge.opacity(0.35), lineWidth: isSelected ? 2.5 : 1)
         }
-        .opacity(suspect.isEliminated ? 0.55 : 1)
     }
 }

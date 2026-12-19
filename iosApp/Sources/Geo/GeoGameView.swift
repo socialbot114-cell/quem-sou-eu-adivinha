@@ -30,6 +30,10 @@ struct GeoGameView: View {
     @State private var showRules = false
     @State private var successCount = 0
     @State private var missCount = 0
+    @State private var accusationCount = 0
+    /// Conta cada pista revelada pelo jogador. Dispara a rolagem até a pista nova e a vibração.
+    @State private var clueCount = 0
+    @State private var showLeaveDialog = false
 
     private var cases: [GeoPlace] {
         GeoCatalog.cases(kind: kind)
@@ -51,19 +55,32 @@ struct GeoGameView: View {
     var body: some View {
         NavigationStack {
             GeoBackground {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        content
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 18) {
+                            content
+                        }
+                        .id(GeoScrollAnchor.top)
+                        .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
+                        .padding(20)
+                        .frame(maxWidth: .infinity)
+                        .animation(motion, value: phase)
+                        .animation(motion, value: stage)
+                        .animation(motion, value: feedback)
+                        .sensoryFeedback(.success, trigger: successCount)
+                        .sensoryFeedback(.error, trigger: missCount)
+                        .sensoryFeedback(.impact(weight: .medium), trigger: accusationCount)
+                        .sensoryFeedback(.selection, trigger: clueCount)
                     }
-                    .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
-                    .padding(20)
-                    .frame(maxWidth: .infinity)
-                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: phase)
-                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: stage)
-                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: feedback)
-                    .sensoryFeedback(.success, trigger: successCount)
-                    .sensoryFeedback(.error, trigger: missCount)
-                    .sensoryFeedback(.selection, trigger: revealedCount)
+                    .safeAreaInset(edge: .top, spacing: 0) {
+                        progressHeader.animation(motion, value: phase)
+                    }
+                    .onChange(of: clueCount) { _, _ in
+                        scrollToLatestClue(proxy)
+                    }
+                    .onChange(of: phase) { _, _ in
+                        proxy.scrollTo(GeoScrollAnchor.top, anchor: .top)
+                    }
                 }
             }
             .navigationTitle(GameModeKind.geo.title)
@@ -87,8 +104,42 @@ struct GeoGameView: View {
             .sheet(isPresented: $showRules) {
                 GeoRulesSheet()
             }
+            .confirmationDialog(
+                "Sair do caso?",
+                isPresented: $showLeaveDialog,
+                titleVisibility: .visible
+            ) {
+                Button("Sair do caso", role: .destructive) {
+                    phase = .list
+                }
+                Button("Continuar investigando", role: .cancel) {}
+            } message: {
+                Text("As pistas, perguntas e anotações deste caso serão descartadas. Você pode abrir o caso de novo depois.")
+            }
         }
         .tint(GeoTheme.brass)
+    }
+
+    /// Mola suave para trocar de fase, de etapa e de estado. Com Reduzir Movimento, a troca é imediata.
+    private var motion: Animation? {
+        reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)
+    }
+
+    /// Entrada e saída de cada fase: desliza pela direita e aparece. Com Reduzir Movimento, só aparece.
+    private var phaseTransition: AnyTransition {
+        reduceMotion ? AnyTransition.opacity : AnyTransition.opacity.combined(with: .move(edge: .trailing))
+    }
+
+    /// Cabeçalho fixo do caso: pistas e pontos em jogo. Só aparece durante a investigação.
+    @ViewBuilder private var progressHeader: some View {
+        if phase == .investigating, let current = investigation {
+            GeoCaseProgressHeader(
+                shown: current.cluesShown,
+                total: current.target.clues.count,
+                points: current.baseValue
+            )
+            .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.move(edge: .top).combined(with: .opacity))
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -104,10 +155,17 @@ struct GeoGameView: View {
                 solvedTotal: CaseProgressStore.solvedCount(in: progressJSON),
                 onOpen: openCase
             )
+            .transition(phaseTransition)
         case .investigating:
-            investigationContent
+            VStack(alignment: .leading, spacing: 18) {
+                investigationContent
+            }
+            .transition(phaseTransition)
         case .closed:
-            closedContent
+            VStack(alignment: .leading, spacing: 18) {
+                closedContent
+            }
+            .transition(phaseTransition)
         }
     }
 
@@ -126,16 +184,19 @@ struct GeoGameView: View {
                 question: GameModeKind.geo.subtitle
             )
             .geoEntrance(0)
-            Picker("Etapa do caso", selection: $stage) {
-                ForEach(GeoStage.allCases) { option in
-                    Text(option.title).tag(option)
-                }
-            }
-            .pickerStyle(.segmented)
-            .tint(GeoTheme.stamp)
+            GeoAdaptivePicker(
+                title: "Etapa do caso",
+                selection: $stage,
+                options: GeoStage.allCases,
+                label: { $0.title }
+            )
             .geoEntrance(1)
             feedbackView
-            stageContent(current)
+            VStack(alignment: .leading, spacing: 16) {
+                stageContent(current)
+            }
+            .id(stage)
+            .transition(phaseTransition)
         }
     }
 
@@ -177,7 +238,7 @@ struct GeoGameView: View {
                 }
             }
             .geoPaper(padding: 16)
-            .transition(.move(edge: .top).combined(with: .opacity))
+            .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.move(edge: .top).combined(with: .opacity))
         }
     }
 
@@ -210,7 +271,9 @@ struct GeoGameView: View {
                 nextCaseTitle: justUnlocked,
                 queueFinished: caseNumber >= cases.count,
                 continueTitle: caseNumber >= cases.count ? "Voltar aos casos" : "Próximo caso",
-                onContinue: continueAfterCase
+                onContinue: continueAfterCase,
+                secondaryTitle: caseNumber >= cases.count ? nil : "Voltar aos casos",
+                onSecondary: backToList
             )
             .geoEntrance(3)
         }
@@ -227,11 +290,28 @@ struct GeoGameView: View {
         return "Caso \(number) · \(GeoRules.tierTitle(level: place.level))"
     }
 
+    /// "Sair" na lista fecha a tela. "Casos" durante a investigação pede confirmação, porque o caso se perde.
     private func leave() {
-        if phase == .list {
+        switch phase {
+        case .list:
             dismiss()
-        } else {
+        case .investigating:
+            showLeaveDialog = true
+        case .closed:
             phase = .list
+        }
+    }
+
+    /// Volta à lista de casos a partir do fechamento, sem abrir outro.
+    private func backToList() {
+        phase = .list
+    }
+
+    /// Rola até a pista recém-revelada, para o jogador ver o que acabou de aparecer.
+    private func scrollToLatestClue(_ proxy: ScrollViewProxy) {
+        guard revealedCount > 1 else { return }
+        withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.85)) {
+            proxy.scrollTo(GeoScrollAnchor.clue(revealedCount), anchor: .center)
         }
     }
 
@@ -260,6 +340,7 @@ struct GeoGameView: View {
         guard var current = investigation else { return }
         guard current.revealClue() else { return }
         investigation = current
+        clueCount += 1
         let index = current.cluesShown - 1
         rephraseClue(at: index, of: current.target)
         announce("Pista \(current.cluesShown): \(current.target.clues[index])")
@@ -289,6 +370,7 @@ struct GeoGameView: View {
               let suspectID = selectedSuspectID,
               let suspect = current.suspects.first(where: { $0.id == suspectID }),
               !current.isEliminated(suspect) else { return }
+        accusationCount += 1
         let outcome = current.accuse(suspect, confidence: confidence)
         investigation = current
         selectedSuspectID = nil
@@ -472,7 +554,8 @@ enum GeoTheme {
     static let routeLine = Color(red: 0.85, green: 0.67, blue: 0.33).opacity(0.28)
     static let brass = Color(red: 0.87, green: 0.70, blue: 0.38)
     static let onNavy = Color.white
-    static let onNavySoft = Color.white.opacity(0.74)
+    /// Texto secundário sobre o mapa: 84% de opacidade, acima do mínimo de 75% para contraste AA.
+    static let onNavySoft = Color.white.opacity(0.84)
 
     // Papel
     static let paper = Color(red: 0.97, green: 0.93, blue: 0.84)
@@ -480,8 +563,10 @@ enum GeoTheme {
     static let paperEdge = Color(red: 0.72, green: 0.61, blue: 0.43)
     static let paperRule = Color(red: 0.42, green: 0.56, blue: 0.72).opacity(0.35)
     static let paperMargin = Color(red: 0.74, green: 0.22, blue: 0.20).opacity(0.55)
-    static let ink = Color(red: 0.13, green: 0.10, blue: 0.08)
-    static let inkSoft = Color(red: 0.33, green: 0.27, blue: 0.21)
+    /// Tinta principal sobre o papel: mais escura que #3A2A1A.
+    static let ink = Color(red: 0.12, green: 0.085, blue: 0.055)
+    /// Tinta secundária sobre o papel: exatamente #3A2A1A, o limite escuro para texto de apoio.
+    static let inkSoft = Color(red: 0.227, green: 0.165, blue: 0.102)
 
     // Carimbos e acentos sobre o papel (contraste de pelo menos 4,5:1)
     static let stamp = Color(red: 0.70, green: 0.13, blue: 0.12)
@@ -587,10 +672,10 @@ struct GeoMapPanelModifier: ViewModifier {
         content
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous))
+            .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: GeoTheme.cornerRadius, style: .continuous)
-                    .stroke(GeoTheme.brass.opacity(0.35), lineWidth: 1)
+                    .stroke(GeoTheme.brass.opacity(0.5), lineWidth: 1)
             }
     }
 }
@@ -615,7 +700,7 @@ struct GeoStamp: View {
         Text(text)
             .font(.system(.caption, design: .serif).weight(.black))
             .tracking(2)
-            .lineLimit(1)
+            .lineLimit(2)
             .minimumScaleFactor(0.6)
             .foregroundStyle(tint)
             .padding(.horizontal, 10)
@@ -690,8 +775,7 @@ struct GeoVerdictSeal: View {
                     }
                 }
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(verdict == .correct ? "Resposta correta" : "Resposta errada")
+            .accessibilityHidden(true)
     }
 }
 
@@ -729,7 +813,7 @@ struct GeoStampButtonStyle: ButtonStyle {
             .overlay {
                 shape.stroke(GeoTheme.brass.opacity(prominent ? 0 : 0.7), lineWidth: 1.5)
             }
-            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.55)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
             .animation(reduceMotion ? nil : .snappy(duration: 0.18), value: configuration.isPressed)
             .contentShape(shape)
@@ -738,18 +822,27 @@ struct GeoStampButtonStyle: ButtonStyle {
 
 /// Linha de opção sobre o papel: tira de papel mais escura, com borda fina.
 struct GeoPaperRowStyle: ButtonStyle {
+    /// Caso bloqueado: papel mais claro e contorno tracejado, como uma pasta ainda fechada. O texto não fica apagado.
+    let locked: Bool
+
+    /// Init explícito (não o memberwise), para ser acessível de outros arquivos mesmo com propriedades privadas.
+    init(locked: Bool = false) {
+        self.locked = locked
+    }
+
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        let dash: [CGFloat] = locked ? [5, 4] : []
         return configuration.label
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(GeoTheme.paperDeep, in: shape)
+            .background(locked ? GeoTheme.paper : GeoTheme.paperDeep, in: shape)
             .overlay {
-                shape.stroke(GeoTheme.paperEdge.opacity(0.8), lineWidth: 1)
+                shape.stroke(GeoTheme.paperEdge.opacity(0.9), style: StrokeStyle(lineWidth: 1.2, dash: dash))
             }
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.99 : 1)
@@ -768,11 +861,11 @@ struct GeoChoiceButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
         return configuration.label
-            .background(tint.opacity(0.10), in: shape)
+            .background(tint.opacity(isEnabled ? 0.10 : 0.05), in: shape)
             .overlay {
-                shape.stroke(tint.opacity(0.75), lineWidth: 1.5)
+                shape.stroke(tint.opacity(isEnabled ? 0.75 : 0.35), lineWidth: 1.5)
             }
-            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
+            .opacity(configuration.isPressed ? 0.85 : 1)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
             .animation(reduceMotion ? nil : .snappy(duration: 0.15), value: configuration.isPressed)
             .contentShape(shape)
@@ -789,6 +882,120 @@ struct GeoPaperLabelStyle: LabelStyle {
             configuration.title
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+}
+
+/// Ids de rolagem do caso: o topo da tela e cada pista revelada, para a rolagem automática.
+enum GeoScrollAnchor {
+    static let top = "geo-case-top"
+
+    static func clue(_ number: Int) -> String {
+        "geo-case-clue-\(number)"
+    }
+}
+
+/// Cabeçalho fixo durante a investigação: quantas pistas foram vistas e quantos pontos o caso vale até agora.
+/// Fica em texto simples (não agrupado), para o texto continuar legível e acessível.
+struct GeoCaseProgressHeader: View {
+    let shown: Int
+    let total: Int
+    let points: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Pistas \(shown) de \(total) · \(points) pontos")
+                .font(.system(.subheadline, design: .serif).weight(.bold))
+                .foregroundStyle(GeoTheme.brass)
+                .fixedSize(horizontal: false, vertical: true)
+            ProgressView(value: Double(shown), total: Double(max(total, 1)))
+                .tint(GeoTheme.brass)
+                .accessibilityHidden(true)
+        }
+        .frame(maxWidth: DesignSystem.Metric.contentMaxWidth, alignment: .leading)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(GeoTheme.navyTop)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(GeoTheme.brass.opacity(0.35))
+                .frame(height: 1)
+        }
+    }
+}
+
+/// Seletor de opções do Onde Estou?. Em tamanho normal é segmentado, com a opção escolhida em vermelho de carimbo.
+/// Em Dynamic Type de acessibilidade vira menu, porque os nomes das etapas não cabem nos segmentos sem cortar.
+struct GeoAdaptivePicker<Option: Hashable>: View {
+    let title: String
+    @Binding var selection: Option
+    let options: [Option]
+    let label: (Option) -> String
+
+    init(
+        title: String,
+        selection: Binding<Option>,
+        options: [Option],
+        label: @escaping (Option) -> String
+    ) {
+        self.title = title
+        self._selection = selection
+        self.options = options
+        self.label = label
+    }
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                Picker(title, selection: $selection) {
+                    optionRows
+                }
+                .pickerStyle(.menu)
+            } else {
+                Picker(title, selection: $selection) {
+                    optionRows
+                }
+                .pickerStyle(.segmented)
+            }
+        }
+        .tint(GeoTheme.stamp)
+        .padding(4)
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(GeoTheme.brass.opacity(0.45), lineWidth: 1)
+        }
+    }
+
+    private var optionRows: some View {
+        ForEach(options, id: \.self) { option in
+            Text(label(option)).tag(option)
+        }
+    }
+}
+
+/// Botão secundário sobre o papel: texto escuro e contorno de carimbo. Use quando o principal já é o carimbo vermelho.
+struct GeoPaperOutlineButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return configuration.label
+            .font(.system(.headline, design: .serif).weight(.bold))
+            .foregroundStyle(GeoTheme.ink)
+            .frame(maxWidth: .infinity, minHeight: DesignSystem.Metric.controlHeight)
+            .padding(.horizontal, 18)
+            .background(GeoTheme.paper, in: shape)
+            .overlay {
+                shape.stroke(GeoTheme.stamp.opacity(0.85), lineWidth: 1.5)
+            }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.55)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.18), value: configuration.isPressed)
+            .contentShape(shape)
     }
 }
 

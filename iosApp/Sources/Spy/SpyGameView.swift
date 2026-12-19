@@ -7,7 +7,7 @@ struct SpyGameView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private enum Phase: Equatable {
+    private enum Phase: Hashable {
         case setup, reveal, clues, interrogation, vote, tally, guess, result
     }
 
@@ -18,7 +18,8 @@ struct SpyGameView: View {
 
     /// Prazo para a IA responder. Passado isso, vale a fala de reserva do engine.
     private static let aiDeadline: Double = 4
-    /// Âncora no fim da tela: a rolagem desce até ela quando surge fala nova.
+    /// Âncoras no topo e no fim da tela: a rolagem desce até o fim quando surge fala nova.
+    private static let feedTopID = "spy.feed.top"
     private static let feedEndID = "spy.feed.end"
 
     @State private var botCount = 4
@@ -28,11 +29,14 @@ struct SpyGameView: View {
     @State private var turnIndex = 0
     @State private var options: [SpyClueOption] = []
     @State private var votes: [Int: Int] = [:]
+    /// Sobe a cada voto registrado; dispara a vibração do voto.
+    @State private var voteTick = 0
     @State private var outcome: SpyOutcome?
     @State private var cardHidden = true
     @State private var cluesDone = false
     @State private var suspects: Set<Int> = []
     @State private var showRules = false
+    @State private var showExitConfirm = false
     /// Fluxo da partida (turnos dos bots, interrogatório, apuração). Cancelado ao recomeçar.
     @State private var flow: Task<Void, Never>?
     /// Bot que está com as bolinhas aparecendo (fala em preparação).
@@ -53,11 +57,17 @@ struct SpyGameView: View {
 
     private var difficulty: SpyDifficulty { SpyDifficulty(rawValue: difficultyRaw) ?? .normal }
 
-    /// Com o humano como espião, o fundo ganha um leve tom coral.
+    /// Com o humano como impostor, o fundo ganha um leve tom coral.
     private var spyTinted: Bool { game?.humanIsSpy ?? false }
 
-    /// Bot falando (bolinhas ou revelação): o humano espera, então não pode abrir o chute.
+    /// Bot falando (bolinhas ou revelação): o humano espera, então não pode agir.
     private var botBusy: Bool { typingSpeakerID != nil || revealID != nil }
+
+    /// Partida em andamento: sair pede confirmação e a folha não fecha com o arrastar.
+    private var isMidGame: Bool { phase != .setup && phase != .result }
+
+    /// A barra de progresso da rodada fica fixa no topo enquanto ela acontece.
+    private var showsRoundBar: Bool { phase == .clues || phase == .interrogation }
 
     /// Quando isso muda, a tela desce até a fala mais nova.
     private var feedSignature: [Int] {
@@ -70,6 +80,12 @@ struct SpyGameView: View {
         return phase == .clues ? currentPlayer?.id : nil
     }
 
+    /// Vale para o resultado: vitória do humano vibra como sucesso, derrota como erro.
+    private var humanWon: Bool {
+        guard let game, let outcome else { return false }
+        return game.humanIsSpy ? !outcome.agentsWin : outcome.agentsWin
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -77,18 +93,36 @@ struct SpyGameView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
+                            Color.clear.frame(height: 1).id(Self.feedTopID)
                             content
+                                .id(phase)
+                                .transition(.opacity.combined(with: .scale(scale: 0.98)))
                             Color.clear.frame(height: 1).id(Self.feedEndID)
                         }
+                        .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.85), value: phase)
                         .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
                         .padding(20)
                         .frame(maxWidth: .infinity)
                     }
+                    .safeAreaInset(edge: .top, spacing: 0) {
+                        if let game, showsRoundBar {
+                            roundBar(game)
+                        }
+                    }
                     .onChange(of: feedSignature) { _, _ in
-                        scrollToEnd(proxy)
+                        // Durante a revelação letra por letra a rolagem não anima, para não brigar com ela mesma.
+                        scrollToEnd(proxy, animated: revealID == nil)
+                    }
+                    .onChange(of: phase) { _, newPhase in
+                        if newPhase == .setup || newPhase == .reveal || newPhase == .result {
+                            scrollToTop(proxy)
+                        }
                     }
                 }
             }
+            // Os gatilhos ficam fora do conteúdo que troca de fase: assim a vibração dispara mesmo na tela recém-criada.
+            .sensoryFeedback(humanWon ? .success : .error, trigger: outcome)
+            .sensoryFeedback(.impact(weight: .heavy), trigger: voteTick)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.6), value: spyTinted)
             .navigationTitle("Quem é o Impostor?")
             .navigationBarTitleDisplayMode(.inline)
@@ -96,7 +130,7 @@ struct SpyGameView: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Sair") { dismiss() }
+                    Button("Sair") { requestExit() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -110,9 +144,17 @@ struct SpyGameView: View {
             .sheet(isPresented: $showRules) {
                 SpyRulesSheet()
             }
+            .confirmationDialog("Sair da partida?", isPresented: $showExitConfirm, titleVisibility: .visible) {
+                Button("Sair e perder a partida", role: .destructive) { leave() }
+                Button("Continuar jogando", role: .cancel) {}
+            } message: {
+                Text("A partida atual será perdida.")
+            }
+            .interactiveDismissDisabled(isMidGame)
         }
-        // O modo é sempre escuro: o fundo noir e as cores do sistema ficam legíveis nos dois temas do aparelho.
+        // O modo é sempre escuro: o fundo noir e os textos claros ficam legíveis nos dois temas do aparelho.
         .preferredColorScheme(.dark)
+        .onDisappear { flow?.cancel() }
     }
 
     @ViewBuilder private var content: some View {
@@ -133,13 +175,39 @@ struct SpyGameView: View {
         UIAccessibility.post(notification: .announcement, argument: text)
     }
 
+    /// Sair no meio da partida pede confirmação; antes de começar ou no resultado, sai direto.
+    private func requestExit() {
+        if isMidGame {
+            showExitConfirm = true
+        } else {
+            leave()
+        }
+    }
+
+    /// Cancela o fluxo dos bots e fecha, para nada rodar depois que a tela sumir.
+    private func leave() {
+        flow?.cancel()
+        dismiss()
+    }
+
     /// Desce a tela até a fala mais nova (com animação, a não ser que "Reduzir movimento" esteja ligado).
-    private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        if reduceMotion {
+    private func scrollToEnd(_ proxy: ScrollViewProxy, animated: Bool) {
+        if reduceMotion || !animated {
             proxy.scrollTo(Self.feedEndID, anchor: .bottom)
         } else {
             withAnimation(.easeOut(duration: 0.2)) {
                 proxy.scrollTo(Self.feedEndID, anchor: .bottom)
+            }
+        }
+    }
+
+    /// Volta ao topo quando uma tela nova começa (preparação, carta, resultado).
+    private func scrollToTop(_ proxy: ScrollViewProxy) {
+        if reduceMotion {
+            proxy.scrollTo(Self.feedTopID, anchor: .top)
+        } else {
+            withAnimation(.easeOut(duration: 0.25)) {
+                proxy.scrollTo(Self.feedTopID, anchor: .top)
             }
         }
     }
@@ -150,33 +218,35 @@ struct SpyGameView: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Novo desafio", systemImage: "eye.slash.fill")
-                    .font(SpyTheme.eyebrow).foregroundStyle(SpyTheme.accent)
+                    .font(SpyTheme.eyebrow)
+                    .foregroundStyle(SpyTheme.accent)
                 if GameAI.shared.isAvailable {
                     aiBadge
                 }
-                Text("Todos sabem onde estão, menos o espião.")
+                Text("Todos sabem onde estão, menos o impostor.")
                     .font(.system(.title, design: .rounded, weight: .black))
                     .accessibilityAddTraits(.isHeader)
-                Text("Cada jogador dá uma pista por rodada. Seja sutil: pista óbvia entrega o local ao espião, pista vaga faz você parecer o espião. No fim, todos votam.")
-                    .foregroundStyle(.secondary)
+                Text("Cada jogador dá uma pista por rodada. Seja sutil: pista óbvia entrega o local ao impostor, pista vaga faz você parecer o impostor. No fim, todos votam.")
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
             .spyCard()
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("Quantos bots na mesa?").font(.headline)
                 Stepper("\(botCount) bots", value: $botCount, in: 3...6)
+                    .tint(SpyTheme.accent)
                 Text("Partida offline: você joga com bots, sem internet.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
             .spyCard()
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("Dificuldade").font(.headline)
-                Picker("Dificuldade", selection: $difficultyRaw) {
-                    ForEach(SpyDifficulty.allCases) { Text($0.rawValue).tag($0.rawValue) }
-                }
-                .pickerStyle(.segmented)
-                Text(difficulty.summary).font(.footnote).foregroundStyle(.secondary)
+                SpyDifficultyPicker(selection: $difficultyRaw)
+                Text(difficulty.summary)
+                    .font(.footnote)
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
             .spyCard()
 
@@ -189,7 +259,7 @@ struct SpyGameView: View {
             } label: {
                 Label("Distribuir cartas", systemImage: "rectangle.stack.fill")
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(SpyPrimaryButtonStyle())
         }
     }
 
@@ -197,10 +267,10 @@ struct SpyGameView: View {
     private var aiBadge: some View {
         Label("IA no aparelho", systemImage: "sparkles")
             .font(.caption2.weight(.bold))
-            .foregroundStyle(SpyTheme.violet)
+            .foregroundStyle(SpyTheme.violetText)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(SpyTheme.violet.opacity(0.18), in: Capsule())
+            .background(SpyTheme.violet.opacity(0.22), in: Capsule())
             .accessibilityLabel("Inteligência artificial ativa neste aparelho")
     }
 
@@ -208,19 +278,25 @@ struct SpyGameView: View {
         HStack(spacing: 10) {
             statTile("\(gamesPlayed)", "partidas")
             statTile("\(winsAgent)", "vitórias como agente")
-            statTile("\(winsSpy)", "vitórias como espião")
+            statTile("\(winsSpy)", "vitórias como impostor")
         }
     }
 
     private func statTile(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(SpyTheme.number).foregroundStyle(SpyTheme.accent)
-            Text(label).font(.caption2.weight(.semibold)).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(value)
+                .font(SpyTheme.number)
+                .foregroundStyle(SpyTheme.accent)
+            Text(label)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(SpyTheme.textSecondary)
+                .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.12), lineWidth: 1))
+        .padding(.horizontal, 6)
+        .background(SpyTheme.cardFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.16), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 
@@ -260,32 +336,37 @@ struct SpyGameView: View {
                             Image(systemName: "hand.tap.fill")
                                 .font(.system(size: 44))
                                 .foregroundStyle(SpyTheme.accent)
-                            Text("Toque para ver sua carta").font(SpyTheme.title)
+                            Text("Toque para ver sua carta")
+                                .font(SpyTheme.title)
+                                .multilineTextAlignment(.center)
                         } else if game.humanIsSpy {
                             Image(systemName: "eye.slash.fill").font(.system(size: 48))
-                            Text("Você é o espião").font(.system(.title, design: .rounded, weight: .black))
+                            Text("Você é o impostor")
+                                .font(.system(.title, design: .rounded, weight: .black))
+                                .multilineTextAlignment(.center)
                             Text("Você não sabe o local. Escute as pistas, disfarce e tente adivinhar.")
                                 .multilineTextAlignment(.center)
                         } else {
                             Image(systemName: game.location.symbol).font(.system(size: 48))
-                            Text(game.location.name).font(.system(.title, design: .rounded, weight: .black))
+                            Text(game.location.name)
+                                .font(.system(.title, design: .rounded, weight: .black))
                                 .multilineTextAlignment(.center)
                             Text("Você é agente. Descubra quem não sabe onde está.")
                                 .multilineTextAlignment(.center)
                         }
                     }
                     .scaleEffect(x: flipDegrees == 0 ? 1 : -1)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(SpyTheme.text)
                     .frame(maxWidth: .infinity, minHeight: 260)
                     .padding(20)
                     .background(cardFill(game), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.white.opacity(0.18), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Color.white.opacity(0.22), lineWidth: 1))
                     .rotation3DEffect(.degrees(flipDegrees), axis: (x: 0, y: 1, z: 0))
                     .shadow(color: .black.opacity(0.4), radius: 20, y: 10)
                 }
                 .buttonStyle(.plain)
                 .sensoryFeedback(.impact(weight: .medium), trigger: cardHidden)
-                .accessibilityLabel(cardHidden ? "Carta virada. Toque para ver." : (game.humanIsSpy ? "Você é o espião" : "Local: \(game.location.name)"))
+                .accessibilityLabel(cardHidden ? "Carta virada. Toque para ver." : (game.humanIsSpy ? "Você é o impostor" : "Local: \(game.location.name)"))
                 .accessibilityHint(cardHidden ? "Vira a carta para ver seu papel" : "")
 
                 Button("Começar as pistas") {
@@ -293,7 +374,7 @@ struct SpyGameView: View {
                     phase = .clues
                     advanceTurn()
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(SpyPrimaryButtonStyle())
             }
         }
     }
@@ -303,14 +384,14 @@ struct SpyGameView: View {
         cardHidden || reduceMotion ? 0 : 180
     }
 
-    /// Verso neutro; a face do espião é carmim e a do agente é índigo, para os papéis se distinguirem de relance.
+    /// Verso neutro; a face do impostor é carmim e a do agente é índigo, para os papéis se distinguirem de relance.
     private func cardFill(_ game: SpyGame) -> AnyShapeStyle {
         if cardHidden {
-            return AnyShapeStyle(LinearGradient(colors: [Color.white.opacity(0.18), Color.white.opacity(0.05)],
+            return AnyShapeStyle(LinearGradient(colors: [Color.white.opacity(0.20), Color.white.opacity(0.08)],
                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
         }
         if game.humanIsSpy {
-            return AnyShapeStyle(LinearGradient(colors: [Color(red: 0.86, green: 0.16, blue: 0.30), Color(red: 0.40, green: 0.03, blue: 0.14)],
+            return AnyShapeStyle(LinearGradient(colors: [Color(red: 0.84, green: 0.14, blue: 0.28), Color(red: 0.40, green: 0.03, blue: 0.14)],
                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
         }
         return AnyShapeStyle(LinearGradient(colors: [Color(red: 0.30, green: 0.22, blue: 0.80), Color(red: 0.04, green: 0.40, blue: 0.46)],
@@ -326,9 +407,10 @@ struct SpyGameView: View {
 
     @ViewBuilder private var clues: some View {
         if let game {
-            clueHeader(game)
+            cardPeek(game)
             playerStrip(game)
             feed(game)
+            turnStatus(game)
             currentTurn
             if game.humanIsSpy {
                 Button {
@@ -336,29 +418,54 @@ struct SpyGameView: View {
                 } label: {
                     Label("Revelar e chutar o local", systemImage: "eye.fill")
                 }
-                .buttonStyle(SecondaryButtonStyle())
+                .buttonStyle(SpySecondaryButtonStyle())
                 .disabled(botBusy)
             }
         }
     }
 
-    /// Rodada, barra de progresso dos turnos e vez atual.
-    private func clueHeader(_ game: SpyGame) -> some View {
+    /// Barra fixa no topo: rodada, turno atual e progresso da partida inteira.
+    private func roundBar(_ game: SpyGame) -> some View {
         let count = game.players.count
         let total = SpyGame.rounds * count
         let done = min((round - 1) * count + turnIndex, total)
-        let current = min(turnIndex + 1, count)
-        return VStack(alignment: .leading, spacing: 8) {
-            Text("Rodada \(round) de \(SpyGame.rounds)")
-                .font(SpyTheme.title)
-            cardPeek(game)
+        let detail = phase == .interrogation ? "Fim da rodada" : "Turno \(min(turnIndex + 1, count)) de \(count)"
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Rodada \(round) de \(SpyGame.rounds)")
+                    .font(.subheadline.weight(.heavy))
+                Spacer(minLength: 8)
+                Text(detail)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(SpyTheme.textSecondary)
+            }
             ProgressView(value: Double(done), total: Double(max(total, 1)))
                 .tint(SpyTheme.accent)
-                .accessibilityLabel("Progresso das pistas")
-                .accessibilityValue("Turno \(min(done + 1, total)) de \(total)")
-            Text("Turno \(current) de \(count) nesta rodada")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity)
+        .background(SpyTheme.nightTop.opacity(0.94))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Rodada \(round) de \(SpyGame.rounds). \(detail)")
+        .accessibilityValue("\(done) de \(total) turnos da partida")
+    }
+
+    /// Quem está falando agora e por que os botões estão travados (ex.: "Aguarde, Bia está digitando…").
+    private func busyText(_ game: SpyGame) -> String? {
+        if let id = typingSpeakerID {
+            return "Aguarde, \(game.player(id).name) está digitando…"
+        }
+        if let id = revealID, let clue = game.clues.first(where: { $0.id == id }) {
+            return "Aguarde, \(game.player(clue.playerID).name) está falando…"
+        }
+        return nil
+    }
+
+    /// Enquanto um bot digita ou fala, a vez do humano espera; a tela diz quem é.
+    @ViewBuilder private func turnStatus(_ game: SpyGame) -> some View {
+        if let text = busyText(game) {
+            waitingNote(text)
         }
     }
 
@@ -380,8 +487,8 @@ struct SpyGameView: View {
                 } label: {
                     clueOptionLabel(option)
                 }
-                .buttonStyle(AnswerButtonStyle())
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .buttonStyle(SpyAnswerButtonStyle())
+                .disabled(botBusy)
                 .accessibilityHint(option.hint ?? "")
             }
         }
@@ -390,15 +497,19 @@ struct SpyGameView: View {
 
     private func clueOptionLabel(_ option: SpyClueOption) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text("“\(option.text)”").font(.body.weight(.semibold))
+            Text("“\(option.text)”")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(SpyTheme.text)
             if let hint = option.hint {
-                Text(hint).font(.caption).foregroundStyle(.secondary)
+                Text(hint)
+                    .font(.caption)
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(SpyTheme.accent.opacity(0.35), lineWidth: 1))
+        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(SpyTheme.accent.opacity(0.45), lineWidth: 1))
     }
 
     /// Transcrição e, logo abaixo, as bolinhas de quem está preparando a fala.
@@ -422,7 +533,7 @@ struct SpyGameView: View {
                 }
                 Text(caption)
                     .font(.caption.italic())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(SpyTheme.textSecondary)
                     .padding(.leading, 6)
             }
         }
@@ -448,14 +559,15 @@ struct SpyGameView: View {
                                     if marked {
                                         Image(systemName: "exclamationmark.circle.fill")
                                             .foregroundStyle(SpyTheme.danger)
-                                            .background(Circle().fill(.white))
+                                            .background(Circle().fill(Color.white))
+                                            .accessibilityHidden(true)
                                     }
                                 }
                                 .scaleEffect(speaking ? 1.08 : 1)
                                 .animation(reduceMotion ? nil : .spring(response: 0.35), value: speaking)
                             Text(p.name)
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(speaking ? SpyTheme.accent : Color.white.opacity(0.85))
+                                .foregroundStyle(speaking ? SpyTheme.accent : SpyTheme.text.opacity(0.9))
                         }
                     }
                     .buttonStyle(.plain)
@@ -486,18 +598,21 @@ struct SpyGameView: View {
     }
 
     private func cardPeek(_ game: SpyGame) -> some View {
-        Label(game.humanIsSpy ? "Você: espião" : "Local: \(game.location.name)",
+        Label(game.humanIsSpy ? "Você: impostor" : "Local: \(game.location.name)",
               systemImage: game.humanIsSpy ? "eye.slash.fill" : game.location.symbol)
             .font(.caption.weight(.bold))
-            .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(.ultraThinMaterial, in: Capsule())
-            .overlay(Capsule().stroke(Color.white.opacity(0.14), lineWidth: 1))
+            .foregroundStyle(SpyTheme.text)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.white.opacity(0.18), lineWidth: 1))
     }
 
     private func transcript(_ game: SpyGame) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             if game.clues.isEmpty {
-                Text("Ninguém falou ainda.").foregroundStyle(.secondary)
+                Text("Ninguém falou ainda.")
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
             ForEach(game.clues) { clue in
                 clueRow(clue, game)
@@ -519,7 +634,7 @@ struct SpyGameView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(player.name)
                     .font(.caption.weight(.heavy))
-                    .foregroundStyle(SpyTheme.tint(for: player))
+                    .foregroundStyle(SpyTheme.nameTint(for: player))
                 SpyBubble(isHuman: player.isHuman) {
                     messageText(clue, shown: shown, finished: !revealing)
                 }
@@ -528,7 +643,19 @@ struct SpyGameView: View {
         .padding(.leading, clue.isReaction ? 24 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(player.name). \(clue.text)")
+        .accessibilityLabel(clueAccessibilityLabel(clue, player))
+    }
+
+    /// Fala para VoiceOver: quem falou, o tipo de fala e o texto (ex.: "Bia perguntou: ...").
+    private func clueAccessibilityLabel(_ clue: SpyClue, _ player: SpyPlayer) -> String {
+        let who = player.isHuman ? "Você" : player.name
+        let verb: String
+        switch clue.kind {
+        case .reaction: verb = "comentou"
+        case .question: verb = "perguntou"
+        case .answer, .clue: verb = "disse"
+        }
+        return "\(who) \(verb): \(clue.text)"
     }
 
     /// Texto de uma fala. Durante a revelação, mostra só o começo e ainda sem a aspa de fechamento.
@@ -537,7 +664,7 @@ struct SpyGameView: View {
         case .reaction:
             Text(shown)
                 .font(.subheadline.italic())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
         case .question:
             Text(finished ? "“\(shown)”" : "“\(shown)")
                 .font(.body.weight(.bold))
@@ -548,7 +675,7 @@ struct SpyGameView: View {
     }
 
     private func give(_ text: String) {
-        guard game != nil, currentPlayer?.isHuman == true else { return }
+        guard game != nil, currentPlayer?.isHuman == true, !botBusy else { return }
         game?.record(text, by: 0)
         options = []
         turnIndex += 1
@@ -591,13 +718,13 @@ struct SpyGameView: View {
         }
     }
 
-    /// Fim de rodada: depois da 1 vem o interrogatório; depois da 2, o espião bot pode se revelar ou começa a votação.
+    /// Fim de rodada: depois da 1 vem o interrogatório; depois da 2, o impostor bot pode se revelar ou começa a votação.
     private func endRound(_ current: SpyGame) async {
         if round < SpyGame.rounds {
             await runInterrogation()
             return
         }
-        // Espião bot confiante pode se revelar antes da votação.
+        // Impostor bot confiante pode se revelar antes da votação.
         if !current.humanIsSpy, let guess = current.bestGuess(excluding: current.spyID),
            current.spokenClues.filter({ $0.playerID != current.spyID })
             .reduce(0, { $0 + SpyGame.score($1.text, guess) }) >= current.difficulty.revealThreshold {
@@ -607,7 +734,7 @@ struct SpyGameView: View {
         cluesDone = true
         if phase == .clues {
             phase = .vote
-            announce("Hora da votação. Escolha quem você acha que é o espião.")
+            announce("Hora da votação. Escolha quem você acha que é o impostor.")
         }
     }
 
@@ -731,7 +858,7 @@ struct SpyGameView: View {
 
     /// O humano escolheu a resposta: ela vira pista dele, e um bot pode comentar.
     private func chooseReply(_ option: SpyClueOption) {
-        guard interroStep == .replying else { return }
+        guard interroStep == .replying, !botBusy else { return }
         game?.say(option.text, by: 0, kind: .clue)
         replyChoices = []
         interroStep = .busy
@@ -788,7 +915,7 @@ struct SpyGameView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("Fim da rodada \(round). Antes da rodada \(round + 1), um bot pergunta a você. Depois, você pode perguntar a um bot.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
             cardPeek(game)
         }
     }
@@ -796,30 +923,33 @@ struct SpyGameView: View {
     @ViewBuilder private func interrogationPanel(_ game: SpyGame) -> some View {
         switch interroStep {
         case .askingBot:
-            waitingNote("Um bot está pensando na pergunta…")
+            waitingNote(busyText(game) ?? "Aguarde, um bot está preparando a pergunta…")
         case .replying:
             replyCard
         case .free:
             askCard(game)
         case .busy:
-            waitingNote("Aguarde a resposta…")
+            waitingNote(busyText(game) ?? "Aguarde a resposta…")
         case .finished:
             Button("Seguir para a rodada \(round + 1)") {
                 startNextRound()
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(SpyPrimaryButtonStyle())
         }
     }
 
+    /// Aviso de espera: explica por que os botões estão travados.
     private func waitingNote(_ text: String) -> some View {
-        HStack(spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
             ProgressView()
+                .tint(SpyTheme.accent)
             Text(text)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(SpyTheme.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .spyCard()
+        .accessibilityElement(children: .combine)
     }
 
     /// Três respostas possíveis para a pergunta do bot.
@@ -834,8 +964,8 @@ struct SpyGameView: View {
                 } label: {
                     clueOptionLabel(option)
                 }
-                .buttonStyle(AnswerButtonStyle())
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .buttonStyle(SpyAnswerButtonStyle())
+                .disabled(botBusy)
                 .accessibilityHint(option.hint ?? "")
             }
         }
@@ -851,7 +981,7 @@ struct SpyGameView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("Escolha um bot e uma pergunta. Você tem uma só.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
             targetChips(game)
             ForEach(SpyCatalog.suggestedQuestions, id: \.self) { question in
@@ -860,10 +990,13 @@ struct SpyGameView: View {
                 } label: {
                     Text("“\(question)”")
                         .font(.body.weight(.semibold))
+                        .foregroundStyle(SpyTheme.text)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(SpyTheme.accent.opacity(0.45), lineWidth: 1))
                 }
-                .buttonStyle(AnswerButtonStyle())
-                .foregroundStyle(DesignSystem.Palette.ink)
+                .buttonStyle(SpyAnswerButtonStyle())
                 .disabled(targetBotID == nil)
             }
             if GameAI.shared.isAvailable {
@@ -872,7 +1005,7 @@ struct SpyGameView: View {
             Button("Pular interrogatório") {
                 interroStep = .finished
             }
-            .buttonStyle(SecondaryButtonStyle())
+            .buttonStyle(SpySecondaryButtonStyle())
         }
         .spyCard()
     }
@@ -884,6 +1017,7 @@ struct SpyGameView: View {
                     targetChip(bot)
                 }
             }
+            .padding(.vertical, 2)
         }
     }
 
@@ -894,10 +1028,12 @@ struct SpyGameView: View {
         } label: {
             Text(bot.name)
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(selected ? DesignSystem.Palette.onBright : Color.white)
+                .foregroundStyle(selected ? DesignSystem.Palette.onBright : SpyTheme.text)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(selected ? SpyTheme.accent : Color.white.opacity(0.10), in: Capsule())
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
+                .background(selected ? SpyTheme.accent : Color.white.opacity(0.12), in: Capsule())
+                .overlay(Capsule().stroke(Color.white.opacity(selected ? 0 : 0.22), lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Perguntar para \(bot.name)")
@@ -907,24 +1043,45 @@ struct SpyGameView: View {
     /// Campo de pergunta livre; só aparece com a IA no aparelho. Limite de 120 letras.
     private var freeQuestionField: some View {
         HStack(spacing: 8) {
-            TextField("Pergunte o que quiser", text: $freeQuestion)
-                .textFieldStyle(.roundedBorder)
+            TextField("", text: $freeQuestion)
+                .textFieldStyle(.plain)
+                .foregroundStyle(SpyTheme.text)
+                .overlay(alignment: .leading) {
+                    if freeQuestion.isEmpty {
+                        Text("Pergunte o que quiser")
+                            .foregroundStyle(SpyTheme.textSecondary)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .submitLabel(.send)
                 .onSubmit { askBot(freeQuestion) }
+                .accessibilityLabel("Pergunta livre para o bot escolhido")
                 .onChange(of: freeQuestion) { _, value in
                     if value.count > 120 {
                         freeQuestion = String(value.prefix(120))
                     }
                 }
+                .padding(12)
+                .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             Button {
                 askBot(freeQuestion)
             } label: {
                 Image(systemName: "paperplane.fill")
-                    .font(.title3)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(DesignSystem.Palette.onBright)
+                    .frame(width: 48, height: 48)
+                    .background(SpyTheme.accent, in: Circle())
+                    .opacity(canSendFreeQuestion ? 1 : 0.4)
             }
-            .disabled(freeQuestion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || targetBotID == nil)
+            .buttonStyle(.plain)
+            .disabled(!canSendFreeQuestion)
             .accessibilityLabel("Enviar pergunta")
         }
+    }
+
+    private var canSendFreeQuestion: Bool {
+        targetBotID != nil && !freeQuestion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     // MARK: Votação
@@ -940,7 +1097,7 @@ struct SpyGameView: View {
                 } label: {
                     Label("Revelar e chutar o local", systemImage: "eye.fill")
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(SpyPrimaryButtonStyle())
             }
         }
     }
@@ -954,7 +1111,7 @@ struct SpyGameView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("Compare as pistas de cada um antes de votar.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10, alignment: .top)],
                       alignment: .leading, spacing: 10) {
@@ -973,18 +1130,18 @@ struct SpyGameView: View {
                     .accessibilityHidden(true)
                 Text(player.name)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(SpyTheme.tint(for: player))
+                    .foregroundStyle(SpyTheme.nameTint(for: player))
             }
             ForEach(game.clues(of: player.id)) { clue in
                 Text("“\(clue.text)”")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(SpyTheme.textSecondary)
             }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.14), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 
@@ -995,16 +1152,16 @@ struct SpyGameView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("Vote em quem você acha que não sabe o local.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
             ForEach(game.bots) { player in
                 Button {
                     castVotes(human: player.id)
                 } label: {
                     voteOption(player)
                 }
-                .buttonStyle(AnswerButtonStyle())
+                .buttonStyle(SpyAnswerButtonStyle())
                 .accessibilityLabel("Acusar \(player.name)\(suspectNote(player.id))")
-                .accessibilityHint("Vota nele como espião")
+                .accessibilityHint("Vota nele como impostor")
             }
         }
         .spyCard()
@@ -1015,7 +1172,9 @@ struct SpyGameView: View {
         let marked = suspects.contains(player.id)
         return HStack(spacing: 12) {
             avatar(player, size: 40)
-            Text("Acusar \(player.name)").font(.headline)
+            Text("Acusar \(player.name)")
+                .font(.headline)
+                .foregroundStyle(SpyTheme.text)
             Spacer(minLength: 8)
             if marked {
                 Image(systemName: "exclamationmark.circle.fill")
@@ -1024,14 +1183,13 @@ struct SpyGameView: View {
                     .accessibilityHidden(true)
             }
         }
-        .foregroundStyle(DesignSystem.Palette.ink)
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(marked ? SpyTheme.danger.opacity(0.16) : Color.white.opacity(0.07),
+        .background(marked ? SpyTheme.danger.opacity(0.22) : Color.white.opacity(0.10),
                     in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(marked ? SpyTheme.danger.opacity(0.7) : Color.white.opacity(0.12), lineWidth: 1.5)
+                .stroke(marked ? SpyTheme.danger.opacity(0.75) : Color.white.opacity(0.18), lineWidth: 1.5)
         )
         .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: marked)
     }
@@ -1042,6 +1200,7 @@ struct SpyGameView: View {
         var all: [Int: Int] = [0: target]
         for bot in game.bots { all[bot.id] = game.botVote(bot.id) }
         votes = all
+        voteTick += 1
         pendingOutcome = Self.resultOf(all, game)
         tallyStep = 3
         phase = .tally
@@ -1095,7 +1254,7 @@ struct SpyGameView: View {
                 .sensoryFeedback(.impact(weight: .light), trigger: tallyStep)
             Text("Revelando o voto…")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
@@ -1123,7 +1282,7 @@ struct SpyGameView: View {
         votes.values.filter { $0 == id }.count
     }
 
-    // MARK: Palpite do espião humano
+    // MARK: Palpite do impostor humano
 
     @ViewBuilder private var guess: some View {
         if let game {
@@ -1133,7 +1292,7 @@ struct SpyGameView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("Se acertar, você vence. Se errar, os agentes vencem.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(SpyTheme.textSecondary)
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                     ForEach(game.guessOptions()) { loc in
                         Button {
@@ -1141,15 +1300,14 @@ struct SpyGameView: View {
                         } label: {
                             locationTile(loc)
                         }
-                        .buttonStyle(AnswerButtonStyle())
-                        .foregroundStyle(DesignSystem.Palette.ink)
+                        .buttonStyle(SpyAnswerButtonStyle())
                         .accessibilityLabel("Chutar \(loc.name)")
                     }
                 }
             }
             .spyCard()
             Button("Voltar") { phase = cluesDone ? .vote : .clues }
-                .buttonStyle(SecondaryButtonStyle())
+                .buttonStyle(SpySecondaryButtonStyle())
         }
     }
 
@@ -1162,16 +1320,20 @@ struct SpyGameView: View {
                 .font(.footnote.weight(.bold))
                 .multilineTextAlignment(.center)
         }
+        .foregroundStyle(SpyTheme.text)
         .frame(maxWidth: .infinity, minHeight: 78)
         .padding(.horizontal, 6)
-        .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.12), lineWidth: 1))
+        .padding(.vertical, 8)
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.18), lineWidth: 1))
     }
 
     // MARK: Resultado
 
     private func finish(_ result: SpyOutcome) {
         guard outcome == nil, let game else { return }
+        // Para o fluxo dos bots: nenhuma fala nova entra depois do resultado.
+        flow?.cancel()
         outcome = result
         gamesPlayed += 1
         let won = game.humanIsSpy ? !result.agentsWin : result.agentsWin
@@ -1183,11 +1345,6 @@ struct SpyGameView: View {
             try? await Task.sleep(nanoseconds: 700_000_000)
             announce(summary)
         }
-    }
-
-    private var humanWon: Bool {
-        guard let game, let outcome else { return false }
-        return game.humanIsSpy ? !outcome.agentsWin : outcome.agentsWin
     }
 
     @ViewBuilder private var result: some View {
@@ -1203,14 +1360,12 @@ struct SpyGameView: View {
             }
             .frame(maxWidth: .infinity)
             .spyCard(padding: 20)
-            .transition(.scale(scale: 0.92).combined(with: .opacity))
-            .sensoryFeedback(humanWon ? .success : .error, trigger: outcome)
 
             statTiles
             Button("Jogar de novo") { start() }
-                .buttonStyle(PrimaryButtonStyle())
-            Button("Sair") { dismiss() }
-                .buttonStyle(SecondaryButtonStyle())
+                .buttonStyle(SpyPrimaryButtonStyle())
+            Button("Sair") { leave() }
+                .buttonStyle(SpySecondaryButtonStyle())
         }
     }
 
@@ -1233,7 +1388,7 @@ struct SpyGameView: View {
         VStack(spacing: 8) {
             Text("O local era")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
             Image(systemName: game.location.symbol)
                 .font(.system(size: 40))
                 .foregroundStyle(SpyTheme.accent)
@@ -1244,7 +1399,7 @@ struct SpyGameView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(16)
-        .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -1257,7 +1412,7 @@ struct SpyGameView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("Pistas que combinam com o local: \(matched) de \(game.spokenClues.count).")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
             clueLegend
             ForEach(game.players) { player in
                 playerClueBlock(player, game)
@@ -1267,9 +1422,15 @@ struct SpyGameView: View {
     }
 
     private var clueLegend: some View {
-        HStack(spacing: 16) {
-            legendItem("checkmark.circle.fill", .green, "combina com o local")
-            legendItem("xmark.circle.fill", .red, "não combina")
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) {
+                legendItem("checkmark.circle.fill", .green, "combina com o local")
+                legendItem("xmark.circle.fill", .red, "não combina")
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                legendItem("checkmark.circle.fill", .green, "combina com o local")
+                legendItem("xmark.circle.fill", .red, "não combina")
+            }
         }
         .font(.caption)
     }
@@ -1280,7 +1441,7 @@ struct SpyGameView: View {
                 .foregroundStyle(color)
                 .accessibilityHidden(true)
             Text(text)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(SpyTheme.textSecondary)
         }
     }
 
@@ -1291,7 +1452,7 @@ struct SpyGameView: View {
                     .accessibilityHidden(true)
                 Text(player.name)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(SpyTheme.tint(for: player))
+                    .foregroundStyle(SpyTheme.nameTint(for: player))
             }
             ForEach(game.clues(of: player.id)) { clue in
                 clueCheckRow(clue.text, matches: matchesLocation(clue.text, game.location))
@@ -1299,8 +1460,8 @@ struct SpyGameView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.white.opacity(0.14), lineWidth: 1))
     }
 
     private func clueCheckRow(_ text: String, matches: Bool) -> some View {
@@ -1311,6 +1472,7 @@ struct SpyGameView: View {
                 .accessibilityHidden(true)
             Text("“\(text)”")
                 .font(.footnote)
+                .foregroundStyle(SpyTheme.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityElement(children: .ignore)
@@ -1329,7 +1491,7 @@ struct SpyGameView: View {
                 if let target = votes[p.id] {
                     Text("\(p.name) votou em \(game.player(target).name)")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(SpyTheme.textSecondary)
                 }
             }
         }
@@ -1342,9 +1504,9 @@ struct SpyGameView: View {
         case .spyCaught:
             return game.humanIsSpy ? "A mesa descobriu você." : "A mesa desmascarou \(spy)."
         case .innocentAccused(let id):
-            return "A mesa acusou \(game.player(id).name), que era agente. O espião escapou."
+            return "A mesa acusou \(game.player(id).name), que era agente. O impostor escapou."
         case .noMajority:
-            return "Empate na votação. Ninguém foi acusado e o espião escapou."
+            return "Empate na votação. Ninguém foi acusado e o impostor escapou."
         case .spyGuessed(let right):
             return right ? "\(spy) se revelou e acertou o local." : "\(spy) se revelou, mas errou o local."
         }
@@ -1390,32 +1552,32 @@ private struct SpyRulesSheet: View {
                 SpyBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text("Todos sabem onde estão, menos o espião. Cada um dá uma pista por rodada e, no fim, a mesa vota.")
+                        Text("Todos sabem onde estão, menos o impostor. Cada um dá uma pista por rodada e, no fim, a mesa vota.")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(SpyTheme.textSecondary)
                         ruleCard("person.2.fill", "Agentes", [
                             "Recebem o local secreto.",
-                            "Deem pistas que provem que sabem onde estão, sem entregar o lugar ao espião."
+                            "Deem pistas que provem que sabem onde estão, sem entregar o lugar ao impostor."
                         ])
-                        ruleCard("eye.slash.fill", "Espião", [
+                        ruleCard("eye.slash.fill", "Impostor", [
                             "Não sabe o local. Escute, disfarce e tente descobrir.",
                             "Vence se a mesa não o pegar na votação ou se acertar o local no palpite."
                         ])
                         ruleCard("text.bubble.fill", "Pistas", [
                             "Sutil: prova que você conhece o local sem entregar.",
-                            "Óbvia: convence os agentes, mas ajuda o espião a adivinhar.",
-                            "Vaga: serve para qualquer lugar e pode parecer de espião."
+                            "Óbvia: convence os agentes, mas ajuda o impostor a adivinhar.",
+                            "Vaga: serve para qualquer lugar e pode parecer coisa de impostor."
                         ])
                         ruleCard("questionmark.bubble.fill", "Interrogatório", [
                             "Entre a rodada 1 e a 2, um bot pergunta a você. Escolha uma resposta.",
                             "Depois você pode fazer uma pergunta a um bot. Uma só."
                         ])
                         ruleCard("hand.raised.fill", "Votação", [
-                            "Ao fim de \(SpyGame.rounds) rodadas, todos votam em quem acham que é o espião.",
+                            "Ao fim de \(SpyGame.rounds) rodadas, todos votam em quem acham que é o impostor.",
                             "Precisa de maioria: empate não acusa ninguém."
                         ])
                         ruleCard("lightbulb.fill", "Palpite", [
-                            "Se você for o espião, pode se revelar e chutar o local durante as pistas ou na votação.",
+                            "Se você for o impostor, pode se revelar e chutar o local durante as pistas ou na votação.",
                             "Acertou, você vence. Errou, os agentes vencem."
                         ])
                         ruleCard("person.3.fill", "Mesa", [
@@ -1446,7 +1608,7 @@ private struct SpyRulesSheet: View {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(SpyTheme.accent)
-                .frame(width: 30)
+                .frame(minWidth: 30)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text(title)
@@ -1455,7 +1617,7 @@ private struct SpyRulesSheet: View {
                 ForEach(lines, id: \.self) { line in
                     Text(line)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(SpyTheme.textSecondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1466,24 +1628,43 @@ private struct SpyRulesSheet: View {
 
 // MARK: - Tema e peças visuais
 
-/// Cores e tipografia do modo Espião: fundo noir, dourado de destaque e uma cor por personalidade.
-/// A tela força o esquema escuro, então `.primary` e `.secondary` ficam claros sobre o fundo.
+/// Cores e tipografia do modo Impostor: fundo noir, dourado de destaque e uma cor por personalidade.
+/// A tela força o esquema escuro, então o texto padrão é branco sobre o fundo.
 private enum SpyTheme {
     static let nightTop = Color(red: 0.08, green: 0.07, blue: 0.16)
     static let nightBottom = Color(red: 0.02, green: 0.02, blue: 0.05)
     /// Dourado de destaque: anel de quem fala, progresso, rótulos e o humano.
     static let accent = Color(red: 1.00, green: 0.78, blue: 0.22)
-    /// Coral do espião e dos alertas (suspeita, derrota).
+    /// Coral do impostor e dos alertas (suspeita, derrota).
     static let danger = Color(red: 1.00, green: 0.33, blue: 0.42)
     static let violet = Color(red: 0.62, green: 0.45, blue: 1.00)
+    /// Lavanda para texto pequeno sobre o escuro (o violeta puro fica abaixo de 4,5:1).
+    static let violetText = Color(red: 0.82, green: 0.72, blue: 1.00)
+    /// Texto principal e secundário. O secundário fica em 80% de opacidade, bem acima de 4,5:1 sobre os cartões.
+    static let text = Color.white
+    static let textSecondary = Color.white.opacity(0.80)
     static let cardRadius: CGFloat = 22
+
+    /// Cartão de vidro claro: mais leve que o fundo, para o conteúdo se destacar.
+    static let cardFill = LinearGradient(
+        colors: [Color.white.opacity(0.14), Color.white.opacity(0.08)],
+        startPoint: .top,
+        endPoint: .bottom
+    )
+
+    /// Botão principal: violeta brilhante com texto branco (5:1 ou mais no início e no fim do degradê).
+    static let primaryGradient = LinearGradient(
+        colors: [Color(red: 0.49, green: 0.30, blue: 0.98), Color(red: 0.36, green: 0.16, blue: 0.86)],
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
 
     /// Títulos e números com desenho arredondado; acompanham o Dynamic Type.
     static let title = Font.system(.title2, design: .rounded, weight: .bold)
     static let number = Font.system(.title2, design: .rounded, weight: .heavy)
     static let eyebrow = Font.system(.caption, design: .rounded, weight: .heavy)
 
-    /// Cor de cada personalidade de bot (pelo estilo de `SpyGame.persona`); o humano é dourado.
+    /// Cor de preenchimento de cada personalidade (avatar, barra de votos).
     static func tint(for player: SpyPlayer) -> Color {
         if player.isHuman { return accent }
         switch SpyGame.persona(for: player.name) {
@@ -1495,10 +1676,23 @@ private enum SpyTheme {
         default: return violet
         }
     }
+
+    /// Cor do nome em texto: a versão clara da cor da personalidade, legível sobre o cartão escuro.
+    static func nameTint(for player: SpyPlayer) -> Color {
+        if player.isHuman { return accent }
+        switch SpyGame.persona(for: player.name) {
+        case "Desconfiada": return Color(red: 1.00, green: 0.55, blue: 0.60)
+        case "Tagarela": return Color(red: 1.00, green: 0.72, blue: 0.42)
+        case "Brincalhão": return Color(red: 0.78, green: 0.98, blue: 0.50)
+        case "Analítica": return Color(red: 0.62, green: 0.82, blue: 1.00)
+        case "Tímido": return Color(red: 0.55, green: 0.96, blue: 0.88)
+        default: return violetText
+        }
+    }
 }
 
 /// Fundo noir: gradiente escuro, halos dourado e violeta e vinheta.
-/// Ganha um halo carmim quando o humano é o espião.
+/// Ganha um halo carmim quando o humano é o impostor.
 private struct SpyBackground: View {
     var tinted = false
 
@@ -1532,18 +1726,18 @@ private struct SpyBackground: View {
     }
 }
 
-/// Cartão de vidro fosco, com borda clara e sombra suave.
+/// Cartão de vidro fosco e claro, com borda clara e sombra suave.
 private struct SpyCardModifier: ViewModifier {
     let padding: CGFloat
 
     func body(content: Content) -> some View {
         content
             .padding(padding)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: SpyTheme.cardRadius, style: .continuous))
+            .background(SpyTheme.cardFill, in: RoundedRectangle(cornerRadius: SpyTheme.cardRadius, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: SpyTheme.cardRadius, style: .continuous)
                     .strokeBorder(
-                        LinearGradient(colors: [Color.white.opacity(0.22), Color.white.opacity(0.04)],
+                        LinearGradient(colors: [Color.white.opacity(0.26), Color.white.opacity(0.05)],
                                        startPoint: .top, endPoint: .bottom),
                         lineWidth: 1
                     )
@@ -1555,6 +1749,105 @@ private struct SpyCardModifier: ViewModifier {
 private extension View {
     func spyCard(padding: CGFloat = 16) -> some View {
         modifier(SpyCardModifier(padding: padding))
+    }
+}
+
+// MARK: - Botões e controles
+
+/// Botão principal: degradê violeta brilhante, texto branco e negrito, com brilho suave.
+private struct SpyPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline.weight(.bold))
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Color.white)
+            .frame(maxWidth: .infinity, minHeight: DesignSystem.Metric.controlHeight)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+            .background(SpyTheme.primaryGradient, in: Capsule())
+            .overlay { Capsule().strokeBorder(Color.white.opacity(0.28), lineWidth: 1) }
+            .shadow(color: SpyTheme.violet.opacity(isEnabled ? 0.6 : 0), radius: 16, y: 6)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.9 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.18), value: configuration.isPressed)
+            .contentShape(Capsule())
+    }
+}
+
+/// Botão secundário: cápsula clara com borda, texto branco.
+private struct SpySecondaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Color.white)
+            .frame(maxWidth: .infinity, minHeight: DesignSystem.Metric.controlHeight)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+            .background(Color.white.opacity(0.14), in: Capsule())
+            .overlay { Capsule().strokeBorder(Color.white.opacity(0.40), lineWidth: 1) }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.18), value: configuration.isPressed)
+            .contentShape(Capsule())
+    }
+}
+
+/// Opção de resposta: afunda um pouco ao toque e fica apagada quando desabilitada.
+private struct SpyAnswerButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.15), value: configuration.isPressed)
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+/// Escolha da dificuldade em três segmentos. Feita à mão: o `Picker` segmentado do sistema pinta o
+/// segmento escolhido de branco, e o texto dourado ou claro não teria contraste. Aqui o escolhido é dourado
+/// com texto escuro, e os outros ficam em branco sobre o cartão.
+private struct SpyDifficultyPicker: View {
+    @Binding var selection: String
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(SpyDifficulty.allCases) { option in
+                segment(option)
+            }
+        }
+        .padding(4)
+        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func segment(_ option: SpyDifficulty) -> some View {
+        let selected = selection == option.rawValue
+        return Button {
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+                selection = option.rawValue
+            }
+        } label: {
+            Text(option.rawValue)
+                .font(.subheadline.weight(.bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .foregroundStyle(selected ? DesignSystem.Palette.onBright : SpyTheme.text)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(selected ? SpyTheme.accent : Color.clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -1580,8 +1873,8 @@ private struct SpyBubble<Content: View>: View {
         content
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(isHuman ? SpyTheme.accent.opacity(0.16) : Color.white.opacity(0.08), in: shape)
-            .overlay(shape.stroke(isHuman ? SpyTheme.accent.opacity(0.35) : Color.white.opacity(0.12), lineWidth: 1))
+            .background(isHuman ? SpyTheme.accent.opacity(0.18) : Color.white.opacity(0.10), in: shape)
+            .overlay(shape.stroke(isHuman ? SpyTheme.accent.opacity(0.45) : Color.white.opacity(0.16), lineWidth: 1))
     }
 }
 
@@ -1598,13 +1891,16 @@ private struct SpyAvatar: View {
         let tone = SpyTheme.tint(for: player)
         ZStack {
             Circle()
-                .strokeBorder(highlighted ? SpyTheme.accent : tone.opacity(0.85), lineWidth: highlighted ? 3 : 2)
+                .strokeBorder(highlighted ? SpyTheme.accent : tone.opacity(0.9), lineWidth: highlighted ? 3 : 2)
                 .frame(width: size + 10, height: size + 10)
                 .scaleEffect(highlighted && pulsing ? 1.12 : 1)
                 .opacity(highlighted && pulsing ? 0.55 : 1)
+            // Letra escura sobre a cor da personalidade: a letra branca não chegava a 4,5:1 nos tons claros.
             Text(player.isHuman ? "EU" : String(player.name.prefix(1)))
                 .font(.system(size: size * 0.38, weight: .heavy, design: .rounded))
-                .foregroundStyle(.white)
+                .foregroundStyle(DesignSystem.Palette.onBright)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .frame(width: size, height: size)
                 .background(tone.gradient, in: Circle())
         }
@@ -1687,7 +1983,7 @@ private struct SpyVoteBar: View {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(Color.white.opacity(0.10))
+                        .fill(Color.white.opacity(0.12))
                     Capsule()
                         .fill(barColor.gradient)
                         .frame(width: geo.size.width * fraction)
@@ -1705,7 +2001,7 @@ private struct SpyVoteBar: View {
     }
 }
 
-/// Revelação do espião: avatar grande entrando com mola, rótulo "ERA O ESPIÃO" e nome.
+/// Revelação do impostor: avatar grande entrando com mola, rótulo "ERA O IMPOSTOR" e nome.
 private struct SpyRevealBadge: View {
     let player: SpyPlayer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -1713,8 +2009,10 @@ private struct SpyRevealBadge: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("ERA O ESPIÃO")
+            Text("ERA O IMPOSTOR")
                 .font(.headline.weight(.black))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(DesignSystem.Palette.onBright)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)

@@ -22,15 +22,19 @@ struct GeoPhotoCreditsView: View {
                         .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                         .listRowSeparator(.hidden)
                 }
-                Section("Países") {
+                Section {
                     ForEach(countries) { entry in
                         GeoPhotoCreditRow(entry: entry)
                     }
+                } header: {
+                    sectionTitle("Países")
                 }
-                Section("Cidades") {
+                Section {
                     ForEach(cities) { entry in
                         GeoPhotoCreditRow(entry: entry)
                     }
+                } header: {
+                    sectionTitle("Cidades")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -38,6 +42,13 @@ struct GeoPhotoCreditsView: View {
         .navigationTitle("Fotos de lugares")
         .navigationBarTitleDisplayMode(.inline)
         .geoNavigationChrome()
+    }
+
+    /// Cabeçalho de seção sobre o mapa escuro, com o texto secundário de 84% de opacidade.
+    private func sectionTitle(_ text: String) -> some View {
+        Text(text)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(GeoTheme.onNavySoft)
     }
 
     private func entries(prefix: String) -> [GeoPhotoEntry] {

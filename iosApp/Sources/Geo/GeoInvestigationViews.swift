@@ -64,8 +64,7 @@ struct GeoPhotoSlot: View {
                 Text(creditLine)
                     .font(.caption2)
                     .foregroundStyle(GeoTheme.onNavySoft)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
@@ -73,9 +72,13 @@ struct GeoPhotoSlot: View {
         .accessibilityLabel(accessibilityText)
     }
 
+    /// Diz se a foto ainda está embaçada, para quem usa VoiceOver. Sem foto, avisa que ela não existe.
     private var accessibilityText: String {
         guard let creditLine else { return "Foto do lugar ainda não disponível." }
-        return "Foto do lugar. Fica mais nítida a cada pista. \(creditLine)"
+        if cluesShown >= Self.sharpClues {
+            return "Foto do lugar, nítida. \(creditLine)"
+        }
+        return "Foto do lugar, ainda embaçada. Fica mais nítida a cada pista. \(creditLine)"
     }
 
     private var polaroid: some View {
@@ -91,17 +94,18 @@ struct GeoPhotoSlot: View {
                             .scaledToFill()
                             .blur(radius: Self.blurRadius(cluesShown: cluesShown))
                             .saturation(saturation)
+                            // A revelação é animada na própria imagem: o desfoque e a cor voltam juntos, em ~1 s.
+                            .animation(reduceMotion ? nil : .easeInOut(duration: 1.1), value: cluesShown)
                     } else {
                         placeholder
                     }
                 }
                 .clipped()
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.9), value: cluesShown)
 
             if photo != nil {
                 Text(caption)
                     .font(.system(.footnote, design: .serif).italic())
-                    .foregroundStyle(Color(red: 0.22, green: 0.19, blue: 0.16))
+                    .foregroundStyle(GeoTheme.ink)
                     .frame(maxWidth: .infinity)
             }
         }
@@ -123,7 +127,7 @@ struct GeoPhotoSlot: View {
                 .foregroundStyle(Color(red: 0.45, green: 0.42, blue: 0.38))
             Text("Foto do lugar em breve")
                 .font(.system(.footnote, design: .serif).italic())
-                .foregroundStyle(Color(red: 0.33, green: 0.30, blue: 0.27))
+                .foregroundStyle(GeoTheme.inkSoft)
         }
         .frame(maxWidth: .infinity, minHeight: 200)
         .background(Color(red: 0.90, green: 0.88, blue: 0.84))
@@ -141,9 +145,6 @@ struct GeoCluesStage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             GeoPhotoSlot(placeID: investigation.target.id, cluesShown: investigation.cluesShown)
-            Text("Pistas \(investigation.cluesShown) de \(investigation.target.clues.count)")
-                .font(.system(.subheadline, design: .serif).weight(.bold))
-                .foregroundStyle(GeoTheme.brass)
             GeoClueCards(investigation: investigation, rephrased: rephrased)
             Button(action: onReveal) {
                 Label("Mostrar próxima pista", systemImage: "plus.circle.fill")
@@ -170,6 +171,7 @@ private struct GeoClueCards: View {
                     kind: GeoInvestigation.clueKind(index: item.offset, text: item.element),
                     text: rephrased[item.offset] ?? item.element
                 )
+                .id(GeoScrollAnchor.clue(item.offset + 1))
                 .transition(appearance)
             }
         }

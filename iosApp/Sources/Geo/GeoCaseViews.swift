@@ -91,13 +91,12 @@ private struct GeoKindCard: View {
             Text("Tipo de lugar")
                 .font(.system(.headline, design: .serif).weight(.bold))
                 .foregroundStyle(GeoTheme.onNavy)
-            Picker("Tipo de lugar", selection: $kind) {
-                ForEach(GeoKind.allCases) { option in
-                    Text(option.title).tag(option)
-                }
-            }
-            .pickerStyle(.segmented)
-            .tint(GeoTheme.stamp)
+            GeoAdaptivePicker(
+                title: "Tipo de lugar",
+                selection: $kind,
+                options: GeoKind.allCases,
+                label: { $0.title }
+            )
         }
         .geoMapPanel()
     }
@@ -145,7 +144,7 @@ private struct GeoCaseRow: View {
     let onOpen: () -> Void
 
     var body: some View {
-        Button(action: onOpen) {
+        Button(action: activate) {
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: symbol)
                     .font(.title3)
@@ -168,9 +167,19 @@ private struct GeoCaseRow: View {
             }
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }
-        .buttonStyle(GeoPaperRowStyle())
-        .disabled(state == .locked)
+        .buttonStyle(GeoPaperRowStyle(locked: state == .locked))
         .accessibilityLabel(accessibilityText)
+    }
+
+    /// Caso anterior, que precisa estar resolvido para este liberar. Nunca abaixo do caso 1.
+    private var previousNumber: Int {
+        max(number - 1, 1)
+    }
+
+    /// Caso bloqueado não abre; os outros abrem normalmente.
+    private func activate() {
+        guard state != .locked else { return }
+        onOpen()
     }
 
     private var stars: Int? {
@@ -198,7 +207,7 @@ private struct GeoCaseRow: View {
 
     private var detail: String {
         switch state {
-        case .locked: return "Bloqueado"
+        case .locked: return "Resolva o caso \(previousNumber) para liberar"
         case .open: return "Disponível"
         case .solved(let stars): return "\(place.name) · \(stars) de 3 estrelas"
         }
@@ -206,7 +215,7 @@ private struct GeoCaseRow: View {
 
     private var accessibilityText: String {
         switch state {
-        case .locked: return "Caso \(number), bloqueado"
+        case .locked: return "Caso \(number), bloqueado. Resolva o caso \(previousNumber) para liberar."
         case .open: return "Caso \(number), \(GeoRules.tierTitle(level: place.level)), disponível"
         case .solved(let stars): return "Caso \(number), \(place.name), \(stars) de 3 estrelas"
         }

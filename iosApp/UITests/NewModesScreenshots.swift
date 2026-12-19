@@ -145,7 +145,7 @@ final class NewModesScreenshots: XCTestCase {
         while Date() < deadline {
             if button("Jogar de novo", exact: true).exists {
                 capture("06d-spy-result", settle: 1.5)
-                log("espião: resultado na tela")
+                log("impostor: resultado na tela")
                 return
             } else if button("Acusar").exists {
                 capture("06c-spy-vote", settle: 1)
@@ -183,7 +183,7 @@ final class NewModesScreenshots: XCTestCase {
             }
             pause(0.7)
         }
-        log("espião: prazo de 300 s sem resultado")
+        log("impostor: prazo de 300 s sem resultado")
     }
 
     /// Espera, de perto, até um bot aparecer digitando na faixa de jogadores. Devolve false se não aparecer no prazo.

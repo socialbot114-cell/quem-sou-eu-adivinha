@@ -195,9 +195,9 @@ enum SpyDifficulty: String, CaseIterable, Identifiable {
     var revealThreshold: Double { switch self { case .facil: 6; case .normal: 4; case .dificil: 3 } }
     var summary: String {
         switch self {
-        case .facil: "Bots distraídos, espião desajeitado."
+        case .facil: "Bots distraídos, impostor desajeitado."
         case .normal: "Uma mesa equilibrada."
-        case .dificil: "Bots atentos e um espião que blefa bem."
+        case .dificil: "Bots atentos e um impostor que blefa bem."
         }
     }
 }
@@ -332,10 +332,10 @@ struct SpyGame {
             options.append(SpyClueOption(text: s, hint: "Sutil"))
         }
         if let o = location.obvious.shuffled().first(where: { !usedTexts.contains($0) }) {
-            options.append(SpyClueOption(text: o, hint: "Óbvia: ajuda o espião"))
+            options.append(SpyClueOption(text: o, hint: "Óbvia: ajuda o impostor"))
         }
         if let g = SpyCatalog.generic.shuffled().first(where: { !usedTexts.contains($0) }) {
-            options.append(SpyClueOption(text: g, hint: "Vaga: pode parecer espião"))
+            options.append(SpyClueOption(text: g, hint: "Vaga: pode parecer impostor"))
         }
         return options.shuffled()
     }
@@ -392,8 +392,8 @@ struct SpyGame {
         }
         return [
             unusedSample(location.subtle, 1).first.map { SpyClueOption(text: $0, hint: "Sutil") },
-            unusedSample(location.obvious, 1).first.map { SpyClueOption(text: $0, hint: "Óbvia: ajuda o espião") },
-            unusedSample(SpyCatalog.generic, 1).first.map { SpyClueOption(text: $0, hint: "Vaga: pode parecer espião") },
+            unusedSample(location.obvious, 1).first.map { SpyClueOption(text: $0, hint: "Óbvia: ajuda o impostor") },
+            unusedSample(SpyCatalog.generic, 1).first.map { SpyClueOption(text: $0, hint: "Vaga: pode parecer impostor") },
         ].compactMap { $0 }
     }
 
@@ -511,7 +511,7 @@ struct SpyGame {
     private static func reactionLines(_ kind: ReactionKind, tone: ReactionTone) -> [String] {
         switch (tone, kind) {
         case (.skeptical, .tooObvious):
-            return ["Calma, {alvo}, assim o espião descobre!", "Desconfio de pista tão direta.", "Entregou demais, hein."]
+            return ["Calma, {alvo}, assim o impostor descobre!", "Desconfio de pista tão direta.", "Entregou demais, hein."]
         case (.skeptical, .tooVague):
             return ["Vago demais, {alvo}. Não me convence.", "Isso serve para qualquer lugar.", "Hum… não diz nada de útil."]
         case (.skeptical, .offTopic):
