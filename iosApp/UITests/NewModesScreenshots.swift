@@ -23,14 +23,6 @@ final class NewModesScreenshots: XCTestCase {
         case rootList
         /// Tela cheia (espião, Onde Estou?, partida clássica): sem barra de abas por baixo.
         case modal
-
-        var bottomInset: CGFloat {
-            switch self {
-            case .tabBar: return 0
-            case .rootList: return 260
-            case .modal: return 60
-            }
-        }
     }
 
     override func setUp() {
@@ -177,7 +169,7 @@ final class NewModesScreenshots: XCTestCase {
                     lastHumanClue = Date()
                 }
             } else {
-                if !captured.contains("05-spy-clues"), typingCaption().exists {
+                if !captured.contains("05-spy-clues"), botSpeakingButton().exists || typingCaption().exists {
                     capture("05-spy-clues", settle: 0.3)
                 }
                 if humanClues >= 1, Date() > lastHumanClue.addingTimeInterval(25) {
@@ -187,6 +179,13 @@ final class NewModesScreenshots: XCTestCase {
             pause(0.7)
         }
         log("espião: prazo de 300 s sem resultado")
+    }
+
+    /// Botão de um bot na faixa de jogadores com "vez de falar" (ele digita ou é a vez dele). Consulta barata.
+    private func botSpeakingButton() -> XCUIElement {
+        app.buttons
+            .matching(NSPredicate(format: "label CONTAINS %@ AND NOT label BEGINSWITH %@", "vez de falar", "Você"))
+            .firstMatch
     }
 
     /// Legenda de "pensando" de um bot, por exemplo "Ana está juntando as pistas…". Só existe enquanto ele digita.
@@ -277,37 +276,57 @@ final class NewModesScreenshots: XCTestCase {
             log("toque em \(name): não chegou à área tocável")
             return false
         }
-        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        // Toca no centro, ou num ponto acima do que a barra de abas cobre quando o centro fica embaixo dela.
+        let frame = element.frame
+        var dy: CGFloat = 0.5
+        if area != .tabBar, frame.height > 0 {
+            let targetY = min(frame.midY, coveredTop(in: area) - 24)
+            dy = min(max((targetY - frame.minY) / frame.height, 0.05), 0.95)
+        }
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
         log("toquei \(name)")
         return true
     }
 
-    /// Rola até o centro do elemento ficar entre o topo e a barra de abas (ou o fim da tela, em tela cheia).
+    /// Rola até o elemento ficar visível na faixa tocável: o meio dele abaixo do topo e o começo dele
+    /// acima do que a barra de abas cobre. Nas listas com barra de abas, o último cartão fica só com o topo visível.
     @discardableResult
     private func reveal(_ element: XCUIElement, in area: Area) -> Bool {
         if area == .tabBar {
             return element.exists
         }
-        let screen = app.frame
-        let top = screen.minY + 120
-        let bottom = screen.maxY - area.bottomInset
-        func isInside(_ frame: CGRect) -> Bool {
-            frame.height > 0 && frame.midY >= top && frame.midY <= bottom
+        let top = app.frame.minY + 120
+        let covered = coveredTop(in: area)
+        func isVisible(_ frame: CGRect) -> Bool {
+            frame.height > 0 && frame.midY >= top && frame.minY + 12 <= covered
         }
         for _ in 0..<12 {
             guard element.exists else { return false }
             let frame = element.frame
-            if isInside(frame) {
+            if isVisible(frame) {
                 return true
             }
             let scroller = verticalScroller()
-            if frame.midY > bottom {
+            if frame.minY + 12 > covered {
                 scroller.swipeUp()
             } else {
                 scroller.swipeDown()
             }
         }
-        return element.exists && isInside(element.frame)
+        return element.exists && isVisible(element.frame)
+    }
+
+    /// Altura (y, em pontos) a partir da qual a tela fica coberta: a barra de abas nas listas, o fim da tela nas outras.
+    private func coveredTop(in area: Area) -> CGFloat {
+        let screen = app.frame
+        switch area {
+        case .tabBar, .modal:
+            return screen.maxY - 40
+        case .rootList:
+            let tab = anyElement(id: "tab.home")
+            let tabTop = tab.exists ? tab.frame.minY : screen.maxY - 100
+            return tabTop - 10
+        }
     }
 
     /// A rolagem vertical da tela: a mais alta entre as que ocupam quase toda a largura. Sem nenhuma, a própria app.
