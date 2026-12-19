@@ -39,7 +39,7 @@ targets:
         INFOPLIST_FILE: Info.plist
         INFOPLIST_KEY_CFBundleIconName: AppIcon
         CURRENT_PROJECT_VERSION: 45
-        MARKETING_VERSION: 1.5.0
+        MARKETING_VERSION: 2.0.0
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
         SWIFT_EMIT_LOC_STRINGS: YES
