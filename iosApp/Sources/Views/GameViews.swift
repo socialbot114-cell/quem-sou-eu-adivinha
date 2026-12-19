@@ -4,6 +4,7 @@ struct CategoryView: View {
     private let base = KnowledgeStore.shared.base
     let onSelect: (Category) -> Void
     var onSpy: (() -> Void)? = nil
+    var onGeo: (() -> Void)? = nil
 
     private var categories: [Category] {
         Category.allCases.filter { $0 != .all && count(for: $0) >= 12 }
@@ -13,70 +14,12 @@ struct CategoryView: View {
         NavigationStack {
             DSDecorativeBackground {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text("ESCOLHA SEU UNIVERSO")
-                                .font(.caption.weight(.black)).tracking(1.8)
-                                .foregroundStyle(DesignSystem.Palette.accent)
-                            Text("Quem está na sua cabeça?")
-                                .font(.system(.largeTitle, design: .rounded, weight: .black))
-                            Text("Categorias menores deixam minhas pistas mais certeiras.")
-                                .font(.body.weight(.medium)).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 28) {
+                        intro
+                        if onSpy != nil || onGeo != nil {
+                            otherModes
                         }
-
-                        if let onSpy {
-                            Button(action: onSpy) {
-                                HStack(spacing: 16) {
-                                    Image(systemName: "eye.slash.fill")
-                                        .font(.system(size: 26, weight: .black))
-                                        .foregroundStyle(.white)
-                                        .frame(width: 56, height: 56)
-                                        .background(DesignSystem.Palette.coral, in: Circle())
-                                    VStack(alignment: .leading, spacing: 3) {
-                                        Text("Novo: Quem é o espião?").font(.title3.weight(.black))
-                                        Text("Blefe e dedução contra bots, offline")
-                                            .font(.subheadline).foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "chevron.right").foregroundStyle(.secondary)
-                                }
-                                .foregroundStyle(DesignSystem.Palette.ink)
-                                .dsCard()
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("mode.spy")
-                        }
-
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-                            ForEach(categories) { category in
-                                Button { onSelect(category) } label: {
-                                    CategoryCard(category: category, count: count(for: category))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-
-                        Button { onSelect(.all) } label: {
-                            HStack(spacing: 16) {
-                                Image(systemName: Category.all.symbol)
-                                    .font(.system(size: 28, weight: .black))
-                                    .foregroundStyle(DesignSystem.Palette.onBright)
-                                    .frame(width: 56, height: 56)
-                                    .background(DesignSystem.Palette.lime, in: Circle())
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text("Modo livre").font(.title3.weight(.black))
-                                    Text("Todas as \(base.pool(for: .all).people.count) personalidades")
-                                        .font(.subheadline).opacity(0.92)
-                                }
-                                Spacer()
-                                Image(systemName: "arrow.right.circle.fill").font(.title2)
-                            }
-                            .foregroundStyle(.white)
-                            .padding(18)
-                            .background(DesignSystem.Gradient.primary, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("category.all")
+                        categoriesSection
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
                     .padding(20)
@@ -87,46 +30,126 @@ struct CategoryView: View {
         }
     }
 
+    private var intro: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("ESCOLHA SEU UNIVERSO")
+                .font(.caption.weight(.black)).tracking(1.8)
+                .foregroundStyle(DesignSystem.Palette.accent)
+            Text("Quem está na sua cabeça?")
+                .font(.system(.largeTitle, design: .rounded, weight: .black))
+                .accessibilityAddTraits(.isHeader)
+            Text("Categorias menores deixam minhas pistas mais certeiras.")
+                .font(.body.weight(.medium)).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private var otherModes: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ModeSectionHeader(title: "Outros modos")
+            if let onSpy {
+                GameModeCard(kind: .spy, identifier: "mode.spy", action: onSpy)
+                    .modeEntrance(delay: 0.04)
+            }
+            if let onGeo {
+                GameModeCard(kind: .geo, identifier: "mode.geo", action: onGeo)
+                    .modeEntrance(delay: 0.1)
+            }
+        }
+    }
+
+    private var categoriesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ModeSectionHeader(title: "Categorias")
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 14) {
+                ForEach(Array(categories.enumerated()), id: \.element.id) { index, category in
+                    Button { onSelect(category) } label: {
+                        CategoryCard(category: category, count: count(for: category))
+                    }
+                    .buttonStyle(AnswerButtonStyle())
+                    .modeEntrance(delay: min(Double(index) * 0.04, 0.32))
+                }
+            }
+            FreeModeCard(count: base.pool(for: .all).people.count) { onSelect(.all) }
+        }
+    }
+
     private func count(for category: Category) -> Int {
         base.people.filter { $0.categories.contains(category) }.count
     }
+}
+
+/// Modo livre: todas as personalidades, em destaque abaixo das categorias.
+private struct FreeModeCard: View {
+    let count: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 16) {
+                Image(systemName: Category.all.symbol)
+                    .font(.title2.weight(.black))
+                    .foregroundStyle(DesignSystem.Palette.onBright)
+                    .padding(14)
+                    .background(DesignSystem.Palette.lime, in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Modo livre").font(.title3.weight(.black))
+                    Text("Todas as \(count) personalidades")
+                        .font(.subheadline).opacity(0.92)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "arrow.right.circle.fill")
+                    .font(.title2)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(18)
+            .background(DesignSystem.Gradient.primary, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .shadow(color: DesignSystem.Palette.violet.opacity(0.25), radius: 12, y: 7)
+        }
+        .buttonStyle(AnswerButtonStyle())
+        .accessibilityIdentifier("category.all")
+    }
+}
+
+/// Cores em RGB 0–255. Cada parada de gradiente fica com pelo menos 5.6:1 contra branco (WCAG AA com folga).
+private func rgb255(_ red: Double, _ green: Double, _ blue: Double) -> Color {
+    Color(red: red / 255, green: green / 255, blue: blue / 255)
 }
 
 private struct CategoryCard: View {
     let category: Category
     let count: Int
 
-    // Every gradient stop is at least 5.6:1 against white, so even the lighter caption stays above 4.5:1 (WCAG AA).
-    private func rgb(_ red: Double, _ green: Double, _ blue: Double) -> Color {
-        Color(red: red / 255, green: green / 255, blue: blue / 255)
-    }
-
     private var colors: [Color] {
         switch category {
-        case .creators: [rgb(197, 35, 66), rgb(100, 31, 240)]
-        case .football: [rgb(30, 117, 53), rgb(31, 113, 128)]
-        case .artists: [rgb(135, 97, 11), rgb(151, 88, 0)]
-        case .politicians: [rgb(88, 86, 214), rgb(100, 31, 240)]
-        case .history: [rgb(122, 100, 71), rgb(151, 88, 0)]
-        case .world: [rgb(0, 99, 209), rgb(31, 110, 146)]
-        case .otherSports: [rgb(30, 117, 53), rgb(31, 113, 128)]
-        case .internationalMusic: [rgb(197, 35, 66), rgb(100, 31, 240)]
-        case .kpop: [rgb(197, 35, 66), rgb(144, 68, 184)]
-        case .cinema: [rgb(88, 86, 214), rgb(0, 99, 209)]
-        case .tvBrazil: [rgb(0, 99, 209), rgb(144, 68, 184)]
-        case .fashion: [rgb(151, 88, 0), rgb(197, 35, 66)]
-        case .technology: [rgb(31, 110, 146), rgb(100, 31, 240)]
-        case .animals: [rgb(0, 116, 110), rgb(122, 100, 71)]
+        case .creators: [rgb255(197, 35, 66), rgb255(100, 31, 240)]
+        case .football: [rgb255(30, 117, 53), rgb255(31, 113, 128)]
+        case .artists: [rgb255(135, 97, 11), rgb255(151, 88, 0)]
+        case .politicians: [rgb255(88, 86, 214), rgb255(100, 31, 240)]
+        case .history: [rgb255(122, 100, 71), rgb255(151, 88, 0)]
+        case .world: [rgb255(0, 99, 209), rgb255(31, 110, 146)]
+        case .otherSports: [rgb255(30, 117, 53), rgb255(31, 113, 128)]
+        case .internationalMusic: [rgb255(197, 35, 66), rgb255(100, 31, 240)]
+        case .kpop: [rgb255(197, 35, 66), rgb255(144, 68, 184)]
+        case .cinema: [rgb255(88, 86, 214), rgb255(0, 99, 209)]
+        case .tvBrazil: [rgb255(0, 99, 209), rgb255(144, 68, 184)]
+        case .fashion: [rgb255(151, 88, 0), rgb255(197, 35, 66)]
+        case .technology: [rgb255(31, 110, 146), rgb255(100, 31, 240)]
+        case .animals: [rgb255(0, 116, 110), rgb255(122, 100, 71)]
         case .all: [DesignSystem.Palette.violet, DesignSystem.Palette.violetLight]
         }
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top) {
                 Image(systemName: category.symbol)
-                    .font(.system(size: 28, weight: .black))
-                Spacer()
+                    .font(.title2.weight(.black))
+                    .padding(10)
+                    .background(.white.opacity(0.18), in: Circle())
+                Spacer(minLength: 8)
                 Text("\(count)")
                     .font(.caption.weight(.black))
                     .padding(.horizontal, 9).padding(.vertical, 5)
@@ -136,18 +159,219 @@ private struct CategoryCard: View {
             Text(category.rawValue)
                 .font(.system(.headline, design: .rounded, weight: .black))
                 .multilineTextAlignment(.leading)
-                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
             Text("Começar investigação")
-                .font(.caption.weight(.semibold)).opacity(0.95)
+                .font(.caption.weight(.semibold)).opacity(0.92)
         }
         .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, minHeight: 142, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 150, alignment: .leading)
         .padding(16)
-        .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: colors.last!.opacity(0.22), radius: 12, y: 7)
-        .accessibilityElement(children: .combine)
+        .background { cardBackground }
+        .shadow(color: (colors.last ?? .black).opacity(0.22), radius: 12, y: 7)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(category.rawValue), \(count) personalidades")
         .accessibilityHint("Inicia uma partida")
         .accessibilityIdentifier("category.\(category.rawValue)")
+    }
+
+    /// Gradiente com um brilho suave no canto superior direito e uma borda fina.
+    private var cardBackground: some View {
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return shape
+            .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+            .overlay {
+                shape.fill(RadialGradient(colors: [.white.opacity(0.16), .clear], center: .topTrailing, startRadius: 0, endRadius: 160))
+            }
+            .overlay {
+                shape.stroke(Color.white.opacity(0.16), lineWidth: 1)
+            }
+    }
+}
+
+/// Os três modos de jogo. Textos e cores ficam aqui para a Home e a aba Jogar não divergirem.
+enum GameModeKind {
+    case classic, spy, geo
+
+    var title: String {
+        switch self {
+        case .classic: "Quem sou eu?"
+        case .spy: "Quem é o espião?"
+        case .geo: "Descubra o lugar"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .classic: "Pense em alguém e eu descubro com perguntas"
+        case .spy: "Blefe e dedução contra bots, offline"
+        case .geo: "Adivinhe o país ou a cidade pelas pistas"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .classic: "person.fill.questionmark"
+        case .spy: "eye.slash.fill"
+        case .geo: "globe.americas.fill"
+        }
+    }
+
+    /// Gradiente de dois tons do ícone. O tom inicial também tinge o fundo do cartão.
+    var colors: [Color] {
+        switch self {
+        case .classic: [Color(red: 0.49, green: 0.23, blue: 0.93), DesignSystem.Palette.violet]
+        case .spy: [rgb255(197, 35, 66), rgb255(144, 68, 184)]
+        case .geo: [rgb255(0, 99, 209), rgb255(31, 110, 146)]
+        }
+    }
+
+    /// "Novo" marca os modos recém-lançados.
+    var badge: String? { self == .classic ? nil : "Novo" }
+
+    var tint: Color { colors[0] }
+
+    var accessibilityLabel: String {
+        var label = "\(title), \(subtitle)"
+        if let badge { label = "\(badge): \(label)" }
+        return label
+    }
+}
+
+/// Cartão de modo: ícone em círculo com gradiente, título, uma linha de descrição e um toque de pressão.
+struct GameModeCard: View {
+    let kind: GameModeKind
+    let identifier: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            GameModeCardContent(kind: kind)
+        }
+        .buttonStyle(AnswerButtonStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(kind.accessibilityLabel)
+        .accessibilityHint("Inicia uma partida")
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+private struct GameModeCardContent: View {
+    let kind: GameModeKind
+
+    var body: some View {
+        HStack(spacing: 14) {
+            GameModeIcon(symbol: kind.symbol, colors: kind.colors)
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 8) {
+                    Text(kind.title)
+                        .font(.headline.weight(.black))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let badge = kind.badge {
+                        GameModeBadge(text: badge)
+                    }
+                }
+                Text(kind.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(DesignSystem.Palette.ink)
+        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+        .padding(14)
+        .background { GameModeCardBackground(tint: kind.tint) }
+        .shadow(color: kind.tint.opacity(0.14), radius: 14, y: 8)
+    }
+}
+
+private struct GameModeIcon: View {
+    let symbol: String
+    let colors: [Color]
+    @ScaledMetric(relativeTo: .body) private var diameter: CGFloat = 56
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.title2.weight(.black))
+            .foregroundStyle(.white)
+            .frame(width: diameter, height: diameter)
+            .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+            .shadow(color: (colors.last ?? .black).opacity(0.3), radius: 8, y: 4)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct GameModeBadge: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.caption2.weight(.black))
+            .foregroundStyle(DesignSystem.Palette.onBright)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(DesignSystem.Palette.lime, in: Capsule())
+    }
+}
+
+private struct GameModeCardBackground: View {
+    let tint: Color
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: DesignSystem.Metric.cornerRadius, style: .continuous)
+        return shape
+            .fill(DesignSystem.Palette.surface)
+            .overlay {
+                shape.fill(LinearGradient(colors: [tint.opacity(0.16), .clear], startPoint: .topLeading, endPoint: .bottomTrailing))
+            }
+            .overlay {
+                shape.stroke(DesignSystem.Palette.hairline, lineWidth: 1)
+            }
+    }
+}
+
+/// Título de seção reconhecido pelo VoiceOver como cabeçalho.
+struct ModeSectionHeader: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.system(.title3, design: .rounded, weight: .black))
+            .foregroundStyle(DesignSystem.Palette.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+extension View {
+    /// Entrada suave (surgir e subir um pouco), escalonada por `delay`. Com Reduzir movimento, aparece direto.
+    func modeEntrance(delay: Double = 0) -> some View {
+        modifier(ModeEntranceModifier(delay: delay))
+    }
+}
+
+private struct ModeEntranceModifier: ViewModifier {
+    let delay: Double
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isShown = false
+
+    func body(content: Content) -> some View {
+        let hidden = !isShown && !reduceMotion
+        return content
+            .opacity(hidden ? 0 : 1)
+            .offset(y: hidden ? 12 : 0)
+            .onAppear {
+                guard !isShown else { return }
+                if reduceMotion {
+                    isShown = true
+                } else {
+                    withAnimation(.snappy(duration: 0.45).delay(delay)) { isShown = true }
+                }
+            }
     }
 }
 

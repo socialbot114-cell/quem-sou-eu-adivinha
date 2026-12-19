@@ -32,6 +32,7 @@ struct RootView: View {
     @State private var activeCategory: Category?
     @State private var showingOnboarding = false
     @State private var showingSpy = false
+    @State private var showingGeo = false
 
     var body: some View {
         ZStack {
@@ -43,10 +44,15 @@ struct RootView: View {
                         { activeCategory = summary.category }
                     },
                     showCollection: { selectedTab = .collection },
-                    spy: { showingSpy = true }
+                    spy: { showingSpy = true },
+                    geo: { showingGeo = true }
                 )
             case .categories:
-                CategoryView(onSelect: { activeCategory = $0 }, onSpy: { showingSpy = true })
+                CategoryView(
+                    onSelect: { activeCategory = $0 },
+                    onSpy: { showingSpy = true },
+                    onGeo: { showingGeo = true }
+                )
             case .collection:
                 ProgressViewScreen()
             case .profile:
@@ -65,6 +71,9 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingSpy) {
             SpyGameView()
         }
+        .fullScreenCover(isPresented: $showingGeo) {
+            GeoGameView()
+        }
         .fullScreenCover(isPresented: Binding(
             get: { !completedOnboarding || showingOnboarding },
             set: { if !$0 { showingOnboarding = false } }
@@ -74,6 +83,25 @@ struct RootView: View {
                 showingOnboarding = false
                 selectedTab = .categories
             }
+        }
+    }
+}
+
+/// Seção "Modos de jogo" da Home: o modo clássico leva à aba Jogar; espião e lugar abrem em tela cheia.
+private struct HomeModesSection: View {
+    let play: () -> Void
+    let spy: () -> Void
+    let geo: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ModeSectionHeader(title: "Modos de jogo")
+            GameModeCard(kind: .classic, identifier: "home.classic", action: play)
+                .modeEntrance(delay: 0.06)
+            GameModeCard(kind: .spy, identifier: "home.spy", action: spy)
+                .modeEntrance(delay: 0.12)
+            GameModeCard(kind: .geo, identifier: "home.geo", action: geo)
+                .modeEntrance(delay: 0.18)
         }
     }
 }
@@ -119,6 +147,7 @@ struct HomeView: View {
     let resume: (() -> Void)?
     let showCollection: () -> Void
     let spy: () -> Void
+    let geo: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -156,11 +185,7 @@ struct HomeView: View {
                         .buttonStyle(PrimaryButtonStyle())
                         .accessibilityIdentifier("home.play")
 
-                        Button(action: spy) {
-                            Label("Quem é o espião?", systemImage: "eye.slash.fill")
-                        }
-                        .buttonStyle(SecondaryButtonStyle())
-                        .accessibilityIdentifier("home.spy")
+                        HomeModesSection(play: play, spy: spy, geo: geo)
 
                         if let resume {
                             Button(action: resume) {
