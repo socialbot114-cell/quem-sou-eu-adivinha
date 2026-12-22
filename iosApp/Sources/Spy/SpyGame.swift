@@ -268,7 +268,7 @@ final class SpyGame: ObservableObject {
     static let rounds = 2
 
     /// Estilo de cada bot. Define o tom das reações e do comentário.
-    static let personas: [SpyPersona] = [
+    nonisolated static let personas: [SpyPersona] = [
         SpyPersona(name: "Bia", style: "Desconfiada"),
         SpyPersona(name: "Léo", style: "Tagarela"),
         SpyPersona(name: "Duda", style: "Calmo"),
@@ -278,7 +278,7 @@ final class SpyGame: ObservableObject {
     ]
 
     /// Estilo (ex.: "Tagarela") de um bot pelo nome. Nomes desconhecidos viram "Calmo".
-    static func persona(for name: String) -> String {
+    nonisolated static func persona(for name: String) -> String {
         personas.first { $0.name == name }?.style ?? "Calmo"
     }
 
