@@ -20,10 +20,6 @@ struct GeoCaseListView: View {
     let solvedTotal: Int
     let onOpen: (Int) -> Void
 
-    private var openNumber: Int {
-        min(max(unlocked, 1), max(cases.count, 1))
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             GeoIntroCard()
@@ -32,16 +28,9 @@ struct GeoCaseListView: View {
                 .geoEntrance(1)
             GeoKindCard(kind: $kind)
                 .geoEntrance(2)
-            Button {
-                onOpen(openNumber)
-            } label: {
-                Label("Abrir caso \(openNumber)", systemImage: "folder.fill")
-            }
-            .buttonStyle(GeoStampButtonStyle())
-            .disabled(cases.isEmpty)
-            .geoEntrance(3)
+            // "Abrir caso N" fica na barra inferior (GeoGameView). Aqui fica só a fila de casos.
             GeoCaseQueue(cases: cases, starsByCase: starsByCase, unlocked: unlocked, onOpen: onOpen)
-                .geoEntrance(4)
+                .geoEntrance(3)
         }
     }
 }
@@ -221,6 +210,60 @@ private struct GeoCaseRow: View {
         case .locked: return "Caso \(number), bloqueado. Resolva o caso \(previousNumber) para liberar."
         case .open: return "Caso \(number), \(GeoRules.tierTitle(level: place.level)), disponível"
         case .solved(let stars): return "Caso \(number), \(place.name), \(stars) de 3 estrelas"
+        }
+    }
+}
+
+/// Resultado do caso sobre o papel: estrelas, pontos, título e o próximo caso liberado.
+/// As ações ("Próximo caso", "Voltar aos casos") ficam na barra inferior, para não repetir botões na tela.
+struct GeoResultCard: View {
+    let stars: Int
+    let points: Int
+    let rank: DetectiveRank
+    let solvedTotal: Int
+    /// Nome do caso que acabou de ser liberado. Nil se nada novo foi liberado.
+    let nextCaseTitle: String?
+    /// Verdadeiro quando não há caso seguinte nesta fila.
+    let queueFinished: Bool
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text("Caso resolvido")
+                .font(.system(.caption, design: .serif).weight(.black))
+                .tracking(2)
+                .foregroundStyle(GeoTheme.verdictGreen)
+            DetectiveStarRow(count: stars, tint: GeoTheme.amberInk)
+            Text("+\(points) pontos")
+                .font(.system(.title2, design: .serif).weight(.black))
+                .monospacedDigit()
+                .foregroundStyle(GeoTheme.amberInk)
+                .multilineTextAlignment(.center)
+            DetectiveRankProgress(
+                rank: rank,
+                solvedTotal: solvedTotal,
+                tint: GeoTheme.blueInk,
+                titleColor: GeoTheme.ink,
+                secondaryColor: GeoTheme.inkSoft
+            )
+            unlockNote
+        }
+        .frame(maxWidth: .infinity)
+        .geoPaper(padding: 20)
+    }
+
+    @ViewBuilder private var unlockNote: some View {
+        if let nextCaseTitle {
+            Label("Próximo caso desbloqueado: \(nextCaseTitle)", systemImage: "lock.open.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(GeoTheme.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        } else if queueFinished {
+            Text("Você chegou ao último caso desta fila.")
+                .font(.subheadline)
+                .foregroundStyle(GeoTheme.inkSoft)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

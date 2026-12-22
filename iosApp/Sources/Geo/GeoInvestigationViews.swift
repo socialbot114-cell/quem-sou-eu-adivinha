@@ -20,6 +20,102 @@ enum GeoStage: String, CaseIterable, Identifiable {
     }
 }
 
+/// Abas da investigação, na barra inferior. É um controle segmentado de verdade, com um ponto de novidade por aba.
+/// Em texto grande de acessibilidade vira menu, porque os nomes das etapas não cabem nos segmentos.
+struct GeoStageTabs: View {
+    @Binding var selection: GeoStage
+    let unseenClue: Bool
+    let unseenAnswer: Bool
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    init(selection: Binding<GeoStage>, unseenClue: Bool, unseenAnswer: Bool) {
+        self._selection = selection
+        self.unseenClue = unseenClue
+        self.unseenAnswer = unseenAnswer
+    }
+
+    var body: some View {
+        tabs
+            .tint(GeoTheme.blueInk)
+            .padding(4)
+            .background(Color.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(GeoTheme.brass.opacity(0.45), lineWidth: 1)
+            }
+    }
+
+    @ViewBuilder private var tabs: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            Picker("Etapa do caso", selection: $selection) {
+                stageRows
+            }
+            .pickerStyle(.menu)
+            .labelsHidden()
+            .accessibilityLabel("Etapa do caso")
+            .accessibilityValue(noveltyText)
+        } else {
+            Picker("Etapa do caso", selection: $selection) {
+                stageRows
+            }
+            .pickerStyle(.segmented)
+            .accessibilityLabel("Etapa do caso")
+            .accessibilityValue(noveltyText)
+            .overlay {
+                novelties
+            }
+        }
+    }
+
+    private var stageRows: some View {
+        ForEach(GeoStage.allCases, id: \.self) { stage in
+            Text(stage.title).tag(stage)
+        }
+    }
+
+    /// Pontos de novidade: um sobre Pistas e outro sobre Perguntas, quando há algo que o jogador ainda não viu.
+    private var novelties: some View {
+        GeometryReader { proxy in
+            let segment = proxy.size.width / CGFloat(GeoStage.allCases.count)
+            ZStack(alignment: .topLeading) {
+                if unseenClue {
+                    noveltyDot(index: stageIndex(.clues), segment: segment)
+                }
+                if unseenAnswer {
+                    noveltyDot(index: stageIndex(.questions), segment: segment)
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func stageIndex(_ stage: GeoStage) -> Int {
+        GeoStage.allCases.firstIndex(of: stage) ?? 0
+    }
+
+    /// Ponto no canto de cima e à direita do segmento, longe do rótulo.
+    private func noveltyDot(index: Int, segment: CGFloat) -> some View {
+        Circle()
+            .fill(GeoTheme.brass)
+            .overlay {
+                Circle().stroke(GeoTheme.navyTop, lineWidth: 1.5)
+            }
+            .frame(width: 8, height: 8)
+            .offset(x: segment * CGFloat(index + 1) - 14, y: 4)
+    }
+
+    /// Texto para VoiceOver: o ponto não é lido sozinho, então a novidade vai no valor do controle.
+    private var noveltyText: String {
+        var parts: [String] = []
+        if unseenClue { parts.append("pista nova") }
+        if unseenAnswer { parts.append("resposta nova") }
+        return parts.isEmpty ? "" : "Novidade: \(parts.joined(separator: ", "))"
+    }
+}
+
 // MARK: - Foto
 
 /// Foto do lugar como polaroid: borrada e desbotada até as pistas revelarem o suficiente, depois nítida.
@@ -137,22 +233,15 @@ struct GeoPhotoSlot: View {
 
 // MARK: - Pistas
 
-/// Etapa de pistas: foto, cartões das pistas reveladas e o botão para mostrar a próxima.
+/// Etapa de pistas: foto e cartões das pistas reveladas. O botão "Mostrar próxima pista" fica na barra inferior.
 struct GeoCluesStage: View {
     let investigation: GeoInvestigation
     let rephrased: [Int: String]
-    let onReveal: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             GeoPhotoSlot(placeID: investigation.target.id, cluesShown: investigation.cluesShown)
             GeoClueCards(investigation: investigation, rephrased: rephrased)
-            Button(action: onReveal) {
-                Label("Mostrar próxima pista", systemImage: "plus.circle.fill")
-            }
-            .buttonStyle(GeoStampButtonStyle())
-            .disabled(!investigation.canRevealClue)
-            .accessibilityHint("Custa \(GeoRules.pointsPerExtraClue) pontos.")
         }
     }
 }

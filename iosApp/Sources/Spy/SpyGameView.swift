@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import SwiftUI
 import UIKit
@@ -9,7 +10,7 @@ struct SpyGameView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private enum Phase: Hashable {
-        case setup, reveal, clues, interrogation, vote, tally, guess, result
+        case setup, reveal, clues, interrogation, defense, vote, tally, guess, result
     }
 
     /// Etapas do interrogatório entre a rodada 1 e a 2.
@@ -17,14 +18,24 @@ struct SpyGameView: View {
         case askingBot, replying, free, busy, finished
     }
 
+    /// Etapas da defesa: bots falam em ordem; quando o humano é acusado, a fila para na vez dele.
+    private enum DefenseStep: Equatable {
+        case running, humanTurn, finished
+    }
+
     /// Prazo para a IA responder. Passado isso, vale a fala de reserva do engine.
     private static let aiDeadline: Double = 4
     /// Âncoras no topo e no fim da tela: a rolagem desce até o fim quando surge fala nova.
     private static let feedTopID = "spy.feed.top"
     private static let feedEndID = "spy.feed.end"
+    /// Limite de letras da pista digitada e da defesa.
+    private static let maxDraftLength = 120
 
     @State private var botCount = 4
     @State private var game: SpyGame?
+    /// Assina as mudanças do engine: cada publicação sobe este contador e a tela desenha de novo.
+    @State private var gameWatch: AnyCancellable?
+    @State private var gameTick = 0
     @State private var phase = Phase.setup
     @State private var round = 1
     @State private var turnIndex = 0
@@ -51,6 +62,27 @@ struct SpyGameView: View {
     @State private var freeQuestion = ""
     @State private var pendingOutcome: SpyOutcome?
     @State private var tallyStep = 3
+    /// Vez do humano de digitar (ou tocar) uma pista. Só fica verdadeiro com a mesa esperando por ele.
+    @State private var awaitingHuman = false
+    /// Texto que o humano está digitando na barra de baixo (pista ou defesa).
+    @State private var draft = ""
+    /// Sugestões de pista expandidas (padrão) ou recolhidas.
+    @State private var showSuggestions = true
+    @FocusState private var composerFocused: Bool
+    /// Quem está na mira, em ordem de suspeita, e a etapa da defesa.
+    @State private var defenders: [Int] = []
+    @State private var defenseStep = DefenseStep.finished
+    @State private var defenseIndex = 0
+    /// Bot que está com as bolinhas na defesa.
+    @State private var defendingID: Int?
+    /// Quem já terminou de falar na defesa (a frase aparece depois das bolinhas).
+    @State private var revealedDefenses: Set<Int> = []
+    /// Defesa escrita pelo humano, para mostrar mesmo se o engine não a devolver.
+    @State private var humanDefense = ""
+    /// Sobe quando a vez de defesa do humano começa; dispara a vibração de aviso.
+    @State private var defenseTick = 0
+    /// Verdadeiro enquanto a IA redige as defesas (os bots da defesa mostram as bolinhas até lá).
+    @State private var preparingDefenses = false
     /// Modo da partida na preparação; "Contra bots" é o padrão.
     @State private var mode = SpyPlayMode.bots
     /// Partida do modo "Passa o celular": os nomes ficam no lobby; o resto é sorteado ao começar.
@@ -75,9 +107,14 @@ struct SpyGameView: View {
     /// A barra de progresso da rodada fica fixa no topo enquanto ela acontece.
     private var showsRoundBar: Bool { phase == .clues || phase == .interrogation }
 
-    /// Quando isso muda, a tela desce até a fala mais nova.
+    /// Quando isso muda, a tela desce até a fala mais nova. `gameTick` entra para a tela ler a mudança do engine.
     private var feedSignature: [Int] {
-        [game?.clues.count ?? 0, revealCount, typingSpeakerID ?? -1, options.count, replyChoices.count]
+        [game?.clues.count ?? 0, revealCount, typingSpeakerID ?? -1, options.count, replyChoices.count, gameTick]
+    }
+
+    /// Quantas falas o humano já publicou (dispara a vibração de envio).
+    private var humanSpeakCount: Int {
+        game?.clues.filter { $0.playerID == 0 }.count ?? 0
     }
 
     /// Quem está com a palavra: o bot que digita ou, na rodada, quem tem a vez.
@@ -112,15 +149,22 @@ struct SpyGameView: View {
                     }
                     .safeAreaInset(edge: .top, spacing: 0) {
                         if let game, showsRoundBar {
-                            roundBar(game)
+                            VStack(spacing: 0) {
+                                roundBar(game)
+                                suspicionStrip(game)
+                            }
                         }
+                    }
+                    // Composer fixo embaixo: o humano digita a pista (ou a defesa) como numa conversa.
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        bottomComposer
                     }
                     .onChange(of: feedSignature) { _, _ in
                         // Durante a revelação letra por letra a rolagem não anima, para não brigar com ela mesma.
                         scrollToEnd(proxy, animated: revealID == nil)
                     }
                     .onChange(of: phase) { _, newPhase in
-                        if newPhase == .setup || newPhase == .reveal || newPhase == .result {
+                        if newPhase == .setup || newPhase == .reveal || newPhase == .defense || newPhase == .result {
                             scrollToTop(proxy)
                         }
                     }
@@ -129,6 +173,8 @@ struct SpyGameView: View {
             // Os gatilhos ficam fora do conteúdo que troca de fase: assim a vibração dispara mesmo na tela recém-criada.
             .sensoryFeedback(humanWon ? .success : .warning, trigger: outcome)
             .sensoryFeedback(.impact(weight: .heavy), trigger: voteTick)
+            .sensoryFeedback(.impact(weight: .light), trigger: humanSpeakCount)
+            .sensoryFeedback(.warning, trigger: defenseTick)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.6), value: spyTinted)
             .navigationTitle("Quem é o Impostor?")
             .navigationBarTitleDisplayMode(.inline)
@@ -172,6 +218,7 @@ struct SpyGameView: View {
         case .reveal: reveal
         case .clues: clues
         case .interrogation: interrogation
+        case .defense: defense
         case .vote: vote
         case .tally: tally
         case .guess: guess
@@ -329,7 +376,9 @@ struct SpyGameView: View {
 
     private func start() {
         flow?.cancel()
-        game = SpyGame(botCount: botCount, difficulty: difficulty)
+        let fresh = SpyGame(botCount: botCount, difficulty: difficulty)
+        game = fresh
+        gameWatch = fresh.objectWillChange.sink { _ in touchGame() }
         suspects = []
         round = 1
         turnIndex = 0
@@ -338,6 +387,15 @@ struct SpyGameView: View {
         cardHidden = true
         cluesDone = false
         options = []
+        awaitingHuman = false
+        draft = ""
+        defenders = []
+        defenseStep = .finished
+        defenseIndex = 0
+        defendingID = nil
+        revealedDefenses = []
+        humanDefense = ""
+        preparingDefenses = false
         typingSpeakerID = nil
         revealID = nil
         revealCount = 0
@@ -397,10 +455,7 @@ struct SpyGameView: View {
     @ViewBuilder private var clues: some View {
         if let game {
             cardPeek(game)
-            playerStrip(game)
             feed(game)
-            turnStatus(game)
-            currentTurn
             if game.humanIsSpy {
                 Button {
                     phase = .guess
@@ -451,37 +506,210 @@ struct SpyGameView: View {
         return nil
     }
 
-    /// Enquanto um bot digita ou fala, a vez do humano espera; a tela diz quem é.
-    @ViewBuilder private func turnStatus(_ game: SpyGame) -> some View {
-        if let text = busyText(game) {
-            waitingNote(text)
+    // MARK: Composer (conversa por digitação)
+
+    /// Texto digitado, sem espaços nas pontas.
+    private var draftText: String {
+        draft.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Validação ao vivo da pista digitada. Campo vazio não mostra erro e não envia.
+    private func clueCheck(_ game: SpyGame) -> SpyClueCheck {
+        draftText.isEmpty ? .tooShort : game.validateUserClue(draftText)
+    }
+
+    /// Mensagem sob o campo para cada problema da pista; nil quando a pista está pronta.
+    private static func clueIssue(_ check: SpyClueCheck) -> String? {
+        switch check {
+        case .ok: return nil
+        case .tooShort: return "Muito curta"
+        case .mentionsLocation: return "Não cite o local"
+        case .duplicate: return "Já usaram essa"
         }
     }
 
-    /// Só a vez do humano aparece aqui. As falas dos bots surgem na transcrição.
-    @ViewBuilder private var currentTurn: some View {
-        if currentPlayer?.isHuman == true, !options.isEmpty {
-            humanTurn
-        }
-    }
-
-    private var humanTurn: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Sua vez: escolha uma pista")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(options) { option in
-                Button {
-                    give(option.text)
-                } label: {
-                    clueOptionLabel(option)
+    /// Barra de baixo das pistas: a vez do humano (campo ativo) ou quem está falando (campo travado).
+    private func clueComposer(_ game: SpyGame) -> some View {
+        let check = clueCheck(game)
+        let canSend = awaitingHuman && !botBusy && !draftText.isEmpty && check == .ok
+        let issue = draftText.isEmpty ? nil : Self.clueIssue(check)
+        return composerShell {
+            HStack(alignment: .center, spacing: 8) {
+                if awaitingHuman {
+                    Text("Sua vez: escolha uma pista")
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(SpyTheme.text)
+                        .accessibilityAddTraits(.isHeader)
+                } else {
+                    Text(busyText(game) ?? "Aguarde a sua vez…")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(SpyTheme.textSecondary)
                 }
-                .buttonStyle(SpyAnswerButtonStyle())
-                .disabled(botBusy)
-                .accessibilityHint(option.hint ?? "")
+                Spacer(minLength: 8)
+                if awaitingHuman, !options.isEmpty {
+                    suggestionsToggle
+                }
+            }
+            if awaitingHuman, let hint = game.userClueDraftHint {
+                Text(hint)
+                    .font(.caption)
+                    .foregroundStyle(SpyTheme.textSecondary)
+            }
+            if awaitingHuman, showSuggestions, !options.isEmpty {
+                suggestionChips
+            }
+            inputRow(
+                placeholder: awaitingHuman ? "Escreva sua pista" : "Aguarde…",
+                enabled: awaitingHuman && !botBusy,
+                canSend: canSend,
+                sendLabel: "Enviar pista"
+            ) {
+                sendDraft(game)
+            }
+            if let issue {
+                Text(issue)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(SpyTheme.danger)
+                    .accessibilityLabel(issue)
             }
         }
-        .spyCard()
+    }
+
+    /// Recolhe ou expande a fileira de sugestões (começa expandida).
+    private var suggestionsToggle: some View {
+        Button {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                showSuggestions.toggle()
+            }
+        } label: {
+            Label("Sugestões", systemImage: showSuggestions ? "chevron.down" : "chevron.right")
+                .font(.caption.weight(.heavy))
+                .foregroundStyle(SpyTheme.accent)
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(showSuggestions ? "Esconde as sugestões de pista" : "Mostra as sugestões de pista")
+    }
+
+    /// Fileira horizontal de pistas prontas: tocar uma envia a pista como se fosse digitada.
+    private var suggestionChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 8) {
+                ForEach(options) { option in
+                    Button {
+                        give(option.text)
+                    } label: {
+                        suggestionChip(option)
+                    }
+                    .buttonStyle(SpyAnswerButtonStyle())
+                    .disabled(botBusy)
+                    .accessibilityHint(option.hint ?? "")
+                }
+            }
+            .padding(.vertical, 2)
+        }
+        // Altura do conteúdo, para a fileira não crescer além das chips dentro da barra de baixo.
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func suggestionChip(_ option: SpyClueOption) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text("“\(option.text)”")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(SpyTheme.text)
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+            if let hint = option.hint {
+                Text(hint)
+                    .font(.caption2)
+                    .foregroundStyle(SpyTheme.textSecondary)
+            }
+        }
+        .frame(maxWidth: 240, alignment: .leading)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(SpyTheme.accent.opacity(0.45), lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    /// Campo de texto com botão de enviar. Enter envia; o botão só fica ativo com o texto aprovado.
+    private func inputRow(
+        placeholder: String,
+        enabled: Bool,
+        canSend: Bool,
+        sendLabel: String,
+        onSend: @escaping () -> Void
+    ) -> some View {
+        HStack(alignment: .center, spacing: 8) {
+            TextField("", text: $draft)
+                .textFieldStyle(.plain)
+                .font(.body)
+                .foregroundStyle(SpyTheme.text)
+                .focused($composerFocused)
+                .disabled(!enabled)
+                .submitLabel(.send)
+                .onSubmit {
+                    if canSend { onSend() }
+                }
+                .onChange(of: draft) { _, value in
+                    if value.count > Self.maxDraftLength {
+                        draft = String(value.prefix(Self.maxDraftLength))
+                    }
+                }
+                .overlay(alignment: .leading) {
+                    if draft.isEmpty {
+                        Text(placeholder)
+                            .font(.body)
+                            .foregroundStyle(SpyTheme.textSecondary)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .accessibilityLabel(placeholder)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(Color.white.opacity(enabled ? 0.12 : 0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.white.opacity(0.18), lineWidth: 1))
+            Button(action: onSend) {
+                Image(systemName: "arrow.up")
+                    .font(.body.weight(.heavy))
+                    .foregroundStyle(canSend ? DS.Color.textOnLime : SpyTheme.textSecondary)
+                    .frame(width: 44, height: 44)
+                    .background(canSend ? SpyTheme.accent : Color.white.opacity(0.12), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!canSend)
+            .accessibilityLabel(sendLabel)
+        }
+    }
+
+    /// Moldura comum das barras de digitação: material fino, colado na borda de baixo.
+    private func composerShell<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            content()
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
+        .frame(maxWidth: .infinity)
+        .background(.ultraThinMaterial, ignoresSafeAreaEdges: .bottom)
+    }
+
+    /// O que aparece na barra de baixo em cada etapa que pede texto.
+    @ViewBuilder private var bottomComposer: some View {
+        if let game {
+            switch phase {
+            case .clues:
+                clueComposer(game)
+            case .defense where defenders.contains(0) && defenseStep != .finished:
+                defenseComposer(game)
+            default:
+                EmptyView()
+            }
+        }
     }
 
     private func clueOptionLabel(_ option: SpyClueOption) -> some View {
@@ -531,41 +759,59 @@ struct SpyGameView: View {
         .accessibilityLabel(caption)
     }
 
-    /// Mesa: quem fala agora fica destacado; tocar num bot marca suspeita (só para você).
-    private func playerStrip(_ game: SpyGame) -> some View {
+    /// Medidor de suspeita logo abaixo da barra da rodada: avatar (quem fala fica destacado) e uma barra fina
+    /// com a suspeita da mesa. Tocar num avatar marca suspeita só para você.
+    private func suspicionStrip(_ game: SpyGame) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
+            HStack(alignment: .top, spacing: 12) {
                 ForEach(game.players) { p in
-                    let speaking = speakingID == p.id
-                    let marked = suspects.contains(p.id)
-                    Button {
-                        guard !p.isHuman else { return }
-                        if marked { suspects.remove(p.id) } else { suspects.insert(p.id) }
-                    } label: {
-                        VStack(spacing: 6) {
-                            avatar(p, size: 46, highlighted: speaking)
-                                .overlay(alignment: .topTrailing) {
-                                    if marked {
-                                        Image(systemName: "exclamationmark.circle.fill")
-                                            .foregroundStyle(SpyTheme.danger)
-                                            .background(Circle().fill(Color.white))
-                                            .accessibilityHidden(true)
-                                    }
-                                }
-                                .scaleEffect(speaking ? 1.08 : 1)
-                                .animation(reduceMotion ? nil : .spring(response: 0.35), value: speaking)
-                            Text(p.name)
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(speaking ? SpyTheme.accent : SpyTheme.text.opacity(0.9))
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(playerLabel(p, speaking: speaking))
-                    .accessibilityHint(p.isHuman ? "" : "Toque para marcar ou desmarcar suspeita")
+                    suspicionCell(p, game)
                 }
             }
-            .padding(.vertical, 4)
+            .padding(.horizontal, 20)
+            .padding(.top, 6)
+            .padding(.bottom, 8)
         }
+        .fixedSize(horizontal: false, vertical: true)
+        .background(SpyTheme.nightTop.opacity(0.94))
+    }
+
+    private func suspicionCell(_ p: SpyPlayer, _ game: SpyGame) -> some View {
+        let speaking = speakingID == p.id
+        let marked = suspects.contains(p.id)
+        return VStack(spacing: 4) {
+            Button {
+                guard !p.isHuman else { return }
+                if marked { suspects.remove(p.id) } else { suspects.insert(p.id) }
+            } label: {
+                avatar(p, size: 28, highlighted: speaking)
+                    .overlay(alignment: .topTrailing) {
+                        if marked {
+                            Image(systemName: "exclamationmark.circle.fill")
+                                .font(.caption)
+                                .foregroundStyle(SpyTheme.danger)
+                                .background(Circle().fill(Color.white))
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .frame(width: 44, height: 40)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(playerLabel(p, speaking: speaking))
+            .accessibilityHint(p.isHuman ? "" : "Toque para marcar ou desmarcar suspeita")
+
+            SpySuspicionBar(
+                name: p.isHuman ? "Você" : p.name,
+                value: tableSuspicion(game, p.id)
+            )
+        }
+        .frame(width: 44)
+    }
+
+    /// Suspeita da mesa por jogador (0 a 1), vinda do engine. Ausente conta como 0.
+    private func tableSuspicion(_ game: SpyGame, _ id: Int) -> Double {
+        min(max(game.suspicion[String(id)] ?? 0, 0), 1)
     }
 
     private func playerLabel(_ p: SpyPlayer, speaking: Bool) -> String {
@@ -609,7 +855,7 @@ struct SpyGameView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .animation(reduceMotion ? nil : .snappy, value: game.clues.count)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.24), value: game.clues.count)
         .spyCard()
     }
 
@@ -663,20 +909,76 @@ struct SpyGameView: View {
         }
     }
 
+    /// Envia a pista do humano (digitada ou sugerida). O engine registra a fala; depois um bot comenta com as bolinhas,
+    /// uma pergunta pode vir, e a rodada segue. Cada passo roda uma vez por envio.
     private func give(_ text: String) {
-        guard game != nil, currentPlayer?.isHuman == true, !botBusy else { return }
-        game?.record(text, by: 0)
+        guard let game, awaitingHuman, !botBusy else { return }
+        guard let clue = game.submitUserClue(text) else { return }
+        awaitingHuman = false
         options = []
+        draft = ""
+        composerFocused = false
         turnIndex += 1
-        let last = game?.clues.last
         flow?.cancel()
+        // A dica é reescrita pela IA em paralelo: não atrasa as bolinhas dos bots.
+        Task { @MainActor in
+            await game.polishDraftHint()
+        }
         flow = Task { @MainActor in
-            if let clue = last {
-                await reactionTurn(after: clue)
-            }
+            await humanReactionTurn(after: clue)
+            guard !Task.isCancelled else { return }
+            await botQuestionTurn(about: clue.text)
             guard !Task.isCancelled else { return }
             await runTurns()
         }
+    }
+
+    /// Um bot comenta a pista que o humano acabou de dar, com o texto real (IA com a memória dele).
+    /// A fala passa pelas bolinhas, como as demais.
+    private func humanReactionTurn(after clue: SpyClue) async {
+        guard let current = game, let plan = current.humanClueReactionPlan(for: clue) else { return }
+        let text = clue.text
+        _ = await botSpeaks(current.player(plan.speakerID), kind: .reaction) {
+            await current.userReactionLine(plan, about: text)
+        }
+    }
+
+    /// Às vezes um bot pergunta ao humano logo depois da pista dele (ver `questionAsker`). A pergunta também tem bolinhas.
+    private func botQuestionTurn(about text: String) async {
+        guard let current = game, let asker = current.questionAsker() else { return }
+        _ = await botSpeaks(asker, kind: .question) {
+            await current.botQuestionLine(from: asker, about: text)
+        }
+    }
+
+    /// Enter ou o botão de enviar na barra de pistas: só envia texto aprovado pelo engine.
+    private func sendDraft(_ game: SpyGame) {
+        let text = draftText
+        guard awaitingHuman, !botBusy, !text.isEmpty, game.validateUserClue(text) == .ok else { return }
+        give(text)
+    }
+
+    /// Enter ou o botão de enviar na defesa: o engine guarda a frase e a fila de defesa retoma.
+    private func sendDefense(_ game: SpyGame) {
+        let text = draftText
+        guard defenseStep == .humanTurn, game.validateUserDefense(text) else { return }
+        draft = ""
+        composerFocused = false
+        humanDefense = text
+        game.submitUserDefense(text)
+        touchGame()
+        revealedDefenses.insert(0)
+        defenseStep = .running
+        let resumeAt = defenseIndex + 1
+        flow?.cancel()
+        flow = Task { @MainActor in
+            await runDefense(from: resumeAt)
+        }
+    }
+
+    /// Redesenha a tela quando a partida muda. Cobre também mudanças que o engine não publica sozinho.
+    private func touchGame() {
+        gameTick &+= 1
     }
 
     // MARK: Fluxo da partida (bots falam sozinhos, com bolinhas e revelação)
@@ -693,21 +995,25 @@ struct SpyGameView: View {
     private func runTurns() async {
         while let current = game, outcome == nil, !Task.isCancelled {
             guard turnIndex < current.players.count else {
+                awaitingHuman = false
                 await endRound(current)
                 return
             }
             let player = current.players[turnIndex]
             if player.isHuman {
                 options = current.humanOptions()
+                awaitingHuman = true
                 announce("Sua vez de dar uma pista.")
                 return
             }
+            awaitingHuman = false
             guard await botTurn(player) else { return }
             turnIndex += 1
         }
     }
 
-    /// Fim de rodada: depois da 1 vem o interrogatório; depois da 2, o impostor bot pode se revelar ou começa a votação.
+    /// Fim de rodada: depois da 1 vem o interrogatório; depois da 2, o impostor bot pode se revelar,
+    /// quem está na mira se defende e, por fim, começa a votação.
     private func endRound(_ current: SpyGame) async {
         if round < SpyGame.rounds {
             await runInterrogation()
@@ -721,10 +1027,83 @@ struct SpyGameView: View {
             return
         }
         cluesDone = true
-        if phase == .clues {
+        guard phase == .clues else { return }
+        let accused = defenderIDs(current)
+        guard !accused.isEmpty else {
             phase = .vote
             announce("Hora da votação. Escolha quem você acha que é o impostor.")
+            return
         }
+        defenders = accused
+        defendingID = nil
+        revealedDefenses = []
+        humanDefense = ""
+        defenseStep = .running
+        preparingDefenses = true
+        phase = .defense
+        announce("Hora da defesa. Quem está na mira se explica antes da votação.")
+        // A IA redige as defesas antes da primeira bolinha (um pedido por bot, em paralelo, com prazo de 4 s cada).
+        await current.prepareDefenses()
+        preparingDefenses = false
+        guard !Task.isCancelled, phase == .defense else { return }
+        await runDefense(from: 0)
+    }
+
+    /// Quem se defende antes da votação: o mais suspeito da mesa e, se também passar de 60%, o segundo.
+    /// Sem suspeita registrada (zero em tudo), ninguém se defende.
+    private func defenderIDs(_ game: SpyGame) -> [Int] {
+        let ranked = game.players
+            .map { (id: $0.id, level: tableSuspicion(game, $0.id)) }
+            .sorted { $0.level > $1.level }
+        guard (ranked.first?.level ?? 0) > 0 else { return [] }
+        return ranked.prefix(2).enumerated().compactMap { (index, item) -> Int? in
+            (index == 0 || item.level >= 0.6) ? item.id : nil
+        }
+    }
+
+    /// Defesa em ordem: cada bot mostra as bolinhas e depois a frase. Na vez do humano, a fila para
+    /// até ele escrever (ver `sendDefense`). Ao fim, a votação começa sozinha.
+    private func runDefense(from start: Int) async {
+        guard let current = game else { return }
+        var index = start
+        while index < defenders.count {
+            guard !Task.isCancelled else { return }
+            let id = defenders[index]
+            if current.player(id).isHuman {
+                defenseIndex = index
+                defenseStep = .humanTurn
+                defenseTick += 1
+                announce("Você foi apontado. Escreva sua defesa.")
+                return
+            }
+            defendingID = id
+            let text = current.accusedDefenses[String(id)] ?? Self.fallbackDefense(for: id)
+            let wait = reduceMotion ? 0.4 : Self.typingDelay(for: text)
+            try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+            guard !Task.isCancelled else { return }
+            defendingID = nil
+            revealedDefenses.insert(id)
+            index += 1
+        }
+        guard !Task.isCancelled else { return }
+        defenseStep = .finished
+        // Tempo de ler as defesas antes da votação.
+        try? await Task.sleep(nanoseconds: 1_600_000_000)
+        guard !Task.isCancelled, phase == .defense else { return }
+        cluesDone = true
+        phase = .vote
+        announce("Hora da votação. Escolha quem você acha que é o impostor.")
+    }
+
+    /// Defesa de reserva, usada quando o engine ainda não preencheu a frase do bot.
+    private static func fallbackDefense(for id: Int) -> String {
+        let lines = [
+            "Não sou o impostor. Olhem as outras pistas também.",
+            "Minha pista foi honesta. Acho que estão me confundindo.",
+            "Se eu fosse o impostor, teria sido mais vago, né?",
+            "A votação está apressada. Vamos pensar com calma.",
+        ]
+        return lines[id % lines.count]
     }
 
     /// Vez de um bot dar pista. A IA escolhe entre candidatos válidos enquanto as bolinhas aparecem.
@@ -806,6 +1185,7 @@ struct SpyGameView: View {
         typingSpeakerID = nil
         guard !Task.isCancelled, !text.isEmpty, game != nil else { return nil }
         game?.say(text, by: speaker.id, kind: kind)
+        touchGame()
         guard let message = game?.clues.last else { return nil }
         if !reduceMotion {
             await revealText(message.id, total: text.count)
@@ -849,6 +1229,7 @@ struct SpyGameView: View {
     private func chooseReply(_ option: SpyClueOption) {
         guard interroStep == .replying, !botBusy else { return }
         game?.say(option.text, by: 0, kind: .clue)
+        touchGame()
         replyChoices = []
         interroStep = .busy
         let last = game?.clues.last
@@ -867,6 +1248,7 @@ struct SpyGameView: View {
         let question = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard interroStep == .free, let botID = targetBotID, !question.isEmpty else { return }
         game?.say(question, by: 0, kind: .question)
+        touchGame()
         freeQuestion = ""
         interroStep = .busy
         flow?.cancel()
@@ -890,7 +1272,6 @@ struct SpyGameView: View {
     @ViewBuilder private var interrogation: some View {
         if let game {
             interrogationHeader(game)
-            playerStrip(game)
             feed(game)
             interrogationPanel(game)
         }
@@ -1075,6 +1456,106 @@ struct SpyGameView: View {
 
     private var canSendFreeQuestion: Bool {
         targetBotID != nil && !freeQuestion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    // MARK: Defesa
+
+    /// Antes da votação: quem está na mira se explica. Bots falam com bolinhas; se o humano foi apontado,
+    /// a barra de baixo pede a defesa dele. Sem ação do humano, a votação começa sozinha.
+    @ViewBuilder private var defense: some View {
+        if let game {
+            VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 6) {
+                    DSMicroLabel("Defesa")
+                    Text("Hora da defesa")
+                        .font(SpyTheme.title)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Quem está na mira se explica antes da votação.")
+                        .font(.subheadline)
+                        .foregroundStyle(SpyTheme.textSecondary)
+                }
+                ForEach(defenders, id: \.self) { id in
+                    defenseCard(game, id)
+                }
+            }
+            .spyCard()
+        }
+    }
+
+    private func defenseCard(_ game: SpyGame, _ id: Int) -> some View {
+        let player = game.player(id)
+        let waitingForHuman = player.isHuman && defenseStep == .humanTurn
+        // Enquanto a IA prepara as defesas, os bots da mira mostram as bolinhas.
+        let speaking = defendingID == id || (preparingDefenses && !player.isHuman)
+        return HStack(alignment: .top, spacing: 10) {
+            avatar(player, size: 36, highlighted: speaking || waitingForHuman)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Text(player.isHuman ? "Você" : player.name)
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(SpyTheme.nameTint(for: player))
+                    Text("Na mira")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(SpyTheme.danger)
+                }
+                if let statement = defenseStatement(game, id) {
+                    SpyBubble(isHuman: player.isHuman) {
+                        Text("“\(statement)”")
+                            .font(.body.weight(.medium))
+                            .foregroundStyle(SpyTheme.text)
+                    }
+                } else if speaking {
+                    SpyBubble(isHuman: false) {
+                        SpyTypingDots()
+                    }
+                } else {
+                    Text(waitingForHuman ? "Escreva sua defesa abaixo." : "Aguardando…")
+                        .font(.footnote)
+                        .foregroundStyle(SpyTheme.textSecondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Frase de defesa de um jogador, só depois que ele terminou de falar. O engine tem prioridade.
+    private func defenseStatement(_ game: SpyGame, _ id: Int) -> String? {
+        guard revealedDefenses.contains(id) else { return nil }
+        if let written = game.accusedDefenses[String(id)] { return written }
+        return game.player(id).isHuman ? humanDefense : Self.fallbackDefense(for: id)
+    }
+
+    /// Barra de baixo da defesa: campo ativo só na vez do humano; enquanto um bot fala, mostra quem é.
+    private func defenseComposer(_ game: SpyGame) -> some View {
+        let canSend = defenseStep == .humanTurn && game.validateUserDefense(draftText)
+        return composerShell {
+            Text(defenseStatus(game))
+                .font(.subheadline.weight(.heavy))
+                .foregroundStyle(defenseStep == .humanTurn ? SpyTheme.text : SpyTheme.textSecondary)
+                .accessibilityAddTraits(.isHeader)
+            if defenseStep == .humanTurn {
+                Text("Uma frase. Não cite o local.")
+                    .font(.caption)
+                    .foregroundStyle(SpyTheme.textSecondary)
+            }
+            inputRow(
+                placeholder: defenseStep == .humanTurn ? "Escreva sua defesa" : "Aguarde…",
+                enabled: defenseStep == .humanTurn,
+                canSend: canSend,
+                sendLabel: "Enviar defesa"
+            ) {
+                sendDefense(game)
+            }
+        }
+    }
+
+    private func defenseStatus(_ game: SpyGame) -> String {
+        if defenseStep == .humanTurn { return "Sua vez de se defender" }
+        if preparingDefenses { return "Preparando as defesas…" }
+        if let id = defendingID { return "Aguarde, \(game.player(id).name) está se defendendo…" }
+        return "Aguarde a defesa…"
     }
 
     // MARK: Votação
@@ -1679,6 +2160,31 @@ private enum SpyTheme {
     static let number = Font.system(.title2, design: .rounded, weight: .heavy)
     static let eyebrow = Font.system(.caption, design: .rounded, weight: .heavy)
 
+    /// Faixa da suspeita para leitura e VoiceOver: baixa, média ou alta.
+    static func suspicionLevel(_ value: Double) -> String {
+        switch value {
+        case ..<0.34: return "baixa"
+        case ..<0.67: return "média"
+        default: return "alta"
+        }
+    }
+
+    /// Cor da barra de suspeita: mistura do lime do DS (suspeita baixa) com o coral (suspeita alta).
+    static func suspicionTint(_ value: Double) -> Color {
+        let t = CGFloat(min(max(value, 0), 1))
+        let low = UIColor(DS.Color.accentLime)
+        let high = UIColor(DS.Color.accentCoral)
+        var r1: CGFloat = 0, g1: CGFloat = 0, b1: CGFloat = 0, a1: CGFloat = 0
+        var r2: CGFloat = 0, g2: CGFloat = 0, b2: CGFloat = 0, a2: CGFloat = 0
+        low.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        high.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        return Color(
+            red: Double(r1 + (r2 - r1) * t),
+            green: Double(g1 + (g2 - g1) * t),
+            blue: Double(b1 + (b2 - b1) * t)
+        )
+    }
+
     /// Cor de preenchimento de cada personalidade (avatar, barra de votos).
     static func tint(for player: SpyPlayer) -> Color {
         if player.isHuman { return accent }
@@ -1950,6 +2456,30 @@ private struct SpyVoteBar: View {
                 filled = true
             }
         }
+    }
+}
+
+/// Barra fina de suspeita da mesa: cresce com animação curta e muda de lime (baixa) para coral (alta).
+/// Para o VoiceOver é uma frase só: "Suspeita: Bia, alta".
+private struct SpySuspicionBar: View {
+    let name: String
+    let value: Double
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var clamped: Double { min(max(value, 0), 1) }
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Capsule()
+                .fill(Color.white.opacity(0.14))
+            Capsule()
+                .fill(SpyTheme.suspicionTint(clamped))
+                .frame(width: 40 * CGFloat(clamped))
+        }
+        .frame(width: 40, height: 4)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.4), value: clamped)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Suspeita: \(name), \(SpyTheme.suspicionLevel(clamped))")
     }
 }
 

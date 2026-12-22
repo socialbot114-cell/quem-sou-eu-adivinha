@@ -171,6 +171,66 @@ enum GameAIEngine {
         return rewritten
     }
 
+    // MARK: - Spy mode: falas sobre o que o humano digitou
+
+    /// Reação curta ao texto real do humano. Não recebe o local; a saída é filtrada pelos termos proibidos.
+    static func userReaction(persona: String, speaker: String, userText: String, verdict: String, memory: [String], forbidden: [String]) async -> String? {
+        guard isModelReady else { return nil }
+        var lines: [String] = [
+            "Você é \(speaker), com jeito \(persona), numa mesa de jogo.",
+            "A pessoa acabou de dizer: \"\(userText)\"",
+            "Avaliação da fala dela: \(verdict).",
+        ]
+        if !memory.isEmpty {
+            lines.append("Ela já tinha dito antes: \(memory.joined(separator: " | ")). Se combinar, retome isso (ex.: 'Você falou de X antes').")
+        }
+        lines.append("Reaja ao que ela disse de verdade, com até 12 palavras, informal. Não tente adivinhar nem citar onde vocês estão. Responda só com a fala.")
+        let raw = await freeText(instructions: reactionInstructions, prompt: lines.joined(separator: "\n"), temperature: 0.9, maxTokens: 40)
+        guard let line = AITextRules.clean(raw), !AITextRules.mentions(line, any: forbidden) else { return nil }
+        return line
+    }
+
+    /// Defesa de uma frase para um bot acusado. `tone` diz se é blefe vago ou defesa honesta.
+    static func defense(persona: String, speaker: String, accused: String, tone: String, forbidden: [String]) async -> String? {
+        guard isModelReady else { return nil }
+        let prompt = [
+            "Você é \(speaker), com jeito \(persona), numa mesa de jogo.",
+            "Estão desconfiando de \(accused), e você responde com tom: \(tone).",
+            "Escreva uma defesa de uma frase, com até 14 palavras. Não cite onde vocês estão. Responda só com a frase.",
+        ].joined(separator: "\n")
+        let raw = await freeText(instructions: defenseInstructions, prompt: prompt, temperature: 0.9, maxTokens: 50)
+        guard let line = AITextRules.clean(raw), !AITextRules.mentions(line, any: forbidden) else { return nil }
+        return line
+    }
+
+    /// Pergunta curta de um bot sobre o que o humano disse. Tem de terminar com "?".
+    static func botQuestion(persona: String, speaker: String, userText: String, memory: [String], forbidden: [String]) async -> String? {
+        guard isModelReady else { return nil }
+        var lines: [String] = [
+            "Você é \(speaker), com jeito \(persona), numa mesa de jogo.",
+            "A pessoa acabou de dizer: \"\(userText)\"",
+        ]
+        if !memory.isEmpty {
+            lines.append("Ela já tinha dito antes: \(memory.joined(separator: " | ")).")
+        }
+        lines.append("Faça UMA pergunta curta e curiosa para ela, com até 12 palavras, terminando com '?'. Responda só com a pergunta.")
+        let raw = await freeText(instructions: questionInstructions, prompt: lines.joined(separator: "\n"), temperature: 0.9, maxTokens: 40)
+        guard let line = AITextRules.clean(raw), line.hasSuffix("?"), !AITextRules.mentions(line, any: forbidden) else { return nil }
+        return line
+    }
+
+    private static let defenseInstructions = """
+    Você escreve defesas curtas num jogo de festa de dedução, em português do Brasil.
+    Tom informal e natural, sem emojis, sem aspas e sem explicações.
+    Nunca revele nem adivinhe o lugar secreto.
+    """
+
+    private static let questionInstructions = """
+    Você faz perguntas curtas e curiosas num jogo de festa de dedução, em português do Brasil.
+    Tom informal e natural, sem emojis e sem explicações. A pergunta termina com ponto de interrogação.
+    Nunca revele nem adivinhe o lugar secreto.
+    """
+
     // MARK: - Instruções (pt-BR)
 
     private static let clueInstructions = """

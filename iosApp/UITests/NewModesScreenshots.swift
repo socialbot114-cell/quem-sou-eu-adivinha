@@ -71,7 +71,7 @@ final class NewModesScreenshots: XCTestCase {
     }
 
     /// 03 setup, 04 carta virada, 05 pistas com bot digitando, 06 pistas depois da sua pista,
-    /// 06b interrogatório (se chegar), 06c votação, 06d resultado.
+    /// 06a sua defesa (se você for apontado), 06b interrogatório (se chegar), 06c votação, 06d resultado.
     func testCaptureSpyMode() {
         launchApp()
 
@@ -217,14 +217,24 @@ final class NewModesScreenshots: XCTestCase {
 
     // MARK: Espião
 
-    /// Pistas, interrogatório, votação e resultado. Responde ao que está na tela, até o resultado ou o prazo.
+    /// Pistas, interrogatório, defesa, votação e resultado. Responde ao que está na tela, até o resultado ou o prazo.
+    /// Se nenhuma tela conhecida aparecer por 20 s, anexa `debug-spy-tela-desconhecida` e para ali.
     private func playSpyRounds() {
         var humanClues = 0
         var lastHumanClue = Date.distantPast
         var voted = false
+        var defended = false
+        var lastKnownScreen = Date()
         let deadline = Date().addingTimeInterval(300)
 
         while Date() < deadline {
+            if spyScreenIsKnown() {
+                lastKnownScreen = Date()
+            } else if Date() > lastKnownScreen.addingTimeInterval(20) {
+                skip("spy-tela-desconhecida", reason: "nenhuma tela conhecida do impostor por 20 s")
+                return
+            }
+
             if button("Jogar de novo", exact: true).exists {
                 capture("06d-spy-result", settle: 1.5)
                 log("impostor: resultado na tela")
@@ -255,6 +265,14 @@ final class NewModesScreenshots: XCTestCase {
                         log("bots não digitaram em 12 s depois da pista \(humanClues)")
                     }
                 }
+            } else if !defended, spyDefenseField().exists {
+                // Vez do humano na defesa: uma frase curta. Se não for possível enviar, anexa o debug e para.
+                capture("06a-spy-defense", settle: 0.5)
+                guard answerDefense() else {
+                    skip("spy-defesa", reason: "não consegui enviar a defesa do humano")
+                    return
+                }
+                defended = true
             } else {
                 if !captured.contains("05-spy-clues"), botSpeakingButton().exists || typingCaption().exists {
                     capture("05-spy-clues", settle: 0.3)
@@ -266,6 +284,39 @@ final class NewModesScreenshots: XCTestCase {
             pause(0.7)
         }
         log("impostor: prazo de 300 s sem resultado")
+    }
+
+    /// Telas do impostor que o roteiro sabe tratar: pistas, interrogatório, defesa, apuração, votação e resultado.
+    /// Usada só para detectar tela desconhecida; as ações ficam em `playSpyRounds`.
+    private func spyScreenIsKnown() -> Bool {
+        button("Jogar de novo", exact: true).exists
+            || button("Acusar").exists
+            || staticText("Escolha sua resposta", exact: true).exists
+            || button("Pular interrogatório").exists
+            || button("Seguir para a rodada").exists
+            || staticText("Sua vez: escolha uma pista", exact: true).exists
+            || spyDefenseField().exists
+            || staticText("Hora da defesa", exact: true).exists
+            || staticText("Preparando as defesas").exists
+            || staticText("se defendendo").exists
+            || staticText("Sua vez de se defender", exact: true).exists
+            || staticText("Revelando o voto").exists
+            || botSpeakingButton().exists
+            || typingCaption().exists
+    }
+
+    /// Campo da defesa do humano. O rótulo é o placeholder: "Escreva sua defesa" na vez dele; "Aguarde…" nas outras.
+    private func spyDefenseField() -> XCUIElement {
+        app.textFields.matching(NSPredicate(format: "label CONTAINS[cd] %@", "defesa")).firstMatch
+    }
+
+    /// Digita a defesa do humano no campo da barra de baixo e toca em "Enviar defesa". Devolve false se não der.
+    private func answerDefense() -> Bool {
+        let field = spyDefenseField()
+        guard tapDirectly(field, "campo da defesa") else { return false }
+        field.typeText("Eu só disse o que me veio à cabeça.")
+        pause(0.4)
+        return tapDirectly(button("Enviar defesa", exact: true), "enviar defesa")
     }
 
     /// Espera, de perto, até um bot aparecer digitando na faixa de jogadores. Devolve false se não aparecer no prazo.

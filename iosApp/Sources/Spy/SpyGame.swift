@@ -1,4 +1,10 @@
+import Combine
 import Foundation
+
+/// Resultado da checagem de uma pista digitada pelo humano.
+enum SpyClueCheck: Equatable {
+    case ok, tooShort, mentionsLocation, duplicate
+}
 
 /// "Quem é o espião?": jogo de dedução offline contra bots.
 /// Todos recebem o mesmo local, menos o espião. Cada um dá uma pista por rodada;
@@ -255,7 +261,9 @@ enum SpyOutcome: Equatable {
     }
 }
 
-struct SpyGame {
+/// Partida contra bots. Classe observável: pistas, suspeita, defesas e a dica avisam a tela ao mudar.
+@MainActor
+final class SpyGame: ObservableObject {
     static let botNames = ["Bia", "Léo", "Duda", "Caio", "Nina", "Theo"]
     static let rounds = 2
 
@@ -278,8 +286,19 @@ struct SpyGame {
     let location: SpyLocation
     let spyID: Int
     let difficulty: SpyDifficulty
-    private(set) var clues: [SpyClue] = []
+    @Published private(set) var clues: [SpyClue] = []
     private var usedTexts: Set<String> = []
+
+    /// Suspeita de cada jogador, 0...1, chave = id em texto. Começa em 0.2 e muda a cada pista ou defesa.
+    @Published private(set) var suspicion: [String: Double] = [:]
+    /// Defesa de cada jogador acusado (chave = id em texto), uma frase.
+    @Published private(set) var accusedDefenses: [String: String] = [:]
+    /// Dica curta para o humano antes de digitar a pista.
+    @Published private(set) var userClueDraftHint: String?
+    /// Últimas falas digitadas pelo humano, por bot (até 3), para retomar assuntos.
+    private(set) var memories: [Int: [String]] = [:]
+    private var userClueCount = 0
+    private var lastBotQuestionAt = -10
 
     init(botCount: Int, difficulty: SpyDifficulty = .normal) {
         self.difficulty = difficulty
@@ -291,6 +310,9 @@ struct SpyGame {
         players = list
         location = SpyCatalog.locations.randomElement() ?? SpyCatalog.fallbackLocation
         spyID = list.randomElement()?.id ?? 0
+        suspicion = Dictionary(uniqueKeysWithValues: list.map { (String($0.id), 0.2) })
+        for bot in list where !bot.isHuman { memories[bot.id] = [] }
+        userClueDraftHint = engineDraftHint()
     }
 
     var humanIsSpy: Bool { spyID == 0 }
@@ -340,14 +362,269 @@ struct SpyGame {
         return options.shuffled()
     }
 
-    mutating func record(_ text: String, by playerID: Int) {
+    func record(_ text: String, by playerID: Int) {
         say(text, by: playerID, kind: .clue)
     }
 
     /// Publica uma fala na mesa. Pistas e respostas ficam marcadas como ditas, para não se repetirem.
-    mutating func say(_ text: String, by playerID: Int, kind: SpyMessageKind) {
-        if kind == .clue || kind == .answer { usedTexts.insert(text) }
+    /// Pistas e respostas também ajustam a suspeita de quem falou (só o motor calcula).
+    func say(_ text: String, by playerID: Int, kind: SpyMessageKind) {
+        let isClueLike = kind == .clue || kind == .answer
+        if isClueLike { usedTexts.insert(text) }
         clues.append(SpyClue(playerID: playerID, text: text, kind: kind))
+        if isClueLike { updateSuspicion(after: text, by: playerID) }
+    }
+
+    /// Suspeita de quem falou. O impostor é julgado pela plausibilidade; os agentes, pela especificidade.
+    private func updateSuspicion(after text: String, by playerID: Int) {
+        let score = playerID == spyID
+            ? plausibility(of: text, excluding: playerID)
+            : specificity(of: text)
+        adjustSuspicion(playerID, by: score, weight: 0.25)
+    }
+
+    /// Move a suspeita para cima quando a fala é vaga (score baixo) e para baixo quando é específica ou plausível.
+    private func adjustSuspicion(_ id: Int, by score: Double, weight: Double) {
+        let key = String(id)
+        let current = suspicion[key] ?? 0.2
+        suspicion[key] = Self.clamp(current + (0.5 - score) * weight)
+    }
+
+    /// Suspeita atual de um jogador (0...1). Jogador desconhecido começa em 0.2.
+    func suspicionValue(_ id: Int) -> Double {
+        suspicion[String(id)] ?? 0.2
+    }
+
+    static func clamp(_ value: Double) -> Double {
+        min(max(value, 0), 1)
+    }
+
+    // MARK: Pistas digitadas pelo humano
+
+    /// Palavras que não contam como pista: conectivos e termos muito comuns (sem acento, em minúsculas).
+    private static let stopwords: Set<String> = [
+        "para", "pela", "pelo", "com", "sem", "uma", "umas", "uns", "mais", "menos", "isso", "esse", "essa",
+        "este", "esta", "aqui", "tudo", "todo", "todos", "todas", "muito", "muita", "sempre", "nunca", "quando",
+        "depois", "antes", "onde", "como", "que", "nao", "sobre", "mesmo", "mesma", "coisa", "coisas", "algo",
+        "alguma", "alguem", "lugar", "pessoa", "pessoas", "vezes", "acho", "tenho", "tinha", "foi", "fui",
+        "estou", "estava", "sao", "meu", "minha", "seu", "sua", "dele", "dela", "nos", "eles", "elas", "voce",
+        "ainda", "tambem", "porque", "entao", "hoje", "ontem", "toda", "cada", "pode", "podia", "gente",
+        "essas", "esses", "aquele", "aquela", "pra",
+    ]
+
+    /// Palavras de quatro letras ou mais, sem acento e sem caixa, fora as de parada.
+    static func keywords(_ text: String) -> Set<String> {
+        let words = AITextRules.fold(text)
+            .split(whereSeparator: { !$0.isLetter })
+            .map(String.init)
+        return Set(words.filter { $0.count >= 4 && !Self.stopwords.contains($0) })
+    }
+
+    /// Palavras-chave de todas as pistas (óbvias e sutis) de um local.
+    private func keywordSet(for loc: SpyLocation) -> Set<String> {
+        Self.keywords((loc.subtle + loc.obvious).joined(separator: " "))
+    }
+
+    /// Termos que nenhuma fala de IA pode conter: o local e a palavra "espião" (a IA diz "impostor").
+    var moderationTerms: [String] { locationTerms + ["espião"] }
+
+    /// Checa a pista digitada. Agente não pode citar o local; o impostor não conhece o local, então nunca é barrado por isso.
+    /// Repetida é a mesma pista já dita na partida (sem caixa, acento, pontuação nem espaço).
+    func validateUserClue(_ text: String) -> SpyClueCheck {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean.filter({ $0.isLetter }).count >= 3 else { return .tooShort }
+        if !humanIsSpy, AITextRules.mentions(clean, any: locationTerms) { return .mentionsLocation }
+        let key = Self.letterKey(clean)
+        if spokenClues.contains(where: { Self.sameClue(Self.letterKey($0.text), key) }) { return .duplicate }
+        return .ok
+    }
+
+    private static func letterKey(_ text: String) -> String {
+        AITextRules.fold(text).filter({ $0.isLetter })
+    }
+
+    /// Mesma pista: igual, ou quase igual (uma contém a outra e a diferença é pequena).
+    private static func sameClue(_ a: String, _ b: String) -> Bool {
+        if a == b { return true }
+        let shorter = min(a.count, b.count)
+        let longer = max(a.count, b.count)
+        guard shorter >= 12, Double(shorter) / Double(longer) >= 0.85 else { return false }
+        return a.contains(b) || b.contains(a)
+    }
+
+    /// Especificidade para o agente: 1 = fato do local, 0.9 = palavra do local, 0.5 = detalhe sem fato conhecido, 0.15 = vaga.
+    func specificity(of text: String) -> Double {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if location.subtle.contains(clean) || location.obvious.contains(clean) { return 1 }
+        let words = Self.keywords(clean)
+        if !keywordSet(for: location).isDisjoint(with: words) { return 0.9 }
+        let generic = Self.keywords(SpyCatalog.generic.joined(separator: " "))
+        if words.count >= 4, generic.isDisjoint(with: words) { return 0.5 }
+        return 0.15
+    }
+
+    /// Plausibilidade para o impostor: a pista parece de quem conhece um dos locais que os outros mais sugerem.
+    /// 0.8 sim, 0.2 não, 0.5 sem dados suficientes.
+    func plausibility(of text: String, excluding playerID: Int) -> Double {
+        let words = Self.keywords(text)
+        let guesses = Array(sharedLocations(excluding: playerID).prefix(3))
+        guard !guesses.isEmpty else { return 0.5 }
+        let fits = guesses.contains(where: { !keywordSet(for: $0).isDisjoint(with: words) })
+        return fits ? 0.8 : 0.2
+    }
+
+    /// Registra a pista digitada (ou sugerida) pelo humano: fala, suspeita, contagem e dica do motor.
+    /// Não gera reações nem perguntas: a tela faz os bots falarem com as bolinhas
+    /// (`humanClueReactionPlan` + `userReactionLine`, depois `questionAsker` + `botQuestionLine`).
+    /// Devolve a fala publicada, ou nil se a pista for barrada por `validateUserClue`.
+    func submitUserClue(_ text: String) -> SpyClue? {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard validateUserClue(clean) == .ok else { return nil }
+        say(clean, by: 0, kind: .clue)
+        userClueCount += 1
+        // Já guarda a fala: as falas anteriores (sem esta) são as que `priorMemory` devolve.
+        remember(clean)
+        userClueDraftHint = engineDraftHint()
+        return clues.last
+    }
+
+    /// Quem comenta a pista que o humano acabou de dar: sempre um bot que não é o impostor. O veredito vem do score do motor.
+    func humanClueReactionPlan(for clue: SpyClue) -> SpyReactionPlan? {
+        let text = clue.text
+        let score = humanIsSpy ? plausibility(of: text, excluding: 0) : specificity(of: text)
+        let pool = players.filter { !$0.isHuman && $0.id != spyID }
+        guard let speaker = (pool.isEmpty ? bots : pool).randomElement() else { return nil }
+        let kind: ReactionKind
+        if !humanIsSpy, location.obvious.contains(text) {
+            kind = .tooObvious
+        } else if score >= 0.8 {
+            kind = .fits
+        } else if score <= 0.2 {
+            kind = .tooVague
+        } else {
+            kind = humanIsSpy ? .offTopic : .fits
+        }
+        let lines = Self.reactionLines(kind, tone: Self.tone(of: speaker.name)).filter { !$0.contains("{alvo}") }
+        guard let line = lines.randomElement() else { return nil }
+        return SpyReactionPlan(speakerID: speaker.id, target: nil, verdict: Self.verdict(kind), fallback: line)
+    }
+
+    /// Fala de um bot ao texto real do humano: IA (com as falas anteriores dele, sem o local) ou a fala de reserva.
+    /// Não grava nada; a tela publica a fala com as bolinhas.
+    func userReactionLine(_ plan: SpyReactionPlan, about text: String) async -> String {
+        let speaker = player(plan.speakerID)
+        let forbidden = moderationTerms
+        if GameAI.shared.isAvailable {
+            let raw = await GameAI.shared.userReaction(
+                persona: Self.persona(for: speaker.name),
+                speaker: speaker.name,
+                userText: text,
+                verdict: plan.verdict,
+                memory: priorMemory(for: speaker.id),
+                forbidden: forbidden
+            )
+            if let line = Self.safeLine(raw, maxLength: 90, forbidden: forbidden) {
+                return line
+            }
+        }
+        return plan.fallback
+    }
+
+    /// Fala da IA só vale se for curta e não citar o local nem "espião". Caso contrário, nil (entra a reserva).
+    private static func safeLine(_ raw: String?, maxLength: Int, forbidden: [String]) -> String? {
+        guard let line = AITextRules.clean(raw), line.count <= maxLength else { return nil }
+        guard !AITextRules.mentions(line, any: forbidden) else { return nil }
+        return line
+    }
+
+    /// Quem faz uma pergunta ao humano logo depois da pista dele: no máximo a cada 3 pistas e com 30% de chance.
+    /// Chamar uma vez por pista do humano (marca o intervalo). Nil se ninguém pergunta desta vez.
+    func questionAsker() -> SpyPlayer? {
+        guard userClueCount - lastBotQuestionAt >= 3, Double.random(in: 0...1) < 0.3 else { return nil }
+        guard let asker = bots.randomElement() else { return nil }
+        lastBotQuestionAt = userClueCount
+        return asker
+    }
+
+    /// Pergunta de um bot ao humano sobre a pista dele: IA (tem de terminar com "?") ou a pergunta de reserva.
+    /// Não grava nada; a tela publica a pergunta com as bolinhas.
+    func botQuestionLine(from asker: SpyPlayer, about text: String) async -> String {
+        let forbidden = moderationTerms
+        let past = priorMemory(for: asker.id)
+        if GameAI.shared.isAvailable {
+            let raw = await GameAI.shared.botQuestion(
+                persona: Self.persona(for: asker.name),
+                speaker: asker.name,
+                userText: text,
+                memory: past,
+                forbidden: forbidden
+            )
+            if let line = Self.safeLine(raw, maxLength: 90, forbidden: forbidden), line.hasSuffix("?") {
+                return line
+            }
+        }
+        if let earlier = past.first, !AITextRules.mentions(earlier, any: forbidden) {
+            return "Antes você falou de \(earlier.prefix(40)). Era isso mesmo?"
+        }
+        return Self.questionLines.randomElement() ?? "Você tem certeza disso mesmo?"
+    }
+
+    /// Perguntas de reserva dos bots (usadas sem IA).
+    private static let questionLines: [String] = [
+        "Você disse isso de propósito?",
+        "Dá para explicar melhor o que você quis dizer?",
+        "Você já esteve nesse lugar ou só ouviu falar?",
+        "Isso veio de alguma experiência sua?",
+        "Qual parte você mais curtiu?",
+        "Você tem certeza disso mesmo?",
+    ]
+
+    /// Guarda a fala digitada pelo humano na memória de cada bot (as três últimas).
+    private func remember(_ text: String) {
+        for bot in bots {
+            var list = memories[bot.id] ?? []
+            list.append(text)
+            memories[bot.id] = Array(list.suffix(3))
+        }
+    }
+
+    /// Memória de um bot: as últimas falas digitadas pelo humano.
+    func memory(for id: Int) -> [String] {
+        memories[id] ?? []
+    }
+
+    /// Falas anteriores do humano para um bot, sem a última (a pista que acabou de ser registrada por `submitUserClue`).
+    private func priorMemory(for id: Int) -> [String] {
+        Array(memory(for: id).dropLast())
+    }
+
+    /// Dica do motor para o próximo turno do humano. A IA só reescreve a dica, sem mudar o sentido.
+    private func engineDraftHint() -> String {
+        if humanIsSpy {
+            return suspicionValue(0) >= 0.5
+                ? "Os bots estão de olho em você. Diga algo parecido com o que já se ouviu."
+                : "Ouça os outros e seja parecido."
+        }
+        let lastOwn = spokenClues.last(where: { $0.playerID == 0 })
+        if let lastOwn = lastOwn, specificity(of: lastOwn.text) <= 0.2 {
+            return "Dica vaga demais já levanta suspeita."
+        }
+        if suspicionValue(0) >= 0.5 {
+            return "Os bots estão desconfiando de você. Seja mais concreto, sem entregar o local."
+        }
+        return "Uma pista sutil basta. Detalhe demais entrega o local."
+    }
+
+    /// Reescreve a dica do motor com a IA, em paralelo com as falas dos bots. Só troca se a dica ainda for a mesma
+    /// (o humano pode ter jogado de novo enquanto a IA pensava) e a reescrita for curta; senão, fica a do motor.
+    func polishDraftHint() async {
+        let hint = engineDraftHint()
+        guard GameAI.shared.isAvailable else { return }
+        guard let rewritten = await GameAI.shared.rephrase(hint, style: "dica curta e animada para quem vai digitar uma pista", forbidden: moderationTerms) else {
+            return
+        }
+        guard engineDraftHint() == hint, rewritten.count <= 90 else { return }
+        userClueDraftHint = rewritten
     }
 
     /// Pista de reserva de um bot, escolhida pelo próprio engine (usada sem IA ou se a IA falhar).
@@ -581,19 +858,11 @@ struct SpyGame {
         bestGuess(excluding: spyID)
     }
 
-    /// Suspeita que um agente bot tem de cada jogador: pistas que não batem com o local.
-    func suspicion(of id: Int) -> Double {
-        clues(of: id).reduce(0) { total, clue in
-            if Self.score(clue.text, location) > 0 { return total }
-            return total + (SpyCatalog.generic.contains(clue.text) ? 0.6 : 1.5)
-        }
-    }
-
     /// Confiança de 0 a 1 de que `id` é o espião: a suspeita dele dividida pela do jogador mais suspeito.
     func confidence(for id: Int) -> Double {
-        let top = players.map { suspicion(of: $0.id) }.max() ?? 0
+        let top = players.map { suspicionValue($0.id) }.max() ?? 0
         guard top > 0 else { return 0 }
-        return min(max(suspicion(of: id) / top, 0), 1)
+        return Self.clamp(suspicionValue(id) / top)
     }
 
     func botVote(_ botID: Int) -> Int {
@@ -606,7 +875,7 @@ struct SpyGame {
             return byGeneric?.id ?? botID
         }
         let accused = candidates.max { a, b in
-            suspicion(of: a.id) + Double.random(in: 0...difficulty.voteNoise) < suspicion(of: b.id) + Double.random(in: 0...difficulty.voteNoise)
+            suspicionValue(a.id) + Double.random(in: 0...difficulty.voteNoise) < suspicionValue(b.id) + Double.random(in: 0...difficulty.voteNoise)
         }
         return accused?.id ?? botID
     }
@@ -623,6 +892,122 @@ struct SpyGame {
         guard let top = sorted.first else { return nil }
         if sorted.count > 1, sorted[1].value == top.value { return nil }
         return top.key
+    }
+
+    // MARK: Defesas (antes da votação)
+
+    /// Defesas de reserva do impostor (blefe vago).
+    private static let bluffDefenses: [String] = [
+        "Quem é mais vago aqui? Eu só fui sincero.",
+        "Calma, todo mundo tem um jeito de falar, não é crime.",
+        "Acusar sem prova é fácil. Qual pista te convenceu?",
+        "Eu até entendo a dúvida, mas vou seguir com a minha.",
+        "Minha pista é tão boa quanto a sua, só que mais curta.",
+        "Não vou cair nessa armadilha de discutir sem sentido.",
+    ]
+
+    /// Defesas de reserva de um agente (honestas e diretas).
+    private static let honestDefenses: [String] = [
+        "Não fui eu, juro. Falei só o que vi por aqui.",
+        "Acho que você está olhando para a pessoa errada.",
+        "Minhas pistas são normais, quem acha isso não prestou atenção.",
+        "Se eu fosse o impostor, não teria dado essa pista.",
+        "Tenho certeza do que disse. Pode perguntar de novo.",
+        "Vou continuar falando normalmente, acredite em mim.",
+    ]
+
+    /// Defesas de reserva de um colega que sai em defesa de outro bot. `{alvo}` vira o nome do acusado.
+    private static let allyDefenses: [String] = [
+        "Acho que {alvo} não é o impostor, eu ouvi as pistas dela.",
+        "Não vejo motivo para acusar {alvo} assim.",
+        "{alvo} foi claro comigo, pode deixar.",
+        "Essa acusação contra {alvo} não faz sentido.",
+        "Eu confio no jeito que {alvo} fala.",
+        "{alvo} está só tentando ajudar, gente.",
+    ]
+
+    /// Uma defesa a pedir à IA: quem é acusado, quem fala (o próprio acusado ou um aliado) e o tom.
+    private struct DefenseJob {
+        let targetID: Int
+        let targetName: String
+        let speakerID: Int
+        let speakerName: String
+        let persona: String
+        let tone: String
+        let ally: Bool
+    }
+
+    /// Antes da votação: os dois bots mais suspeitos ganham uma defesa curta em `accusedDefenses`.
+    /// Às vezes um colega sai em defesa (aliança). O motor escolhe quem fala; a IA só redige, e as duas
+    /// defesas são pedidas ao mesmo tempo (cada chamada tem prazo de 4 s). Sem IA, valem as frases de reserva.
+    func prepareDefenses() async {
+        accusedDefenses = [:]
+        let targets = bots.sorted { suspicionValue($0.id) > suspicionValue($1.id) }.prefix(2)
+        let jobs: [DefenseJob] = targets.map { (target: SpyPlayer) -> DefenseJob in
+            let others = bots.filter { $0.id != target.id }
+            let ally: SpyPlayer? = Double.random(in: 0...1) < 0.35 ? others.randomElement() : nil
+            let speaker = ally ?? target
+            return DefenseJob(
+                targetID: target.id,
+                targetName: target.name,
+                speakerID: speaker.id,
+                speakerName: speaker.name,
+                persona: Self.persona(for: speaker.name),
+                tone: speaker.id == spyID ? "blefe com vagueza, sem se entregar" : "honesto e direto",
+                ally: ally != nil
+            )
+        }
+        let forbidden = moderationTerms
+        async let firstLine = defenseLine(jobs.first, forbidden: forbidden)
+        async let secondLine = defenseLine(jobs.dropFirst().first, forbidden: forbidden)
+        let first = await firstLine
+        let second = await secondLine
+        for (job, line) in zip(jobs, [first, second]) {
+            accusedDefenses[String(job.targetID)] = defenseSentence(job, line: line)
+        }
+    }
+
+    /// Frase de defesa de um alvo: a da IA se veio; senão, a de aliado ou a de reserva (blefe do impostor ou honesta).
+    private func defenseSentence(_ job: DefenseJob, line: String?) -> String {
+        if let line = line {
+            return job.ally ? "\(job.speakerName): \(line)" : line
+        }
+        if job.ally {
+            let template = Self.allyDefenses.randomElement() ?? "Não vejo motivo para acusar {alvo}."
+            return "\(job.speakerName): " + template.replacingOccurrences(of: "{alvo}", with: job.targetName)
+        }
+        let pool = job.speakerID == spyID ? Self.bluffDefenses : Self.honestDefenses
+        return pool.randomElement() ?? "Não fui eu."
+    }
+
+    /// Uma frase de defesa da IA para o alvo, ou nil (IA indisponível, fora do prazo ou frase inválida).
+    private func defenseLine(_ job: DefenseJob?, forbidden: [String]) async -> String? {
+        guard let job = job, GameAI.shared.isAvailable else { return nil }
+        let raw = await GameAI.shared.defense(
+            persona: job.persona,
+            speaker: job.speakerName,
+            accused: job.targetName,
+            tone: job.tone,
+            forbidden: forbidden
+        )
+        return Self.safeLine(raw, maxLength: 90, forbidden: forbidden)
+    }
+
+    /// Defesa digitada pelo humano (quando ele é acusado): guarda a frase em `accusedDefenses["0"]` e ajusta a suspeita
+    /// dele pelo peso da defesa. Sem reação de bot aqui: a defesa aparece na própria tela de defesa.
+    func submitUserDefense(_ text: String) {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard validateUserDefense(clean) else { return }
+        accusedDefenses[String(0)] = clean
+        let score = humanIsSpy ? plausibility(of: clean, excluding: 0) : specificity(of: clean)
+        adjustSuspicion(0, by: score, weight: 0.1)
+    }
+
+    /// Defesa aceita: pelo menos 3 letras e, para o agente, sem citar o local.
+    func validateUserDefense(_ text: String) -> Bool {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean.filter({ $0.isLetter }).count >= 3 else { return false }
+        return humanIsSpy || !AITextRules.mentions(clean, any: locationTerms)
     }
 
     /// Opções de local para o palpite do espião humano.

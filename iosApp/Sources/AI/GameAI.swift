@@ -86,6 +86,40 @@ final class GameAI: ObservableObject {
         #endif
         return nil
     }
+
+    /// Spy mode: reação curta ao que o humano digitou de verdade (pista ou defesa), em pt-BR, até ~12 palavras.
+    /// `memory` são as falas anteriores dele (para retomar assuntos). Nunca recebe o local; `forbidden` é filtrado na saída.
+    func userReaction(persona: String, speaker: String, userText: String, verdict: String, memory: [String], forbidden: [String]) async -> String? {
+        guard isAvailable else { return nil }
+        #if canImport(FoundationModels)
+        if #available(iOS 26.0, *) {
+            return await GameAIEngine.userReaction(persona: persona, speaker: speaker, userText: userText, verdict: verdict, memory: memory, forbidden: forbidden)
+        }
+        #endif
+        return nil
+    }
+
+    /// Spy mode: defesa de uma frase para um bot acusado. `tone` diz se é blefe vago ou defesa honesta.
+    func defense(persona: String, speaker: String, accused: String, tone: String, forbidden: [String]) async -> String? {
+        guard isAvailable else { return nil }
+        #if canImport(FoundationModels)
+        if #available(iOS 26.0, *) {
+            return await GameAIEngine.defense(persona: persona, speaker: speaker, accused: accused, tone: tone, forbidden: forbidden)
+        }
+        #endif
+        return nil
+    }
+
+    /// Spy mode: pergunta curta de um bot ao humano sobre o que ele acabou de dizer; termina com "?".
+    func botQuestion(persona: String, speaker: String, userText: String, memory: [String], forbidden: [String]) async -> String? {
+        guard isAvailable else { return nil }
+        #if canImport(FoundationModels)
+        if #available(iOS 26.0, *) {
+            return await GameAIEngine.botQuestion(persona: persona, speaker: speaker, userText: userText, memory: memory, forbidden: forbidden)
+        }
+        #endif
+        return nil
+    }
 }
 
 /// Regras de texto usadas para validar tudo o que volta do modelo.

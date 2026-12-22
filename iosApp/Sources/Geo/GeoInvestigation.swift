@@ -301,15 +301,34 @@ struct GeoInvestigation {
 }
 
 extension GeoInvestigation {
-    /// Suspeitos na forma da grade: a bandeira é o símbolo e os descartados ficam marcados.
+    /// Suspeitos na forma da grade: a bandeira é o símbolo, os descartados ficam marcados e cada um leva a região do filtro.
     func suspectTiles(_ places: [GeoPlace]) -> [DetectiveSuspect] {
         places.map { place in
             DetectiveSuspect(
                 id: place.id,
                 name: place.name,
                 badge: place.flag.isEmpty ? nil : place.flag,
-                isEliminated: isEliminated(place)
+                isEliminated: isEliminated(place),
+                region: Self.detectiveRegion(of: place)
             )
+        }
+    }
+
+    /// Região do filtro de um lugar, a partir dos fatos de região. Sem fato de região, nil (o suspeito aparece só em "Todos").
+    /// Um lugar com duas regiões (a Turquia) leva a primeira na ordem dos chips, para o resultado não variar entre execuções.
+    static func detectiveRegion(of place: GeoPlace) -> String? {
+        let mapped = place.facts.regions.map { detectiveRegion($0) }
+        return DetectiveRegion.order.first(where: { mapped.contains($0) })
+    }
+
+    /// Região do filtro para cada região do jogo. As três Américas viram "Américas".
+    static func detectiveRegion(_ region: GeoRegion) -> String {
+        switch region {
+        case .americaDoSul, .americaCentral, .americaDoNorte: return DetectiveRegion.americas
+        case .europa: return DetectiveRegion.europe
+        case .asia: return DetectiveRegion.asia
+        case .africa: return DetectiveRegion.africa
+        case .oceania: return DetectiveRegion.oceania
         }
     }
 }

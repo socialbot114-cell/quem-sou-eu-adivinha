@@ -34,6 +34,18 @@ struct GeoGameView: View {
     /// Conta cada pista revelada pelo jogador. Dispara a rolagem até a pista nova e a vibração.
     @State private var clueCount = 0
     @State private var showLeaveDialog = false
+    /// Pista nova que o jogador ainda não viu na aba Pistas (revelada fora dela). Vira o ponto de novidade da aba.
+    @State private var unseenClue = false
+    /// Resposta nova que o jogador ainda não viu na aba Perguntas (respondida fora dela).
+    @State private var unseenAnswer = false
+    /// Último instante em que um toque virou ação. Toques dentro de 0,3 s depois dele são ignorados.
+    @State private var lastActionAt = Date.distantPast
+    /// Conta cada toque em ação principal ou pergunta. Dispara a vibração leve de toque.
+    @State private var tapCount = 0
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Intervalo mínimo entre dois toques que viram ação (anti duplo toque).
+    private static let actionDebounce: TimeInterval = 0.3
 
     private var cases: [GeoPlace] {
         GeoCatalog.cases(kind: kind)
@@ -52,6 +64,15 @@ struct GeoGameView: View {
         investigation?.cluesShown ?? 0
     }
 
+    /// Caso que "Abrir caso" abre: o próximo liberado, nunca abaixo do 1.
+    private var openNumber: Int {
+        min(max(unlocked, 1), max(cases.count, 1))
+    }
+
+    private var isLastCase: Bool {
+        caseNumber >= cases.count
+    }
+
     var body: some View {
         NavigationStack {
             GeoBackground {
@@ -62,7 +83,10 @@ struct GeoGameView: View {
                         }
                         .id(GeoScrollAnchor.top)
                         .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
-                        .padding(20)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 20)
+                        // Folga extra embaixo: o último bloco rola até acima da barra inferior e nunca fica coberto por ela.
+                        .padding(.bottom, 36)
                         .frame(maxWidth: .infinity)
                         .animation(motion, value: phase)
                         .animation(motion, value: stage)
@@ -70,10 +94,13 @@ struct GeoGameView: View {
                         .sensoryFeedback(.success, trigger: successCount)
                         .sensoryFeedback(.error, trigger: missCount)
                         .sensoryFeedback(.impact(weight: .medium), trigger: accusationCount)
-                        .sensoryFeedback(.selection, trigger: clueCount)
+                        .sensoryFeedback(.impact(weight: .light), trigger: tapCount)
                     }
                     .safeAreaInset(edge: .top, spacing: 0) {
                         progressHeader.animation(motion, value: phase)
+                    }
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        bottomBar(proxy).animation(motion, value: phase)
                     }
                     .onChange(of: clueCount) { _, _ in
                         scrollToLatestClue(proxy)
@@ -142,6 +169,110 @@ struct GeoGameView: View {
         }
     }
 
+    /// Barra inferior fixa: a ação principal da etapa e, na investigação, as abas. Some quando não há nada a mostrar.
+    @ViewBuilder private func bottomBar(_ proxy: ScrollViewProxy) -> some View {
+        switch phase {
+        case .list:
+            GeoBottomBar {
+                listAction
+            }
+        case .investigating:
+            if let current = investigation {
+                GeoBottomBar {
+                    investigationActions(current, proxy: proxy)
+                }
+            }
+        case .closed:
+            if let current = investigation, current.isSolved {
+                GeoBottomBar {
+                    closedActions
+                }
+            }
+        }
+    }
+
+    /// Lista: um só CTA, "Abrir caso N". Sem casos disponíveis, fica desativado com o motivo embaixo.
+    private var listAction: some View {
+        GeoCallToAction(
+            "Abrir caso \(openNumber)",
+            systemImage: "folder.fill",
+            isEnabled: !cases.isEmpty,
+            reason: "Não há casos disponíveis para este tipo de lugar."
+        ) {
+            debounced { openCase(openNumber) }
+        }
+    }
+
+    /// Investigação: o CTA fica acima das abas, que ficam no pé da tela como uma barra de abas.
+    /// Em texto grande de acessibilidade, as abas empilham acima do CTA.
+    @ViewBuilder private func investigationActions(_ current: GeoInvestigation, proxy: ScrollViewProxy) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            stageTabs(proxy)
+            primaryAction(for: current, proxy: proxy)
+        } else {
+            primaryAction(for: current, proxy: proxy)
+            stageTabs(proxy)
+        }
+    }
+
+    /// O único CTA da investigação. Em Pistas: mostrar a próxima pista, ou acusar quando não há mais pistas.
+    /// Perguntas, Caderno e Acusar não têm CTA: as perguntas são linhas tocáveis e a acusação tem o próprio botão.
+    @ViewBuilder private func primaryAction(for current: GeoInvestigation, proxy: ScrollViewProxy) -> some View {
+        if stage == .clues {
+            if current.canRevealClue {
+                GeoCallToAction("Mostrar próxima pista · −\(GeoRules.pointsPerExtraClue) pts", systemImage: "plus.circle.fill") {
+                    debounced {
+                        tapCount += 1
+                        revealClue()
+                    }
+                }
+            } else {
+                GeoCallToAction("Acusar", systemImage: "checkmark.seal.fill") {
+                    debounced {
+                        tapCount += 1
+                        selectStage(.accuse, proxy)
+                    }
+                }
+            }
+        }
+    }
+
+    /// Abas da investigação. Trocar de aba leva a rolagem ao início da etapa.
+    private func stageTabs(_ proxy: ScrollViewProxy) -> some View {
+        GeoStageTabs(
+            selection: Binding(
+                get: { stage },
+                set: { selectStage($0, proxy) }
+            ),
+            unseenClue: unseenClue,
+            unseenAnswer: unseenAnswer
+        )
+    }
+
+    /// Fechamento: "Próximo caso" (ou "Voltar aos casos" no último caso). Com caso seguinte, "Voltar aos casos" fica secundário.
+    @ViewBuilder private var closedActions: some View {
+        GeoCallToAction(
+            isLastCase ? "Voltar aos casos" : "Próximo caso",
+            systemImage: isLastCase ? "folder.fill" : "arrow.right.circle.fill"
+        ) {
+            debounced {
+                if isLastCase {
+                    backToList()
+                } else {
+                    continueAfterCase()
+                }
+            }
+        }
+        if !isLastCase {
+            Button {
+                debounced { backToList() }
+            } label: {
+                Label("Voltar aos casos", systemImage: "folder.fill")
+            }
+            .buttonStyle(GeoStampButtonStyle(prominent: false))
+        }
+    }
+
     @ViewBuilder private var content: some View {
         switch phase {
         case .list:
@@ -153,7 +284,9 @@ struct GeoGameView: View {
                 solvedHere: CaseProgressStore.solvedCount(in: progressJSON, mode: modeKey),
                 rank: CaseProgressStore.rank(in: progressJSON),
                 solvedTotal: CaseProgressStore.solvedCount(in: progressJSON),
-                onOpen: openCase
+                onOpen: { number in
+                    debounced { openCase(number) }
+                }
             )
             .transition(phaseTransition)
         case .investigating:
@@ -184,41 +317,56 @@ struct GeoGameView: View {
                 question: GameModeKind.geo.subtitle
             )
             .geoEntrance(0)
-            GeoAdaptivePicker(
-                title: "Etapa do caso",
-                selection: $stage,
-                options: GeoStage.allCases,
-                label: { $0.title }
-            )
-            .geoEntrance(1)
-            feedbackView
+            // Início da etapa: a rolagem de troca de aba vai para cá. As abas ficam na barra inferior.
             VStack(alignment: .leading, spacing: 16) {
+                feedbackView
                 stageContent(current)
             }
-            .id(stage)
-            .transition(phaseTransition)
+            .id(GeoScrollAnchor.stage)
         }
     }
 
+    /// Conteúdo da etapa atual. O caderno fica sempre montado: as estrelas das pistas são estado da própria view,
+    /// e uma view desmontada perderia isso a cada troca de aba. Fora da aba do caderno ele some (altura 0, sem
+    /// toque e sem VoiceOver), sem ocupar espaço no layout.
     @ViewBuilder private func stageContent(_ current: GeoInvestigation) -> some View {
-        switch stage {
-        case .clues:
-            GeoCluesStage(investigation: current, rephrased: rephrasedClues, onReveal: revealClue)
+        ZStack(alignment: .topLeading) {
+            switch stage {
+            case .clues:
+                GeoCluesStage(investigation: current, rephrased: rephrasedClues)
+                    .geoEntrance(2)
+                    .transition(.opacity)
+            case .questions:
+                GeoQuestionsStage(
+                    investigation: current,
+                    onAsk: { attribute in
+                        debounced {
+                            tapCount += 1
+                            ask(attribute)
+                        }
+                    }
+                )
                 .geoEntrance(2)
-        case .questions:
-            GeoQuestionsStage(investigation: current, onAsk: ask)
+                .transition(.opacity)
+            case .notebook:
+                EmptyView()
+            case .accuse:
+                GeoAccuseStage(
+                    investigation: current,
+                    searchText: $searchText,
+                    selectedID: $selectedSuspectID,
+                    // Sem debounce: o painel já zera a certeza antes de chamar, então um toque repetido não acusa duas vezes.
+                    onAccuse: { confidence in accuse(confidence) }
+                )
                 .geoEntrance(2)
-        case .notebook:
+                .transition(.opacity)
+            }
             GeoNotebookStage(investigation: current)
-                .geoEntrance(2)
-        case .accuse:
-            GeoAccuseStage(
-                investigation: current,
-                searchText: $searchText,
-                selectedID: $selectedSuspectID,
-                onAccuse: accuse
-            )
-            .geoEntrance(2)
+                .frame(height: stage == .notebook ? nil : 0, alignment: .top)
+                .clipped()
+                .opacity(stage == .notebook ? 1 : 0)
+                .allowsHitTesting(stage == .notebook)
+                .accessibilityHidden(stage != .notebook)
         }
     }
 
@@ -263,17 +411,13 @@ struct GeoGameView: View {
                 missedClues: current.hiddenClues
             )
             .geoEntrance(2)
-            DetectiveRewardView(
+            GeoResultCard(
                 stars: GeoRules.stars(misses: current.misses),
                 points: current.finalPoints ?? 0,
                 rank: CaseProgressStore.rank(in: progressJSON),
                 solvedTotal: CaseProgressStore.solvedCount(in: progressJSON),
                 nextCaseTitle: justUnlocked,
-                queueFinished: caseNumber >= cases.count,
-                continueTitle: caseNumber >= cases.count ? "Voltar aos casos" : "Próximo caso",
-                onContinue: continueAfterCase,
-                secondaryTitle: caseNumber >= cases.count ? nil : "Voltar aos casos",
-                onSecondary: backToList
+                queueFinished: isLastCase
             )
             .geoEntrance(3)
         }
@@ -307,6 +451,25 @@ struct GeoGameView: View {
         phase = .list
     }
 
+    /// Troca de etapa pelo jogador: limpa o ponto de novidade da aba aberta e leva a rolagem ao início da etapa.
+    private func selectStage(_ newStage: GeoStage, _ proxy: ScrollViewProxy) {
+        guard newStage != stage else { return }
+        stage = newStage
+        if newStage == .clues { unseenClue = false }
+        if newStage == .questions { unseenAnswer = false }
+        withAnimation(reduceMotion ? nil : GeoMotion.transition) {
+            proxy.scrollTo(GeoScrollAnchor.stage, anchor: .top)
+        }
+    }
+
+    /// Ignora toques seguidos dentro de 0,3 s, para um duplo toque não revelar duas pistas nem acusar duas vezes.
+    private func debounced(_ action: () -> Void) {
+        let now = Date()
+        guard now.timeIntervalSince(lastActionAt) >= Self.actionDebounce else { return }
+        lastActionAt = now
+        action()
+    }
+
     /// Rola até a pista recém-revelada, para o jogador ver o que acabou de aparecer.
     private func scrollToLatestClue(_ proxy: ScrollViewProxy) {
         guard revealedCount > 1 else { return }
@@ -332,6 +495,8 @@ struct GeoGameView: View {
         justUnlocked = nil
         rephrasedClues = [:]
         roundToken += 1
+        unseenClue = false
+        unseenAnswer = false
         phase = .investigating
         rephraseClue(at: 0, of: place)
     }
@@ -340,6 +505,7 @@ struct GeoGameView: View {
         guard var current = investigation else { return }
         guard current.revealClue() else { return }
         investigation = current
+        if stage != .clues { unseenClue = true }
         clueCount += 1
         let index = current.cluesShown - 1
         rephraseClue(at: index, of: current.target)
@@ -350,6 +516,7 @@ struct GeoGameView: View {
         guard var current = investigation else { return }
         let outcome = current.ask(attribute)
         investigation = current
+        if stage != .questions { unseenAnswer = true }
         verdict = nil
         feedback = feedbackText(for: outcome)
         announce(feedback)
@@ -593,6 +760,78 @@ enum GeoMotion {
     static let pressScale: CGFloat = 0.98
 }
 
+/// Barra inferior translúcida do Onde Estou?: fixa embaixo, com filete dourado no topo. O conteúdo rola por trás dela.
+/// O fundo avança até a borda do aparelho; o conteúdo fica acima da área segura (indicador de início).
+struct GeoBottomBar<Content: View>: View {
+    private let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            content
+        }
+        .frame(maxWidth: DesignSystem.Metric.contentMaxWidth, alignment: .leading)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 10)
+        .background(.ultraThinMaterial, ignoresSafeAreaEdges: .bottom)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(GeoTheme.brass.opacity(0.35))
+                .frame(height: 0.5)
+        }
+        .environment(\.colorScheme, .dark)
+    }
+}
+
+/// Ação principal da barra inferior: dourada, uma por tela. Quando não está disponível, fica desativada e mostra o motivo embaixo.
+struct GeoCallToAction: View {
+    let title: String
+    let systemImage: String
+    let isEnabled: Bool
+    let reason: String?
+    let action: () -> Void
+
+    init(
+        _ title: String,
+        systemImage: String,
+        isEnabled: Bool = true,
+        reason: String? = nil,
+        action: @escaping () -> Void
+    ) {
+        self.title = title
+        self.systemImage = systemImage
+        self.isEnabled = isEnabled
+        self.reason = reason
+        self.action = action
+    }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Button(action: action) {
+                // Quebra a linha em texto grande, em vez de cortar o nome da ação.
+                Label(title, systemImage: systemImage)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .buttonStyle(GeoStampButtonStyle())
+            .disabled(!isEnabled)
+
+            if !isEnabled, let reason = reason {
+                Text(reason)
+                    .font(.caption)
+                    .foregroundStyle(GeoTheme.onNavySoft)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+    }
+}
+
 /// Fundo de mapa: gradiente marinho com uma grade de latitude e longitude e uma rota tracejada.
 struct GeoBackground<Content: View>: View {
     let content: Content
@@ -816,7 +1055,12 @@ struct GeoRankBadge: View {
 /// Botão de ação do Onde Estou?. Principal: dourado com texto escuro (neutro, nunca vermelho de carimbo).
 /// Secundário: contorno dourado. O vermelho fica reservado para acusação e erro.
 struct GeoStampButtonStyle: ButtonStyle {
-    var prominent = true
+    var prominent: Bool
+
+    /// Init explícito, para ser acessível de outros arquivos mesmo com propriedades privadas (`prominent: false` é o secundário).
+    init(prominent: Bool = true) {
+        self.prominent = prominent
+    }
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -909,6 +1153,8 @@ struct GeoPaperLabelStyle: LabelStyle {
 /// Ids de rolagem do caso: o topo da tela e cada pista revelada, para a rolagem automática.
 enum GeoScrollAnchor {
     static let top = "geo-case-top"
+    /// Início da etapa atual (bilhete e conteúdo). A rolagem de troca de aba vai até aqui.
+    static let stage = "geo-case-stage"
 
     static func clue(_ number: Int) -> String {
         "geo-case-clue-\(number)"
