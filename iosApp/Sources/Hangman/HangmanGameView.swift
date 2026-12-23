@@ -196,7 +196,7 @@ struct HangmanGameView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .accessibilityLabel(wordSpoken(current))
-            Text("\(current.wrongCount) erros de \(HangmanEngine.maxErrors)")
+            Text(HangmanEngine.errorsText(current.wrongCount))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(DS.Color.textSecondaryDark)
                 .accessibilityIdentifier("hangman-errors")
@@ -411,7 +411,7 @@ struct HangmanGameView: View {
     private func wordDetail(_ result: HangmanWordResult) -> String {
         var parts = [
             "Categoria: \(result.word.categoryName)",
-            "\(result.wrongCount) erros de \(HangmanEngine.maxErrors)"
+            HangmanEngine.errorsText(result.wrongCount)
         ]
         if result.hintUsed {
             parts.append("dica usada")

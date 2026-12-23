@@ -23,6 +23,8 @@ final class NewModesScreenshots: XCTestCase {
         case rootList
         /// Tela cheia (espião, Onde Estou?, partida clássica): sem barra de abas por baixo.
         case modal
+        /// Tela cheia com barra fixa de ação por baixo (Qual bandeira?): o toque tem que ficar acima do topo dessa barra.
+        case modalAboveBar
     }
 
     override func setUp() {
@@ -217,17 +219,13 @@ final class NewModesScreenshots: XCTestCase {
 
     // MARK: Qual bandeira? e Forca Brasileira
 
-    /// 01 menu, 02 primeira bandeira, 03 dica, 04 resposta, 05 segunda bandeira, 06 resposta.
-    /// Partida solo de 2 rodadas: o roteiro não joga as 10 e para na resposta da segunda.
+    /// 02 rodada 1 (pergunta), 03 dica, 04 resposta 1, 05 rodada 2, 06 resposta 2. Não há menu: o cartão abre a primeira rodada.
+    /// Partida de 2 rodadas: o roteiro não joga as 10 e para na resposta da segunda.
     /// Cada espera dura até 20 s; sem a tela, anexa `debug-…` e segue.
+    /// O nome `flags-02-rodada-1` é o que `store-kit/RELEASE_2.2.0.md` usa como captura da loja.
     func testCaptureFlagsMode() {
         launchApp()
         guard openHomeCard("home-card-flags") else { return }
-
-        let start = button("Começar partida", exact: true)
-        let menuReady = start.waitForExistence(timeout: 10)
-        capture("flags-01-menu", when: menuReady, reason: "menu sem 'Começar partida'", settle: 1)
-        guard menuReady, tap(start, in: .modal, "Começar partida (bandeiras)") else { return }
 
         guard playFlagsRound(question: "flags-02-rodada-1", hint: "flags-03-dica", answer: "flags-04-resposta-1"),
               advanceFlags()
@@ -287,15 +285,16 @@ final class NewModesScreenshots: XCTestCase {
 
         if let hint = hint {
             let hintButton = anyElement(id: "flags-hint")
-            let hinted = hintButton.exists && tap(hintButton, in: .modal, "dica da bandeira")
+            let hinted = hintButton.exists && tap(hintButton, in: .modalAboveBar, "dica da bandeira")
             capture(hint, when: hinted, reason: "botão 'flags-hint' ausente ou não tocou", settle: 1)
         }
 
+        // Erro não encerra a rodada: a opção errada fica desabilitada e o teste tenta a próxima.
         let next = anyElement(id: "flags-next")
         for index in 0..<4 where !next.exists {
             let option = anyElement(id: "flags-option-\(index)")
             if option.exists, option.isEnabled {
-                tap(option, in: .modal, "bandeira, opção \(index)")
+                tap(option, in: .modalAboveBar, "bandeira, opção \(index)")
                 pause(1)
             }
         }
@@ -629,7 +628,7 @@ final class NewModesScreenshots: XCTestCase {
             return element.exists
         }
         // Em tela cheia o botão "Sair" fica logo abaixo da barra de status, por isso o topo é mais baixo.
-        let top = app.frame.minY + (area == .modal ? 40 : 120)
+        let top = app.frame.minY + (area == .rootList ? 120 : 40)
         let covered = coveredTop(in: area)
         func isVisible(_ frame: CGRect) -> Bool {
             frame.height > 0 && frame.midY >= top && frame.minY + 12 <= covered
@@ -651,11 +650,16 @@ final class NewModesScreenshots: XCTestCase {
     }
 
     /// Altura (y, em pontos) a partir da qual a tela fica coberta: a barra de abas nas listas, o fim da tela nas outras.
+    /// Com barra fixa de ação (`modalAboveBar`), o topo dessa barra, que é o botão "Não sei" ou "flags-next".
     private func coveredTop(in area: Area) -> CGFloat {
         let screen = app.frame
         switch area {
         case .tabBar, .modal:
             return screen.maxY - 40
+        case .modalAboveBar:
+            let bar = [anyElement(id: "flags-next"), button("Não sei")].first { $0.exists }
+            guard let action = bar else { return screen.maxY - 40 }
+            return action.frame.minY - 16
         case .rootList:
             let tab = anyElement(id: "tab.home")
             let tabTop = tab.exists ? tab.frame.minY : screen.maxY - 100

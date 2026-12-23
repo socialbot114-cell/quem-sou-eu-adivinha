@@ -11,10 +11,15 @@ enum HangmanEngine {
     static let revealCost = 15
     static let wordMaxScore = 100
     static let soloMaxScore = 500
-    /// Teclado QWERTY em três fileiras.
-    static let keyRows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
+    /// Teclado em quatro fileiras de até sete teclas, em ordem alfabética. A última fileira tem 5 letras; a view completa com vazios.
+    static let keyRows = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "VWXYZ"]
     static let letters: Set<String> = Set(keyRows.joined().map { String($0) })
     static let vowels: Set<String> = ["A", "E", "I", "O", "U"]
+
+    /// "1 erro de 6", "0 erros de 6", "2 erros de 6". Pt-BR: o singular vale só para 1.
+    static func errorsText(_ count: Int) -> String {
+        "\(count) \(count == 1 ? "erro" : "erros") de \(maxErrors)"
+    }
 
     /// Maiúscula sem acento e sem cedilha: "Ilhéus" vira "ILHEUS" e "Ç" vira "C".
     static func normalize(_ text: String) -> String {

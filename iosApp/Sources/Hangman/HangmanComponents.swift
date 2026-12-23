@@ -71,32 +71,43 @@ struct HangmanFigure: View {
     }
 }
 
-/// Teclado QWERTY em três fileiras. Letra usada fica desabilitada: acerto em lime, erro em coral e riscada.
-/// Atenção: com 10 teclas na linha de cima, a largura de cada tecla num iPhone de 390 pt fica perto de 31 pt.
+/// Teclado em quatro fileiras de sete colunas (A-G, H-N, O-U, V-Z; as duas últimas posições da quarta são vazias).
+/// Cada tecla tem altura de 48 pt e largura de pelo menos 44 pt; em 393 pt de tela a largura fica perto de 46 pt.
+/// Letra usada fica desabilitada: acerto em lime, erro em coral e riscada.
 struct HangmanKeyboard: View {
     let round: HangmanRound
     let isEnabled: Bool
     let onTap: (String) -> Void
 
-    private static let keyHeight: CGFloat = 46
-    private static let gap: CGFloat = 5
+    private static let keyHeight: CGFloat = 48
+    private static let minKeyWidth: CGFloat = 44
+    private static let columns = 7
+    private static let gap: CGFloat = 6
 
     var body: some View {
         GeometryReader { proxy in
-            let keyWidth = max(24, (proxy.size.width - 9 * HangmanKeyboard.gap) / 10)
-            VStack(spacing: HangmanKeyboard.gap + 1) {
+            let spacing = CGFloat(HangmanKeyboard.columns - 1) * HangmanKeyboard.gap
+            let keyWidth = max(HangmanKeyboard.minKeyWidth, (proxy.size.width - spacing) / CGFloat(HangmanKeyboard.columns))
+            VStack(spacing: HangmanKeyboard.gap) {
                 ForEach(HangmanEngine.keyRows, id: \.self) { row in
+                    let letters = row.map { String($0) }
                     HStack(spacing: HangmanKeyboard.gap) {
-                        ForEach(row.map { String($0) }, id: \.self) { letter in
-                            key(letter)
-                                .frame(width: keyWidth, height: HangmanKeyboard.keyHeight)
+                        ForEach(0..<HangmanKeyboard.columns, id: \.self) { column in
+                            if column < letters.count {
+                                key(letters[column])
+                                    .frame(width: keyWidth, height: HangmanKeyboard.keyHeight)
+                            } else {
+                                Color.clear
+                                    .frame(width: keyWidth, height: HangmanKeyboard.keyHeight)
+                                    .accessibilityHidden(true)
+                            }
                         }
                     }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .frame(height: 3 * HangmanKeyboard.keyHeight + 2 * (HangmanKeyboard.gap + 1))
+        .frame(height: 4 * HangmanKeyboard.keyHeight + 3 * HangmanKeyboard.gap)
     }
 
     private func key(_ letter: String) -> some View {

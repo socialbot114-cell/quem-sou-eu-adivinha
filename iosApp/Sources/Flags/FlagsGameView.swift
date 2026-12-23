@@ -46,6 +46,8 @@ struct FlagsGameView: View {
     @State private var successTick = 0
     @State private var errorTick = 0
     @State private var hintTick = 0
+    /// Altura medida da barra inferior fixa: o fim da rolagem fica acima dela.
+    @State private var bottomBarHeight: CGFloat = 0
 
     private var currentRound: FlagsRound? {
         rounds.indices.contains(index) ? rounds[index] : nil
@@ -88,8 +90,13 @@ struct FlagsGameView: View {
                 header
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                bottomBar
+                bottomBar.background(
+                    GeometryReader { proxy in
+                        Color.clear.preference(key: BottomBarHeightKey.self, value: proxy.size.height)
+                    }
+                )
             }
+            .onPreferenceChange(BottomBarHeightKey.self) { bottomBarHeight = $0 }
             .navigationTitle("Qual bandeira?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(DS.Color.bgImmersive, for: .navigationBar)
@@ -200,7 +207,7 @@ struct FlagsGameView: View {
 
     private func roundScroll(_ round: FlagsRound) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: DS.Space.l) {
+            VStack(alignment: .leading, spacing: DS.Space.m) {
                 flagCard(round.answer)
                 Text("De qual país é esta bandeira?")
                     .font(.title2.weight(.bold))
@@ -218,7 +225,9 @@ struct FlagsGameView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, DS.Space.l)
-            .padding(.vertical, DS.Space.l)
+            .padding(.top, DS.Space.m)
+            // Folga igual à altura da barra fixa: a última opção sobe até acima dela na rolagem.
+            .padding(.bottom, bottomBarHeight + DS.Space.m)
         }
         .animation(reduceMotion ? nil : DS.Motion.fast, value: phase)
     }
@@ -227,19 +236,19 @@ struct FlagsGameView: View {
 
     private func flagCard(_ country: FlagsCountry) -> some View {
         Text(FlagsEngine.flagEmoji(iso: country.extras.iso) ?? "?")
-            .font(.system(size: 120))
+            .font(.system(size: 72))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
-            .frame(maxWidth: 240)
+            .frame(maxWidth: 160)
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Bandeira a adivinhar")
             .accessibilityValue(FlagsEngine.colorDescription(country.extras.coresDaBandeira))
-            .dsCard(dark: true)
+            .dsCard(dark: true, padding: DS.Space.m)
     }
 
     private func cluesCard(_ country: FlagsCountry) -> some View {
-        VStack(alignment: .leading, spacing: DS.Space.m) {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
             DSMicroLabel("Pistas")
             clueRow("Dica 1", clue(country, at: 0))
             if paidHints >= 1 {
@@ -261,7 +270,7 @@ struct FlagsGameView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard(dark: true)
+        .dsCard(dark: true, padding: DS.Space.l)
     }
 
     private func clueRow(_ title: String, _ text: String) -> some View {
@@ -313,9 +322,10 @@ struct FlagsGameView: View {
                         .foregroundStyle(optionText(state))
                 }
             }
+            .accessibilityElement(children: .combine)
             .padding(.horizontal, DS.Space.l)
-            .padding(.vertical, DS.Space.m)
-            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+            .padding(.vertical, DS.Space.s)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
             .background(optionFill(state), in: shape)
             .overlay {
                 shape.strokeBorder(optionStroke(state), lineWidth: 1)
@@ -547,6 +557,15 @@ struct FlagsGameView: View {
 
     private func announce(_ text: String) {
         UIAccessibility.post(notification: .announcement, argument: text)
+    }
+}
+
+/// Altura da barra inferior fixa, lida por `onPreferenceChange` (iOS 17 não tem `onGeometryChange`).
+private struct BottomBarHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
     }
 }
 
