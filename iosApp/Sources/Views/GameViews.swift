@@ -47,9 +47,15 @@ struct CategoryView: View {
     let onSelect: (Category) -> Void
     var onSpy: (() -> Void)? = nil
     var onGeo: (() -> Void)? = nil
+    var onFlags: (() -> Void)? = nil
+    var onHangman: (() -> Void)? = nil
 
     private var categories: [Category] {
         Category.allCases.filter { $0 != .all && count(for: $0) >= 12 }
+    }
+
+    private var hasOtherModes: Bool {
+        onSpy != nil || onGeo != nil || onFlags != nil || onHangman != nil
     }
 
     var body: some View {
@@ -58,7 +64,7 @@ struct CategoryView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
                         intro
-                        if onSpy != nil || onGeo != nil {
+                        if hasOtherModes {
                             otherModes
                         }
                         categoriesSection
@@ -95,6 +101,14 @@ struct CategoryView: View {
             if let onGeo {
                 GameModeCard(kind: .geo, identifier: "mode.geo", action: onGeo)
                     .modeEntrance(delay: 0.1)
+            }
+            if let onFlags {
+                GameModeCard(kind: .flags, identifier: "mode.flags", action: onFlags)
+                    .modeEntrance(delay: 0.16)
+            }
+            if let onHangman {
+                GameModeCard(kind: .hangman, identifier: "mode.hangman", action: onHangman)
+                    .modeEntrance(delay: 0.22)
             }
         }
     }
@@ -215,15 +229,17 @@ private struct CategoryProgressBar: View {
     }
 }
 
-/// Os três modos de jogo. Textos e cores ficam aqui para a Home e a aba Jogar não divergirem.
+/// Os modos de jogo. Textos e cores ficam aqui para a Home e a aba Jogar não divergirem.
 enum GameModeKind {
-    case classic, spy, geo
+    case classic, spy, geo, flags, hangman
 
     var title: String {
         switch self {
         case .classic: "Quem Sou Eu?"
         case .spy: "Quem é o Impostor?"
         case .geo: "Onde Estou?"
+        case .flags: "Qual bandeira?"
+        case .hangman: "Forca Brasileira"
         }
     }
 
@@ -232,6 +248,8 @@ enum GameModeKind {
         case .classic: "Quem é a pessoa ou personagem?"
         case .spy: "Quem está mentindo?"
         case .geo: "Qual é o país ou cidade?"
+        case .flags: "Reconheça o país pela bandeira."
+        case .hangman: "Adivinhe a palavra letra por letra."
         }
     }
 
@@ -240,6 +258,8 @@ enum GameModeKind {
         case .classic: "person.fill.questionmark"
         case .spy: "eye.slash.fill"
         case .geo: "globe.americas.fill"
+        case .flags: "flag.fill"
+        case .hangman: "textformat.abc"
         }
     }
 
@@ -249,6 +269,8 @@ enum GameModeKind {
         case .classic: DS.Color.brandPurple
         case .spy: calmHex(0xC2413B)
         case .geo: calmHex(0x0F766E)
+        case .flags: calmHex(0x2563EB)
+        case .hangman: calmHex(0xB45309)
         }
     }
 
@@ -976,28 +998,78 @@ private struct GameHelpView: View {
     var body: some View {
         NavigationStack {
             DSLightCanvas {
-                VStack(spacing: DS.Space.l) {
-                    DSMascotView(size: 190)
-                    Text("Como investigar")
-                        .font(.system(.title, design: .rounded, weight: .bold))
-                        .foregroundStyle(DesignSystem.Palette.lightInk)
-                    VStack(alignment: .leading, spacing: 14) {
-                        HelpRow(number: "1", text: "Pense em alguém da categoria escolhida.")
-                        HelpRow(number: "2", text: "Responda com sinceridade. Não existe resposta errada.")
-                        HelpRow(number: "3", text: "Use “Não sei” quando estiver em dúvida.")
-                        HelpRow(number: "4", text: "Respondeu errado? Toque em “Desfazer última resposta”.")
-                        HelpRow(number: "5", text: "Espere o palpite da Princesa Detetive.")
+                ScrollView {
+                    VStack(spacing: DS.Space.l) {
+                        DSMascotView(size: 190)
+                        Text("Como investigar")
+                            .font(.system(.title, design: .rounded, weight: .bold))
+                            .foregroundStyle(DesignSystem.Palette.lightInk)
+                        VStack(alignment: .leading, spacing: 14) {
+                            HelpRow(number: "1", text: "Pense em alguém da categoria escolhida.")
+                            HelpRow(number: "2", text: "Responda com sinceridade. Não existe resposta errada.")
+                            HelpRow(number: "3", text: "Use “Não sei” quando estiver em dúvida.")
+                            HelpRow(number: "4", text: "Respondeu errado? Toque em “Desfazer última resposta”.")
+                            HelpRow(number: "5", text: "Espere o palpite da Princesa Detetive.")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .dsCard(dark: false)
+                        VStack(alignment: .leading, spacing: DS.Space.m) {
+                            Text("Outros modos")
+                                .font(.headline)
+                                .foregroundStyle(DesignSystem.Palette.lightInk)
+                                .accessibilityAddTraits(.isHeader)
+                            HelpModeRow(
+                                symbol: GameModeKind.flags.symbol,
+                                accent: GameModeKind.flags.accent,
+                                title: GameModeKind.flags.title,
+                                text: "Veja a bandeira e escolha o país entre 4 opções. Há 3 dicas para ajudar."
+                            )
+                            HelpModeRow(
+                                symbol: GameModeKind.hangman.symbol,
+                                accent: GameModeKind.hangman.accent,
+                                title: GameModeKind.hangman.title,
+                                text: "Adivinhe a palavra letra por letra. Seis erros e a forca cai."
+                            )
+                            HelpModeRow(
+                                symbol: "iphone",
+                                accent: DS.Color.brandPurple,
+                                title: "Passa o celular",
+                                text: "Na Forca, de 2 a 6 jogadores. Quem escreve a palavra vê a tela sozinho e depois passa o celular ao grupo para adivinhar junto."
+                            )
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .dsCard(dark: false)
+                        Button("Continuar jogando") { dismiss() }.buttonStyle(DSPrimaryButtonStyle())
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .dsCard(dark: false)
-                    Button("Continuar jogando") { dismiss() }.buttonStyle(DSPrimaryButtonStyle())
-                    Spacer()
+                    .padding(22)
                 }
-                .padding(22)
             }
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Fechar") { dismiss() } } }
         }
         .presentationDetents([.large])
+    }
+}
+
+/// Linha de modo na sheet de ajuda: ícone em tile com o acento do modo, nome em negrito e uma frase.
+private struct HelpModeRow: View {
+    let symbol: String
+    let accent: Color
+    let title: String
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: DS.Space.m) {
+            CardIconTile(symbol: symbol, accent: accent)
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
+                Text(title)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(DesignSystem.Palette.lightInk)
+                Text(text)
+                    .font(.subheadline)
+                    .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

@@ -20,7 +20,8 @@ enum GeoStage: String, CaseIterable, Identifiable {
     }
 }
 
-/// Abas da investigação, na barra inferior. É um controle segmentado de verdade, com um ponto de novidade por aba.
+/// Abas da investigação, na barra inferior. É um controle segmentado de verdade, sem pontos visuais de aviso.
+/// A novidade continua disponível para VoiceOver no valor do controle.
 /// Em texto grande de acessibilidade vira menu, porque os nomes das etapas não cabem nos segmentos.
 struct GeoStageTabs: View {
     @Binding var selection: GeoStage
@@ -62,9 +63,6 @@ struct GeoStageTabs: View {
             .pickerStyle(.segmented)
             .accessibilityLabel("Etapa do caso")
             .accessibilityValue(noveltyText)
-            .overlay {
-                novelties
-            }
         }
     }
 
@@ -74,40 +72,7 @@ struct GeoStageTabs: View {
         }
     }
 
-    /// Pontos de novidade: um sobre Pistas e outro sobre Perguntas, quando há algo que o jogador ainda não viu.
-    private var novelties: some View {
-        GeometryReader { proxy in
-            let segment = proxy.size.width / CGFloat(GeoStage.allCases.count)
-            ZStack(alignment: .topLeading) {
-                if unseenClue {
-                    noveltyDot(index: stageIndex(.clues), segment: segment)
-                }
-                if unseenAnswer {
-                    noveltyDot(index: stageIndex(.questions), segment: segment)
-                }
-            }
-            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-
-    private func stageIndex(_ stage: GeoStage) -> Int {
-        GeoStage.allCases.firstIndex(of: stage) ?? 0
-    }
-
-    /// Ponto no canto de cima e à direita do segmento, longe do rótulo.
-    private func noveltyDot(index: Int, segment: CGFloat) -> some View {
-        Circle()
-            .fill(GeoTheme.brass)
-            .overlay {
-                Circle().stroke(GeoTheme.navyTop, lineWidth: 1.5)
-            }
-            .frame(width: 8, height: 8)
-            .offset(x: segment * CGFloat(index + 1) - 14, y: 4)
-    }
-
-    /// Texto para VoiceOver: o ponto não é lido sozinho, então a novidade vai no valor do controle.
+    /// Texto para VoiceOver: a novidade de Pistas e Perguntas vai no valor do controle.
     private var noveltyText: String {
         var parts: [String] = []
         if unseenClue { parts.append("pista nova") }

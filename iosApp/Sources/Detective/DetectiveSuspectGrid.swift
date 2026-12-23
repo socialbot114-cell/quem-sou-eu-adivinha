@@ -31,8 +31,8 @@ struct DetectiveSuspectGrid: View {
     var selectedID: String?
     var onSelect: ((DetectiveSuspect) -> Void)?
 
-    /// Região escolhida no filtro. Nil mostra todos.
-    @State private var regionFilter: String?
+    /// Região escolhida no filtro. Fica em @AppStorage porque a grade é recriada ao trocar de aba; vazio mostra todos.
+    @AppStorage("detective.regionFilter") private var storedRegion = ""
 
     init(suspects: [DetectiveSuspect], selectedID: String? = nil, onSelect: ((DetectiveSuspect) -> Void)? = nil) {
         self.suspects = suspects
@@ -51,6 +51,11 @@ struct DetectiveSuspectGrid: View {
         let known = DetectiveRegion.order.filter { present.contains($0) }
         let extra = present.subtracting(DetectiveRegion.order).sorted()
         return known + extra
+    }
+
+    /// Região em uso. Só vale se algum suspeito atual estiver nela: um filtro guardado de outro caso não esconde tudo.
+    private var regionFilter: String? {
+        regionChoices.contains(storedRegion) ? storedRegion : nil
     }
 
     private var visibleSuspects: [DetectiveSuspect] {
@@ -103,7 +108,7 @@ struct DetectiveSuspectGrid: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 DetectiveRegionChip(title: "Todos", count: suspects.count, isSelected: regionFilter == nil) {
-                    regionFilter = nil
+                    storedRegion = ""
                 }
                 ForEach(regionChoices, id: \.self) { region in
                     DetectiveRegionChip(
@@ -111,7 +116,7 @@ struct DetectiveSuspectGrid: View {
                         count: suspects.filter { $0.region == region }.count,
                         isSelected: regionFilter == region
                     ) {
-                        regionFilter = region
+                        storedRegion = region
                     }
                 }
             }

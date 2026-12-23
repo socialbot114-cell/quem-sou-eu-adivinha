@@ -1,0 +1,3751 @@
+{
+  "version": 1,
+  "origem": "data/filmes.json",
+  "items": [
+    {
+      "id": "cidade-de-deus",
+      "nome": "Cidade de Deus",
+      "aliases": [
+        "cidade de deus"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🐔 🔫 🏃",
+        "🐔 🔫 🏠 🏃 🌃",
+        "🐔 🔫 🏠 📸 🚬 💀"
+      ],
+      "alternativas": [
+        "tropa-de-elite",
+        "carandiru",
+        "pixote-a-lei-do-mais-fraco"
+      ],
+      "extras": {
+        "ano": 2002,
+        "dica": "Uma favela carioca dos anos 60 a 80 vista por um jovem que sonha em ser fotógrafo de jornal.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "tropa-de-elite",
+      "nome": "Tropa de Elite",
+      "aliases": [
+        "tropa de elite",
+        "tropa 1"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "💀 🔫 🪖",
+        "🪖 🔫 💀 🚔 🎯",
+        "🪖 🔫 💀 🚔 🎯 🩸"
+      ],
+      "alternativas": [
+        "cidade-de-deus",
+        "carandiru",
+        "bacurau"
+      ],
+      "extras": {
+        "ano": 2007,
+        "dica": "Um capitão de uma unidade especial da polícia quer deixar a função antes do nascimento do filho e precisa treinar um substituto.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "central-do-brasil",
+      "nome": "Central do Brasil",
+      "aliases": [
+        "central do brasil"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🚉 📮 🧳",
+        "🚉 📮 🧒 🚌 🙏",
+        "🚉 📮 🧒 🚌 🙏 📝"
+      ],
+      "alternativas": [
+        "vidas-secas",
+        "que-horas-ela-volta",
+        "pixote-a-lei-do-mais-fraco"
+      ],
+      "extras": {
+        "ano": 1998,
+        "dica": "Uma ex-professora que escreve cartas para analfabetos numa estação do Rio acaba cuidando de um menino órfão.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "carandiru",
+      "nome": "Carandiru",
+      "aliases": [
+        "carandiru"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🩺 🔒 🚪",
+        "🩺 🔒 🚪 🧱 ⚽",
+        "🧱 🔒 🩺 🦠 🏥 🎶"
+      ],
+      "alternativas": [
+        "tropa-de-elite",
+        "pixote-a-lei-do-mais-fraco",
+        "cidade-de-deus"
+      ],
+      "extras": {
+        "ano": 2003,
+        "dica": "Dentro de um grande presídio paulista, um médico atende detentos e presencia um massacre em 1992.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "o-auto-da-compadecida",
+      "nome": "O Auto da Compadecida",
+      "aliases": [
+        "o auto da compadecida",
+        "auto da compadecida",
+        "compadecida"
+      ],
+      "categoria": "comedia",
+      "nivel": 1,
+      "pistas": [
+        "🐷 😇 🤡",
+        "🐷 😇 🤠 🙏 🌵",
+        "🐷 😇 🤠 🌵 😈 ⛪"
+      ],
+      "alternativas": [
+        "lisbela-e-o-prisioneiro",
+        "dona-flor-e-seus-dois-maridos",
+        "bacurau"
+      ],
+      "extras": {
+        "ano": 2000,
+        "dica": "No sertão nordestino, dois espertalhões driblam padres, coronéis e até o diabo para sobreviver.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "dona-flor-e-seus-dois-maridos",
+      "nome": "Dona Flor e Seus Dois Maridos",
+      "aliases": [
+        "dona flor e seus dois maridos",
+        "dona flor"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "🍲 💃 👨",
+        "🍲 💃 👻 👨 💍",
+        "🍲 👻 🎲 🍺 💍 🎶"
+      ],
+      "alternativas": [
+        "macunaima",
+        "se-eu-fosse-voce",
+        "o-auto-da-compadecida"
+      ],
+      "extras": {
+        "ano": 1976,
+        "dica": "Uma quituteira baiana fica viúva de um homem boêmio que, depois de morto, volta para as noites de amor.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "pixote-a-lei-do-mais-fraco",
+      "nome": "Pixote - A Lei do Mais Fraco",
+      "aliases": [
+        "pixote a lei do mais fraco",
+        "pixote"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🧒 🚔 🔫",
+        "🧒 🚔 🔫 🏢 🚓",
+        "🧒 🚔 🔫 🏢 🚓 💊"
+      ],
+      "alternativas": [
+        "central-do-brasil",
+        "vidas-secas",
+        "cidade-de-deus"
+      ],
+      "extras": {
+        "ano": 1980,
+        "dica": "Um menor abandonado é internado num reformatório e, ao sair para as ruas de São Paulo, se envolve com o crime.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "lisbela-e-o-prisioneiro",
+      "nome": "Lisbela e o Prisioneiro",
+      "aliases": [
+        "lisbela e o prisioneiro",
+        "lisbela"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "🎭 💘 🔫",
+        "🎭 💘 🔫 🎬 🤠",
+        "🎭 💘 🔫 🎬 🤠 🌵"
+      ],
+      "alternativas": [
+        "o-auto-da-compadecida",
+        "dona-flor-e-seus-dois-maridos",
+        "se-eu-fosse-voce"
+      ],
+      "extras": {
+        "ano": 2003,
+        "dica": "Um golpista do interior se faz passar por homem perigoso para conquistar uma moça que sonha com o cinema.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "se-eu-fosse-voce",
+      "nome": "Se Eu Fosse Você",
+      "aliases": [
+        "se eu fosse voce"
+      ],
+      "categoria": "comedia",
+      "nivel": 1,
+      "pistas": [
+        "👫 🔄 💑",
+        "👫 🔄 💑 👔 👗",
+        "👫 🔄 💑 👔 👗 🤯"
+      ],
+      "alternativas": [
+        "minha-mae-e-uma-peca",
+        "lisbela-e-o-prisioneiro",
+        "o-auto-da-compadecida"
+      ],
+      "extras": {
+        "ano": 2006,
+        "dica": "Um casal em crise acorda com os corpos trocados e precisa entender a rotina um do outro.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "minha-mae-e-uma-peca",
+      "nome": "Minha Mãe é uma Peça",
+      "aliases": [
+        "minha mae e uma peca"
+      ],
+      "categoria": "comedia",
+      "nivel": 1,
+      "pistas": [
+        "👵 😂 📱",
+        "👵 😂 📱 🍰 🛒",
+        "👵 😂 📱 🍰 🛒 🤪"
+      ],
+      "alternativas": [
+        "se-eu-fosse-voce",
+        "o-palhaco",
+        "lula-o-filho-do-brasil"
+      ],
+      "extras": {
+        "ano": 2013,
+        "dica": "Uma senhora espalhafatosa e cheia de opiniões tumultua a vida do filho adulto, que só queria um pouco de paz em casa.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "o-palhaco",
+      "nome": "O Palhaço",
+      "aliases": [
+        "o palhaco",
+        "palhaco"
+      ],
+      "categoria": "comedia",
+      "nivel": 3,
+      "pistas": [
+        "🤡 🎪 🎈",
+        "🤡 🎪 🎈 🚌 🎶",
+        "🤡 🎪 🎈 🚌 🎶 🌵"
+      ],
+      "alternativas": [
+        "minha-mae-e-uma-peca",
+        "dois-filhos-de-francisco",
+        "bye-bye-brasil"
+      ],
+      "extras": {
+        "ano": 2011,
+        "dica": "Um artista de circo itinerante se pergunta se ainda consegue fazer o público rir e que tipo de vida quer levar.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "bacurau",
+      "nome": "Bacurau",
+      "aliases": [
+        "bacurau"
+      ],
+      "categoria": "suspense",
+      "nivel": 3,
+      "pistas": [
+        "🛸 🔫 🌵",
+        "🛸 🔫 🌵 🐎 🚌",
+        "🛸 🔫 🌵 🐎 👽 🩸"
+      ],
+      "alternativas": [
+        "cidade-de-deus",
+        "tropa-de-elite",
+        "vidas-secas"
+      ],
+      "extras": {
+        "ano": 2019,
+        "dica": "Num vilarejo do sertão, os moradores descobrem que sumiram do mapa e precisam se defender de visitantes estranhos.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "que-horas-ela-volta",
+      "nome": "Que Horas Ela Volta?",
+      "aliases": [
+        "que horas ela volta"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🏠 🍽 👩",
+        "🏠 🍽 👩 🧳 🏊",
+        "🏠 🍽 👩 🧳 🏊 🌊"
+      ],
+      "alternativas": [
+        "central-do-brasil",
+        "bacurau",
+        "hoje-eu-quero-voltar-sozinho"
+      ],
+      "extras": {
+        "ano": 2015,
+        "dica": "Uma empregada doméstica que vive há anos na casa de uma família vê a filha chegar de viagem e mudar tudo.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "os-normais-o-filme",
+      "nome": "Os Normais - O Filme",
+      "aliases": [
+        "os normais o filme",
+        "os normais"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "📺 😂 👫",
+        "📺 😂 👫 🚗 🏠",
+        "📺 😂 👫 🚗 🏠 💍"
+      ],
+      "alternativas": [
+        "se-eu-fosse-voce",
+        "minha-mae-e-uma-peca",
+        "que-horas-ela-volta"
+      ],
+      "extras": {
+        "ano": 2003,
+        "dica": "Um casal comum enfrenta as trapalhadas do dia a dia, com discussões, pequenas crises e muito humor.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "turma-da-monica-lacos",
+      "nome": "Turma da Mônica: Laços",
+      "aliases": [
+        "turma da monica lacos",
+        "turma da monica"
+      ],
+      "categoria": "aventura",
+      "nivel": 1,
+      "pistas": [
+        "🐰 🐕 🍉",
+        "🐰 🐕 🍉 🌳 🧼",
+        "🐰 🐕 🍉 🌳 🧼 🪁"
+      ],
+      "alternativas": [
+        "os-trapalhoes-e-o-rei-do-futebol",
+        "rio",
+        "minha-mae-e-uma-peca"
+      ],
+      "extras": {
+        "ano": 2019,
+        "dica": "Um grupo de amigos de bairro vive aventuras cheias de travessuras, com uma amizade que nunca se desfaz.",
+        "categoria_original": "Aventura"
+      }
+    },
+    {
+      "id": "os-trapalhoes-e-o-rei-do-futebol",
+      "nome": "Os Trapalhões e o Rei do Futebol",
+      "aliases": [
+        "os trapalhoes e o rei do futebol",
+        "trapalhoes e o rei do futebol"
+      ],
+      "categoria": "comedia",
+      "nivel": 3,
+      "pistas": [
+        "⚽ 🤣 👑",
+        "⚽ 🤣 👑 🥅 🏆",
+        "⚽ 🤣 👑 🥅 🏆 🎺"
+      ],
+      "alternativas": [
+        "turma-da-monica-lacos",
+        "cidade-de-deus",
+        "tropa-de-elite"
+      ],
+      "extras": {
+        "ano": 1986,
+        "dica": "Quatro comediantes se metem numa aventura futebolística ao lado do maior craque de todos os tempos.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "dois-filhos-de-francisco",
+      "nome": "Dois Filhos de Francisco",
+      "aliases": [
+        "dois filhos de francisco"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🎤 🤠 🎶",
+        "🎤 🤠 🎶 🐎 🏠",
+        "🎤 🤠 🎶 🐎 🏠 🎸"
+      ],
+      "alternativas": [
+        "lula-o-filho-do-brasil",
+        "o-palhaco",
+        "cazuza-o-tempo-nao-para"
+      ],
+      "extras": {
+        "ano": 2005,
+        "dica": "Irmãos do interior de Goiás tentam a vida na música sertaneja e enfrentam muitas dificuldades até o sucesso.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "lula-o-filho-do-brasil",
+      "nome": "Lula, o Filho do Brasil",
+      "aliases": [
+        "lula o filho do brasil",
+        "lula"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🏭 ✊ 🚩",
+        "🏭 ✊ 🚩 🔧 ⚽",
+        "🏭 ✊ 🚩 🔧 🎤 📰"
+      ],
+      "alternativas": [
+        "dois-filhos-de-francisco",
+        "vidas-secas",
+        "cazuza-o-tempo-nao-para"
+      ],
+      "extras": {
+        "ano": 2009,
+        "dica": "Um menino pobre do Nordeste chega a São Paulo, cresce e se torna líder sindical de metalúrgicos.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "tropa-de-elite-2",
+      "nome": "Tropa de Elite 2",
+      "aliases": [
+        "tropa de elite 2",
+        "o inimigo agora e outro",
+        "tropa 2"
+      ],
+      "categoria": "acao",
+      "nivel": 2,
+      "pistas": [
+        "🪖 💰 🌃",
+        "🔫 🚔 🌃 💰 🪖",
+        "🔫 🚔 🌃 💰 🪖 🏢"
+      ],
+      "alternativas": [
+        "tropa-de-elite",
+        "cidade-de-deus",
+        "carandiru"
+      ],
+      "extras": {
+        "ano": 2010,
+        "dica": "Anos depois, o protagonista enfrenta agora políticos corruptos e milicianos que dominam bairros inteiros.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "bye-bye-brasil",
+      "nome": "Bye Bye Brasil",
+      "aliases": [
+        "bye bye brasil"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🚐 🎪 🪕",
+        "🚐 🎪 🪕 🌽 📺",
+        "🚐 🎪 🪕 🌽 📺 🎶"
+      ],
+      "alternativas": [
+        "o-palhaco",
+        "macunaima",
+        "vidas-secas"
+      ],
+      "extras": {
+        "ano": 1979,
+        "dica": "Uma caravana de artistas itinerantes percorre o interior do país dos anos 70 levando shows para cidades pequenas.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "macunaima",
+      "nome": "Macunaíma",
+      "aliases": [
+        "macunaima"
+      ],
+      "categoria": "comedia",
+      "nivel": 3,
+      "pistas": [
+        "🦥 🌳 🐍",
+        "🦥 🌳 🐍 🐆 🦜",
+        "🦥 🌳 🐍 🐆 🦜 🌊"
+      ],
+      "alternativas": [
+        "bye-bye-brasil",
+        "dona-flor-e-seus-dois-maridos",
+        "vidas-secas"
+      ],
+      "extras": {
+        "ano": 1969,
+        "dica": "Um herói preguiçoso e sem caráter nasce na floresta e viaja para a cidade grande em busca de um amuleto perdido.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "o-pagador-de-promessas",
+      "nome": "O Pagador de Promessas",
+      "aliases": [
+        "o pagador de promessas",
+        "pagador de promessas"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🙏 ⛪ 🌾",
+        "🙏 ⛪ 🪵 🐴 🌞",
+        "🙏 ⛪ 🪵 🐴 🌞 🥁"
+      ],
+      "alternativas": [
+        "vidas-secas",
+        "bye-bye-brasil",
+        "o-auto-da-compadecida"
+      ],
+      "extras": {
+        "ano": 1962,
+        "dica": "Um homem do interior carrega uma cruz pesada por longas distâncias para cumprir um voto religioso, mas a cidade não o recebe bem.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "vidas-secas",
+      "nome": "Vidas Secas",
+      "aliases": [
+        "vidas secas"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🌵 🐕 🔥",
+        "🌵 🐕 🔥 🐄 🥀",
+        "🌵 🐕 🔥 🐄 🥀 🪨"
+      ],
+      "alternativas": [
+        "a-hora-da-estrela",
+        "central-do-brasil",
+        "o-pagador-de-promessas"
+      ],
+      "extras": {
+        "ano": 1963,
+        "dica": "Uma família de retirantes nordestinos enfrenta a estiagem, a fome e a perda do cachorro que os acompanha na jornada.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "a-hora-da-estrela",
+      "nome": "A Hora da Estrela",
+      "aliases": [
+        "a hora da estrela",
+        "hora da estrela"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🌟 📖 👩",
+        "🌟 📖 👩 🏙 💔",
+        "🌟 📖 👩 🏙 💔 🌙"
+      ],
+      "alternativas": [
+        "vidas-secas",
+        "central-do-brasil",
+        "pixote-a-lei-do-mais-fraco"
+      ],
+      "extras": {
+        "ano": 1985,
+        "dica": "Uma datilógrafa nordestina e pobre vive sozinha numa grande cidade e sonha com uma vida que nunca alcança.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "o-quatrilho",
+      "nome": "O Quatrilho",
+      "aliases": [
+        "o quatrilho",
+        "quatrilho"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🍷 🥖 🌾",
+        "🍷 🥖 🌾 🐄 💒",
+        "🍷 🥖 🌾 🐄 💒 🏡"
+      ],
+      "alternativas": [
+        "vidas-secas",
+        "dona-flor-e-seus-dois-maridos",
+        "tieta-do-agreste"
+      ],
+      "extras": {
+        "ano": 1995,
+        "dica": "Dois casais de imigrantes italianos no interior do Sul enfrentam ciúmes e disputas durante um jogo de cartas.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "o-pai-o",
+      "nome": "Ó Pai, Ó",
+      "aliases": [
+        "o pai o"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "🪘 🎭 🏠",
+        "🪘 🎭 🏠 🧹 🎶",
+        "🪘 🎭 🏠 🧹 🎶 🌞"
+      ],
+      "alternativas": [
+        "que-horas-ela-volta",
+        "hoje-eu-quero-voltar-sozinho",
+        "cidade-de-deus"
+      ],
+      "extras": {
+        "ano": 2007,
+        "dica": "Moradores de um cortiço numa região histórica de Salvador vivem entre festas, disputas e sonhos de melhorar de vida.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "hoje-eu-quero-voltar-sozinho",
+      "nome": "Hoje Eu Quero Voltar Sozinho",
+      "aliases": [
+        "hoje eu quero voltar sozinho"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🏫 👬 💌",
+        "🏫 👬 💌 🦯 📚",
+        "🏫 👬 💌 🦯 📚 🏊"
+      ],
+      "alternativas": [
+        "que-horas-ela-volta",
+        "o-pai-o",
+        "tieta-do-agreste"
+      ],
+      "extras": {
+        "ano": 2014,
+        "dica": "Na escola, um adolescente que não enxerga bem e seu melhor amigo descobrem a primeira paixão e a independência.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "tieta-do-agreste",
+      "nome": "Tieta do Agreste",
+      "aliases": [
+        "tieta do agreste",
+        "tieta"
+      ],
+      "categoria": "comedia",
+      "nivel": 3,
+      "pistas": [
+        "🌹 💰 💃",
+        "🌹 💰 💃 🌵 🚗",
+        "🌹 💰 💃 🌵 🚗 💍"
+      ],
+      "alternativas": [
+        "o-pagador-de-promessas",
+        "macunaima",
+        "lula-o-filho-do-brasil"
+      ],
+      "extras": {
+        "ano": 1996,
+        "dica": "Uma mulher expulsa de uma cidadezinha do interior nordestino volta rica e causa escândalo entre os antigos moradores.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "cazuza-o-tempo-nao-para",
+      "nome": "Cazuza - O Tempo Não Para",
+      "aliases": [
+        "cazuza o tempo nao para",
+        "cazuza"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🌹 💔 🎶",
+        "🎤 🎸 🌹 💔 🎶",
+        "🎤 🎸 🌹 💔 🎶 🌟"
+      ],
+      "alternativas": [
+        "dois-filhos-de-francisco",
+        "lula-o-filho-do-brasil",
+        "hoje-eu-quero-voltar-sozinho"
+      ],
+      "extras": {
+        "ano": 2004,
+        "dica": "Um cantor de rock brasileiro dos anos 80 vive com intensidade, lança sucessos e enfrenta uma doença grave.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "cabra-marcado-para-morrer",
+      "nome": "Cabra Marcado para Morrer",
+      "aliases": [
+        "cabra marcado para morrer"
+      ],
+      "categoria": "documentario",
+      "nivel": 3,
+      "pistas": [
+        "🎬 🌾 🔥",
+        "🎬 🌾 🔥 📼 ✊",
+        "🎬 🌾 🔥 📼 ✊ 📜"
+      ],
+      "alternativas": [
+        "vidas-secas",
+        "macunaima",
+        "lula-o-filho-do-brasil"
+      ],
+      "extras": {
+        "ano": 1984,
+        "dica": "Um documentário começado nos anos 60 com camponeses do Nordeste é interrompido pelo golpe militar e só termina duas décadas depois.",
+        "categoria_original": "Documentário"
+      }
+    },
+    {
+      "id": "toy-story",
+      "nome": "Toy Story",
+      "aliases": [
+        "toy story"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🤠 🚀 🧸",
+        "🤠 🚀 🧸 🏠 🦖",
+        "🤠 🚀 🧸 🏠 🦖 👦"
+      ],
+      "alternativas": [
+        "procurando-nemo",
+        "shrek",
+        "os-incriveis"
+      ],
+      "extras": {
+        "ano": 1995,
+        "dica": "Brinquedos de um menino ganham vida quando ninguém está olhando e precisam lidar com um novo rival na estante.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "procurando-nemo",
+      "nome": "Procurando Nemo",
+      "aliases": [
+        "procurando nemo",
+        "finding nemo"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🐠 🌊 🐢",
+        "🐠 🌊 🦈 🐢 🐡",
+        "🐠 🌊 🦈 🐢 🐡 🐙"
+      ],
+      "alternativas": [
+        "toy-story",
+        "moana-um-mar-de-aventuras",
+        "a-pequena-sereia"
+      ],
+      "extras": {
+        "ano": 2003,
+        "dica": "Um peixe-palhaço atravessa o oceano inteiro para encontrar o único filho que foi levado por mergulhadores.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "os-incriveis",
+      "nome": "Os Incríveis",
+      "aliases": [
+        "os incriveis",
+        "the incredibles"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🦸 💥 🦹",
+        "🦸 💥 🦹 🏙 🤖",
+        "🦸 💥 🦹 🏙 🤖 ⚡"
+      ],
+      "alternativas": [
+        "up-altas-aventuras",
+        "meu-malvado-favorito",
+        "wall-e"
+      ],
+      "extras": {
+        "ano": 2004,
+        "dica": "Uma família de super-heróis aposentados, obrigada a levar uma vida comum, volta à ação para salvar a cidade.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "shrek",
+      "nome": "Shrek",
+      "aliases": [
+        "shrek"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "👹 🏰 🐴",
+        "👹 🏰 🐴 🐸 🍪",
+        "👹 🏰 🐴 🐸 🍪 👑"
+      ],
+      "alternativas": [
+        "kung-fu-panda",
+        "meu-malvado-favorito",
+        "madagascar"
+      ],
+      "extras": {
+        "ano": 2001,
+        "dica": "Um ogro mal-humorado que vive isolado no pântano precisa resgatar uma princesa presa numa torre de castelo.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "up-altas-aventuras",
+      "nome": "Up - Altas Aventuras",
+      "aliases": [
+        "up altas aventuras",
+        "up"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🎈 🏠 👴",
+        "🎈 🏠 👴 🐕 🐦",
+        "🎈 🏠 👴 🐕 🐦 🌄"
+      ],
+      "alternativas": [
+        "os-incriveis",
+        "viva-a-vida-e-uma-festa",
+        "ratatouille"
+      ],
+      "extras": {
+        "ano": 2009,
+        "dica": "Um velho viúvo prende milhares de balões à casa e voa até um lugar que sempre sonhou conhecer, levando um escoteiro inesperado.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "ratatouille",
+      "nome": "Ratatouille",
+      "aliases": [
+        "ratatouille"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🐭 🍲 🥖",
+        "🐭 🍲 🥖 🗼 🧀",
+        "🐭 🍲 🥖 🗼 🧀 ⭐"
+      ],
+      "alternativas": [
+        "up-altas-aventuras",
+        "rango",
+        "kung-fu-panda"
+      ],
+      "extras": {
+        "ano": 2007,
+        "dica": "Em Paris, um roedor sonhador descobre um talento inesperado para a cozinha e se alia a um atrapalhado aprendiz.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "wall-e",
+      "nome": "WALL-E",
+      "aliases": [
+        "wall e",
+        "walle"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🤖 🌍 🌱",
+        "🤖 🌍 🌱 🚀 🪐",
+        "🤖 🌍 🌱 🚀 🪐 💚"
+      ],
+      "alternativas": [
+        "os-incriveis",
+        "toy-story",
+        "frozen-uma-aventura-congelante"
+      ],
+      "extras": {
+        "ano": 2008,
+        "dica": "Num futuro distante, um pequeno robô solitário limpa uma Terra abandonada e encontra companhia numa nave espacial.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "frozen-uma-aventura-congelante",
+      "nome": "Frozen - Uma Aventura Congelante",
+      "aliases": [
+        "frozen uma aventura congelante",
+        "frozen"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "👑 🧊 ⛄",
+        "👑 🧊 ⛄ 👸 🎤",
+        "👑 🧊 ⛄ 👸 🎤 🥕"
+      ],
+      "alternativas": [
+        "a-pequena-sereia",
+        "a-bela-e-a-fera",
+        "encanto"
+      ],
+      "extras": {
+        "ano": 2013,
+        "dica": "Duas irmãs de um reino nórdico vivem um drama envolvendo poderes de gelo e a força do amor familiar.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "divertida-mente",
+      "nome": "Divertida Mente",
+      "aliases": [
+        "divertida mente",
+        "inside out"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🧠 😊 😢",
+        "🧠 😊 😢 😡 🎨",
+        "🧠 😊 😢 😡 🎨 🧸"
+      ],
+      "alternativas": [
+        "viva-a-vida-e-uma-festa",
+        "encanto",
+        "up-altas-aventuras"
+      ],
+      "extras": {
+        "ano": 2015,
+        "dica": "Dentro da cabeça de uma menina, as emoções comandam o painel de controle e precisam lidar com uma mudança de cidade.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "viva-a-vida-e-uma-festa",
+      "nome": "Viva - A Vida é uma Festa",
+      "aliases": [
+        "coco",
+        "viva a vida e uma festa"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "💀 🎸 🌼",
+        "💀 🎸 🌼 🐶 🎵",
+        "💀 🎸 🌼 🐶 🎵 🌉"
+      ],
+      "alternativas": [
+        "encanto",
+        "divertida-mente",
+        "moana-um-mar-de-aventuras"
+      ],
+      "extras": {
+        "ano": 2017,
+        "dica": "Um garoto que sonha em ser músico viaja ao mundo dos mortos durante uma celebração tradicional mexicana.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "encanto",
+      "nome": "Encanto",
+      "aliases": [
+        "encanto"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🏡 🦋 🌈",
+        "🏡 🦋 🌈 🌟 🦜",
+        "🏡 🦋 🌈 🌟 🦜 🎶"
+      ],
+      "alternativas": [
+        "viva-a-vida-e-uma-festa",
+        "moana-um-mar-de-aventuras",
+        "divertida-mente"
+      ],
+      "extras": {
+        "ano": 2021,
+        "dica": "Numa casa mágica escondida nas montanhas da Colômbia, todos da família têm um dom especial, menos uma garota.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "moana-um-mar-de-aventuras",
+      "nome": "Moana - Um Mar de Aventuras",
+      "aliases": [
+        "moana um mar de aventuras",
+        "moana"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🌊 🛶 🌺",
+        "🌊 🛶 🌺 🐔 🌕",
+        "🌊 🛶 🌺 🐔 🌕 🦀"
+      ],
+      "alternativas": [
+        "a-pequena-sereia",
+        "procurando-nemo",
+        "encanto"
+      ],
+      "extras": {
+        "ano": 2016,
+        "dica": "Uma jovem de uma ilha do Pacífico recebe a missão de devolver um coração místico à deusa do mar e pede ajuda a um semideus.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "zootopia-essa-cidade-e-o-bicho",
+      "nome": "Zootopia - Essa Cidade é o Bicho",
+      "aliases": [
+        "zootopia essa cidade e o bicho",
+        "zootopia"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🐰 🦊 🚓",
+        "🐰 🦊 🚓 🐘 🐯",
+        "🐰 🦊 🚓 🐘 🐯 🦥"
+      ],
+      "alternativas": [
+        "kung-fu-panda",
+        "madagascar",
+        "rango"
+      ],
+      "extras": {
+        "ano": 2016,
+        "dica": "Num lugar onde animais de todos os tipos convivem, uma policial coelha e um golpista raposa investigam um desaparecimento.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "kung-fu-panda",
+      "nome": "Kung Fu Panda",
+      "aliases": [
+        "kung fu panda"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🐼 🥋 🍜",
+        "🐼 🥋 🍜 🐢 🐍",
+        "🐼 🥋 🍜 🐢 🐍 🐯"
+      ],
+      "alternativas": [
+        "zootopia-essa-cidade-e-o-bicho",
+        "shrek",
+        "rango"
+      ],
+      "extras": {
+        "ano": 2008,
+        "dica": "Um urso gordinho e apaixonado por macarrão sonha em se tornar mestre das artes marciais.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "meu-malvado-favorito",
+      "nome": "Meu Malvado Favorito",
+      "aliases": [
+        "meu malvado favorito",
+        "despicable me"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🦹 🍬 🛸",
+        "🦹 🍬 🛸 🍌 🔬",
+        "🦹 🍬 🛸 🍌 🔬 🌙"
+      ],
+      "alternativas": [
+        "os-incriveis",
+        "shrek",
+        "madagascar"
+      ],
+      "extras": {
+        "ano": 2010,
+        "dica": "Um vilão de meia-idade planeja roubar a Lua, mas acaba adotando três meninas que mudam sua rotina.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "rango",
+      "nome": "Rango",
+      "aliases": [
+        "rango"
+      ],
+      "categoria": "animacao",
+      "nivel": 3,
+      "pistas": [
+        "🦎 🌵 🤠",
+        "🦎 🌵 🤠 🐍 🌞",
+        "🦎 🌵 🤠 🐍 🌞 🦅"
+      ],
+      "alternativas": [
+        "zootopia-essa-cidade-e-o-bicho",
+        "ratatouille",
+        "shrek"
+      ],
+      "extras": {
+        "ano": 2011,
+        "dica": "Um réptil de estimação perdido no deserto precisa se reinventar como xerife para salvar uma cidadezinha.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "vida-de-inseto",
+      "nome": "Vida de Inseto",
+      "aliases": [
+        "vida de inseto",
+        "a bugs life",
+        "a bug s life"
+      ],
+      "categoria": "animacao",
+      "nivel": 3,
+      "pistas": [
+        "🐜 🌾 🦗",
+        "🐜 🌾 🦗 🐞 🌰",
+        "🐜 🌾 🦗 🐞 🌰 🐦"
+      ],
+      "alternativas": [
+        "procurando-nemo",
+        "rango",
+        "madagascar"
+      ],
+      "extras": {
+        "ano": 1998,
+        "dica": "Formigas de uma colônia são exploradas por gafanhotos cruéis e uma formiga desajeitada tenta mudar a situação.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "a-bela-e-a-fera",
+      "nome": "A Bela e a Fera",
+      "aliases": [
+        "a bela e a fera",
+        "beauty and the beast"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🌹 🏰 🐺",
+        "🌹 🏰 🐺 📚 🌙",
+        "🌹 🏰 🐺 📚 🌙 💃"
+      ],
+      "alternativas": [
+        "a-pequena-sereia",
+        "branca-de-neve-e-os-sete-anoes",
+        "o-rei-leao"
+      ],
+      "extras": {
+        "ano": 1991,
+        "dica": "Uma jovem inteligente se torna prisioneira de um castelo onde um príncipe amaldiçoado vive transformado em monstro.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "a-pequena-sereia",
+      "nome": "A Pequena Sereia",
+      "aliases": [
+        "a pequena sereia",
+        "the little mermaid"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🧜 🐚 🌊",
+        "🧜 🐚 🌊 🦀 🔱",
+        "🧜 🐚 🌊 🦀 🔱 🐠"
+      ],
+      "alternativas": [
+        "a-bela-e-a-fera",
+        "moana-um-mar-de-aventuras",
+        "procurando-nemo"
+      ],
+      "extras": {
+        "ano": 1989,
+        "dica": "Uma princesa marinha curiosa troca a voz por pernas para conhecer o mundo fora do mar e se apaixonar por um príncipe.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "o-rei-leao",
+      "nome": "O Rei Leão",
+      "aliases": [
+        "o rei leao",
+        "the lion king"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🦁 👑 🐗",
+        "🦁 👑 🐗 🐒 🌅",
+        "🦁 👑 🐗 🐒 🌅 🦓"
+      ],
+      "alternativas": [
+        "a-bela-e-a-fera",
+        "mulan",
+        "frozen-uma-aventura-congelante"
+      ],
+      "extras": {
+        "ano": 1994,
+        "dica": "Um filhote da savana deixa o reino depois de uma tragédia e só volta para reivindicar seu lugar no trono.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "mulan",
+      "nome": "Mulan",
+      "aliases": [
+        "mulan"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🏯 🐉 🎌",
+        "🏯 🐉 🎌 🐎 🌸",
+        "🏯 🐉 🎌 🐎 🌸 🥢"
+      ],
+      "alternativas": [
+        "kung-fu-panda",
+        "o-rei-leao",
+        "pinoquio"
+      ],
+      "extras": {
+        "ano": 1998,
+        "dica": "Para salvar o pai da convocação militar, uma jovem se disfarça de soldado e enfrenta invasores numa antiga dinastia chinesa.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "pinoquio",
+      "nome": "Pinóquio",
+      "aliases": [
+        "pinoquio",
+        "pinocchio"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🪵 🐋 🧚",
+        "🪵 🐋 🧚 🐟 🎩",
+        "🪵 🐋 🧚 🐟 🎩 🦗"
+      ],
+      "alternativas": [
+        "branca-de-neve-e-os-sete-anoes",
+        "vida-de-inseto",
+        "o-rei-leao"
+      ],
+      "extras": {
+        "ano": 1940,
+        "dica": "Um boneco de madeira ganha vida, mas precisa provar que é um menino de verdade e aprender a ser honesto.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "branca-de-neve-e-os-sete-anoes",
+      "nome": "Branca de Neve e os Sete Anões",
+      "aliases": [
+        "branca de neve e os sete anoes",
+        "branca de neve",
+        "snow white"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🍎 👸 🏰",
+        "🍎 👸 🏰 🏠 🐦",
+        "🍎 👸 🏰 🏠 🐦 🧙"
+      ],
+      "alternativas": [
+        "pinoquio",
+        "a-pequena-sereia",
+        "a-bela-e-a-fera"
+      ],
+      "extras": {
+        "ano": 1937,
+        "dica": "Uma princesa é perseguida pela rainha invejosa e encontra refúgio na casa de sete trabalhadores de uma mina.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "lilo-stitch",
+      "nome": "Lilo & Stitch",
+      "aliases": [
+        "lilo e stitch",
+        "lilo stitch"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "👽 🌺 🐶",
+        "👽 🌺 🐶 🏄 🌊",
+        "👽 🌺 🐶 🏄 🌊 🛸"
+      ],
+      "alternativas": [
+        "meu-malvado-favorito",
+        "moana-um-mar-de-aventuras",
+        "madagascar"
+      ],
+      "extras": {
+        "ano": 2002,
+        "dica": "Uma menina havaiana solitária adota um estranho alienígena que tinha sido criado para destruir tudo ao seu redor.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "rio",
+      "nome": "Rio",
+      "aliases": [
+        "rio"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🦜 🏖 🎶",
+        "🦜 🏖 🎶 🐒 🌴",
+        "🦜 🏖 🎶 🐒 🌴 ⚽"
+      ],
+      "alternativas": [
+        "zootopia-essa-cidade-e-o-bicho",
+        "madagascar",
+        "vida-de-inseto"
+      ],
+      "extras": {
+        "ano": 2011,
+        "dica": "Uma arara criada nos Estados Unidos viaja a uma cidade brasileira famosa pelo samba para conhecer uma fêmea da sua espécie e acaba numa aventura.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "a-viagem-de-chihiro",
+      "nome": "A Viagem de Chihiro",
+      "aliases": [
+        "a viagem de chihiro",
+        "spirited away"
+      ],
+      "categoria": "animacao",
+      "nivel": 3,
+      "pistas": [
+        "👧 🐉 🏮",
+        "👧 🐉 🏮 🐷 🍡",
+        "👧 🐉 🏮 🐷 🍡 👻"
+      ],
+      "alternativas": [
+        "meu-amigo-totoro",
+        "mulan",
+        "viva-a-vida-e-uma-festa"
+      ],
+      "extras": {
+        "ano": 2001,
+        "dica": "Uma menina se perde num mundo de espíritos e precisa trabalhar numa casa de banhos para salvar os pais transformados.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "meu-amigo-totoro",
+      "nome": "Meu Amigo Totoro",
+      "aliases": [
+        "meu amigo totoro",
+        "my neighbor totoro",
+        "meu vizinho totoro"
+      ],
+      "categoria": "animacao",
+      "nivel": 3,
+      "pistas": [
+        "🌳 🐾 🌲",
+        "🌳 🐾 🌲 ☔ 🌾",
+        "🌳 🐾 🌲 ☔ 🌾 🐱"
+      ],
+      "alternativas": [
+        "a-viagem-de-chihiro",
+        "viva-a-vida-e-uma-festa",
+        "rango"
+      ],
+      "extras": {
+        "ano": 1988,
+        "dica": "Duas irmãs se mudam para o campo e descobrem criaturas da floresta que vivem perto de uma árvore gigantesca.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "madagascar",
+      "nome": "Madagascar",
+      "aliases": [
+        "madagascar"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🦁 🦓 🦒",
+        "🦁 🦓 🦒 🐧 🐵",
+        "🦁 🦓 🦒 🐧 🐵 🚢"
+      ],
+      "alternativas": [
+        "shrek",
+        "kung-fu-panda",
+        "vida-de-inseto"
+      ],
+      "extras": {
+        "ano": 2005,
+        "dica": "Animais de um zoológico de Nova York acabam naufragados numa ilha selvagem depois de tentar fugir para a liberdade.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "casablanca",
+      "nome": "Casablanca",
+      "aliases": [
+        "casablanca"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🥃 🎹 🛫",
+        "🥃 🎹 🛫 🌹 💔",
+        "🥃 🎹 🛫 🌹 💔 🎶"
+      ],
+      "alternativas": [
+        "e-o-vento-levou",
+        "cidadao-kane",
+        "psicose"
+      ],
+      "extras": {
+        "ano": 1942,
+        "dica": "Um dono de bar americano em Marrocos, durante a Segunda Guerra, reencontra o grande amor do passado e precisa escolher.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "e-o-vento-levou",
+      "nome": "E o Vento Levou",
+      "aliases": [
+        "e o vento levou",
+        "gone with the wind"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🔥 🌹 👗",
+        "🔥 🌹 👗 🐎 🎩",
+        "🔥 🌹 👗 🐎 🎩 🌾"
+      ],
+      "alternativas": [
+        "casablanca",
+        "ben-hur",
+        "o-poderoso-chefao"
+      ],
+      "extras": {
+        "ano": 1939,
+        "dica": "Uma jovem sulista e temperamental atravessa a Guerra Civil americana e um romance turbulento com um aventureiro.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "o-magico-de-oz",
+      "nome": "O Mágico de Oz",
+      "aliases": [
+        "o magico de oz",
+        "the wizard of oz"
+      ],
+      "categoria": "aventura",
+      "nivel": 1,
+      "pistas": [
+        "🌈 👠 🧙",
+        "🌈 👠 🧙 🦁 🐕",
+        "🌈 👠 🧙 🦁 🐕 🪓"
+      ],
+      "alternativas": [
+        "cantando-na-chuva",
+        "mary-poppins",
+        "casablanca"
+      ],
+      "extras": {
+        "ano": 1939,
+        "dica": "Uma menina do interior é levada por um ciclone a um mundo colorido e precisa seguir uma estrada de tijolos amarelos.",
+        "categoria_original": "Aventura"
+      }
+    },
+    {
+      "id": "cidadao-kane",
+      "nome": "Cidadão Kane",
+      "aliases": [
+        "cidadao kane",
+        "citizen kane"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🛷 🏰 📰",
+        "🛷 🏰 📰 🧸 🎬",
+        "🛷 🏰 📰 🧸 🎬 🔑"
+      ],
+      "alternativas": [
+        "janela-indiscreta",
+        "psicose",
+        "um-corpo-que-cai"
+      ],
+      "extras": {
+        "ano": 1941,
+        "dica": "Um magnata da imprensa morre sussurrando uma palavra misteriosa, e um repórter investiga quem ele realmente foi.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "psicose",
+      "nome": "Psicose",
+      "aliases": [
+        "psicose",
+        "psycho"
+      ],
+      "categoria": "suspense",
+      "nivel": 2,
+      "pistas": [
+        "🔪 🏨 🚿",
+        "🔪 🏨 🚿 🦉 🎻",
+        "🔪 🏨 🚿 🦉 🎻 🩸"
+      ],
+      "alternativas": [
+        "os-passaros",
+        "janela-indiscreta",
+        "tubarao"
+      ],
+      "extras": {
+        "ano": 1960,
+        "dica": "Uma funcionária que rouba dinheiro para fugir se hospeda num motel isolado administrado por um rapaz tímido.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "os-passaros",
+      "nome": "Os Pássaros",
+      "aliases": [
+        "os passaros",
+        "the birds"
+      ],
+      "categoria": "suspense",
+      "nivel": 2,
+      "pistas": [
+        "🐦 🏡 🌊",
+        "🐦 🏡 🌊 🍒 👩",
+        "🐦 🏡 🌊 🍒 👩 😱"
+      ],
+      "alternativas": [
+        "psicose",
+        "tubarao",
+        "janela-indiscreta"
+      ],
+      "extras": {
+        "ano": 1963,
+        "dica": "Numa cidadezinha litorânea, aves começam a atacar os moradores sem nenhuma explicação aparente.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "janela-indiscreta",
+      "nome": "Janela Indiscreta",
+      "aliases": [
+        "janela indiscreta",
+        "rear window"
+      ],
+      "categoria": "suspense",
+      "nivel": 2,
+      "pistas": [
+        "🪟 📷 🔭",
+        "🪟 📷 🔭 🏢 🐕",
+        "🪟 📷 🔭 🏢 🐕 🔪"
+      ],
+      "alternativas": [
+        "psicose",
+        "um-corpo-que-cai",
+        "cidadao-kane"
+      ],
+      "extras": {
+        "ano": 1954,
+        "dica": "Um fotógrafo engessado observa os vizinhos do prédio em frente e começa a suspeitar de um crime.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "cantando-na-chuva",
+      "nome": "Cantando na Chuva",
+      "aliases": [
+        "cantando na chuva",
+        "singin in the rain"
+      ],
+      "categoria": "musical",
+      "nivel": 1,
+      "pistas": [
+        "☔ 🎶 💃",
+        "☔ 🎶 💃 🎩 💡",
+        "☔ 🎶 💃 🎩 💡 🎬"
+      ],
+      "alternativas": [
+        "o-magico-de-oz",
+        "mary-poppins",
+        "a-novica-rebelde"
+      ],
+      "extras": {
+        "ano": 1952,
+        "dica": "Um astro do cinema mudo enfrenta a chegada do som e encontra alegria numa dança memorável em plena rua.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "tempos-modernos",
+      "nome": "Tempos Modernos",
+      "aliases": [
+        "tempos modernos",
+        "modern times"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "🏭 🔧 🎩",
+        "🏭 🔧 🎩 🥖 🏃",
+        "🏭 🔧 🎩 🥖 🏃 🚨"
+      ],
+      "alternativas": [
+        "cidadao-kane",
+        "casablanca",
+        "cantando-na-chuva"
+      ],
+      "extras": {
+        "ano": 1936,
+        "dica": "Um operário de fábrica sofre com o ritmo acelerado da linha de produção e acaba preso por engano.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "o-poderoso-chefao",
+      "nome": "O Poderoso Chefão",
+      "aliases": [
+        "o poderoso chefao",
+        "the godfather",
+        "godfather"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🤵 🔫 🌹",
+        "🤵 🔫 🌹 🍝 🐴",
+        "🤵 🔫 🌹 🍝 🐴 🎻"
+      ],
+      "alternativas": [
+        "touro-indomavel",
+        "ben-hur",
+        "e-o-vento-levou"
+      ],
+      "extras": {
+        "ano": 1972,
+        "dica": "O patriarca de uma família mafiosa de Nova York passa o comando para o filho mais relutante dos herdeiros.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "tubarao",
+      "nome": "Tubarão",
+      "aliases": [
+        "tubarao",
+        "jaws"
+      ],
+      "categoria": "suspense",
+      "nivel": 1,
+      "pistas": [
+        "🦈 🌊 🚤",
+        "🦈 🌊 🚤 🍺 🩸",
+        "🦈 🌊 🚤 🍺 🩸 🎵"
+      ],
+      "alternativas": [
+        "os-passaros",
+        "alien-o-oitavo-passageiro",
+        "psicose"
+      ],
+      "extras": {
+        "ano": 1975,
+        "dica": "Num balneário tranquilo, um predador marinho gigante aterroriza os turistas e o xerife precisa convencer a prefeitura a fechar as praias.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "star-wars-uma-nova-esperanca",
+      "nome": "Star Wars: Uma Nova Esperança",
+      "aliases": [
+        "star wars uma nova esperanca",
+        "star wars",
+        "guerra nas estrelas"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "⭐ 🚀 🤖",
+        "⭐ 🚀 🤖 🌌 👽",
+        "⭐ 🚀 🤖 🌌 👽 🪐"
+      ],
+      "alternativas": [
+        "alien-o-oitavo-passageiro",
+        "e-t-o-extraterrestre",
+        "jurassic-park-parque-dos-dinossauros"
+      ],
+      "extras": {
+        "ano": 1977,
+        "dica": "Um jovem fazendeiro de um planeta deserto se junta a um velho guerreiro e a dois robôs para resgatar uma princesa.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "alien-o-oitavo-passageiro",
+      "nome": "Alien - O Oitavo Passageiro",
+      "aliases": [
+        "alien o oitavo passageiro",
+        "alien"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 2,
+      "pistas": [
+        "👽 🚀 🌑",
+        "👽 🚀 🌑 🥚 🩸",
+        "👽 🚀 🌑 🥚 🩸 😱"
+      ],
+      "alternativas": [
+        "tubarao",
+        "star-wars-uma-nova-esperanca",
+        "o-exterminador-do-futuro"
+      ],
+      "extras": {
+        "ano": 1979,
+        "dica": "A tripulação de um cargueiro espacial é acordada no meio da viagem por um sinal que parece um pedido de socorro.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "os-dez-mandamentos",
+      "nome": "Os Dez Mandamentos",
+      "aliases": [
+        "os dez mandamentos",
+        "the ten commandments"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "📜 🌊 🔥",
+        "📜 🌊 🔥 🐑 🏺",
+        "📜 🌊 🔥 🐑 🏺 👑"
+      ],
+      "alternativas": [
+        "ben-hur",
+        "gladiador",
+        "e-o-vento-levou"
+      ],
+      "extras": {
+        "ano": 1956,
+        "dica": "Um líder hebreu criado na corte egípcia enfrenta o faraó para libertar seu povo da escravidão.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "ben-hur",
+      "nome": "Ben-Hur",
+      "aliases": [
+        "ben hur"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🏇 🏛 🐎",
+        "🏇 🏛 🐎 🚣 🩸",
+        "🏇 🏛 🐎 🚣 🩸 🏆"
+      ],
+      "alternativas": [
+        "os-dez-mandamentos",
+        "gladiador",
+        "e-o-vento-levou"
+      ],
+      "extras": {
+        "ano": 1959,
+        "dica": "Um nobre judeu de Jerusalém é reduzido à escravidão e busca vingança numa corrida de bigas.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "mary-poppins",
+      "nome": "Mary Poppins",
+      "aliases": [
+        "mary poppins"
+      ],
+      "categoria": "musical",
+      "nivel": 1,
+      "pistas": [
+        "🌂 🧹 🎈",
+        "🌂 🧹 🎈 🐧 🍭",
+        "🌂 🧹 🎈 🐧 🍭 🎶"
+      ],
+      "alternativas": [
+        "a-novica-rebelde",
+        "o-magico-de-oz",
+        "cantando-na-chuva"
+      ],
+      "extras": {
+        "ano": 1964,
+        "dica": "Uma babá mágica chega com um guarda-chuva para cuidar de duas crianças malcomportadas numa casa de Londres.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "a-novica-rebelde",
+      "nome": "A Noviça Rebelde",
+      "aliases": [
+        "a novica rebelde",
+        "the sound of music"
+      ],
+      "categoria": "musical",
+      "nivel": 1,
+      "pistas": [
+        "🎶 🎻 👧",
+        "🎶 🎻 👧 🏔 👗",
+        "🎶 🎻 👧 🏔 👗 ⛪"
+      ],
+      "alternativas": [
+        "mary-poppins",
+        "cantando-na-chuva",
+        "o-magico-de-oz"
+      ],
+      "extras": {
+        "ano": 1965,
+        "dica": "Uma jovem freira cheia de energia é enviada para cuidar dos sete filhos de um viúvo militar nos Alpes austríacos.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "grease-nos-tempos-da-brilhantina",
+      "nome": "Grease - Nos Tempos da Brilhantina",
+      "aliases": [
+        "grease nos tempos da brilhantina",
+        "grease"
+      ],
+      "categoria": "musical",
+      "nivel": 1,
+      "pistas": [
+        "🎶 🛵 💘",
+        "🎶 🛵 💘 🏫 🕺",
+        "🎶 🛵 💘 🏫 🕺 🎤"
+      ],
+      "alternativas": [
+        "a-novica-rebelde",
+        "dirty-dancing-ritmo-quente",
+        "mary-poppins"
+      ],
+      "extras": {
+        "ano": 1978,
+        "dica": "Um romance de férias entre dois jovens volta à escola nos anos 50 e precisa enfrentar a turma inteira.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "rocky-um-lutador",
+      "nome": "Rocky - Um Lutador",
+      "aliases": [
+        "rocky um lutador",
+        "rocky"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🥊 🥩 🏃",
+        "🥊 🥩 🏃 🥚 🪜",
+        "🥊 🥩 🏃 🥚 🪜 🏆"
+      ],
+      "alternativas": [
+        "touro-indomavel",
+        "os-cacadores-da-arca-perdida",
+        "gladiador"
+      ],
+      "extras": {
+        "ano": 1976,
+        "dica": "Um boxeador pouco conhecido de Filadélfia recebe a chance de enfrentar o campeão mundial dos pesos pesados.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "apocalypse-now",
+      "nome": "Apocalypse Now",
+      "aliases": [
+        "apocalypse now"
+      ],
+      "categoria": "guerra",
+      "nivel": 3,
+      "pistas": [
+        "🚁 🌴 🔥",
+        "🚁 🌴 🔥 🛶 🎶",
+        "🚁 🌴 🔥 🛶 🎶 🌑"
+      ],
+      "alternativas": [
+        "tubarao",
+        "casablanca",
+        "os-passaros"
+      ],
+      "extras": {
+        "ano": 1979,
+        "dica": "Um militar é enviado rio acima no meio da selva para encontrar um coronel que enlouqueceu durante a guerra.",
+        "categoria_original": "Guerra"
+      }
+    },
+    {
+      "id": "um-corpo-que-cai",
+      "nome": "Um Corpo que Cai",
+      "aliases": [
+        "um corpo que cai",
+        "vertigo"
+      ],
+      "categoria": "suspense",
+      "nivel": 3,
+      "pistas": [
+        "🌀 🏙 👁",
+        "🌀 🏙 👁 🧗 🌹",
+        "🌀 🏙 👁 🧗 🌹 🌉"
+      ],
+      "alternativas": [
+        "janela-indiscreta",
+        "psicose",
+        "cidadao-kane"
+      ],
+      "extras": {
+        "ano": 1958,
+        "dica": "Um detetive aposentado com medo de altura é contratado para seguir a esposa de um amigo pelas ruas de uma cidade.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "2001-uma-odisseia-no-espaco",
+      "nome": "2001: Uma Odisseia no Espaço",
+      "aliases": [
+        "2001 uma odisseia no espaco",
+        "2001 a space odyssey"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 2,
+      "pistas": [
+        "🚀 🌌 🐒",
+        "🚀 🌌 🐒 🛸 🔴",
+        "🚀 🌌 🐒 🛸 🔴 🪐"
+      ],
+      "alternativas": [
+        "alien-o-oitavo-passageiro",
+        "star-wars-uma-nova-esperanca",
+        "apocalypse-now"
+      ],
+      "extras": {
+        "ano": 1968,
+        "dica": "Uma missão a Júpiter dá errado quando o computador de bordo começa a agir de forma estranha e perigosa.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "touro-indomavel",
+      "nome": "Touro Indomável",
+      "aliases": [
+        "touro indomavel",
+        "raging bull"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🥊 🐂 🎬",
+        "🥊 🐂 🎬 🏆 🩸",
+        "🥊 🐂 🎬 🏆 🩸 👊"
+      ],
+      "alternativas": [
+        "rocky-um-lutador",
+        "o-poderoso-chefao",
+        "gladiador"
+      ],
+      "extras": {
+        "ano": 1980,
+        "dica": "Um boxeador de Nova York de temperamento explosivo tem uma carreira marcada pela violência dentro e fora do ringue.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "os-cacadores-da-arca-perdida",
+      "nome": "Os Caçadores da Arca Perdida",
+      "aliases": [
+        "os cacadores da arca perdida",
+        "raiders of the lost ark",
+        "indiana jones"
+      ],
+      "categoria": "aventura",
+      "nivel": 1,
+      "pistas": [
+        "🤠 🗿 🐍",
+        "🤠 🗿 🐍 🏺 🪶",
+        "🤠 🗿 🐍 🏺 🪶 🚂"
+      ],
+      "alternativas": [
+        "jurassic-park-parque-dos-dinossauros",
+        "e-t-o-extraterrestre",
+        "rocky-um-lutador"
+      ],
+      "extras": {
+        "ano": 1981,
+        "dica": "Um arqueólogo e professor universitário caça uma relíquia religiosa antes que os nazistas a encontrem.",
+        "categoria_original": "Aventura"
+      }
+    },
+    {
+      "id": "e-t-o-extraterrestre",
+      "nome": "E.T. - O Extraterrestre",
+      "aliases": [
+        "e t o extraterrestre",
+        "et o extraterrestre",
+        "et"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "👽 🚲 🌕",
+        "👽 🚲 🌕 🏠 🍬",
+        "👽 🚲 🌕 🏠 🍬 🌟"
+      ],
+      "alternativas": [
+        "star-wars-uma-nova-esperanca",
+        "os-goonies",
+        "jurassic-park-parque-dos-dinossauros"
+      ],
+      "extras": {
+        "ano": 1982,
+        "dica": "Um alienígena abandonado na Terra faz amizade com um garoto de bicicleta e tenta voltar para casa.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "jurassic-park-parque-dos-dinossauros",
+      "nome": "Jurassic Park - Parque dos Dinossauros",
+      "aliases": [
+        "jurassic park parque dos dinossauros",
+        "jurassic park"
+      ],
+      "categoria": "aventura",
+      "nivel": 1,
+      "pistas": [
+        "🦖 🦕 🧬",
+        "🦖 🦕 🧬 🚙 🌴",
+        "🦖 🦕 🧬 🚙 🌴 🩸"
+      ],
+      "alternativas": [
+        "os-cacadores-da-arca-perdida",
+        "tubarao",
+        "e-t-o-extraterrestre"
+      ],
+      "extras": {
+        "ano": 1993,
+        "dica": "Uma atração turística com criaturas clonadas e fugitivas coloca em perigo uma equipe de cientistas e visitantes.",
+        "categoria_original": "Aventura"
+      }
+    },
+    {
+      "id": "os-goonies",
+      "nome": "Os Goonies",
+      "aliases": [
+        "os goonies",
+        "the goonies"
+      ],
+      "categoria": "aventura",
+      "nivel": 2,
+      "pistas": [
+        "💰 🔑 👦",
+        "💰 🔑 👦 🏚 🧭",
+        "💰 🔑 👦 🏚 🧭 🦈"
+      ],
+      "alternativas": [
+        "e-t-o-extraterrestre",
+        "de-volta-para-o-futuro",
+        "esqueceram-de-mim"
+      ],
+      "extras": {
+        "ano": 1985,
+        "dica": "Um grupo de amigos de um bairro prestes a ser demolido parte em busca de um tesouro escondido de piratas.",
+        "categoria_original": "Aventura"
+      }
+    },
+    {
+      "id": "de-volta-para-o-futuro",
+      "nome": "De Volta para o Futuro",
+      "aliases": [
+        "de volta para o futuro",
+        "back to the future",
+        "de volta pro futuro"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "🚗 ⏰ 🛹",
+        "🚗 ⏰ 🛹 ⚡ 🎸",
+        "🚗 ⏰ 🛹 ⚡ 🎸 🏫"
+      ],
+      "alternativas": [
+        "os-goonies",
+        "esqueceram-de-mim",
+        "o-exterminador-do-futuro"
+      ],
+      "extras": {
+        "ano": 1985,
+        "dica": "Um adolescente viaja no tempo num carro modificado e precisa garantir que os pais se apaixonem para não desaparecer.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "esqueceram-de-mim",
+      "nome": "Esqueceram de Mim",
+      "aliases": [
+        "esqueceram de mim",
+        "home alone"
+      ],
+      "categoria": "comedia",
+      "nivel": 1,
+      "pistas": [
+        "🏠 🧒 🎄",
+        "🏠 🧒 🎄 🪤 🔥",
+        "🏠 🧒 🎄 🪤 🔥 🎈"
+      ],
+      "alternativas": [
+        "de-volta-para-o-futuro",
+        "uma-baba-quase-perfeita",
+        "os-goonies"
+      ],
+      "extras": {
+        "ano": 1990,
+        "dica": "Um garoto esquecido em casa durante as férias de fim de ano precisa se defender de dois ladrões atrapalhados.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "uma-baba-quase-perfeita",
+      "nome": "Uma Babá Quase Perfeita",
+      "aliases": [
+        "uma baba quase perfeita",
+        "mrs doubtfire"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "👩 🧹 👶",
+        "👩 🧹 👶 🍰 🎭",
+        "👩 🧹 👶 🍰 🎭 👔"
+      ],
+      "alternativas": [
+        "esqueceram-de-mim",
+        "ghost-do-outro-lado-da-vida",
+        "dirty-dancing-ritmo-quente"
+      ],
+      "extras": {
+        "ano": 1993,
+        "dica": "Um pai divorciado se disfarça de uma senhora britânica para ficar perto dos filhos e cuidar da casa.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "ghost-do-outro-lado-da-vida",
+      "nome": "Ghost - Do Outro Lado da Vida",
+      "aliases": [
+        "ghost do outro lado da vida",
+        "ghost"
+      ],
+      "categoria": "romance",
+      "nivel": 1,
+      "pistas": [
+        "👻 🏙 🏺",
+        "👻 🏙 🏺 🎨 💑",
+        "👻 🏙 🏺 🎨 💑 💍"
+      ],
+      "alternativas": [
+        "dirty-dancing-ritmo-quente",
+        "uma-baba-quase-perfeita",
+        "titanic"
+      ],
+      "extras": {
+        "ano": 1990,
+        "dica": "Um banqueiro assassinado continua por perto e tenta proteger a namorada, usando uma médium para se comunicar com ela.",
+        "categoria_original": "Romance"
+      }
+    },
+    {
+      "id": "dirty-dancing-ritmo-quente",
+      "nome": "Dirty Dancing - Ritmo Quente",
+      "aliases": [
+        "dirty dancing ritmo quente",
+        "dirty dancing"
+      ],
+      "categoria": "romance",
+      "nivel": 1,
+      "pistas": [
+        "💃 🕺 🏨",
+        "💃 🕺 🏨 🎶 🌙",
+        "💃 🕺 🏨 🎶 🌙 🩰"
+      ],
+      "alternativas": [
+        "ghost-do-outro-lado-da-vida",
+        "grease-nos-tempos-da-brilhantina",
+        "titanic"
+      ],
+      "extras": {
+        "ano": 1987,
+        "dica": "Numa colônia de férias dos anos 60, uma garota reservada aprende a dançar com um instrutor carismático.",
+        "categoria_original": "Romance"
+      }
+    },
+    {
+      "id": "titanic",
+      "nome": "Titanic",
+      "aliases": [
+        "titanic"
+      ],
+      "categoria": "romance",
+      "nivel": 1,
+      "pistas": [
+        "🚢 🧊 💎",
+        "🚢 🧊 💎 🌊 🎻",
+        "🚢 🧊 💎 🌊 🎻 💔"
+      ],
+      "alternativas": [
+        "ghost-do-outro-lado-da-vida",
+        "avatar",
+        "quem-quer-ser-um-milionario"
+      ],
+      "extras": {
+        "ano": 1997,
+        "dica": "Um navio considerado inafundável parte da Inglaterra e bate num iceberg no Atlântico Norte em 1912.",
+        "categoria_original": "Romance"
+      }
+    },
+    {
+      "id": "avatar",
+      "nome": "Avatar",
+      "aliases": [
+        "avatar"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "🔵 🌿 🏹",
+        "🔵 🌿 🏹 🐉 🌌",
+        "🔵 🌿 🏹 🐉 🌌 🦋"
+      ],
+      "alternativas": [
+        "titanic",
+        "matrix",
+        "star-wars-uma-nova-esperanca"
+      ],
+      "extras": {
+        "ano": 2009,
+        "dica": "Um ex-fuzileiro paralítico é enviado a um planeta exuberante e passa a controlar um corpo híbrido para se conectar aos nativos.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "matrix",
+      "nome": "Matrix",
+      "aliases": [
+        "matrix",
+        "the matrix"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "💊 💻 🐇",
+        "💊 💻 🐇 🔫 🚗",
+        "💊 💻 🐇 🔫 🚗 🥋"
+      ],
+      "alternativas": [
+        "vingadores-ultimato",
+        "avatar",
+        "clube-da-luta"
+      ],
+      "extras": {
+        "ano": 1999,
+        "dica": "Um programador comum descobre que o mundo em que vive é uma simulação criada por máquinas para dominar a humanidade.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "o-exterminador-do-futuro",
+      "nome": "O Exterminador do Futuro",
+      "aliases": [
+        "o exterminador do futuro",
+        "exterminador do futuro",
+        "the terminator",
+        "terminator"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 2,
+      "pistas": [
+        "🤖 🔫 ⏰",
+        "🤖 🔫 ⏰ 👩 🔥",
+        "🤖 🔫 ⏰ 👩 🔥 🦾"
+      ],
+      "alternativas": [
+        "alien-o-oitavo-passageiro",
+        "matrix",
+        "de-volta-para-o-futuro"
+      ],
+      "extras": {
+        "ano": 1984,
+        "dica": "Um ciborgue assassino volta no tempo para eliminar uma mulher cujo filho vai liderar a resistência contra as máquinas.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "os-caca-fantasmas",
+      "nome": "Os Caça-Fantasmas",
+      "aliases": [
+        "os cacafantasmas",
+        "os caca fantasmas",
+        "ghostbusters"
+      ],
+      "categoria": "comedia",
+      "nivel": 1,
+      "pistas": [
+        "👻 🚒 🔦",
+        "👻 🚒 🔦 🗽 🧪",
+        "👻 🚒 🔦 🗽 🧪 🍡"
+      ],
+      "alternativas": [
+        "esqueceram-de-mim",
+        "de-volta-para-o-futuro",
+        "os-goonies"
+      ],
+      "extras": {
+        "ano": 1984,
+        "dica": "Três cientistas desempregados abrem uma empresa de exorcismo e enfrentam uma invasão de espíritos em Nova York.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "clube-da-luta",
+      "nome": "Clube da Luta",
+      "aliases": [
+        "clube da luta",
+        "fight club"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🥊 🧼 💥",
+        "🥊 🧼 💥 🏢 🧠",
+        "🥊 🧼 💥 🏢 🧠 💣"
+      ],
+      "alternativas": [
+        "matrix",
+        "o-silencio-dos-inocentes",
+        "pulp-fiction-tempo-de-violencia"
+      ],
+      "extras": {
+        "ano": 1999,
+        "dica": "Um funcionário insone de uma montadora conhece um vendedor de sabão e juntos criam um grupo secreto de combates clandestinos.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "pulp-fiction-tempo-de-violencia",
+      "nome": "Pulp Fiction - Tempo de Violência",
+      "aliases": [
+        "pulp fiction tempo de violencia",
+        "pulp fiction"
+      ],
+      "categoria": "crime",
+      "nivel": 2,
+      "pistas": [
+        "🔫 💼 🍔",
+        "🔫 💼 🍔 🍟 💉",
+        "🔫 💼 🍔 🍟 💉 🕺"
+      ],
+      "alternativas": [
+        "clube-da-luta",
+        "o-silencio-dos-inocentes",
+        "os-infiltrados"
+      ],
+      "extras": {
+        "ano": 1994,
+        "dica": "Dois assassinos de aluguel, um boxeador e um casal de assaltantes se cruzam em histórias contadas fora de ordem em Los Angeles.",
+        "categoria_original": "Crime"
+      }
+    },
+    {
+      "id": "o-silencio-dos-inocentes",
+      "nome": "O Silêncio dos Inocentes",
+      "aliases": [
+        "o silencio dos inocentes",
+        "the silence of the lambs"
+      ],
+      "categoria": "suspense",
+      "nivel": 2,
+      "pistas": [
+        "🦋 🔒 🧠",
+        "🦋 🔒 🧠 🐑 🔍",
+        "🦋 🔒 🧠 🐑 🔍 😷"
+      ],
+      "alternativas": [
+        "clube-da-luta",
+        "psicose",
+        "pulp-fiction-tempo-de-violencia"
+      ],
+      "extras": {
+        "ano": 1991,
+        "dica": "Uma jovem agente do FBI pede ajuda a um psiquiatra canibal preso para descobrir a identidade de um serial killer.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "forrest-gump-o-contador-de-historias",
+      "nome": "Forrest Gump - O Contador de Histórias",
+      "aliases": [
+        "forrest gump o contador de historias",
+        "forrest gump"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🏃 🍫 🦐",
+        "🏃 🍫 🦐 🏈 🪶",
+        "🏃 🍫 🦐 🏈 🪶 🏓"
+      ],
+      "alternativas": [
+        "um-sonho-de-liberdade",
+        "a-lista-de-schindler",
+        "patch-adams-o-amor-e-contagioso"
+      ],
+      "extras": {
+        "ano": 1994,
+        "dica": "Um homem de bom coração e pouca instrução cruza, sem querer, os principais acontecimentos da história americana.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "um-sonho-de-liberdade",
+      "nome": "Um Sonho de Liberdade",
+      "aliases": [
+        "um sonho de liberdade",
+        "the shawshank redemption",
+        "shawshank"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🔒 🧱 🎵",
+        "🔒 🧱 🎵 🪨 🌊",
+        "🔒 🧱 🎵 🪨 🌊 📚"
+      ],
+      "alternativas": [
+        "forrest-gump-o-contador-de-historias",
+        "a-lista-de-schindler",
+        "ghost-do-outro-lado-da-vida"
+      ],
+      "extras": {
+        "ano": 1994,
+        "dica": "Um banqueiro condenado injustamente por homicídio passa décadas numa prisão de segurança máxima sem perder a esperança.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "a-lista-de-schindler",
+      "nome": "A Lista de Schindler",
+      "aliases": [
+        "a lista de schindler",
+        "schindlers list"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "📜 🕎 🚂",
+        "📜 🕎 🚂 💎 📋",
+        "📜 🕎 🚂 💎 📋 🌹"
+      ],
+      "alternativas": [
+        "um-sonho-de-liberdade",
+        "forrest-gump-o-contador-de-historias",
+        "gladiador"
+      ],
+      "extras": {
+        "ano": 1993,
+        "dica": "Um empresário alemão salva centenas de pessoas durante a Segunda Guerra ao empregá-las em sua fábrica.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "gladiador",
+      "nome": "Gladiador",
+      "aliases": [
+        "gladiador",
+        "gladiator"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🦁 🏛 🤺",
+        "🦁 🏛 🤺 👑 🍇",
+        "🦁 🏛 🤺 👑 🍇 🐴"
+      ],
+      "alternativas": [
+        "ben-hur",
+        "a-lista-de-schindler",
+        "os-dez-mandamentos"
+      ],
+      "extras": {
+        "ano": 2000,
+        "dica": "Um general romano traído é vendido como escravo e precisa lutar na arena para se vingar do imperador.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "patch-adams-o-amor-e-contagioso",
+      "nome": "Patch Adams - O Amor É Contagioso",
+      "aliases": [
+        "patch adams o amor e contagioso",
+        "patch adams"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "🤡 🏥 💉",
+        "🤡 🏥 💉 🎈 🤣",
+        "🤡 🏥 💉 🎈 🤣 🩺"
+      ],
+      "alternativas": [
+        "uma-baba-quase-perfeita",
+        "forrest-gump-o-contador-de-historias",
+        "carandiru"
+      ],
+      "extras": {
+        "ano": 1998,
+        "dica": "Um médico excêntrico usa o humor para tratar pacientes e enfrenta a burocracia de um hospital tradicional.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "velozes-e-furiosos",
+      "nome": "Velozes e Furiosos",
+      "aliases": [
+        "velozes e furiosos",
+        "the fast and the furious",
+        "fast and furious"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🚗 🏁 💨",
+        "🚗 🏁 💨 🔧 🌃",
+        "🚗 🏁 💨 🔧 🌃 🔥"
+      ],
+      "alternativas": [
+        "missao-impossivel",
+        "top-gun-ases-indomaveis",
+        "transformers"
+      ],
+      "extras": {
+        "ano": 2001,
+        "dica": "Um policial infiltrado num grupo de corredores ilegais de Los Angeles conquista a confiança do líder da turma.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "missao-impossivel",
+      "nome": "Missão: Impossível",
+      "aliases": [
+        "missao impossivel",
+        "mission impossible"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🎭 💣 🪟",
+        "🎭 💣 🪟 🔐 🚁",
+        "🎭 💣 🪟 🔐 🚁 🧪"
+      ],
+      "alternativas": [
+        "velozes-e-furiosos",
+        "top-gun-ases-indomaveis",
+        "os-cacadores-da-arca-perdida"
+      ],
+      "extras": {
+        "ano": 1996,
+        "dica": "Um agente secreto acusado de traição precisa recuperar uma lista ultrassecreta e provar a própria inocência.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "top-gun-ases-indomaveis",
+      "nome": "Top Gun - Ases Indomáveis",
+      "aliases": [
+        "top gun ases indomaveis",
+        "top gun"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🛫 🏍 🏐",
+        "🛫 🏍 🏐 🎶 🌇",
+        "🛫 🏍 🏐 🎶 🌇 💋"
+      ],
+      "alternativas": [
+        "missao-impossivel",
+        "velozes-e-furiosos",
+        "rocky-um-lutador"
+      ],
+      "extras": {
+        "ano": 1986,
+        "dica": "Um piloto arrogante da Marinha americana disputa com um rival uma vaga numa escola de elite para pilotos de caça.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "homem-aranha",
+      "nome": "Homem-Aranha",
+      "aliases": [
+        "homem aranha",
+        "spider man",
+        "spiderman"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🦸 🏙 📸",
+        "🦸 🏙 📸 📰 🚕",
+        "🦸 🏙 📸 📰 🚕 💥"
+      ],
+      "alternativas": [
+        "batman-o-cavaleiro-das-trevas",
+        "transformers",
+        "os-incriveis"
+      ],
+      "extras": {
+        "ano": 2002,
+        "dica": "Um estudante tímido ganha habilidades após uma picada de inseto e passa a combater criminosos em Nova York.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "batman-o-cavaleiro-das-trevas",
+      "nome": "Batman - O Cavaleiro das Trevas",
+      "aliases": [
+        "batman o cavaleiro das trevas",
+        "the dark knight",
+        "batman",
+        "cavaleiro das trevas"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🦇 🌃 🃏",
+        "🦇 🌃 🃏 🚓 🔥",
+        "🦇 🌃 🃏 🚓 🔥 🏙"
+      ],
+      "alternativas": [
+        "homem-aranha",
+        "matrix",
+        "transformers"
+      ],
+      "extras": {
+        "ano": 2008,
+        "dica": "Um justiceiro mascarado combate o crime numa cidade corrompida e enfrenta um criminoso caótico que espalha o terror.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "transformers",
+      "nome": "Transformers",
+      "aliases": [
+        "transformers"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🤖 🚗 💥",
+        "🤖 🚗 💥 🛸 🔧",
+        "🤖 🚗 💥 🛸 🔧 🏙"
+      ],
+      "alternativas": [
+        "velozes-e-furiosos",
+        "homem-aranha",
+        "batman-o-cavaleiro-das-trevas"
+      ],
+      "extras": {
+        "ano": 2007,
+        "dica": "Robôs capazes de se disfarçar de veículos travam uma guerra antiga que chega à Terra por causa de um artefato.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "harry-potter-e-a-pedra-filosofal",
+      "nome": "Harry Potter e a Pedra Filosofal",
+      "aliases": [
+        "harry potter e a pedra filosofal",
+        "harry potter and the philosophers stone",
+        "harry potter",
+        "pedra filosofal"
+      ],
+      "categoria": "fantasia",
+      "nivel": 1,
+      "pistas": [
+        "🧙 ⚡ 🦉",
+        "🧙 ⚡ 🦉 🏰 🪄",
+        "🧙 ⚡ 🦉 🏰 🪄 🧹"
+      ],
+      "alternativas": [
+        "o-senhor-dos-aneis-a-sociedade-do-anel",
+        "piratas-do-caribe-a-maldicao-do-perola-negra",
+        "os-goonies"
+      ],
+      "extras": {
+        "ano": 2001,
+        "dica": "Um menino órfão descobre no aniversário de onze anos que é bruxo e vai estudar numa escola de magia.",
+        "categoria_original": "Fantasia"
+      }
+    },
+    {
+      "id": "o-senhor-dos-aneis-a-sociedade-do-anel",
+      "nome": "O Senhor dos Anéis: A Sociedade do Anel",
+      "aliases": [
+        "o senhor dos aneis a sociedade do anel",
+        "o senhor dos aneis",
+        "the lord of the rings",
+        "senhor dos aneis",
+        "lotr"
+      ],
+      "categoria": "fantasia",
+      "nivel": 1,
+      "pistas": [
+        "💍 🧝 🧙",
+        "💍 🧝 🧙 🌋 🐺",
+        "💍 🧝 🧙 🌋 🐺 🏹"
+      ],
+      "alternativas": [
+        "harry-potter-e-a-pedra-filosofal",
+        "gladiador",
+        "avatar"
+      ],
+      "extras": {
+        "ano": 2001,
+        "dica": "Um pequeno habitante da Terra Média recebe a missão de levar um objeto de poder imenso até um vulcão para destruí-lo.",
+        "categoria_original": "Fantasia"
+      }
+    },
+    {
+      "id": "piratas-do-caribe-a-maldicao-do-perola-negra",
+      "nome": "Piratas do Caribe: A Maldição do Pérola Negra",
+      "aliases": [
+        "piratas do caribe a maldicao do perola negra",
+        "piratas do caribe",
+        "pirates of the caribbean"
+      ],
+      "categoria": "aventura",
+      "nivel": 1,
+      "pistas": [
+        "🦑 🚢 💀",
+        "🦑 🚢 💀 ⚓ 🪙",
+        "🦑 🚢 💀 ⚓ 🪙 🧭"
+      ],
+      "alternativas": [
+        "harry-potter-e-a-pedra-filosofal",
+        "os-cacadores-da-arca-perdida",
+        "os-goonies"
+      ],
+      "extras": {
+        "ano": 2003,
+        "dica": "Um capitão excêntrico e um jovem ferreiro enfrentam um feitiço que transforma os tripulantes em esqueletos.",
+        "categoria_original": "Aventura"
+      }
+    },
+    {
+      "id": "os-infiltrados",
+      "nome": "Os Infiltrados",
+      "aliases": [
+        "os infiltrados",
+        "the departed"
+      ],
+      "categoria": "crime",
+      "nivel": 2,
+      "pistas": [
+        "🐀 🎭 🩸",
+        "🐀 🎭 🩸 🚔 🏙",
+        "🚔 🔫 🐀 🏙 🩸 🚓"
+      ],
+      "alternativas": [
+        "pulp-fiction-tempo-de-violencia",
+        "clube-da-luta",
+        "o-silencio-dos-inocentes"
+      ],
+      "extras": {
+        "ano": 2006,
+        "dica": "Um policial disfarçado no crime organizado de Boston e um criminoso disfarçado na polícia tentam descobrir um ao outro.",
+        "categoria_original": "Crime"
+      }
+    },
+    {
+      "id": "quem-quer-ser-um-milionario",
+      "nome": "Quem Quer Ser um Milionário?",
+      "aliases": [
+        "quem quer ser um milionario",
+        "slumdog millionaire",
+        "slumdog"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🧢 💰 📺",
+        "🧢 💰 📺 🚆 🎲",
+        "🧢 💰 📺 🚆 🎲 🏙"
+      ],
+      "alternativas": [
+        "titanic",
+        "gladiador",
+        "a-lista-de-schindler"
+      ],
+      "extras": {
+        "ano": 2008,
+        "dica": "Um jovem de uma favela de Mumbai chega à última pergunta de um programa de perguntas e respostas e é acusado de fraude.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "juno",
+      "nome": "Juno",
+      "aliases": [
+        "juno"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "🤰 🎸 👶",
+        "🤰 🎸 👶 🏠 🍊",
+        "🤰 🎸 👶 🏠 🍊 🎶"
+      ],
+      "alternativas": [
+        "uma-baba-quase-perfeita",
+        "forrest-gump-o-contador-de-historias",
+        "ghost-do-outro-lado-da-vida"
+      ],
+      "extras": {
+        "ano": 2007,
+        "dica": "Uma adolescente engravida e decide entregar o bebê para adoção, mas o processo traz conflitos inesperados.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "a-origem",
+      "nome": "A Origem",
+      "aliases": [
+        "a origem",
+        "inception"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "🛌 🧠 🌀",
+        "🌀 🛌 🏙 🔫 🧠",
+        "🌀 🛌 🏙 🔫 🧠 🎯"
+      ],
+      "alternativas": [
+        "matrix",
+        "interestelar",
+        "tudo-em-todo-lugar-ao-mesmo-tempo"
+      ],
+      "extras": {
+        "ano": 2010,
+        "dica": "Um ladrão especializado em invadir sonhos recebe a missão de plantar uma ideia na mente de um herdeiro.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "interestelar",
+      "nome": "Interestelar",
+      "aliases": [
+        "interestelar",
+        "interstellar"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 1,
+      "pistas": [
+        "🪐 ⏳ 🚀",
+        "🌌 🚀 🪐 🌊 ⏳",
+        "🌌 🚀 🪐 🌊 ⏳ 🧑"
+      ],
+      "alternativas": [
+        "a-origem",
+        "gravidade",
+        "2001-uma-odisseia-no-espaco"
+      ],
+      "extras": {
+        "ano": 2014,
+        "dica": "Um ex-piloto lidera uma missão pelo espaço em busca de um novo lar para a humanidade, enquanto o tempo passa de forma estranha.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "gravidade",
+      "nome": "Gravidade",
+      "aliases": [
+        "gravidade",
+        "gravity"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 2,
+      "pistas": [
+        "🌍 👩 🔧",
+        "🌍 🚀 🌑 👩 🔧",
+        "🌍 🚀 🌑 👩 🔧 🆘"
+      ],
+      "alternativas": [
+        "interestelar",
+        "alien-o-oitavo-passageiro",
+        "avatar"
+      ],
+      "extras": {
+        "ano": 2013,
+        "dica": "Uma engenheira médica e um astronauta veterano ficam à deriva no espaço depois que destroços atingem a nave.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "vingadores-ultimato",
+      "nome": "Vingadores: Ultimato",
+      "aliases": [
+        "vingadores ultimato",
+        "avengers endgame",
+        "vingadores endgame",
+        "vingadores 4"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🦸 🪐 💎",
+        "🦸 🪐 💎 ⏳ 🔨",
+        "🦸 🪐 💎 ⏳ 🔨 🧤"
+      ],
+      "alternativas": [
+        "matrix",
+        "pantera-negra",
+        "homem-aranha"
+      ],
+      "extras": {
+        "ano": 2019,
+        "dica": "Os heróis sobreviventes de uma catástrofe global tentam desfazer um estalar de dedos que eliminou metade da população.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "pantera-negra",
+      "nome": "Pantera Negra",
+      "aliases": [
+        "pantera negra",
+        "black panther"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🐆 👑 🌿",
+        "🐆 👑 🌿 ⚡ 🥁",
+        "🐆 👑 🌿 ⚡ 🥁 🏹"
+      ],
+      "alternativas": [
+        "vingadores-ultimato",
+        "mulher-maravilha",
+        "homem-aranha"
+      ],
+      "extras": {
+        "ano": 2018,
+        "dica": "Um rei de um país africano tecnologicamente avançado, escondido do resto do mundo, precisa defender o trono de um desafiante.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "homem-aranha-sem-volta-para-casa",
+      "nome": "Homem-Aranha: Sem Volta Para Casa",
+      "aliases": [
+        "homem aranha sem volta para casa",
+        "spider man no way home",
+        "sem volta para casa"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🦸 🧙 🎭",
+        "🦸 🌀 🎭 🧙 🌃",
+        "🦸 🌀 🎭 🧙 🌃 🔮"
+      ],
+      "alternativas": [
+        "homem-aranha",
+        "vingadores-ultimato",
+        "transformers"
+      ],
+      "extras": {
+        "ano": 2021,
+        "dica": "Um jovem herói pede a um mago que faça o mundo esquecer sua identidade secreta, mas o feitiço sai errado.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "coringa",
+      "nome": "Coringa",
+      "aliases": [
+        "coringa",
+        "joker"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "🃏 🎭 🚬",
+        "🃏 🎭 🚬 🚇 🩸",
+        "🃏 🎭 🚬 🚇 🩸 🤡"
+      ],
+      "alternativas": [
+        "clube-da-luta",
+        "os-infiltrados",
+        "batman-o-cavaleiro-das-trevas"
+      ],
+      "extras": {
+        "ano": 2019,
+        "dica": "Um comediante fracassado de Gotham se transforma aos poucos num criminoso depois de sofrer humilhações seguidas.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "la-la-land-cantando-estacoes",
+      "nome": "La La Land - Cantando Estações",
+      "aliases": [
+        "la la land cantando estacoes",
+        "la la land"
+      ],
+      "categoria": "musical",
+      "nivel": 2,
+      "pistas": [
+        "🎷 🌆 🎹",
+        "🎷 🌆 🎹 🚗 ⭐",
+        "🎷 🌆 🎹 🚗 ⭐ 💃"
+      ],
+      "alternativas": [
+        "cantando-na-chuva",
+        "grease-nos-tempos-da-brilhantina",
+        "o-rei-do-show"
+      ],
+      "extras": {
+        "ano": 2016,
+        "dica": "Um pianista de jazz e uma atriz em início de carreira se apaixonam em Los Angeles enquanto perseguem seus sonhos.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "o-rei-do-show",
+      "nome": "O Rei do Show",
+      "aliases": [
+        "o rei do show",
+        "the greatest showman"
+      ],
+      "categoria": "musical",
+      "nivel": 2,
+      "pistas": [
+        "🎪 🐘 🎩",
+        "🎪 🐘 🎩 🎶 🤡",
+        "🎪 🐘 🎩 🎶 🤡 🎤"
+      ],
+      "alternativas": [
+        "la-la-land-cantando-estacoes",
+        "a-novica-rebelde",
+        "bohemian-rhapsody"
+      ],
+      "extras": {
+        "ano": 2017,
+        "dica": "Um empresário inventivo cria um espetáculo circense com artistas à margem da sociedade e enfrenta críticas e ambição.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "bohemian-rhapsody",
+      "nome": "Bohemian Rhapsody",
+      "aliases": [
+        "bohemian rhapsody"
+      ],
+      "categoria": "drama",
+      "nivel": 1,
+      "pistas": [
+        "🎸 👑 🎤",
+        "🎸 👑 🎤 🎹 🌟",
+        "🎸 👑 🎤 🎹 🌟 🌍"
+      ],
+      "alternativas": [
+        "o-rei-do-show",
+        "cazuza-o-tempo-nao-para",
+        "la-la-land-cantando-estacoes"
+      ],
+      "extras": {
+        "ano": 2018,
+        "dica": "A trajetória de um vocalista britânico, de uma banda improvisada até um show histórico transmitido para milhões de pessoas.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "parasita",
+      "nome": "Parasita",
+      "aliases": [
+        "parasita",
+        "parasite"
+      ],
+      "categoria": "suspense",
+      "nivel": 2,
+      "pistas": [
+        "🏠 🍑 🍷",
+        "🏠 🍑 🍷 🪜 🧹",
+        "🏠 🍑 🍷 🪜 🧹 🔪"
+      ],
+      "alternativas": [
+        "quem-quer-ser-um-milionario",
+        "os-infiltrados",
+        "que-horas-ela-volta"
+      ],
+      "extras": {
+        "ano": 2019,
+        "dica": "Uma família pobre se infiltra, um a um, na casa de uma família rica, até que um imprevisto muda tudo.",
+        "categoria_original": "Suspense"
+      }
+    },
+    {
+      "id": "oppenheimer",
+      "nome": "Oppenheimer",
+      "aliases": [
+        "oppenheimer"
+      ],
+      "categoria": "drama",
+      "nivel": 2,
+      "pistas": [
+        "💣 🔬 🧪",
+        "💣 🔬 🧪 🌵 🌋",
+        "💣 🔬 🧪 🌵 🌋 🎓"
+      ],
+      "alternativas": [
+        "interestelar",
+        "dunkirk",
+        "a-lista-de-schindler"
+      ],
+      "extras": {
+        "ano": 2023,
+        "dica": "O físico que liderou um projeto secreto durante a Segunda Guerra vive o dilema moral de ter criado uma arma de destruição em massa.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "barbie",
+      "nome": "Barbie",
+      "aliases": [
+        "barbie"
+      ],
+      "categoria": "comedia",
+      "nivel": 1,
+      "pistas": [
+        "🎀 💗 👠",
+        "🎀 💗 👠 🌸 🚗",
+        "🎀 💗 👠 🌸 🚗 💅"
+      ],
+      "alternativas": [
+        "toy-story",
+        "mary-poppins",
+        "encanto"
+      ],
+      "extras": {
+        "ano": 2023,
+        "dica": "Uma boneca icônica vive num paraíso cor-de-rosa até começar a sentir estranhezas e decide ir ao mundo real.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "duna",
+      "nome": "Duna",
+      "aliases": [
+        "duna",
+        "dune"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 2,
+      "pistas": [
+        "🪱 🌅 🦅",
+        "🪱 🌅 🦅 👑 🔥",
+        "🪱 🌅 🦅 👑 🔥 🧔"
+      ],
+      "alternativas": [
+        "avatar",
+        "star-wars-uma-nova-esperanca",
+        "interestelar"
+      ],
+      "extras": {
+        "ano": 2021,
+        "dica": "Num planeta desértico onde existe a substância mais valiosa do universo, um jovem nobre é arrastado para uma guerra pelo controle.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "top-gun-maverick",
+      "nome": "Top Gun: Maverick",
+      "aliases": [
+        "top gun maverick",
+        "top gun 2"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🛫 🔥 🌅",
+        "🛫 🏍 🔥 🌅 🎯",
+        "🛫 🏍 🔥 🌅 🎯 🥇"
+      ],
+      "alternativas": [
+        "top-gun-ases-indomaveis",
+        "missao-impossivel",
+        "velozes-e-furiosos"
+      ],
+      "extras": {
+        "ano": 2022,
+        "dica": "Décadas depois, um veterano piloto da Marinha volta à escola de elite para treinar jovens aviadores numa missão quase impossível.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "mulher-maravilha",
+      "nome": "Mulher-Maravilha",
+      "aliases": [
+        "mulher maravilha",
+        "wonder woman"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🦸 ⚡ 🏺",
+        "🦸 ⚡ 🏺 🏛 🪖",
+        "🦸 ⚡ 🏺 🏛 🪖 🌍"
+      ],
+      "alternativas": [
+        "pantera-negra",
+        "vingadores-ultimato",
+        "homem-aranha"
+      ],
+      "extras": {
+        "ano": 2017,
+        "dica": "Uma guerreira de uma ilha secreta deixa o lar ao perceber que uma guerra mundial pode ter a influência de um deus.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "guardioes-da-galaxia",
+      "nome": "Guardiões da Galáxia",
+      "aliases": [
+        "guardioes da galaxia",
+        "guardians of the galaxy"
+      ],
+      "categoria": "acao",
+      "nivel": 2,
+      "pistas": [
+        "🦝 🌌 🎵",
+        "🦝 🌌 🎵 🌳 💥",
+        "🦝 🌌 🎵 🌳 💥 🚀"
+      ],
+      "alternativas": [
+        "transformers",
+        "star-wars-uma-nova-esperanca",
+        "vingadores-ultimato"
+      ],
+      "extras": {
+        "ano": 2014,
+        "dica": "Um grupo de criminosos improváveis, que inclui um guaxinim falante e uma árvore, enfrenta um vilão que quer destruir planetas.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "jogos-vorazes",
+      "nome": "Jogos Vorazes",
+      "aliases": [
+        "jogos vorazes",
+        "the hunger games",
+        "hunger games"
+      ],
+      "categoria": "acao",
+      "nivel": 1,
+      "pistas": [
+        "🏹 🔥 🐦",
+        "🏹 🔥 🐦 🌲 🌍",
+        "🏹 🔥 🐦 🌲 🌍 💀"
+      ],
+      "alternativas": [
+        "duna",
+        "velozes-e-furiosos",
+        "pantera-negra"
+      ],
+      "extras": {
+        "ano": 2012,
+        "dica": "Num futuro distópico, adolescentes de distritos pobres são sorteados para uma competição televisionada que termina em morte.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "os-miseraveis",
+      "nome": "Os Miseráveis",
+      "aliases": [
+        "os miseraveis",
+        "les miserables"
+      ],
+      "categoria": "musical",
+      "nivel": 2,
+      "pistas": [
+        "🍞 🚨 🎶",
+        "🍞 🚨 🎶 🏚 🌹",
+        "🍞 🚨 🎶 🏚 🌹 🎺"
+      ],
+      "alternativas": [
+        "o-rei-do-show",
+        "bohemian-rhapsody",
+        "a-lista-de-schindler"
+      ],
+      "extras": {
+        "ano": 2012,
+        "dica": "Um ex-presidiário condenado por roubar um pão tenta recomeçar a vida na França do século XIX e é perseguido por um policial.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "os-croods",
+      "nome": "Os Croods",
+      "aliases": [
+        "os croods",
+        "the croods"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🦴 🪨 🐯",
+        "🦴 🪨 🐯 🌋 🥚",
+        "🦴 🪨 🐯 🌋 🥚 🌅"
+      ],
+      "alternativas": [
+        "rango",
+        "madagascar",
+        "minions"
+      ],
+      "extras": {
+        "ano": 2013,
+        "dica": "Uma família pré-histórica superprotetora precisa deixar a caverna quando o mundo começa a desmoronar ao redor deles.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "minions",
+      "nome": "Minions",
+      "aliases": [
+        "minions"
+      ],
+      "categoria": "animacao",
+      "nivel": 1,
+      "pistas": [
+        "🍌 👓 🦹",
+        "🍌 👓 🦹 🌋 👑",
+        "🍌 👓 🦹 🌋 👑 🚀"
+      ],
+      "alternativas": [
+        "meu-malvado-favorito",
+        "os-croods",
+        "madagascar"
+      ],
+      "extras": {
+        "ano": 2015,
+        "dica": "Criaturas amarelas e atrapalhadas procuram um vilão para servir e a jornada os leva à Londres dos anos 60.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "como-treinar-o-seu-dragao",
+      "nome": "Como Treinar o Seu Dragão",
+      "aliases": [
+        "como treinar o seu dragao",
+        "how to train your dragon",
+        "como treinar seu dragao"
+      ],
+      "categoria": "animacao",
+      "nivel": 2,
+      "pistas": [
+        "🐉 🪓 🌊",
+        "🐉 🪓 🌊 🔥 🐟",
+        "🐉 🪓 🌊 🔥 🐟 🦴"
+      ],
+      "alternativas": [
+        "os-croods",
+        "rango",
+        "meu-amigo-totoro"
+      ],
+      "extras": {
+        "ano": 2010,
+        "dica": "Num vilarejo viking, um garoto magricela faz amizade com um réptil voador que todos consideram um inimigo mortal.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "um-lugar-silencioso",
+      "nome": "Um Lugar Silencioso",
+      "aliases": [
+        "um lugar silencioso",
+        "a quiet place"
+      ],
+      "categoria": "terror",
+      "nivel": 2,
+      "pistas": [
+        "🤫 🌾 👂",
+        "🤫 🌾 👂 🔦 🚪",
+        "🤫 🌾 👂 🔦 🚪 👶"
+      ],
+      "alternativas": [
+        "corra",
+        "hereditario",
+        "os-passaros"
+      ],
+      "extras": {
+        "ano": 2018,
+        "dica": "Uma família tenta sobreviver em silêncio absoluto, porque criaturas que caçam pelo som rondam do lado de fora.",
+        "categoria_original": "Terror"
+      }
+    },
+    {
+      "id": "corra",
+      "nome": "Corra!",
+      "aliases": [
+        "corra",
+        "get out"
+      ],
+      "categoria": "terror",
+      "nivel": 2,
+      "pistas": [
+        "🏡 ☕ 😱",
+        "🏡 ☕ 😱 🦌 🌳",
+        "🏡 ☕ 😱 🦌 🌳 🎭"
+      ],
+      "alternativas": [
+        "um-lugar-silencioso",
+        "hereditario",
+        "psicose"
+      ],
+      "extras": {
+        "ano": 2017,
+        "dica": "Um rapaz visita a família da namorada num fim de semana aparentemente tranquilo, mas percebe um comportamento inquietante.",
+        "categoria_original": "Terror"
+      }
+    },
+    {
+      "id": "rocketman",
+      "nome": "Rocketman",
+      "aliases": [
+        "rocketman"
+      ],
+      "categoria": "musical",
+      "nivel": 2,
+      "pistas": [
+        "🎹 🚀 🎤",
+        "🎹 🚀 🎤 👑 🎉",
+        "🎹 🚀 🎤 👑 🎉 🎶"
+      ],
+      "alternativas": [
+        "bohemian-rhapsody",
+        "o-rei-do-show",
+        "la-la-land-cantando-estacoes"
+      ],
+      "extras": {
+        "ano": 2019,
+        "dica": "A trajetória de um pianista britânico que virou astro pop nos anos 70, com excessos, sucessos e músicas marcantes.",
+        "categoria_original": "Musical"
+      }
+    },
+    {
+      "id": "dunkirk",
+      "nome": "Dunkirk",
+      "aliases": [
+        "dunkirk",
+        "dunquerque"
+      ],
+      "categoria": "guerra",
+      "nivel": 2,
+      "pistas": [
+        "🚢 🌊 🪖",
+        "🚢 🌊 🪖 🚤 🔥",
+        "🚢 🌊 🪖 🚤 🔥 📻"
+      ],
+      "alternativas": [
+        "apocalypse-now",
+        "interestelar",
+        "oppenheimer"
+      ],
+      "extras": {
+        "ano": 2017,
+        "dica": "Soldados cercados numa praia francesa aguardam resgate enquanto barcos civis atravessam o canal para ajudar.",
+        "categoria_original": "Guerra"
+      }
+    },
+    {
+      "id": "tudo-em-todo-lugar-ao-mesmo-tempo",
+      "nome": "Tudo em Todo Lugar ao Mesmo Tempo",
+      "aliases": [
+        "tudo em todo lugar ao mesmo tempo",
+        "everything everywhere all at once"
+      ],
+      "categoria": "ficcao-cientifica",
+      "nivel": 2,
+      "pistas": [
+        "🥯 🌀 🧥",
+        "🥯 🌀 🧥 🧾 🐟",
+        "🥯 🌀 🧥 🧾 🐟 🪄"
+      ],
+      "alternativas": [
+        "matrix",
+        "interestelar",
+        "a-origem"
+      ],
+      "extras": {
+        "ano": 2022,
+        "dica": "Uma dona de lavanderia descobre que pode acessar versões alternativas de si mesma em outros universos.",
+        "categoria_original": "Ficção Científica"
+      }
+    },
+    {
+      "id": "nomadland",
+      "nome": "Nomadland",
+      "aliases": [
+        "nomadland"
+      ],
+      "categoria": "drama",
+      "nivel": 3,
+      "pistas": [
+        "🚐 🌅 🌵",
+        "🚐 🌅 🌵 🧳 🪨",
+        "🚐 🌅 🌵 🧳 🪨 🧓"
+      ],
+      "alternativas": [
+        "vidas-secas",
+        "que-horas-ela-volta",
+        "bye-bye-brasil"
+      ],
+      "extras": {
+        "ano": 2020,
+        "dica": "Uma mulher que perdeu a casa e o emprego percorre estradas dos Estados Unidos morando num veículo e trabalhando por temporadas.",
+        "categoria_original": "Drama"
+      }
+    },
+    {
+      "id": "os-oito-odiados",
+      "nome": "Os Oito Odiados",
+      "aliases": [
+        "os oito odiados",
+        "the hateful eight"
+      ],
+      "categoria": "faroeste",
+      "nivel": 3,
+      "pistas": [
+        "🐎 🔫 🧣",
+        "🐎 🔫 🧣 🔥 🎩",
+        "🐎 🔫 🧣 🔥 🎩 🩸"
+      ],
+      "alternativas": [
+        "bacurau",
+        "rango",
+        "os-passaros"
+      ],
+      "extras": {
+        "ano": 2015,
+        "dica": "Durante uma nevasca, desconhecidos se refugiam numa hospedaria isolada e passam a desconfiar uns dos outros.",
+        "categoria_original": "Faroeste"
+      }
+    },
+    {
+      "id": "o-lobo-de-wall-street",
+      "nome": "O Lobo de Wall Street",
+      "aliases": [
+        "o lobo de wall street",
+        "the wolf of wall street"
+      ],
+      "categoria": "comedia",
+      "nivel": 2,
+      "pistas": [
+        "💰 🐺 📈",
+        "💰 🐺 📈 🍾 💊",
+        "💰 🐺 📈 🍾 💊 🚁"
+      ],
+      "alternativas": [
+        "os-infiltrados",
+        "oppenheimer",
+        "clube-da-luta"
+      ],
+      "extras": {
+        "ano": 2013,
+        "dica": "Um corretor de Nova York enriquece com fraudes, festas e excessos, até que o FBI começa a investigar seus negócios.",
+        "categoria_original": "Comédia"
+      }
+    },
+    {
+      "id": "hereditario",
+      "nome": "Hereditário",
+      "aliases": [
+        "hereditario",
+        "hereditary"
+      ],
+      "categoria": "terror",
+      "nivel": 2,
+      "pistas": [
+        "🏠 👵 🐝",
+        "🏠 👵 🐝 👧 🌑",
+        "🏠 👵 🐝 👧 🌑 🎭"
+      ],
+      "alternativas": [
+        "um-lugar-silencioso",
+        "corra",
+        "psicose"
+      ],
+      "extras": {
+        "ano": 2018,
+        "dica": "Após a morte de uma matriarca, uma família começa a sentir presenças estranhas e a descobrir segredos sombrios.",
+        "categoria_original": "Terror"
+      }
+    },
+    {
+      "id": "mad-max-estrada-da-furia",
+      "nome": "Mad Max: Estrada da Fúria",
+      "aliases": [
+        "mad max estrada da furia",
+        "mad max fury road",
+        "mad max"
+      ],
+      "categoria": "acao",
+      "nivel": 2,
+      "pistas": [
+        "🚙 🔥 🏁",
+        "🚙 🔥 🏁 🪚 🎸",
+        "🚙 🔥 🏁 🪚 🎸 💀"
+      ],
+      "alternativas": [
+        "velozes-e-furiosos",
+        "duna",
+        "gladiador"
+      ],
+      "extras": {
+        "ano": 2015,
+        "dica": "Num deserto pós-apocalíptico, uma guerreira foge num caminhão com um grupo de mulheres enquanto um tirano as persegue.",
+        "categoria_original": "Ação"
+      }
+    },
+    {
+      "id": "homem-aranha-no-aranhaverso",
+      "nome": "Homem-Aranha no Aranhaverso",
+      "aliases": [
+        "homem aranha no aranhaverso",
+        "spider man into the spider verse",
+        "aranhaverso"
+      ],
+      "categoria": "animacao",
+      "nivel": 3,
+      "pistas": [
+        "🦸 🌀 🎨",
+        "🦸 🌀 🎨 🏙 🎵",
+        "🦸 🌀 🎨 🏙 🎵 💥"
+      ],
+      "alternativas": [
+        "homem-aranha",
+        "vingadores-ultimato",
+        "os-incriveis"
+      ],
+      "extras": {
+        "ano": 2018,
+        "dica": "Um adolescente do Brooklyn ganha habilidades heroicas e se une a outros heróis de universos paralelos para enfrentar uma ameaça ao multiverso.",
+        "categoria_original": "Animação"
+      }
+    },
+    {
+      "id": "a-forma-da-agua",
+      "nome": "A Forma da Água",
+      "aliases": [
+        "a forma da agua",
+        "the shape of water"
+      ],
+      "categoria": "romance",
+      "nivel": 3,
+      "pistas": [
+        "🐸 🌊 🧹",
+        "🐸 🌊 🧹 🔬 🎶",
+        "🐸 🌊 🧹 🔬 🎶 🥚"
+      ],
+      "alternativas": [
+        "a-origem",
+        "ghost-do-outro-lado-da-vida",
+        "avatar"
+      ],
+      "extras": {
+        "ano": 2017,
+        "dica": "Uma faxineira muda de um laboratório secreto da Guerra Fria se apaixona por uma criatura anfíbia capturada pelo governo.",
+        "categoria_original": "Romance"
+      }
+    },
+    {
+      "id": "pequena-miss-sunshine",
+      "nome": "Pequena Miss Sunshine",
+      "aliases": [
+        "pequena miss sunshine",
+        "little miss sunshine"
+      ],
+      "categoria": "comedia",
+      "nivel": 3,
+      "pistas": [
+        "🚐 🌻 👧",
+        "🚐 🌻 👧 🎭 🏆",
+        "🚐 🌻 👧 🎭 🏆 🌅"
+      ],
+      "alternativas": [
+        "juno",
+        "esqueceram-de-mim",
+        "nomadland"
+      ],
+      "extras": {
+        "ano": 2006,
+        "dica": "Uma família disfuncional atravessa o país num velho furgão para levar a filha caçula a um concurso de beleza infantil.",
+        "categoria_original": "Comédia"
+      }
+    }
+  ]
+}

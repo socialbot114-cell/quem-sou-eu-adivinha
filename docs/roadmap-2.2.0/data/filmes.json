@@ -1,0 +1,3147 @@
+[
+  {
+    "titulo": "Cidade de Deus",
+    "aliases": [
+      "cidade de deus"
+    ],
+    "ano": 2002,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🐔 🔫 🏃",
+      "nivel2": "🐔 🔫 🏠 🏃 🌃",
+      "nivel3": "🐔 🔫 🏠 📸 🚬 💀"
+    },
+    "dica": "Uma favela carioca dos anos 60 a 80 vista por um jovem que sonha em ser fotógrafo de jornal.",
+    "alternativas": [
+      "Tropa de Elite",
+      "Carandiru",
+      "Pixote - A Lei do Mais Fraco"
+    ]
+  },
+  {
+    "titulo": "Tropa de Elite",
+    "aliases": [
+      "tropa de elite",
+      "tropa 1"
+    ],
+    "ano": 2007,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "💀 🔫 🪖",
+      "nivel2": "🪖 🔫 💀 🚔 🎯",
+      "nivel3": "🪖 🔫 💀 🚔 🎯 🩸"
+    },
+    "dica": "Um capitão de uma unidade especial da polícia quer deixar a função antes do nascimento do filho e precisa treinar um substituto.",
+    "alternativas": [
+      "Cidade de Deus",
+      "Carandiru",
+      "Bacurau"
+    ]
+  },
+  {
+    "titulo": "Central do Brasil",
+    "aliases": [
+      "central do brasil"
+    ],
+    "ano": 1998,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🚉 📮 🧳",
+      "nivel2": "🚉 📮 🧒 🚌 🙏",
+      "nivel3": "🚉 📮 🧒 🚌 🙏 📝"
+    },
+    "dica": "Uma ex-professora que escreve cartas para analfabetos numa estação do Rio acaba cuidando de um menino órfão.",
+    "alternativas": [
+      "Vidas Secas",
+      "Que Horas Ela Volta?",
+      "Pixote - A Lei do Mais Fraco"
+    ]
+  },
+  {
+    "titulo": "Carandiru",
+    "aliases": [
+      "carandiru"
+    ],
+    "ano": 2003,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🩺 🔒 🚪",
+      "nivel2": "🩺 🔒 🚪 🧱 ⚽",
+      "nivel3": "🧱 🔒 🩺 🦠 🏥 🎶"
+    },
+    "dica": "Dentro de um grande presídio paulista, um médico atende detentos e presencia um massacre em 1992.",
+    "alternativas": [
+      "Tropa de Elite",
+      "Pixote - A Lei do Mais Fraco",
+      "Cidade de Deus"
+    ]
+  },
+  {
+    "titulo": "O Auto da Compadecida",
+    "aliases": [
+      "o auto da compadecida",
+      "auto da compadecida",
+      "compadecida"
+    ],
+    "ano": 2000,
+    "genero": "Comédia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🐷 😇 🤡",
+      "nivel2": "🐷 😇 🤠 🙏 🌵",
+      "nivel3": "🐷 😇 🤠 🌵 😈 ⛪"
+    },
+    "dica": "No sertão nordestino, dois espertalhões driblam padres, coronéis e até o diabo para sobreviver.",
+    "alternativas": [
+      "Lisbela e o Prisioneiro",
+      "Dona Flor e Seus Dois Maridos",
+      "Bacurau"
+    ]
+  },
+  {
+    "titulo": "Dona Flor e Seus Dois Maridos",
+    "aliases": [
+      "dona flor e seus dois maridos",
+      "dona flor"
+    ],
+    "ano": 1976,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🍲 💃 👨",
+      "nivel2": "🍲 💃 👻 👨 💍",
+      "nivel3": "🍲 👻 🎲 🍺 💍 🎶"
+    },
+    "dica": "Uma quituteira baiana fica viúva de um homem boêmio que, depois de morto, volta para as noites de amor.",
+    "alternativas": [
+      "Macunaíma",
+      "Se Eu Fosse Você",
+      "O Auto da Compadecida"
+    ]
+  },
+  {
+    "titulo": "Pixote - A Lei do Mais Fraco",
+    "aliases": [
+      "pixote a lei do mais fraco",
+      "pixote"
+    ],
+    "ano": 1980,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🧒 🚔 🔫",
+      "nivel2": "🧒 🚔 🔫 🏢 🚓",
+      "nivel3": "🧒 🚔 🔫 🏢 🚓 💊"
+    },
+    "dica": "Um menor abandonado é internado num reformatório e, ao sair para as ruas de São Paulo, se envolve com o crime.",
+    "alternativas": [
+      "Central do Brasil",
+      "Vidas Secas",
+      "Cidade de Deus"
+    ]
+  },
+  {
+    "titulo": "Lisbela e o Prisioneiro",
+    "aliases": [
+      "lisbela e o prisioneiro",
+      "lisbela"
+    ],
+    "ano": 2003,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🎭 💘 🔫",
+      "nivel2": "🎭 💘 🔫 🎬 🤠",
+      "nivel3": "🎭 💘 🔫 🎬 🤠 🌵"
+    },
+    "dica": "Um golpista do interior se faz passar por homem perigoso para conquistar uma moça que sonha com o cinema.",
+    "alternativas": [
+      "O Auto da Compadecida",
+      "Dona Flor e Seus Dois Maridos",
+      "Se Eu Fosse Você"
+    ]
+  },
+  {
+    "titulo": "Se Eu Fosse Você",
+    "aliases": [
+      "se eu fosse voce"
+    ],
+    "ano": 2006,
+    "genero": "Comédia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👫 🔄 💑",
+      "nivel2": "👫 🔄 💑 👔 👗",
+      "nivel3": "👫 🔄 💑 👔 👗 🤯"
+    },
+    "dica": "Um casal em crise acorda com os corpos trocados e precisa entender a rotina um do outro.",
+    "alternativas": [
+      "Minha Mãe é uma Peça",
+      "Lisbela e o Prisioneiro",
+      "O Auto da Compadecida"
+    ]
+  },
+  {
+    "titulo": "Minha Mãe é uma Peça",
+    "aliases": [
+      "minha mae e uma peca"
+    ],
+    "ano": 2013,
+    "genero": "Comédia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👵 😂 📱",
+      "nivel2": "👵 😂 📱 🍰 🛒",
+      "nivel3": "👵 😂 📱 🍰 🛒 🤪"
+    },
+    "dica": "Uma senhora espalhafatosa e cheia de opiniões tumultua a vida do filho adulto, que só queria um pouco de paz em casa.",
+    "alternativas": [
+      "Se Eu Fosse Você",
+      "O Palhaço",
+      "Lula, o Filho do Brasil"
+    ]
+  },
+  {
+    "titulo": "O Palhaço",
+    "aliases": [
+      "o palhaco",
+      "palhaco"
+    ],
+    "ano": 2011,
+    "genero": "Comédia",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🤡 🎪 🎈",
+      "nivel2": "🤡 🎪 🎈 🚌 🎶",
+      "nivel3": "🤡 🎪 🎈 🚌 🎶 🌵"
+    },
+    "dica": "Um artista de circo itinerante se pergunta se ainda consegue fazer o público rir e que tipo de vida quer levar.",
+    "alternativas": [
+      "Minha Mãe é uma Peça",
+      "Dois Filhos de Francisco",
+      "Bye Bye Brasil"
+    ]
+  },
+  {
+    "titulo": "Bacurau",
+    "aliases": [
+      "bacurau"
+    ],
+    "ano": 2019,
+    "genero": "Suspense",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🛸 🔫 🌵",
+      "nivel2": "🛸 🔫 🌵 🐎 🚌",
+      "nivel3": "🛸 🔫 🌵 🐎 👽 🩸"
+    },
+    "dica": "Num vilarejo do sertão, os moradores descobrem que sumiram do mapa e precisam se defender de visitantes estranhos.",
+    "alternativas": [
+      "Cidade de Deus",
+      "Tropa de Elite",
+      "Vidas Secas"
+    ]
+  },
+  {
+    "titulo": "Que Horas Ela Volta?",
+    "aliases": [
+      "que horas ela volta"
+    ],
+    "ano": 2015,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏠 🍽 👩",
+      "nivel2": "🏠 🍽 👩 🧳 🏊",
+      "nivel3": "🏠 🍽 👩 🧳 🏊 🌊"
+    },
+    "dica": "Uma empregada doméstica que vive há anos na casa de uma família vê a filha chegar de viagem e mudar tudo.",
+    "alternativas": [
+      "Central do Brasil",
+      "Bacurau",
+      "Hoje Eu Quero Voltar Sozinho"
+    ]
+  },
+  {
+    "titulo": "Os Normais - O Filme",
+    "aliases": [
+      "os normais o filme",
+      "os normais"
+    ],
+    "ano": 2003,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "📺 😂 👫",
+      "nivel2": "📺 😂 👫 🚗 🏠",
+      "nivel3": "📺 😂 👫 🚗 🏠 💍"
+    },
+    "dica": "Um casal comum enfrenta as trapalhadas do dia a dia, com discussões, pequenas crises e muito humor.",
+    "alternativas": [
+      "Se Eu Fosse Você",
+      "Minha Mãe é uma Peça",
+      "Que Horas Ela Volta?"
+    ]
+  },
+  {
+    "titulo": "Turma da Mônica: Laços",
+    "aliases": [
+      "turma da monica lacos",
+      "turma da monica"
+    ],
+    "ano": 2019,
+    "genero": "Aventura",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🐰 🐕 🍉",
+      "nivel2": "🐰 🐕 🍉 🌳 🧼",
+      "nivel3": "🐰 🐕 🍉 🌳 🧼 🪁"
+    },
+    "dica": "Um grupo de amigos de bairro vive aventuras cheias de travessuras, com uma amizade que nunca se desfaz.",
+    "alternativas": [
+      "Os Trapalhões e o Rei do Futebol",
+      "Rio",
+      "Minha Mãe é uma Peça"
+    ]
+  },
+  {
+    "titulo": "Os Trapalhões e o Rei do Futebol",
+    "aliases": [
+      "os trapalhoes e o rei do futebol",
+      "trapalhoes e o rei do futebol"
+    ],
+    "ano": 1986,
+    "genero": "Comédia",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "⚽ 🤣 👑",
+      "nivel2": "⚽ 🤣 👑 🥅 🏆",
+      "nivel3": "⚽ 🤣 👑 🥅 🏆 🎺"
+    },
+    "dica": "Quatro comediantes se metem numa aventura futebolística ao lado do maior craque de todos os tempos.",
+    "alternativas": [
+      "Turma da Mônica: Laços",
+      "Cidade de Deus",
+      "Tropa de Elite"
+    ]
+  },
+  {
+    "titulo": "Dois Filhos de Francisco",
+    "aliases": [
+      "dois filhos de francisco"
+    ],
+    "ano": 2005,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🎤 🤠 🎶",
+      "nivel2": "🎤 🤠 🎶 🐎 🏠",
+      "nivel3": "🎤 🤠 🎶 🐎 🏠 🎸"
+    },
+    "dica": "Irmãos do interior de Goiás tentam a vida na música sertaneja e enfrentam muitas dificuldades até o sucesso.",
+    "alternativas": [
+      "Lula, o Filho do Brasil",
+      "O Palhaço",
+      "Cazuza - O Tempo Não Para"
+    ]
+  },
+  {
+    "titulo": "Lula, o Filho do Brasil",
+    "aliases": [
+      "lula o filho do brasil",
+      "lula"
+    ],
+    "ano": 2009,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏭 ✊ 🚩",
+      "nivel2": "🏭 ✊ 🚩 🔧 ⚽",
+      "nivel3": "🏭 ✊ 🚩 🔧 🎤 📰"
+    },
+    "dica": "Um menino pobre do Nordeste chega a São Paulo, cresce e se torna líder sindical de metalúrgicos.",
+    "alternativas": [
+      "Dois Filhos de Francisco",
+      "Vidas Secas",
+      "Cazuza - O Tempo Não Para"
+    ]
+  },
+  {
+    "titulo": "Tropa de Elite 2",
+    "aliases": [
+      "tropa de elite 2",
+      "o inimigo agora e outro",
+      "tropa 2"
+    ],
+    "ano": 2010,
+    "genero": "Ação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🪖 💰 🌃",
+      "nivel2": "🔫 🚔 🌃 💰 🪖",
+      "nivel3": "🔫 🚔 🌃 💰 🪖 🏢"
+    },
+    "dica": "Anos depois, o protagonista enfrenta agora políticos corruptos e milicianos que dominam bairros inteiros.",
+    "alternativas": [
+      "Tropa de Elite",
+      "Cidade de Deus",
+      "Carandiru"
+    ]
+  },
+  {
+    "titulo": "Bye Bye Brasil",
+    "aliases": [
+      "bye bye brasil"
+    ],
+    "ano": 1979,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🚐 🎪 🪕",
+      "nivel2": "🚐 🎪 🪕 🌽 📺",
+      "nivel3": "🚐 🎪 🪕 🌽 📺 🎶"
+    },
+    "dica": "Uma caravana de artistas itinerantes percorre o interior do país dos anos 70 levando shows para cidades pequenas.",
+    "alternativas": [
+      "O Palhaço",
+      "Macunaíma",
+      "Vidas Secas"
+    ]
+  },
+  {
+    "titulo": "Macunaíma",
+    "aliases": [
+      "macunaima"
+    ],
+    "ano": 1969,
+    "genero": "Comédia",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🦥 🌳 🐍",
+      "nivel2": "🦥 🌳 🐍 🐆 🦜",
+      "nivel3": "🦥 🌳 🐍 🐆 🦜 🌊"
+    },
+    "dica": "Um herói preguiçoso e sem caráter nasce na floresta e viaja para a cidade grande em busca de um amuleto perdido.",
+    "alternativas": [
+      "Bye Bye Brasil",
+      "Dona Flor e Seus Dois Maridos",
+      "Vidas Secas"
+    ]
+  },
+  {
+    "titulo": "O Pagador de Promessas",
+    "aliases": [
+      "o pagador de promessas",
+      "pagador de promessas"
+    ],
+    "ano": 1962,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🙏 ⛪ 🌾",
+      "nivel2": "🙏 ⛪ 🪵 🐴 🌞",
+      "nivel3": "🙏 ⛪ 🪵 🐴 🌞 🥁"
+    },
+    "dica": "Um homem do interior carrega uma cruz pesada por longas distâncias para cumprir um voto religioso, mas a cidade não o recebe bem.",
+    "alternativas": [
+      "Vidas Secas",
+      "Bye Bye Brasil",
+      "O Auto da Compadecida"
+    ]
+  },
+  {
+    "titulo": "Vidas Secas",
+    "aliases": [
+      "vidas secas"
+    ],
+    "ano": 1963,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🌵 🐕 🔥",
+      "nivel2": "🌵 🐕 🔥 🐄 🥀",
+      "nivel3": "🌵 🐕 🔥 🐄 🥀 🪨"
+    },
+    "dica": "Uma família de retirantes nordestinos enfrenta a estiagem, a fome e a perda do cachorro que os acompanha na jornada.",
+    "alternativas": [
+      "A Hora da Estrela",
+      "Central do Brasil",
+      "O Pagador de Promessas"
+    ]
+  },
+  {
+    "titulo": "A Hora da Estrela",
+    "aliases": [
+      "a hora da estrela",
+      "hora da estrela"
+    ],
+    "ano": 1985,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🌟 📖 👩",
+      "nivel2": "🌟 📖 👩 🏙 💔",
+      "nivel3": "🌟 📖 👩 🏙 💔 🌙"
+    },
+    "dica": "Uma datilógrafa nordestina e pobre vive sozinha numa grande cidade e sonha com uma vida que nunca alcança.",
+    "alternativas": [
+      "Vidas Secas",
+      "Central do Brasil",
+      "Pixote - A Lei do Mais Fraco"
+    ]
+  },
+  {
+    "titulo": "O Quatrilho",
+    "aliases": [
+      "o quatrilho",
+      "quatrilho"
+    ],
+    "ano": 1995,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🍷 🥖 🌾",
+      "nivel2": "🍷 🥖 🌾 🐄 💒",
+      "nivel3": "🍷 🥖 🌾 🐄 💒 🏡"
+    },
+    "dica": "Dois casais de imigrantes italianos no interior do Sul enfrentam ciúmes e disputas durante um jogo de cartas.",
+    "alternativas": [
+      "Vidas Secas",
+      "Dona Flor e Seus Dois Maridos",
+      "Tieta do Agreste"
+    ]
+  },
+  {
+    "titulo": "Ó Pai, Ó",
+    "aliases": [
+      "o pai o"
+    ],
+    "ano": 2007,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🪘 🎭 🏠",
+      "nivel2": "🪘 🎭 🏠 🧹 🎶",
+      "nivel3": "🪘 🎭 🏠 🧹 🎶 🌞"
+    },
+    "dica": "Moradores de um cortiço numa região histórica de Salvador vivem entre festas, disputas e sonhos de melhorar de vida.",
+    "alternativas": [
+      "Que Horas Ela Volta?",
+      "Hoje Eu Quero Voltar Sozinho",
+      "Cidade de Deus"
+    ]
+  },
+  {
+    "titulo": "Hoje Eu Quero Voltar Sozinho",
+    "aliases": [
+      "hoje eu quero voltar sozinho"
+    ],
+    "ano": 2014,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🏫 👬 💌",
+      "nivel2": "🏫 👬 💌 🦯 📚",
+      "nivel3": "🏫 👬 💌 🦯 📚 🏊"
+    },
+    "dica": "Na escola, um adolescente que não enxerga bem e seu melhor amigo descobrem a primeira paixão e a independência.",
+    "alternativas": [
+      "Que Horas Ela Volta?",
+      "Ó Pai, Ó",
+      "Tieta do Agreste"
+    ]
+  },
+  {
+    "titulo": "Tieta do Agreste",
+    "aliases": [
+      "tieta do agreste",
+      "tieta"
+    ],
+    "ano": 1996,
+    "genero": "Comédia",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🌹 💰 💃",
+      "nivel2": "🌹 💰 💃 🌵 🚗",
+      "nivel3": "🌹 💰 💃 🌵 🚗 💍"
+    },
+    "dica": "Uma mulher expulsa de uma cidadezinha do interior nordestino volta rica e causa escândalo entre os antigos moradores.",
+    "alternativas": [
+      "O Pagador de Promessas",
+      "Macunaíma",
+      "Lula, o Filho do Brasil"
+    ]
+  },
+  {
+    "titulo": "Cazuza - O Tempo Não Para",
+    "aliases": [
+      "cazuza o tempo nao para",
+      "cazuza"
+    ],
+    "ano": 2004,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🌹 💔 🎶",
+      "nivel2": "🎤 🎸 🌹 💔 🎶",
+      "nivel3": "🎤 🎸 🌹 💔 🎶 🌟"
+    },
+    "dica": "Um cantor de rock brasileiro dos anos 80 vive com intensidade, lança sucessos e enfrenta uma doença grave.",
+    "alternativas": [
+      "Dois Filhos de Francisco",
+      "Lula, o Filho do Brasil",
+      "Hoje Eu Quero Voltar Sozinho"
+    ]
+  },
+  {
+    "titulo": "Cabra Marcado para Morrer",
+    "aliases": [
+      "cabra marcado para morrer"
+    ],
+    "ano": 1984,
+    "genero": "Documentário",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🎬 🌾 🔥",
+      "nivel2": "🎬 🌾 🔥 📼 ✊",
+      "nivel3": "🎬 🌾 🔥 📼 ✊ 📜"
+    },
+    "dica": "Um documentário começado nos anos 60 com camponeses do Nordeste é interrompido pelo golpe militar e só termina duas décadas depois.",
+    "alternativas": [
+      "Vidas Secas",
+      "Macunaíma",
+      "Lula, o Filho do Brasil"
+    ]
+  },
+  {
+    "titulo": "Toy Story",
+    "aliases": [
+      "toy story"
+    ],
+    "ano": 1995,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🤠 🚀 🧸",
+      "nivel2": "🤠 🚀 🧸 🏠 🦖",
+      "nivel3": "🤠 🚀 🧸 🏠 🦖 👦"
+    },
+    "dica": "Brinquedos de um menino ganham vida quando ninguém está olhando e precisam lidar com um novo rival na estante.",
+    "alternativas": [
+      "Procurando Nemo",
+      "Shrek",
+      "Os Incríveis"
+    ]
+  },
+  {
+    "titulo": "Procurando Nemo",
+    "aliases": [
+      "procurando nemo",
+      "finding nemo"
+    ],
+    "ano": 2003,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🐠 🌊 🐢",
+      "nivel2": "🐠 🌊 🦈 🐢 🐡",
+      "nivel3": "🐠 🌊 🦈 🐢 🐡 🐙"
+    },
+    "dica": "Um peixe-palhaço atravessa o oceano inteiro para encontrar o único filho que foi levado por mergulhadores.",
+    "alternativas": [
+      "Toy Story",
+      "Moana - Um Mar de Aventuras",
+      "A Pequena Sereia"
+    ]
+  },
+  {
+    "titulo": "Os Incríveis",
+    "aliases": [
+      "os incriveis",
+      "the incredibles"
+    ],
+    "ano": 2004,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🦸 💥 🦹",
+      "nivel2": "🦸 💥 🦹 🏙 🤖",
+      "nivel3": "🦸 💥 🦹 🏙 🤖 ⚡"
+    },
+    "dica": "Uma família de super-heróis aposentados, obrigada a levar uma vida comum, volta à ação para salvar a cidade.",
+    "alternativas": [
+      "Up - Altas Aventuras",
+      "Meu Malvado Favorito",
+      "WALL-E"
+    ]
+  },
+  {
+    "titulo": "Shrek",
+    "aliases": [
+      "shrek"
+    ],
+    "ano": 2001,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👹 🏰 🐴",
+      "nivel2": "👹 🏰 🐴 🐸 🍪",
+      "nivel3": "👹 🏰 🐴 🐸 🍪 👑"
+    },
+    "dica": "Um ogro mal-humorado que vive isolado no pântano precisa resgatar uma princesa presa numa torre de castelo.",
+    "alternativas": [
+      "Kung Fu Panda",
+      "Meu Malvado Favorito",
+      "Madagascar"
+    ]
+  },
+  {
+    "titulo": "Up - Altas Aventuras",
+    "aliases": [
+      "up altas aventuras",
+      "up"
+    ],
+    "ano": 2009,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🎈 🏠 👴",
+      "nivel2": "🎈 🏠 👴 🐕 🐦",
+      "nivel3": "🎈 🏠 👴 🐕 🐦 🌄"
+    },
+    "dica": "Um velho viúvo prende milhares de balões à casa e voa até um lugar que sempre sonhou conhecer, levando um escoteiro inesperado.",
+    "alternativas": [
+      "Os Incríveis",
+      "Viva - A Vida é uma Festa",
+      "Ratatouille"
+    ]
+  },
+  {
+    "titulo": "Ratatouille",
+    "aliases": [
+      "ratatouille"
+    ],
+    "ano": 2007,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🐭 🍲 🥖",
+      "nivel2": "🐭 🍲 🥖 🗼 🧀",
+      "nivel3": "🐭 🍲 🥖 🗼 🧀 ⭐"
+    },
+    "dica": "Em Paris, um roedor sonhador descobre um talento inesperado para a cozinha e se alia a um atrapalhado aprendiz.",
+    "alternativas": [
+      "Up - Altas Aventuras",
+      "Rango",
+      "Kung Fu Panda"
+    ]
+  },
+  {
+    "titulo": "WALL-E",
+    "aliases": [
+      "wall e",
+      "walle"
+    ],
+    "ano": 2008,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🤖 🌍 🌱",
+      "nivel2": "🤖 🌍 🌱 🚀 🪐",
+      "nivel3": "🤖 🌍 🌱 🚀 🪐 💚"
+    },
+    "dica": "Num futuro distante, um pequeno robô solitário limpa uma Terra abandonada e encontra companhia numa nave espacial.",
+    "alternativas": [
+      "Os Incríveis",
+      "Toy Story",
+      "Frozen - Uma Aventura Congelante"
+    ]
+  },
+  {
+    "titulo": "Frozen - Uma Aventura Congelante",
+    "aliases": [
+      "frozen uma aventura congelante",
+      "frozen"
+    ],
+    "ano": 2013,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👑 🧊 ⛄",
+      "nivel2": "👑 🧊 ⛄ 👸 🎤",
+      "nivel3": "👑 🧊 ⛄ 👸 🎤 🥕"
+    },
+    "dica": "Duas irmãs de um reino nórdico vivem um drama envolvendo poderes de gelo e a força do amor familiar.",
+    "alternativas": [
+      "A Pequena Sereia",
+      "A Bela e a Fera",
+      "Encanto"
+    ]
+  },
+  {
+    "titulo": "Divertida Mente",
+    "aliases": [
+      "divertida mente",
+      "inside out"
+    ],
+    "ano": 2015,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🧠 😊 😢",
+      "nivel2": "🧠 😊 😢 😡 🎨",
+      "nivel3": "🧠 😊 😢 😡 🎨 🧸"
+    },
+    "dica": "Dentro da cabeça de uma menina, as emoções comandam o painel de controle e precisam lidar com uma mudança de cidade.",
+    "alternativas": [
+      "Viva - A Vida é uma Festa",
+      "Encanto",
+      "Up - Altas Aventuras"
+    ]
+  },
+  {
+    "titulo": "Viva - A Vida é uma Festa",
+    "aliases": [
+      "coco",
+      "viva a vida e uma festa"
+    ],
+    "ano": 2017,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "💀 🎸 🌼",
+      "nivel2": "💀 🎸 🌼 🐶 🎵",
+      "nivel3": "💀 🎸 🌼 🐶 🎵 🌉"
+    },
+    "dica": "Um garoto que sonha em ser músico viaja ao mundo dos mortos durante uma celebração tradicional mexicana.",
+    "alternativas": [
+      "Encanto",
+      "Divertida Mente",
+      "Moana - Um Mar de Aventuras"
+    ]
+  },
+  {
+    "titulo": "Encanto",
+    "aliases": [
+      "encanto"
+    ],
+    "ano": 2021,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏡 🦋 🌈",
+      "nivel2": "🏡 🦋 🌈 🌟 🦜",
+      "nivel3": "🏡 🦋 🌈 🌟 🦜 🎶"
+    },
+    "dica": "Numa casa mágica escondida nas montanhas da Colômbia, todos da família têm um dom especial, menos uma garota.",
+    "alternativas": [
+      "Viva - A Vida é uma Festa",
+      "Moana - Um Mar de Aventuras",
+      "Divertida Mente"
+    ]
+  },
+  {
+    "titulo": "Moana - Um Mar de Aventuras",
+    "aliases": [
+      "moana um mar de aventuras",
+      "moana"
+    ],
+    "ano": 2016,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🌊 🛶 🌺",
+      "nivel2": "🌊 🛶 🌺 🐔 🌕",
+      "nivel3": "🌊 🛶 🌺 🐔 🌕 🦀"
+    },
+    "dica": "Uma jovem de uma ilha do Pacífico recebe a missão de devolver um coração místico à deusa do mar e pede ajuda a um semideus.",
+    "alternativas": [
+      "A Pequena Sereia",
+      "Procurando Nemo",
+      "Encanto"
+    ]
+  },
+  {
+    "titulo": "Zootopia - Essa Cidade é o Bicho",
+    "aliases": [
+      "zootopia essa cidade e o bicho",
+      "zootopia"
+    ],
+    "ano": 2016,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🐰 🦊 🚓",
+      "nivel2": "🐰 🦊 🚓 🐘 🐯",
+      "nivel3": "🐰 🦊 🚓 🐘 🐯 🦥"
+    },
+    "dica": "Num lugar onde animais de todos os tipos convivem, uma policial coelha e um golpista raposa investigam um desaparecimento.",
+    "alternativas": [
+      "Kung Fu Panda",
+      "Madagascar",
+      "Rango"
+    ]
+  },
+  {
+    "titulo": "Kung Fu Panda",
+    "aliases": [
+      "kung fu panda"
+    ],
+    "ano": 2008,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🐼 🥋 🍜",
+      "nivel2": "🐼 🥋 🍜 🐢 🐍",
+      "nivel3": "🐼 🥋 🍜 🐢 🐍 🐯"
+    },
+    "dica": "Um urso gordinho e apaixonado por macarrão sonha em se tornar mestre das artes marciais.",
+    "alternativas": [
+      "Zootopia - Essa Cidade é o Bicho",
+      "Shrek",
+      "Rango"
+    ]
+  },
+  {
+    "titulo": "Meu Malvado Favorito",
+    "aliases": [
+      "meu malvado favorito",
+      "despicable me"
+    ],
+    "ano": 2010,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦹 🍬 🛸",
+      "nivel2": "🦹 🍬 🛸 🍌 🔬",
+      "nivel3": "🦹 🍬 🛸 🍌 🔬 🌙"
+    },
+    "dica": "Um vilão de meia-idade planeja roubar a Lua, mas acaba adotando três meninas que mudam sua rotina.",
+    "alternativas": [
+      "Os Incríveis",
+      "Shrek",
+      "Madagascar"
+    ]
+  },
+  {
+    "titulo": "Rango",
+    "aliases": [
+      "rango"
+    ],
+    "ano": 2011,
+    "genero": "Animação",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🦎 🌵 🤠",
+      "nivel2": "🦎 🌵 🤠 🐍 🌞",
+      "nivel3": "🦎 🌵 🤠 🐍 🌞 🦅"
+    },
+    "dica": "Um réptil de estimação perdido no deserto precisa se reinventar como xerife para salvar uma cidadezinha.",
+    "alternativas": [
+      "Zootopia - Essa Cidade é o Bicho",
+      "Ratatouille",
+      "Shrek"
+    ]
+  },
+  {
+    "titulo": "Vida de Inseto",
+    "aliases": [
+      "vida de inseto",
+      "a bugs life",
+      "a bug s life"
+    ],
+    "ano": 1998,
+    "genero": "Animação",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🐜 🌾 🦗",
+      "nivel2": "🐜 🌾 🦗 🐞 🌰",
+      "nivel3": "🐜 🌾 🦗 🐞 🌰 🐦"
+    },
+    "dica": "Formigas de uma colônia são exploradas por gafanhotos cruéis e uma formiga desajeitada tenta mudar a situação.",
+    "alternativas": [
+      "Procurando Nemo",
+      "Rango",
+      "Madagascar"
+    ]
+  },
+  {
+    "titulo": "A Bela e a Fera",
+    "aliases": [
+      "a bela e a fera",
+      "beauty and the beast"
+    ],
+    "ano": 1991,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🌹 🏰 🐺",
+      "nivel2": "🌹 🏰 🐺 📚 🌙",
+      "nivel3": "🌹 🏰 🐺 📚 🌙 💃"
+    },
+    "dica": "Uma jovem inteligente se torna prisioneira de um castelo onde um príncipe amaldiçoado vive transformado em monstro.",
+    "alternativas": [
+      "A Pequena Sereia",
+      "Branca de Neve e os Sete Anões",
+      "O Rei Leão"
+    ]
+  },
+  {
+    "titulo": "A Pequena Sereia",
+    "aliases": [
+      "a pequena sereia",
+      "the little mermaid"
+    ],
+    "ano": 1989,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🧜 🐚 🌊",
+      "nivel2": "🧜 🐚 🌊 🦀 🔱",
+      "nivel3": "🧜 🐚 🌊 🦀 🔱 🐠"
+    },
+    "dica": "Uma princesa marinha curiosa troca a voz por pernas para conhecer o mundo fora do mar e se apaixonar por um príncipe.",
+    "alternativas": [
+      "A Bela e a Fera",
+      "Moana - Um Mar de Aventuras",
+      "Procurando Nemo"
+    ]
+  },
+  {
+    "titulo": "O Rei Leão",
+    "aliases": [
+      "o rei leao",
+      "the lion king"
+    ],
+    "ano": 1994,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦁 👑 🐗",
+      "nivel2": "🦁 👑 🐗 🐒 🌅",
+      "nivel3": "🦁 👑 🐗 🐒 🌅 🦓"
+    },
+    "dica": "Um filhote da savana deixa o reino depois de uma tragédia e só volta para reivindicar seu lugar no trono.",
+    "alternativas": [
+      "A Bela e a Fera",
+      "Mulan",
+      "Frozen - Uma Aventura Congelante"
+    ]
+  },
+  {
+    "titulo": "Mulan",
+    "aliases": [
+      "mulan"
+    ],
+    "ano": 1998,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏯 🐉 🎌",
+      "nivel2": "🏯 🐉 🎌 🐎 🌸",
+      "nivel3": "🏯 🐉 🎌 🐎 🌸 🥢"
+    },
+    "dica": "Para salvar o pai da convocação militar, uma jovem se disfarça de soldado e enfrenta invasores numa antiga dinastia chinesa.",
+    "alternativas": [
+      "Kung Fu Panda",
+      "O Rei Leão",
+      "Pinóquio"
+    ]
+  },
+  {
+    "titulo": "Pinóquio",
+    "aliases": [
+      "pinoquio",
+      "pinocchio"
+    ],
+    "ano": 1940,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🪵 🐋 🧚",
+      "nivel2": "🪵 🐋 🧚 🐟 🎩",
+      "nivel3": "🪵 🐋 🧚 🐟 🎩 🦗"
+    },
+    "dica": "Um boneco de madeira ganha vida, mas precisa provar que é um menino de verdade e aprender a ser honesto.",
+    "alternativas": [
+      "Branca de Neve e os Sete Anões",
+      "Vida de Inseto",
+      "O Rei Leão"
+    ]
+  },
+  {
+    "titulo": "Branca de Neve e os Sete Anões",
+    "aliases": [
+      "branca de neve e os sete anoes",
+      "branca de neve",
+      "snow white"
+    ],
+    "ano": 1937,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🍎 👸 🏰",
+      "nivel2": "🍎 👸 🏰 🏠 🐦",
+      "nivel3": "🍎 👸 🏰 🏠 🐦 🧙"
+    },
+    "dica": "Uma princesa é perseguida pela rainha invejosa e encontra refúgio na casa de sete trabalhadores de uma mina.",
+    "alternativas": [
+      "Pinóquio",
+      "A Pequena Sereia",
+      "A Bela e a Fera"
+    ]
+  },
+  {
+    "titulo": "Lilo & Stitch",
+    "aliases": [
+      "lilo e stitch",
+      "lilo stitch"
+    ],
+    "ano": 2002,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "👽 🌺 🐶",
+      "nivel2": "👽 🌺 🐶 🏄 🌊",
+      "nivel3": "👽 🌺 🐶 🏄 🌊 🛸"
+    },
+    "dica": "Uma menina havaiana solitária adota um estranho alienígena que tinha sido criado para destruir tudo ao seu redor.",
+    "alternativas": [
+      "Meu Malvado Favorito",
+      "Moana - Um Mar de Aventuras",
+      "Madagascar"
+    ]
+  },
+  {
+    "titulo": "Rio",
+    "aliases": [
+      "rio"
+    ],
+    "ano": 2011,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦜 🏖 🎶",
+      "nivel2": "🦜 🏖 🎶 🐒 🌴",
+      "nivel3": "🦜 🏖 🎶 🐒 🌴 ⚽"
+    },
+    "dica": "Uma arara criada nos Estados Unidos viaja a uma cidade brasileira famosa pelo samba para conhecer uma fêmea da sua espécie e acaba numa aventura.",
+    "alternativas": [
+      "Zootopia - Essa Cidade é o Bicho",
+      "Madagascar",
+      "Vida de Inseto"
+    ]
+  },
+  {
+    "titulo": "A Viagem de Chihiro",
+    "aliases": [
+      "a viagem de chihiro",
+      "spirited away"
+    ],
+    "ano": 2001,
+    "genero": "Animação",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "👧 🐉 🏮",
+      "nivel2": "👧 🐉 🏮 🐷 🍡",
+      "nivel3": "👧 🐉 🏮 🐷 🍡 👻"
+    },
+    "dica": "Uma menina se perde num mundo de espíritos e precisa trabalhar numa casa de banhos para salvar os pais transformados.",
+    "alternativas": [
+      "Meu Amigo Totoro",
+      "Mulan",
+      "Viva - A Vida é uma Festa"
+    ]
+  },
+  {
+    "titulo": "Meu Amigo Totoro",
+    "aliases": [
+      "meu amigo totoro",
+      "my neighbor totoro",
+      "meu vizinho totoro"
+    ],
+    "ano": 1988,
+    "genero": "Animação",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🌳 🐾 🌲",
+      "nivel2": "🌳 🐾 🌲 ☔ 🌾",
+      "nivel3": "🌳 🐾 🌲 ☔ 🌾 🐱"
+    },
+    "dica": "Duas irmãs se mudam para o campo e descobrem criaturas da floresta que vivem perto de uma árvore gigantesca.",
+    "alternativas": [
+      "A Viagem de Chihiro",
+      "Viva - A Vida é uma Festa",
+      "Rango"
+    ]
+  },
+  {
+    "titulo": "Madagascar",
+    "aliases": [
+      "madagascar"
+    ],
+    "ano": 2005,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🦁 🦓 🦒",
+      "nivel2": "🦁 🦓 🦒 🐧 🐵",
+      "nivel3": "🦁 🦓 🦒 🐧 🐵 🚢"
+    },
+    "dica": "Animais de um zoológico de Nova York acabam naufragados numa ilha selvagem depois de tentar fugir para a liberdade.",
+    "alternativas": [
+      "Shrek",
+      "Kung Fu Panda",
+      "Vida de Inseto"
+    ]
+  },
+  {
+    "titulo": "Casablanca",
+    "aliases": [
+      "casablanca"
+    ],
+    "ano": 1942,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🥃 🎹 🛫",
+      "nivel2": "🥃 🎹 🛫 🌹 💔",
+      "nivel3": "🥃 🎹 🛫 🌹 💔 🎶"
+    },
+    "dica": "Um dono de bar americano em Marrocos, durante a Segunda Guerra, reencontra o grande amor do passado e precisa escolher.",
+    "alternativas": [
+      "E o Vento Levou",
+      "Cidadão Kane",
+      "Psicose"
+    ]
+  },
+  {
+    "titulo": "E o Vento Levou",
+    "aliases": [
+      "e o vento levou",
+      "gone with the wind"
+    ],
+    "ano": 1939,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🔥 🌹 👗",
+      "nivel2": "🔥 🌹 👗 🐎 🎩",
+      "nivel3": "🔥 🌹 👗 🐎 🎩 🌾"
+    },
+    "dica": "Uma jovem sulista e temperamental atravessa a Guerra Civil americana e um romance turbulento com um aventureiro.",
+    "alternativas": [
+      "Casablanca",
+      "Ben-Hur",
+      "O Poderoso Chefão"
+    ]
+  },
+  {
+    "titulo": "O Mágico de Oz",
+    "aliases": [
+      "o magico de oz",
+      "the wizard of oz"
+    ],
+    "ano": 1939,
+    "genero": "Aventura",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🌈 👠 🧙",
+      "nivel2": "🌈 👠 🧙 🦁 🐕",
+      "nivel3": "🌈 👠 🧙 🦁 🐕 🪓"
+    },
+    "dica": "Uma menina do interior é levada por um ciclone a um mundo colorido e precisa seguir uma estrada de tijolos amarelos.",
+    "alternativas": [
+      "Cantando na Chuva",
+      "Mary Poppins",
+      "Casablanca"
+    ]
+  },
+  {
+    "titulo": "Cidadão Kane",
+    "aliases": [
+      "cidadao kane",
+      "citizen kane"
+    ],
+    "ano": 1941,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🛷 🏰 📰",
+      "nivel2": "🛷 🏰 📰 🧸 🎬",
+      "nivel3": "🛷 🏰 📰 🧸 🎬 🔑"
+    },
+    "dica": "Um magnata da imprensa morre sussurrando uma palavra misteriosa, e um repórter investiga quem ele realmente foi.",
+    "alternativas": [
+      "Janela Indiscreta",
+      "Psicose",
+      "Um Corpo que Cai"
+    ]
+  },
+  {
+    "titulo": "Psicose",
+    "aliases": [
+      "psicose",
+      "psycho"
+    ],
+    "ano": 1960,
+    "genero": "Suspense",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🔪 🏨 🚿",
+      "nivel2": "🔪 🏨 🚿 🦉 🎻",
+      "nivel3": "🔪 🏨 🚿 🦉 🎻 🩸"
+    },
+    "dica": "Uma funcionária que rouba dinheiro para fugir se hospeda num motel isolado administrado por um rapaz tímido.",
+    "alternativas": [
+      "Os Pássaros",
+      "Janela Indiscreta",
+      "Tubarão"
+    ]
+  },
+  {
+    "titulo": "Os Pássaros",
+    "aliases": [
+      "os passaros",
+      "the birds"
+    ],
+    "ano": 1963,
+    "genero": "Suspense",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🐦 🏡 🌊",
+      "nivel2": "🐦 🏡 🌊 🍒 👩",
+      "nivel3": "🐦 🏡 🌊 🍒 👩 😱"
+    },
+    "dica": "Numa cidadezinha litorânea, aves começam a atacar os moradores sem nenhuma explicação aparente.",
+    "alternativas": [
+      "Psicose",
+      "Tubarão",
+      "Janela Indiscreta"
+    ]
+  },
+  {
+    "titulo": "Janela Indiscreta",
+    "aliases": [
+      "janela indiscreta",
+      "rear window"
+    ],
+    "ano": 1954,
+    "genero": "Suspense",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🪟 📷 🔭",
+      "nivel2": "🪟 📷 🔭 🏢 🐕",
+      "nivel3": "🪟 📷 🔭 🏢 🐕 🔪"
+    },
+    "dica": "Um fotógrafo engessado observa os vizinhos do prédio em frente e começa a suspeitar de um crime.",
+    "alternativas": [
+      "Psicose",
+      "Um Corpo que Cai",
+      "Cidadão Kane"
+    ]
+  },
+  {
+    "titulo": "Cantando na Chuva",
+    "aliases": [
+      "cantando na chuva",
+      "singin in the rain"
+    ],
+    "ano": 1952,
+    "genero": "Musical",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "☔ 🎶 💃",
+      "nivel2": "☔ 🎶 💃 🎩 💡",
+      "nivel3": "☔ 🎶 💃 🎩 💡 🎬"
+    },
+    "dica": "Um astro do cinema mudo enfrenta a chegada do som e encontra alegria numa dança memorável em plena rua.",
+    "alternativas": [
+      "O Mágico de Oz",
+      "Mary Poppins",
+      "A Noviça Rebelde"
+    ]
+  },
+  {
+    "titulo": "Tempos Modernos",
+    "aliases": [
+      "tempos modernos",
+      "modern times"
+    ],
+    "ano": 1936,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏭 🔧 🎩",
+      "nivel2": "🏭 🔧 🎩 🥖 🏃",
+      "nivel3": "🏭 🔧 🎩 🥖 🏃 🚨"
+    },
+    "dica": "Um operário de fábrica sofre com o ritmo acelerado da linha de produção e acaba preso por engano.",
+    "alternativas": [
+      "Cidadão Kane",
+      "Casablanca",
+      "Cantando na Chuva"
+    ]
+  },
+  {
+    "titulo": "O Poderoso Chefão",
+    "aliases": [
+      "o poderoso chefao",
+      "the godfather",
+      "godfather"
+    ],
+    "ano": 1972,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🤵 🔫 🌹",
+      "nivel2": "🤵 🔫 🌹 🍝 🐴",
+      "nivel3": "🤵 🔫 🌹 🍝 🐴 🎻"
+    },
+    "dica": "O patriarca de uma família mafiosa de Nova York passa o comando para o filho mais relutante dos herdeiros.",
+    "alternativas": [
+      "Touro Indomável",
+      "Ben-Hur",
+      "E o Vento Levou"
+    ]
+  },
+  {
+    "titulo": "Tubarão",
+    "aliases": [
+      "tubarao",
+      "jaws"
+    ],
+    "ano": 1975,
+    "genero": "Suspense",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦈 🌊 🚤",
+      "nivel2": "🦈 🌊 🚤 🍺 🩸",
+      "nivel3": "🦈 🌊 🚤 🍺 🩸 🎵"
+    },
+    "dica": "Num balneário tranquilo, um predador marinho gigante aterroriza os turistas e o xerife precisa convencer a prefeitura a fechar as praias.",
+    "alternativas": [
+      "Os Pássaros",
+      "Alien - O Oitavo Passageiro",
+      "Psicose"
+    ]
+  },
+  {
+    "titulo": "Star Wars: Uma Nova Esperança",
+    "aliases": [
+      "star wars uma nova esperanca",
+      "star wars",
+      "guerra nas estrelas"
+    ],
+    "ano": 1977,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "⭐ 🚀 🤖",
+      "nivel2": "⭐ 🚀 🤖 🌌 👽",
+      "nivel3": "⭐ 🚀 🤖 🌌 👽 🪐"
+    },
+    "dica": "Um jovem fazendeiro de um planeta deserto se junta a um velho guerreiro e a dois robôs para resgatar uma princesa.",
+    "alternativas": [
+      "Alien - O Oitavo Passageiro",
+      "E.T. - O Extraterrestre",
+      "Jurassic Park - Parque dos Dinossauros"
+    ]
+  },
+  {
+    "titulo": "Alien - O Oitavo Passageiro",
+    "aliases": [
+      "alien o oitavo passageiro",
+      "alien"
+    ],
+    "ano": 1979,
+    "genero": "Ficção Científica",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "👽 🚀 🌑",
+      "nivel2": "👽 🚀 🌑 🥚 🩸",
+      "nivel3": "👽 🚀 🌑 🥚 🩸 😱"
+    },
+    "dica": "A tripulação de um cargueiro espacial é acordada no meio da viagem por um sinal que parece um pedido de socorro.",
+    "alternativas": [
+      "Tubarão",
+      "Star Wars: Uma Nova Esperança",
+      "O Exterminador do Futuro"
+    ]
+  },
+  {
+    "titulo": "Os Dez Mandamentos",
+    "aliases": [
+      "os dez mandamentos",
+      "the ten commandments"
+    ],
+    "ano": 1956,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "📜 🌊 🔥",
+      "nivel2": "📜 🌊 🔥 🐑 🏺",
+      "nivel3": "📜 🌊 🔥 🐑 🏺 👑"
+    },
+    "dica": "Um líder hebreu criado na corte egípcia enfrenta o faraó para libertar seu povo da escravidão.",
+    "alternativas": [
+      "Ben-Hur",
+      "Gladiador",
+      "E o Vento Levou"
+    ]
+  },
+  {
+    "titulo": "Ben-Hur",
+    "aliases": [
+      "ben hur"
+    ],
+    "ano": 1959,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏇 🏛 🐎",
+      "nivel2": "🏇 🏛 🐎 🚣 🩸",
+      "nivel3": "🏇 🏛 🐎 🚣 🩸 🏆"
+    },
+    "dica": "Um nobre judeu de Jerusalém é reduzido à escravidão e busca vingança numa corrida de bigas.",
+    "alternativas": [
+      "Os Dez Mandamentos",
+      "Gladiador",
+      "E o Vento Levou"
+    ]
+  },
+  {
+    "titulo": "Mary Poppins",
+    "aliases": [
+      "mary poppins"
+    ],
+    "ano": 1964,
+    "genero": "Musical",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🌂 🧹 🎈",
+      "nivel2": "🌂 🧹 🎈 🐧 🍭",
+      "nivel3": "🌂 🧹 🎈 🐧 🍭 🎶"
+    },
+    "dica": "Uma babá mágica chega com um guarda-chuva para cuidar de duas crianças malcomportadas numa casa de Londres.",
+    "alternativas": [
+      "A Noviça Rebelde",
+      "O Mágico de Oz",
+      "Cantando na Chuva"
+    ]
+  },
+  {
+    "titulo": "A Noviça Rebelde",
+    "aliases": [
+      "a novica rebelde",
+      "the sound of music"
+    ],
+    "ano": 1965,
+    "genero": "Musical",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🎶 🎻 👧",
+      "nivel2": "🎶 🎻 👧 🏔 👗",
+      "nivel3": "🎶 🎻 👧 🏔 👗 ⛪"
+    },
+    "dica": "Uma jovem freira cheia de energia é enviada para cuidar dos sete filhos de um viúvo militar nos Alpes austríacos.",
+    "alternativas": [
+      "Mary Poppins",
+      "Cantando na Chuva",
+      "O Mágico de Oz"
+    ]
+  },
+  {
+    "titulo": "Grease - Nos Tempos da Brilhantina",
+    "aliases": [
+      "grease nos tempos da brilhantina",
+      "grease"
+    ],
+    "ano": 1978,
+    "genero": "Musical",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🎶 🛵 💘",
+      "nivel2": "🎶 🛵 💘 🏫 🕺",
+      "nivel3": "🎶 🛵 💘 🏫 🕺 🎤"
+    },
+    "dica": "Um romance de férias entre dois jovens volta à escola nos anos 50 e precisa enfrentar a turma inteira.",
+    "alternativas": [
+      "A Noviça Rebelde",
+      "Dirty Dancing - Ritmo Quente",
+      "Mary Poppins"
+    ]
+  },
+  {
+    "titulo": "Rocky - Um Lutador",
+    "aliases": [
+      "rocky um lutador",
+      "rocky"
+    ],
+    "ano": 1976,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🥊 🥩 🏃",
+      "nivel2": "🥊 🥩 🏃 🥚 🪜",
+      "nivel3": "🥊 🥩 🏃 🥚 🪜 🏆"
+    },
+    "dica": "Um boxeador pouco conhecido de Filadélfia recebe a chance de enfrentar o campeão mundial dos pesos pesados.",
+    "alternativas": [
+      "Touro Indomável",
+      "Os Caçadores da Arca Perdida",
+      "Gladiador"
+    ]
+  },
+  {
+    "titulo": "Apocalypse Now",
+    "aliases": [
+      "apocalypse now"
+    ],
+    "ano": 1979,
+    "genero": "Guerra",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🚁 🌴 🔥",
+      "nivel2": "🚁 🌴 🔥 🛶 🎶",
+      "nivel3": "🚁 🌴 🔥 🛶 🎶 🌑"
+    },
+    "dica": "Um militar é enviado rio acima no meio da selva para encontrar um coronel que enlouqueceu durante a guerra.",
+    "alternativas": [
+      "Tubarão",
+      "Casablanca",
+      "Os Pássaros"
+    ]
+  },
+  {
+    "titulo": "Um Corpo que Cai",
+    "aliases": [
+      "um corpo que cai",
+      "vertigo"
+    ],
+    "ano": 1958,
+    "genero": "Suspense",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🌀 🏙 👁",
+      "nivel2": "🌀 🏙 👁 🧗 🌹",
+      "nivel3": "🌀 🏙 👁 🧗 🌹 🌉"
+    },
+    "dica": "Um detetive aposentado com medo de altura é contratado para seguir a esposa de um amigo pelas ruas de uma cidade.",
+    "alternativas": [
+      "Janela Indiscreta",
+      "Psicose",
+      "Cidadão Kane"
+    ]
+  },
+  {
+    "titulo": "2001: Uma Odisseia no Espaço",
+    "aliases": [
+      "2001 uma odisseia no espaco",
+      "2001 a space odyssey"
+    ],
+    "ano": 1968,
+    "genero": "Ficção Científica",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🚀 🌌 🐒",
+      "nivel2": "🚀 🌌 🐒 🛸 🔴",
+      "nivel3": "🚀 🌌 🐒 🛸 🔴 🪐"
+    },
+    "dica": "Uma missão a Júpiter dá errado quando o computador de bordo começa a agir de forma estranha e perigosa.",
+    "alternativas": [
+      "Alien - O Oitavo Passageiro",
+      "Star Wars: Uma Nova Esperança",
+      "Apocalypse Now"
+    ]
+  },
+  {
+    "titulo": "Touro Indomável",
+    "aliases": [
+      "touro indomavel",
+      "raging bull"
+    ],
+    "ano": 1980,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🥊 🐂 🎬",
+      "nivel2": "🥊 🐂 🎬 🏆 🩸",
+      "nivel3": "🥊 🐂 🎬 🏆 🩸 👊"
+    },
+    "dica": "Um boxeador de Nova York de temperamento explosivo tem uma carreira marcada pela violência dentro e fora do ringue.",
+    "alternativas": [
+      "Rocky - Um Lutador",
+      "O Poderoso Chefão",
+      "Gladiador"
+    ]
+  },
+  {
+    "titulo": "Os Caçadores da Arca Perdida",
+    "aliases": [
+      "os cacadores da arca perdida",
+      "raiders of the lost ark",
+      "indiana jones"
+    ],
+    "ano": 1981,
+    "genero": "Aventura",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🤠 🗿 🐍",
+      "nivel2": "🤠 🗿 🐍 🏺 🪶",
+      "nivel3": "🤠 🗿 🐍 🏺 🪶 🚂"
+    },
+    "dica": "Um arqueólogo e professor universitário caça uma relíquia religiosa antes que os nazistas a encontrem.",
+    "alternativas": [
+      "Jurassic Park - Parque dos Dinossauros",
+      "E.T. - O Extraterrestre",
+      "Rocky - Um Lutador"
+    ]
+  },
+  {
+    "titulo": "E.T. - O Extraterrestre",
+    "aliases": [
+      "e t o extraterrestre",
+      "et o extraterrestre",
+      "et"
+    ],
+    "ano": 1982,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👽 🚲 🌕",
+      "nivel2": "👽 🚲 🌕 🏠 🍬",
+      "nivel3": "👽 🚲 🌕 🏠 🍬 🌟"
+    },
+    "dica": "Um alienígena abandonado na Terra faz amizade com um garoto de bicicleta e tenta voltar para casa.",
+    "alternativas": [
+      "Star Wars: Uma Nova Esperança",
+      "Os Goonies",
+      "Jurassic Park - Parque dos Dinossauros"
+    ]
+  },
+  {
+    "titulo": "Jurassic Park - Parque dos Dinossauros",
+    "aliases": [
+      "jurassic park parque dos dinossauros",
+      "jurassic park"
+    ],
+    "ano": 1993,
+    "genero": "Aventura",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦖 🦕 🧬",
+      "nivel2": "🦖 🦕 🧬 🚙 🌴",
+      "nivel3": "🦖 🦕 🧬 🚙 🌴 🩸"
+    },
+    "dica": "Uma atração turística com criaturas clonadas e fugitivas coloca em perigo uma equipe de cientistas e visitantes.",
+    "alternativas": [
+      "Os Caçadores da Arca Perdida",
+      "Tubarão",
+      "E.T. - O Extraterrestre"
+    ]
+  },
+  {
+    "titulo": "Os Goonies",
+    "aliases": [
+      "os goonies",
+      "the goonies"
+    ],
+    "ano": 1985,
+    "genero": "Aventura",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "💰 🔑 👦",
+      "nivel2": "💰 🔑 👦 🏚 🧭",
+      "nivel3": "💰 🔑 👦 🏚 🧭 🦈"
+    },
+    "dica": "Um grupo de amigos de um bairro prestes a ser demolido parte em busca de um tesouro escondido de piratas.",
+    "alternativas": [
+      "E.T. - O Extraterrestre",
+      "De Volta para o Futuro",
+      "Esqueceram de Mim"
+    ]
+  },
+  {
+    "titulo": "De Volta para o Futuro",
+    "aliases": [
+      "de volta para o futuro",
+      "back to the future",
+      "de volta pro futuro"
+    ],
+    "ano": 1985,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🚗 ⏰ 🛹",
+      "nivel2": "🚗 ⏰ 🛹 ⚡ 🎸",
+      "nivel3": "🚗 ⏰ 🛹 ⚡ 🎸 🏫"
+    },
+    "dica": "Um adolescente viaja no tempo num carro modificado e precisa garantir que os pais se apaixonem para não desaparecer.",
+    "alternativas": [
+      "Os Goonies",
+      "Esqueceram de Mim",
+      "O Exterminador do Futuro"
+    ]
+  },
+  {
+    "titulo": "Esqueceram de Mim",
+    "aliases": [
+      "esqueceram de mim",
+      "home alone"
+    ],
+    "ano": 1990,
+    "genero": "Comédia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🏠 🧒 🎄",
+      "nivel2": "🏠 🧒 🎄 🪤 🔥",
+      "nivel3": "🏠 🧒 🎄 🪤 🔥 🎈"
+    },
+    "dica": "Um garoto esquecido em casa durante as férias de fim de ano precisa se defender de dois ladrões atrapalhados.",
+    "alternativas": [
+      "De Volta para o Futuro",
+      "Uma Babá Quase Perfeita",
+      "Os Goonies"
+    ]
+  },
+  {
+    "titulo": "Uma Babá Quase Perfeita",
+    "aliases": [
+      "uma baba quase perfeita",
+      "mrs doubtfire"
+    ],
+    "ano": 1993,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "👩 🧹 👶",
+      "nivel2": "👩 🧹 👶 🍰 🎭",
+      "nivel3": "👩 🧹 👶 🍰 🎭 👔"
+    },
+    "dica": "Um pai divorciado se disfarça de uma senhora britânica para ficar perto dos filhos e cuidar da casa.",
+    "alternativas": [
+      "Esqueceram de Mim",
+      "Ghost - Do Outro Lado da Vida",
+      "Dirty Dancing - Ritmo Quente"
+    ]
+  },
+  {
+    "titulo": "Ghost - Do Outro Lado da Vida",
+    "aliases": [
+      "ghost do outro lado da vida",
+      "ghost"
+    ],
+    "ano": 1990,
+    "genero": "Romance",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👻 🏙 🏺",
+      "nivel2": "👻 🏙 🏺 🎨 💑",
+      "nivel3": "👻 🏙 🏺 🎨 💑 💍"
+    },
+    "dica": "Um banqueiro assassinado continua por perto e tenta proteger a namorada, usando uma médium para se comunicar com ela.",
+    "alternativas": [
+      "Dirty Dancing - Ritmo Quente",
+      "Uma Babá Quase Perfeita",
+      "Titanic"
+    ]
+  },
+  {
+    "titulo": "Dirty Dancing - Ritmo Quente",
+    "aliases": [
+      "dirty dancing ritmo quente",
+      "dirty dancing"
+    ],
+    "ano": 1987,
+    "genero": "Romance",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "💃 🕺 🏨",
+      "nivel2": "💃 🕺 🏨 🎶 🌙",
+      "nivel3": "💃 🕺 🏨 🎶 🌙 🩰"
+    },
+    "dica": "Numa colônia de férias dos anos 60, uma garota reservada aprende a dançar com um instrutor carismático.",
+    "alternativas": [
+      "Ghost - Do Outro Lado da Vida",
+      "Grease - Nos Tempos da Brilhantina",
+      "Titanic"
+    ]
+  },
+  {
+    "titulo": "Titanic",
+    "aliases": [
+      "titanic"
+    ],
+    "ano": 1997,
+    "genero": "Romance",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🚢 🧊 💎",
+      "nivel2": "🚢 🧊 💎 🌊 🎻",
+      "nivel3": "🚢 🧊 💎 🌊 🎻 💔"
+    },
+    "dica": "Um navio considerado inafundável parte da Inglaterra e bate num iceberg no Atlântico Norte em 1912.",
+    "alternativas": [
+      "Ghost - Do Outro Lado da Vida",
+      "Avatar",
+      "Quem Quer Ser um Milionário?"
+    ]
+  },
+  {
+    "titulo": "Avatar",
+    "aliases": [
+      "avatar"
+    ],
+    "ano": 2009,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🔵 🌿 🏹",
+      "nivel2": "🔵 🌿 🏹 🐉 🌌",
+      "nivel3": "🔵 🌿 🏹 🐉 🌌 🦋"
+    },
+    "dica": "Um ex-fuzileiro paralítico é enviado a um planeta exuberante e passa a controlar um corpo híbrido para se conectar aos nativos.",
+    "alternativas": [
+      "Titanic",
+      "Matrix",
+      "Star Wars: Uma Nova Esperança"
+    ]
+  },
+  {
+    "titulo": "Matrix",
+    "aliases": [
+      "matrix",
+      "the matrix"
+    ],
+    "ano": 1999,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "💊 💻 🐇",
+      "nivel2": "💊 💻 🐇 🔫 🚗",
+      "nivel3": "💊 💻 🐇 🔫 🚗 🥋"
+    },
+    "dica": "Um programador comum descobre que o mundo em que vive é uma simulação criada por máquinas para dominar a humanidade.",
+    "alternativas": [
+      "Vingadores: Ultimato",
+      "Avatar",
+      "Clube da Luta"
+    ]
+  },
+  {
+    "titulo": "O Exterminador do Futuro",
+    "aliases": [
+      "o exterminador do futuro",
+      "exterminador do futuro",
+      "the terminator",
+      "terminator"
+    ],
+    "ano": 1984,
+    "genero": "Ficção Científica",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🤖 🔫 ⏰",
+      "nivel2": "🤖 🔫 ⏰ 👩 🔥",
+      "nivel3": "🤖 🔫 ⏰ 👩 🔥 🦾"
+    },
+    "dica": "Um ciborgue assassino volta no tempo para eliminar uma mulher cujo filho vai liderar a resistência contra as máquinas.",
+    "alternativas": [
+      "Alien - O Oitavo Passageiro",
+      "Matrix",
+      "De Volta para o Futuro"
+    ]
+  },
+  {
+    "titulo": "Os Caça-Fantasmas",
+    "aliases": [
+      "os cacafantasmas",
+      "os caca fantasmas",
+      "ghostbusters"
+    ],
+    "ano": 1984,
+    "genero": "Comédia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "👻 🚒 🔦",
+      "nivel2": "👻 🚒 🔦 🗽 🧪",
+      "nivel3": "👻 🚒 🔦 🗽 🧪 🍡"
+    },
+    "dica": "Três cientistas desempregados abrem uma empresa de exorcismo e enfrentam uma invasão de espíritos em Nova York.",
+    "alternativas": [
+      "Esqueceram de Mim",
+      "De Volta para o Futuro",
+      "Os Goonies"
+    ]
+  },
+  {
+    "titulo": "Clube da Luta",
+    "aliases": [
+      "clube da luta",
+      "fight club"
+    ],
+    "ano": 1999,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🥊 🧼 💥",
+      "nivel2": "🥊 🧼 💥 🏢 🧠",
+      "nivel3": "🥊 🧼 💥 🏢 🧠 💣"
+    },
+    "dica": "Um funcionário insone de uma montadora conhece um vendedor de sabão e juntos criam um grupo secreto de combates clandestinos.",
+    "alternativas": [
+      "Matrix",
+      "O Silêncio dos Inocentes",
+      "Pulp Fiction - Tempo de Violência"
+    ]
+  },
+  {
+    "titulo": "Pulp Fiction - Tempo de Violência",
+    "aliases": [
+      "pulp fiction tempo de violencia",
+      "pulp fiction"
+    ],
+    "ano": 1994,
+    "genero": "Crime",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🔫 💼 🍔",
+      "nivel2": "🔫 💼 🍔 🍟 💉",
+      "nivel3": "🔫 💼 🍔 🍟 💉 🕺"
+    },
+    "dica": "Dois assassinos de aluguel, um boxeador e um casal de assaltantes se cruzam em histórias contadas fora de ordem em Los Angeles.",
+    "alternativas": [
+      "Clube da Luta",
+      "O Silêncio dos Inocentes",
+      "Os Infiltrados"
+    ]
+  },
+  {
+    "titulo": "O Silêncio dos Inocentes",
+    "aliases": [
+      "o silencio dos inocentes",
+      "the silence of the lambs"
+    ],
+    "ano": 1991,
+    "genero": "Suspense",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🦋 🔒 🧠",
+      "nivel2": "🦋 🔒 🧠 🐑 🔍",
+      "nivel3": "🦋 🔒 🧠 🐑 🔍 😷"
+    },
+    "dica": "Uma jovem agente do FBI pede ajuda a um psiquiatra canibal preso para descobrir a identidade de um serial killer.",
+    "alternativas": [
+      "Clube da Luta",
+      "Psicose",
+      "Pulp Fiction - Tempo de Violência"
+    ]
+  },
+  {
+    "titulo": "Forrest Gump - O Contador de Histórias",
+    "aliases": [
+      "forrest gump o contador de historias",
+      "forrest gump"
+    ],
+    "ano": 1994,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🏃 🍫 🦐",
+      "nivel2": "🏃 🍫 🦐 🏈 🪶",
+      "nivel3": "🏃 🍫 🦐 🏈 🪶 🏓"
+    },
+    "dica": "Um homem de bom coração e pouca instrução cruza, sem querer, os principais acontecimentos da história americana.",
+    "alternativas": [
+      "Um Sonho de Liberdade",
+      "A Lista de Schindler",
+      "Patch Adams - O Amor É Contagioso"
+    ]
+  },
+  {
+    "titulo": "Um Sonho de Liberdade",
+    "aliases": [
+      "um sonho de liberdade",
+      "the shawshank redemption",
+      "shawshank"
+    ],
+    "ano": 1994,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🔒 🧱 🎵",
+      "nivel2": "🔒 🧱 🎵 🪨 🌊",
+      "nivel3": "🔒 🧱 🎵 🪨 🌊 📚"
+    },
+    "dica": "Um banqueiro condenado injustamente por homicídio passa décadas numa prisão de segurança máxima sem perder a esperança.",
+    "alternativas": [
+      "Forrest Gump - O Contador de Histórias",
+      "A Lista de Schindler",
+      "Ghost - Do Outro Lado da Vida"
+    ]
+  },
+  {
+    "titulo": "A Lista de Schindler",
+    "aliases": [
+      "a lista de schindler",
+      "schindlers list"
+    ],
+    "ano": 1993,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "📜 🕎 🚂",
+      "nivel2": "📜 🕎 🚂 💎 📋",
+      "nivel3": "📜 🕎 🚂 💎 📋 🌹"
+    },
+    "dica": "Um empresário alemão salva centenas de pessoas durante a Segunda Guerra ao empregá-las em sua fábrica.",
+    "alternativas": [
+      "Um Sonho de Liberdade",
+      "Forrest Gump - O Contador de Histórias",
+      "Gladiador"
+    ]
+  },
+  {
+    "titulo": "Gladiador",
+    "aliases": [
+      "gladiador",
+      "gladiator"
+    ],
+    "ano": 2000,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦁 🏛 🤺",
+      "nivel2": "🦁 🏛 🤺 👑 🍇",
+      "nivel3": "🦁 🏛 🤺 👑 🍇 🐴"
+    },
+    "dica": "Um general romano traído é vendido como escravo e precisa lutar na arena para se vingar do imperador.",
+    "alternativas": [
+      "Ben-Hur",
+      "A Lista de Schindler",
+      "Os Dez Mandamentos"
+    ]
+  },
+  {
+    "titulo": "Patch Adams - O Amor É Contagioso",
+    "aliases": [
+      "patch adams o amor e contagioso",
+      "patch adams"
+    ],
+    "ano": 1998,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🤡 🏥 💉",
+      "nivel2": "🤡 🏥 💉 🎈 🤣",
+      "nivel3": "🤡 🏥 💉 🎈 🤣 🩺"
+    },
+    "dica": "Um médico excêntrico usa o humor para tratar pacientes e enfrenta a burocracia de um hospital tradicional.",
+    "alternativas": [
+      "Uma Babá Quase Perfeita",
+      "Forrest Gump - O Contador de Histórias",
+      "Carandiru"
+    ]
+  },
+  {
+    "titulo": "Velozes e Furiosos",
+    "aliases": [
+      "velozes e furiosos",
+      "the fast and the furious",
+      "fast and furious"
+    ],
+    "ano": 2001,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🚗 🏁 💨",
+      "nivel2": "🚗 🏁 💨 🔧 🌃",
+      "nivel3": "🚗 🏁 💨 🔧 🌃 🔥"
+    },
+    "dica": "Um policial infiltrado num grupo de corredores ilegais de Los Angeles conquista a confiança do líder da turma.",
+    "alternativas": [
+      "Missão: Impossível",
+      "Top Gun - Ases Indomáveis",
+      "Transformers"
+    ]
+  },
+  {
+    "titulo": "Missão: Impossível",
+    "aliases": [
+      "missao impossivel",
+      "mission impossible"
+    ],
+    "ano": 1996,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🎭 💣 🪟",
+      "nivel2": "🎭 💣 🪟 🔐 🚁",
+      "nivel3": "🎭 💣 🪟 🔐 🚁 🧪"
+    },
+    "dica": "Um agente secreto acusado de traição precisa recuperar uma lista ultrassecreta e provar a própria inocência.",
+    "alternativas": [
+      "Velozes e Furiosos",
+      "Top Gun - Ases Indomáveis",
+      "Os Caçadores da Arca Perdida"
+    ]
+  },
+  {
+    "titulo": "Top Gun - Ases Indomáveis",
+    "aliases": [
+      "top gun ases indomaveis",
+      "top gun"
+    ],
+    "ano": 1986,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🛫 🏍 🏐",
+      "nivel2": "🛫 🏍 🏐 🎶 🌇",
+      "nivel3": "🛫 🏍 🏐 🎶 🌇 💋"
+    },
+    "dica": "Um piloto arrogante da Marinha americana disputa com um rival uma vaga numa escola de elite para pilotos de caça.",
+    "alternativas": [
+      "Missão: Impossível",
+      "Velozes e Furiosos",
+      "Rocky - Um Lutador"
+    ]
+  },
+  {
+    "titulo": "Homem-Aranha",
+    "aliases": [
+      "homem aranha",
+      "spider man",
+      "spiderman"
+    ],
+    "ano": 2002,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦸 🏙 📸",
+      "nivel2": "🦸 🏙 📸 📰 🚕",
+      "nivel3": "🦸 🏙 📸 📰 🚕 💥"
+    },
+    "dica": "Um estudante tímido ganha habilidades após uma picada de inseto e passa a combater criminosos em Nova York.",
+    "alternativas": [
+      "Batman - O Cavaleiro das Trevas",
+      "Transformers",
+      "Os Incríveis"
+    ]
+  },
+  {
+    "titulo": "Batman - O Cavaleiro das Trevas",
+    "aliases": [
+      "batman o cavaleiro das trevas",
+      "the dark knight",
+      "batman",
+      "cavaleiro das trevas"
+    ],
+    "ano": 2008,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦇 🌃 🃏",
+      "nivel2": "🦇 🌃 🃏 🚓 🔥",
+      "nivel3": "🦇 🌃 🃏 🚓 🔥 🏙"
+    },
+    "dica": "Um justiceiro mascarado combate o crime numa cidade corrompida e enfrenta um criminoso caótico que espalha o terror.",
+    "alternativas": [
+      "Homem-Aranha",
+      "Matrix",
+      "Transformers"
+    ]
+  },
+  {
+    "titulo": "Transformers",
+    "aliases": [
+      "transformers"
+    ],
+    "ano": 2007,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🤖 🚗 💥",
+      "nivel2": "🤖 🚗 💥 🛸 🔧",
+      "nivel3": "🤖 🚗 💥 🛸 🔧 🏙"
+    },
+    "dica": "Robôs capazes de se disfarçar de veículos travam uma guerra antiga que chega à Terra por causa de um artefato.",
+    "alternativas": [
+      "Velozes e Furiosos",
+      "Homem-Aranha",
+      "Batman - O Cavaleiro das Trevas"
+    ]
+  },
+  {
+    "titulo": "Harry Potter e a Pedra Filosofal",
+    "aliases": [
+      "harry potter e a pedra filosofal",
+      "harry potter and the philosophers stone",
+      "harry potter",
+      "pedra filosofal"
+    ],
+    "ano": 2001,
+    "genero": "Fantasia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🧙 ⚡ 🦉",
+      "nivel2": "🧙 ⚡ 🦉 🏰 🪄",
+      "nivel3": "🧙 ⚡ 🦉 🏰 🪄 🧹"
+    },
+    "dica": "Um menino órfão descobre no aniversário de onze anos que é bruxo e vai estudar numa escola de magia.",
+    "alternativas": [
+      "O Senhor dos Anéis: A Sociedade do Anel",
+      "Piratas do Caribe: A Maldição do Pérola Negra",
+      "Os Goonies"
+    ]
+  },
+  {
+    "titulo": "O Senhor dos Anéis: A Sociedade do Anel",
+    "aliases": [
+      "o senhor dos aneis a sociedade do anel",
+      "o senhor dos aneis",
+      "the lord of the rings",
+      "senhor dos aneis",
+      "lotr"
+    ],
+    "ano": 2001,
+    "genero": "Fantasia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "💍 🧝 🧙",
+      "nivel2": "💍 🧝 🧙 🌋 🐺",
+      "nivel3": "💍 🧝 🧙 🌋 🐺 🏹"
+    },
+    "dica": "Um pequeno habitante da Terra Média recebe a missão de levar um objeto de poder imenso até um vulcão para destruí-lo.",
+    "alternativas": [
+      "Harry Potter e a Pedra Filosofal",
+      "Gladiador",
+      "Avatar"
+    ]
+  },
+  {
+    "titulo": "Piratas do Caribe: A Maldição do Pérola Negra",
+    "aliases": [
+      "piratas do caribe a maldicao do perola negra",
+      "piratas do caribe",
+      "pirates of the caribbean"
+    ],
+    "ano": 2003,
+    "genero": "Aventura",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦑 🚢 💀",
+      "nivel2": "🦑 🚢 💀 ⚓ 🪙",
+      "nivel3": "🦑 🚢 💀 ⚓ 🪙 🧭"
+    },
+    "dica": "Um capitão excêntrico e um jovem ferreiro enfrentam um feitiço que transforma os tripulantes em esqueletos.",
+    "alternativas": [
+      "Harry Potter e a Pedra Filosofal",
+      "Os Caçadores da Arca Perdida",
+      "Os Goonies"
+    ]
+  },
+  {
+    "titulo": "Os Infiltrados",
+    "aliases": [
+      "os infiltrados",
+      "the departed"
+    ],
+    "ano": 2006,
+    "genero": "Crime",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🐀 🎭 🩸",
+      "nivel2": "🐀 🎭 🩸 🚔 🏙",
+      "nivel3": "🚔 🔫 🐀 🏙 🩸 🚓"
+    },
+    "dica": "Um policial disfarçado no crime organizado de Boston e um criminoso disfarçado na polícia tentam descobrir um ao outro.",
+    "alternativas": [
+      "Pulp Fiction - Tempo de Violência",
+      "Clube da Luta",
+      "O Silêncio dos Inocentes"
+    ]
+  },
+  {
+    "titulo": "Quem Quer Ser um Milionário?",
+    "aliases": [
+      "quem quer ser um milionario",
+      "slumdog millionaire",
+      "slumdog"
+    ],
+    "ano": 2008,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🧢 💰 📺",
+      "nivel2": "🧢 💰 📺 🚆 🎲",
+      "nivel3": "🧢 💰 📺 🚆 🎲 🏙"
+    },
+    "dica": "Um jovem de uma favela de Mumbai chega à última pergunta de um programa de perguntas e respostas e é acusado de fraude.",
+    "alternativas": [
+      "Titanic",
+      "Gladiador",
+      "A Lista de Schindler"
+    ]
+  },
+  {
+    "titulo": "Juno",
+    "aliases": [
+      "juno"
+    ],
+    "ano": 2007,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🤰 🎸 👶",
+      "nivel2": "🤰 🎸 👶 🏠 🍊",
+      "nivel3": "🤰 🎸 👶 🏠 🍊 🎶"
+    },
+    "dica": "Uma adolescente engravida e decide entregar o bebê para adoção, mas o processo traz conflitos inesperados.",
+    "alternativas": [
+      "Uma Babá Quase Perfeita",
+      "Forrest Gump - O Contador de Histórias",
+      "Ghost - Do Outro Lado da Vida"
+    ]
+  },
+  {
+    "titulo": "A Origem",
+    "aliases": [
+      "a origem",
+      "inception"
+    ],
+    "ano": 2010,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🛌 🧠 🌀",
+      "nivel2": "🌀 🛌 🏙 🔫 🧠",
+      "nivel3": "🌀 🛌 🏙 🔫 🧠 🎯"
+    },
+    "dica": "Um ladrão especializado em invadir sonhos recebe a missão de plantar uma ideia na mente de um herdeiro.",
+    "alternativas": [
+      "Matrix",
+      "Interestelar",
+      "Tudo em Todo Lugar ao Mesmo Tempo"
+    ]
+  },
+  {
+    "titulo": "Interestelar",
+    "aliases": [
+      "interestelar",
+      "interstellar"
+    ],
+    "ano": 2014,
+    "genero": "Ficção Científica",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🪐 ⏳ 🚀",
+      "nivel2": "🌌 🚀 🪐 🌊 ⏳",
+      "nivel3": "🌌 🚀 🪐 🌊 ⏳ 🧑"
+    },
+    "dica": "Um ex-piloto lidera uma missão pelo espaço em busca de um novo lar para a humanidade, enquanto o tempo passa de forma estranha.",
+    "alternativas": [
+      "A Origem",
+      "Gravidade",
+      "2001: Uma Odisseia no Espaço"
+    ]
+  },
+  {
+    "titulo": "Gravidade",
+    "aliases": [
+      "gravidade",
+      "gravity"
+    ],
+    "ano": 2013,
+    "genero": "Ficção Científica",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🌍 👩 🔧",
+      "nivel2": "🌍 🚀 🌑 👩 🔧",
+      "nivel3": "🌍 🚀 🌑 👩 🔧 🆘"
+    },
+    "dica": "Uma engenheira médica e um astronauta veterano ficam à deriva no espaço depois que destroços atingem a nave.",
+    "alternativas": [
+      "Interestelar",
+      "Alien - O Oitavo Passageiro",
+      "Avatar"
+    ]
+  },
+  {
+    "titulo": "Vingadores: Ultimato",
+    "aliases": [
+      "vingadores ultimato",
+      "avengers endgame",
+      "vingadores endgame",
+      "vingadores 4"
+    ],
+    "ano": 2019,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦸 🪐 💎",
+      "nivel2": "🦸 🪐 💎 ⏳ 🔨",
+      "nivel3": "🦸 🪐 💎 ⏳ 🔨 🧤"
+    },
+    "dica": "Os heróis sobreviventes de uma catástrofe global tentam desfazer um estalar de dedos que eliminou metade da população.",
+    "alternativas": [
+      "Matrix",
+      "Pantera Negra",
+      "Homem-Aranha"
+    ]
+  },
+  {
+    "titulo": "Pantera Negra",
+    "aliases": [
+      "pantera negra",
+      "black panther"
+    ],
+    "ano": 2018,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🐆 👑 🌿",
+      "nivel2": "🐆 👑 🌿 ⚡ 🥁",
+      "nivel3": "🐆 👑 🌿 ⚡ 🥁 🏹"
+    },
+    "dica": "Um rei de um país africano tecnologicamente avançado, escondido do resto do mundo, precisa defender o trono de um desafiante.",
+    "alternativas": [
+      "Vingadores: Ultimato",
+      "Mulher-Maravilha",
+      "Homem-Aranha"
+    ]
+  },
+  {
+    "titulo": "Homem-Aranha: Sem Volta Para Casa",
+    "aliases": [
+      "homem aranha sem volta para casa",
+      "spider man no way home",
+      "sem volta para casa"
+    ],
+    "ano": 2021,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦸 🧙 🎭",
+      "nivel2": "🦸 🌀 🎭 🧙 🌃",
+      "nivel3": "🦸 🌀 🎭 🧙 🌃 🔮"
+    },
+    "dica": "Um jovem herói pede a um mago que faça o mundo esquecer sua identidade secreta, mas o feitiço sai errado.",
+    "alternativas": [
+      "Homem-Aranha",
+      "Vingadores: Ultimato",
+      "Transformers"
+    ]
+  },
+  {
+    "titulo": "Coringa",
+    "aliases": [
+      "coringa",
+      "joker"
+    ],
+    "ano": 2019,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🃏 🎭 🚬",
+      "nivel2": "🃏 🎭 🚬 🚇 🩸",
+      "nivel3": "🃏 🎭 🚬 🚇 🩸 🤡"
+    },
+    "dica": "Um comediante fracassado de Gotham se transforma aos poucos num criminoso depois de sofrer humilhações seguidas.",
+    "alternativas": [
+      "Clube da Luta",
+      "Os Infiltrados",
+      "Batman - O Cavaleiro das Trevas"
+    ]
+  },
+  {
+    "titulo": "La La Land - Cantando Estações",
+    "aliases": [
+      "la la land cantando estacoes",
+      "la la land"
+    ],
+    "ano": 2016,
+    "genero": "Musical",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🎷 🌆 🎹",
+      "nivel2": "🎷 🌆 🎹 🚗 ⭐",
+      "nivel3": "🎷 🌆 🎹 🚗 ⭐ 💃"
+    },
+    "dica": "Um pianista de jazz e uma atriz em início de carreira se apaixonam em Los Angeles enquanto perseguem seus sonhos.",
+    "alternativas": [
+      "Cantando na Chuva",
+      "Grease - Nos Tempos da Brilhantina",
+      "O Rei do Show"
+    ]
+  },
+  {
+    "titulo": "O Rei do Show",
+    "aliases": [
+      "o rei do show",
+      "the greatest showman"
+    ],
+    "ano": 2017,
+    "genero": "Musical",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🎪 🐘 🎩",
+      "nivel2": "🎪 🐘 🎩 🎶 🤡",
+      "nivel3": "🎪 🐘 🎩 🎶 🤡 🎤"
+    },
+    "dica": "Um empresário inventivo cria um espetáculo circense com artistas à margem da sociedade e enfrenta críticas e ambição.",
+    "alternativas": [
+      "La La Land - Cantando Estações",
+      "A Noviça Rebelde",
+      "Bohemian Rhapsody"
+    ]
+  },
+  {
+    "titulo": "Bohemian Rhapsody",
+    "aliases": [
+      "bohemian rhapsody"
+    ],
+    "ano": 2018,
+    "genero": "Drama",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🎸 👑 🎤",
+      "nivel2": "🎸 👑 🎤 🎹 🌟",
+      "nivel3": "🎸 👑 🎤 🎹 🌟 🌍"
+    },
+    "dica": "A trajetória de um vocalista britânico, de uma banda improvisada até um show histórico transmitido para milhões de pessoas.",
+    "alternativas": [
+      "O Rei do Show",
+      "Cazuza - O Tempo Não Para",
+      "La La Land - Cantando Estações"
+    ]
+  },
+  {
+    "titulo": "Parasita",
+    "aliases": [
+      "parasita",
+      "parasite"
+    ],
+    "ano": 2019,
+    "genero": "Suspense",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏠 🍑 🍷",
+      "nivel2": "🏠 🍑 🍷 🪜 🧹",
+      "nivel3": "🏠 🍑 🍷 🪜 🧹 🔪"
+    },
+    "dica": "Uma família pobre se infiltra, um a um, na casa de uma família rica, até que um imprevisto muda tudo.",
+    "alternativas": [
+      "Quem Quer Ser um Milionário?",
+      "Os Infiltrados",
+      "Que Horas Ela Volta?"
+    ]
+  },
+  {
+    "titulo": "Oppenheimer",
+    "aliases": [
+      "oppenheimer"
+    ],
+    "ano": 2023,
+    "genero": "Drama",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "💣 🔬 🧪",
+      "nivel2": "💣 🔬 🧪 🌵 🌋",
+      "nivel3": "💣 🔬 🧪 🌵 🌋 🎓"
+    },
+    "dica": "O físico que liderou um projeto secreto durante a Segunda Guerra vive o dilema moral de ter criado uma arma de destruição em massa.",
+    "alternativas": [
+      "Interestelar",
+      "Dunkirk",
+      "A Lista de Schindler"
+    ]
+  },
+  {
+    "titulo": "Barbie",
+    "aliases": [
+      "barbie"
+    ],
+    "ano": 2023,
+    "genero": "Comédia",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🎀 💗 👠",
+      "nivel2": "🎀 💗 👠 🌸 🚗",
+      "nivel3": "🎀 💗 👠 🌸 🚗 💅"
+    },
+    "dica": "Uma boneca icônica vive num paraíso cor-de-rosa até começar a sentir estranhezas e decide ir ao mundo real.",
+    "alternativas": [
+      "Toy Story",
+      "Mary Poppins",
+      "Encanto"
+    ]
+  },
+  {
+    "titulo": "Duna",
+    "aliases": [
+      "duna",
+      "dune"
+    ],
+    "ano": 2021,
+    "genero": "Ficção Científica",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🪱 🌅 🦅",
+      "nivel2": "🪱 🌅 🦅 👑 🔥",
+      "nivel3": "🪱 🌅 🦅 👑 🔥 🧔"
+    },
+    "dica": "Num planeta desértico onde existe a substância mais valiosa do universo, um jovem nobre é arrastado para uma guerra pelo controle.",
+    "alternativas": [
+      "Avatar",
+      "Star Wars: Uma Nova Esperança",
+      "Interestelar"
+    ]
+  },
+  {
+    "titulo": "Top Gun: Maverick",
+    "aliases": [
+      "top gun maverick",
+      "top gun 2"
+    ],
+    "ano": 2022,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🛫 🔥 🌅",
+      "nivel2": "🛫 🏍 🔥 🌅 🎯",
+      "nivel3": "🛫 🏍 🔥 🌅 🎯 🥇"
+    },
+    "dica": "Décadas depois, um veterano piloto da Marinha volta à escola de elite para treinar jovens aviadores numa missão quase impossível.",
+    "alternativas": [
+      "Top Gun - Ases Indomáveis",
+      "Missão: Impossível",
+      "Velozes e Furiosos"
+    ]
+  },
+  {
+    "titulo": "Mulher-Maravilha",
+    "aliases": [
+      "mulher maravilha",
+      "wonder woman"
+    ],
+    "ano": 2017,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🦸 ⚡ 🏺",
+      "nivel2": "🦸 ⚡ 🏺 🏛 🪖",
+      "nivel3": "🦸 ⚡ 🏺 🏛 🪖 🌍"
+    },
+    "dica": "Uma guerreira de uma ilha secreta deixa o lar ao perceber que uma guerra mundial pode ter a influência de um deus.",
+    "alternativas": [
+      "Pantera Negra",
+      "Vingadores: Ultimato",
+      "Homem-Aranha"
+    ]
+  },
+  {
+    "titulo": "Guardiões da Galáxia",
+    "aliases": [
+      "guardioes da galaxia",
+      "guardians of the galaxy"
+    ],
+    "ano": 2014,
+    "genero": "Ação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🦝 🌌 🎵",
+      "nivel2": "🦝 🌌 🎵 🌳 💥",
+      "nivel3": "🦝 🌌 🎵 🌳 💥 🚀"
+    },
+    "dica": "Um grupo de criminosos improváveis, que inclui um guaxinim falante e uma árvore, enfrenta um vilão que quer destruir planetas.",
+    "alternativas": [
+      "Transformers",
+      "Star Wars: Uma Nova Esperança",
+      "Vingadores: Ultimato"
+    ]
+  },
+  {
+    "titulo": "Jogos Vorazes",
+    "aliases": [
+      "jogos vorazes",
+      "the hunger games",
+      "hunger games"
+    ],
+    "ano": 2012,
+    "genero": "Ação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🏹 🔥 🐦",
+      "nivel2": "🏹 🔥 🐦 🌲 🌍",
+      "nivel3": "🏹 🔥 🐦 🌲 🌍 💀"
+    },
+    "dica": "Num futuro distópico, adolescentes de distritos pobres são sorteados para uma competição televisionada que termina em morte.",
+    "alternativas": [
+      "Duna",
+      "Velozes e Furiosos",
+      "Pantera Negra"
+    ]
+  },
+  {
+    "titulo": "Os Miseráveis",
+    "aliases": [
+      "os miseraveis",
+      "les miserables"
+    ],
+    "ano": 2012,
+    "genero": "Musical",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🍞 🚨 🎶",
+      "nivel2": "🍞 🚨 🎶 🏚 🌹",
+      "nivel3": "🍞 🚨 🎶 🏚 🌹 🎺"
+    },
+    "dica": "Um ex-presidiário condenado por roubar um pão tenta recomeçar a vida na França do século XIX e é perseguido por um policial.",
+    "alternativas": [
+      "O Rei do Show",
+      "Bohemian Rhapsody",
+      "A Lista de Schindler"
+    ]
+  },
+  {
+    "titulo": "Os Croods",
+    "aliases": [
+      "os croods",
+      "the croods"
+    ],
+    "ano": 2013,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🦴 🪨 🐯",
+      "nivel2": "🦴 🪨 🐯 🌋 🥚",
+      "nivel3": "🦴 🪨 🐯 🌋 🥚 🌅"
+    },
+    "dica": "Uma família pré-histórica superprotetora precisa deixar a caverna quando o mundo começa a desmoronar ao redor deles.",
+    "alternativas": [
+      "Rango",
+      "Madagascar",
+      "Minions"
+    ]
+  },
+  {
+    "titulo": "Minions",
+    "aliases": [
+      "minions"
+    ],
+    "ano": 2015,
+    "genero": "Animação",
+    "dificuldade": 1,
+    "emojis": {
+      "nivel1": "🍌 👓 🦹",
+      "nivel2": "🍌 👓 🦹 🌋 👑",
+      "nivel3": "🍌 👓 🦹 🌋 👑 🚀"
+    },
+    "dica": "Criaturas amarelas e atrapalhadas procuram um vilão para servir e a jornada os leva à Londres dos anos 60.",
+    "alternativas": [
+      "Meu Malvado Favorito",
+      "Os Croods",
+      "Madagascar"
+    ]
+  },
+  {
+    "titulo": "Como Treinar o Seu Dragão",
+    "aliases": [
+      "como treinar o seu dragao",
+      "how to train your dragon",
+      "como treinar seu dragao"
+    ],
+    "ano": 2010,
+    "genero": "Animação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🐉 🪓 🌊",
+      "nivel2": "🐉 🪓 🌊 🔥 🐟",
+      "nivel3": "🐉 🪓 🌊 🔥 🐟 🦴"
+    },
+    "dica": "Num vilarejo viking, um garoto magricela faz amizade com um réptil voador que todos consideram um inimigo mortal.",
+    "alternativas": [
+      "Os Croods",
+      "Rango",
+      "Meu Amigo Totoro"
+    ]
+  },
+  {
+    "titulo": "Um Lugar Silencioso",
+    "aliases": [
+      "um lugar silencioso",
+      "a quiet place"
+    ],
+    "ano": 2018,
+    "genero": "Terror",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🤫 🌾 👂",
+      "nivel2": "🤫 🌾 👂 🔦 🚪",
+      "nivel3": "🤫 🌾 👂 🔦 🚪 👶"
+    },
+    "dica": "Uma família tenta sobreviver em silêncio absoluto, porque criaturas que caçam pelo som rondam do lado de fora.",
+    "alternativas": [
+      "Corra!",
+      "Hereditário",
+      "Os Pássaros"
+    ]
+  },
+  {
+    "titulo": "Corra!",
+    "aliases": [
+      "corra",
+      "get out"
+    ],
+    "ano": 2017,
+    "genero": "Terror",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏡 ☕ 😱",
+      "nivel2": "🏡 ☕ 😱 🦌 🌳",
+      "nivel3": "🏡 ☕ 😱 🦌 🌳 🎭"
+    },
+    "dica": "Um rapaz visita a família da namorada num fim de semana aparentemente tranquilo, mas percebe um comportamento inquietante.",
+    "alternativas": [
+      "Um Lugar Silencioso",
+      "Hereditário",
+      "Psicose"
+    ]
+  },
+  {
+    "titulo": "Rocketman",
+    "aliases": [
+      "rocketman"
+    ],
+    "ano": 2019,
+    "genero": "Musical",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🎹 🚀 🎤",
+      "nivel2": "🎹 🚀 🎤 👑 🎉",
+      "nivel3": "🎹 🚀 🎤 👑 🎉 🎶"
+    },
+    "dica": "A trajetória de um pianista britânico que virou astro pop nos anos 70, com excessos, sucessos e músicas marcantes.",
+    "alternativas": [
+      "Bohemian Rhapsody",
+      "O Rei do Show",
+      "La La Land - Cantando Estações"
+    ]
+  },
+  {
+    "titulo": "Dunkirk",
+    "aliases": [
+      "dunkirk",
+      "dunquerque"
+    ],
+    "ano": 2017,
+    "genero": "Guerra",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🚢 🌊 🪖",
+      "nivel2": "🚢 🌊 🪖 🚤 🔥",
+      "nivel3": "🚢 🌊 🪖 🚤 🔥 📻"
+    },
+    "dica": "Soldados cercados numa praia francesa aguardam resgate enquanto barcos civis atravessam o canal para ajudar.",
+    "alternativas": [
+      "Apocalypse Now",
+      "Interestelar",
+      "Oppenheimer"
+    ]
+  },
+  {
+    "titulo": "Tudo em Todo Lugar ao Mesmo Tempo",
+    "aliases": [
+      "tudo em todo lugar ao mesmo tempo",
+      "everything everywhere all at once"
+    ],
+    "ano": 2022,
+    "genero": "Ficção Científica",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🥯 🌀 🧥",
+      "nivel2": "🥯 🌀 🧥 🧾 🐟",
+      "nivel3": "🥯 🌀 🧥 🧾 🐟 🪄"
+    },
+    "dica": "Uma dona de lavanderia descobre que pode acessar versões alternativas de si mesma em outros universos.",
+    "alternativas": [
+      "Matrix",
+      "Interestelar",
+      "A Origem"
+    ]
+  },
+  {
+    "titulo": "Nomadland",
+    "aliases": [
+      "nomadland"
+    ],
+    "ano": 2020,
+    "genero": "Drama",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🚐 🌅 🌵",
+      "nivel2": "🚐 🌅 🌵 🧳 🪨",
+      "nivel3": "🚐 🌅 🌵 🧳 🪨 🧓"
+    },
+    "dica": "Uma mulher que perdeu a casa e o emprego percorre estradas dos Estados Unidos morando num veículo e trabalhando por temporadas.",
+    "alternativas": [
+      "Vidas Secas",
+      "Que Horas Ela Volta?",
+      "Bye Bye Brasil"
+    ]
+  },
+  {
+    "titulo": "Os Oito Odiados",
+    "aliases": [
+      "os oito odiados",
+      "the hateful eight"
+    ],
+    "ano": 2015,
+    "genero": "Faroeste",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🐎 🔫 🧣",
+      "nivel2": "🐎 🔫 🧣 🔥 🎩",
+      "nivel3": "🐎 🔫 🧣 🔥 🎩 🩸"
+    },
+    "dica": "Durante uma nevasca, desconhecidos se refugiam numa hospedaria isolada e passam a desconfiar uns dos outros.",
+    "alternativas": [
+      "Bacurau",
+      "Rango",
+      "Os Pássaros"
+    ]
+  },
+  {
+    "titulo": "O Lobo de Wall Street",
+    "aliases": [
+      "o lobo de wall street",
+      "the wolf of wall street"
+    ],
+    "ano": 2013,
+    "genero": "Comédia",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "💰 🐺 📈",
+      "nivel2": "💰 🐺 📈 🍾 💊",
+      "nivel3": "💰 🐺 📈 🍾 💊 🚁"
+    },
+    "dica": "Um corretor de Nova York enriquece com fraudes, festas e excessos, até que o FBI começa a investigar seus negócios.",
+    "alternativas": [
+      "Os Infiltrados",
+      "Oppenheimer",
+      "Clube da Luta"
+    ]
+  },
+  {
+    "titulo": "Hereditário",
+    "aliases": [
+      "hereditario",
+      "hereditary"
+    ],
+    "ano": 2018,
+    "genero": "Terror",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🏠 👵 🐝",
+      "nivel2": "🏠 👵 🐝 👧 🌑",
+      "nivel3": "🏠 👵 🐝 👧 🌑 🎭"
+    },
+    "dica": "Após a morte de uma matriarca, uma família começa a sentir presenças estranhas e a descobrir segredos sombrios.",
+    "alternativas": [
+      "Um Lugar Silencioso",
+      "Corra!",
+      "Psicose"
+    ]
+  },
+  {
+    "titulo": "Mad Max: Estrada da Fúria",
+    "aliases": [
+      "mad max estrada da furia",
+      "mad max fury road",
+      "mad max"
+    ],
+    "ano": 2015,
+    "genero": "Ação",
+    "dificuldade": 2,
+    "emojis": {
+      "nivel1": "🚙 🔥 🏁",
+      "nivel2": "🚙 🔥 🏁 🪚 🎸",
+      "nivel3": "🚙 🔥 🏁 🪚 🎸 💀"
+    },
+    "dica": "Num deserto pós-apocalíptico, uma guerreira foge num caminhão com um grupo de mulheres enquanto um tirano as persegue.",
+    "alternativas": [
+      "Velozes e Furiosos",
+      "Duna",
+      "Gladiador"
+    ]
+  },
+  {
+    "titulo": "Homem-Aranha no Aranhaverso",
+    "aliases": [
+      "homem aranha no aranhaverso",
+      "spider man into the spider verse",
+      "aranhaverso"
+    ],
+    "ano": 2018,
+    "genero": "Animação",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🦸 🌀 🎨",
+      "nivel2": "🦸 🌀 🎨 🏙 🎵",
+      "nivel3": "🦸 🌀 🎨 🏙 🎵 💥"
+    },
+    "dica": "Um adolescente do Brooklyn ganha habilidades heroicas e se une a outros heróis de universos paralelos para enfrentar uma ameaça ao multiverso.",
+    "alternativas": [
+      "Homem-Aranha",
+      "Vingadores: Ultimato",
+      "Os Incríveis"
+    ]
+  },
+  {
+    "titulo": "A Forma da Água",
+    "aliases": [
+      "a forma da agua",
+      "the shape of water"
+    ],
+    "ano": 2017,
+    "genero": "Romance",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🐸 🌊 🧹",
+      "nivel2": "🐸 🌊 🧹 🔬 🎶",
+      "nivel3": "🐸 🌊 🧹 🔬 🎶 🥚"
+    },
+    "dica": "Uma faxineira muda de um laboratório secreto da Guerra Fria se apaixona por uma criatura anfíbia capturada pelo governo.",
+    "alternativas": [
+      "A Origem",
+      "Ghost - Do Outro Lado da Vida",
+      "Avatar"
+    ]
+  },
+  {
+    "titulo": "Pequena Miss Sunshine",
+    "aliases": [
+      "pequena miss sunshine",
+      "little miss sunshine"
+    ],
+    "ano": 2006,
+    "genero": "Comédia",
+    "dificuldade": 3,
+    "emojis": {
+      "nivel1": "🚐 🌻 👧",
+      "nivel2": "🚐 🌻 👧 🎭 🏆",
+      "nivel3": "🚐 🌻 👧 🎭 🏆 🌅"
+    },
+    "dica": "Uma família disfuncional atravessa o país num velho furgão para levar a filha caçula a um concurso de beleza infantil.",
+    "alternativas": [
+      "Juno",
+      "Esqueceram de Mim",
+      "Nomadland"
+    ]
+  }
+]

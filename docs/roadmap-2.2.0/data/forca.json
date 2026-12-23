@@ -1,0 +1,4552 @@
+[
+  {
+    "palavra": "feijoada",
+    "normalizada": "FEIJOADA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Prato típico com feijão preto, carnes de porco e arroz, comum aos sábados."
+  },
+  {
+    "palavra": "cuscuz",
+    "normalizada": "CUSCUZ",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Prato nordestino feito de flocos de milho ou tapioca cozidos no vapor."
+  },
+  {
+    "palavra": "brigadeiro",
+    "normalizada": "BRIGADEIRO",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Doce de chocolate enrolado em bolinhas e coberto com granulado, presença certa em festas."
+  },
+  {
+    "palavra": "pamonha",
+    "normalizada": "PAMONHA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Iguaria feita de milho verde ralado, cozida envolta na própria palha."
+  },
+  {
+    "palavra": "tapioca",
+    "normalizada": "TAPIOCA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Massa feita da goma da mandioca, servida recheada no café da manhã."
+  },
+  {
+    "palavra": "acarajé",
+    "normalizada": "ACARAJE",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Bolinho frito no azeite de dendê, de origem baiana, recheado com vatapá e camarão."
+  },
+  {
+    "palavra": "moqueca",
+    "normalizada": "MOQUECA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Ensopado de peixe ou frutos do mar cozido no azeite de dendê e leite de coco."
+  },
+  {
+    "palavra": "paçoca",
+    "normalizada": "PACOCA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Doce de amendoim socado com açúcar, muito comum nas festas juninas."
+  },
+  {
+    "palavra": "polvilho",
+    "normalizada": "POLVILHO",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Amido extraído da mandioca, usado em biscoitos e pães de queijo."
+  },
+  {
+    "palavra": "canjica",
+    "normalizada": "CANJICA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Sobremesa de milho branco cozido com leite de coco, canela e cravo."
+  },
+  {
+    "palavra": "quentão",
+    "normalizada": "QUENTAO",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Bebida de cachaça com gengibre e especiarias, servida bem aquecida em festas juninas."
+  },
+  {
+    "palavra": "escondidinho",
+    "normalizada": "ESCONDIDINHO",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Prato de carne seca coberto com purê de mandioca e gratinado no forno."
+  },
+  {
+    "palavra": "farofa",
+    "normalizada": "FAROFA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Acompanhamento de farinha de mandioca torrada com manteiga ou óleo."
+  },
+  {
+    "palavra": "vatapá",
+    "normalizada": "VATAPA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Creme de pão, amendoim e castanha com azeite de dendê, típico da Bahia."
+  },
+  {
+    "palavra": "rapadura",
+    "normalizada": "RAPADURA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Doce sólido feito do caldo da cana-de-açúcar cozido e endurecido."
+  },
+  {
+    "palavra": "goiabada",
+    "normalizada": "GOIABADA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Doce firme e escuro, feito de fruta cozida com açúcar, muito servido com queijo."
+  },
+  {
+    "palavra": "cocada",
+    "normalizada": "COCADA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Doce de coco ralado e açúcar, em forma de bolinho ou barra."
+  },
+  {
+    "palavra": "pirão",
+    "normalizada": "PIRAO",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Mistura de farinha de mandioca com caldo de peixe, bem espessa e cremosa."
+  },
+  {
+    "palavra": "macaxeira",
+    "normalizada": "MACAXEIRA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Nome nordestino da mandioca, raiz que se come cozida ou frita."
+  },
+  {
+    "palavra": "mandioca",
+    "normalizada": "MANDIOCA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Raiz tropical de casca marrom, base de farinha e de tapioca."
+  },
+  {
+    "palavra": "banana",
+    "normalizada": "BANANA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Fruta amarela e alongada, rica em potássio, que vem em cachos."
+  },
+  {
+    "palavra": "abacaxi",
+    "normalizada": "ABACAXI",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Fruta tropical de coroa verde e polpa amarela, doce e ácida."
+  },
+  {
+    "palavra": "jabuticaba",
+    "normalizada": "JABUTICABA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Fruta roxa e pequena que nasce grudada no tronco da árvore."
+  },
+  {
+    "palavra": "cajuína",
+    "normalizada": "CAJUINA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Suco claro e transparente feito do caju, típico do Piauí."
+  },
+  {
+    "palavra": "maracujá",
+    "normalizada": "MARACUJA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Fruta de casca roxa ou amarela, polpa azeda cheia de sementes pretas."
+  },
+  {
+    "palavra": "goiaba",
+    "normalizada": "GOIABA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Fruta de casca verde e polpa rosada, com muitas sementinhas."
+  },
+  {
+    "palavra": "mamão",
+    "normalizada": "MAMAO",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Fruta alaranjada de formato oval, com sementes pretas no centro."
+  },
+  {
+    "palavra": "pitanga",
+    "normalizada": "PITANGA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Fruta vermelha pequena, de sabor marcante, usada em sucos e geleias."
+  },
+  {
+    "palavra": "cajá",
+    "normalizada": "CAJA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Fruta amarela de polpa azeda, comum no Norte e no Nordeste."
+  },
+  {
+    "palavra": "graviola",
+    "normalizada": "GRAVIOLA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Fruta verde de casca espinhosa e polpa branca, muito usada em suco."
+  },
+  {
+    "palavra": "tangerina",
+    "normalizada": "TANGERINA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Fruta cítrica parecida com a laranja, fácil de descascar."
+  },
+  {
+    "palavra": "cupuaçu",
+    "normalizada": "CUPUACU",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Fruta amazônica de polpa amarela, usada em sorvetes e doces."
+  },
+  {
+    "palavra": "açaí",
+    "normalizada": "ACAI",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Polpa roxa e espessa de uma palmeira da Amazônia, servida com granola."
+  },
+  {
+    "palavra": "coxinha",
+    "normalizada": "COXINHA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Salgado frito em formato de gota, com recheio de frango e massa de batata."
+  },
+  {
+    "palavra": "empada",
+    "normalizada": "EMPADA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Pequena torta salgada com massa crocante e recheio de frango ou palmito."
+  },
+  {
+    "palavra": "pastel",
+    "normalizada": "PASTEL",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Massa fina e frita, recheada de carne ou queijo, vendida em feiras."
+  },
+  {
+    "palavra": "salsicha",
+    "normalizada": "SALSICHA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Embutido de carne moída, cozido ou grelhado e servido no pão."
+  },
+  {
+    "palavra": "pipoca",
+    "normalizada": "PIPOCA",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Milho estourado no óleo ou no fogo, lanche típico do cinema."
+  },
+  {
+    "palavra": "curau",
+    "normalizada": "CURAU",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Creme doce de milho verde com leite e canela, servido quente ou frio."
+  },
+  {
+    "palavra": "rabanada",
+    "normalizada": "RABANADA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Pão amanteigado mergulhado em leite, frito e polvilhado com canela e açúcar."
+  },
+  {
+    "palavra": "quibe",
+    "normalizada": "QUIBE",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Carne moída misturada com trigo, de origem árabe, frita ou assada."
+  },
+  {
+    "palavra": "esfiha",
+    "normalizada": "ESFIHA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Massa com recheio de carne moída e temperos árabes, aberta ou fechada."
+  },
+  {
+    "palavra": "tutu",
+    "normalizada": "TUTU",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Pasta de feijão amassado com farinha, típica de Minas Gerais."
+  },
+  {
+    "palavra": "broa",
+    "normalizada": "BROA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Pão de milho com casca dourada, muito tradicional em Minas Gerais."
+  },
+  {
+    "palavra": "queijo",
+    "normalizada": "QUEIJO",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Laticínio feito do leite coalhado e prensado, de sabores variados."
+  },
+  {
+    "palavra": "sorvete",
+    "normalizada": "SORVETE",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Sobremesa gelada e cremosa, vendida em casquinha ou picolé."
+  },
+  {
+    "palavra": "pudim",
+    "normalizada": "PUDIM",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Sobremesa de leite condensado cozida em forma, com calda de caramelo."
+  },
+  {
+    "palavra": "charque",
+    "normalizada": "CHARQUE",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Carne bovina salgada e seca ao sol, muito usada no Nordeste."
+  },
+  {
+    "palavra": "bolo",
+    "normalizada": "BOLO",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Massa assada no forno, geralmente servida em festas com cobertura."
+  },
+  {
+    "palavra": "vinagrete",
+    "normalizada": "VINAGRETE",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Salada picada de tomate, cebola e pimentão, temperada com azeite e um ácido de fermentação."
+  },
+  {
+    "palavra": "onça",
+    "normalizada": "ONCA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Maior felino das Américas, de pelagem manchada, símbolo do Pantanal."
+  },
+  {
+    "palavra": "tatu",
+    "normalizada": "TATU",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Mamífero coberto de placas duras no corpo, que cava tocas no chão."
+  },
+  {
+    "palavra": "capivara",
+    "normalizada": "CAPIVARA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Maior roedor do mundo, vive perto de rios e lagoas e nada muito bem."
+  },
+  {
+    "palavra": "arara",
+    "normalizada": "ARARA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Ave colorida de bico forte, muito comum em florestas tropicais."
+  },
+  {
+    "palavra": "tucano",
+    "normalizada": "TUCANO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Ave tropical de bico enorme e colorido, que vive nas copas das árvores."
+  },
+  {
+    "palavra": "jacaré",
+    "normalizada": "JACARE",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Réptil de couro áspero que vive em rios e lagoas, parente do crocodilo."
+  },
+  {
+    "palavra": "piranha",
+    "normalizada": "PIRANHA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Peixe de dentes afiados que vive em rios da Amazônia."
+  },
+  {
+    "palavra": "guará",
+    "normalizada": "GUARA",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Lobo de pernas longas e pelagem avermelhada, típico do Cerrado."
+  },
+  {
+    "palavra": "tamanduá",
+    "normalizada": "TAMANDUA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Mamífero de focinho longo e língua pegajosa, que se alimenta de cupins."
+  },
+  {
+    "palavra": "preguiça",
+    "normalizada": "PREGUICA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Animal que se move devagar e passa boa parte do tempo pendurado em galhos."
+  },
+  {
+    "palavra": "bugio",
+    "normalizada": "BUGIO",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Primata de uivo muito forte, que vive em grupos nas copas das árvores."
+  },
+  {
+    "palavra": "gato",
+    "normalizada": "GATO",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Felino doméstico muito comum em casas, que mia e ronrona."
+  },
+  {
+    "palavra": "cachorro",
+    "normalizada": "CACHORRO",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Animal doméstico conhecido como o melhor amigo do homem."
+  },
+  {
+    "palavra": "papagaio",
+    "normalizada": "PAPAGAIO",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Ave que imita sons e aprende a falar palavras."
+  },
+  {
+    "palavra": "sagui",
+    "normalizada": "SAGUI",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Pequeno primata de cauda longa e pelagem clara, que vive nas matas."
+  },
+  {
+    "palavra": "jabuti",
+    "normalizada": "JABUTI",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Tartaruga terrestre de casco abaulado, que vive nas florestas."
+  },
+  {
+    "palavra": "cutia",
+    "normalizada": "CUTIA",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Roedor de pelagem marrom que come frutos caídos no chão da mata."
+  },
+  {
+    "palavra": "quati",
+    "normalizada": "QUATI",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Mamífero de focinho comprido e cauda listrada, que vive em bandos."
+  },
+  {
+    "palavra": "borboleta",
+    "normalizada": "BORBOLETA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Inseto de asas coloridas que nasce de uma lagarta."
+  },
+  {
+    "palavra": "formiga",
+    "normalizada": "FORMIGA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Inseto social que vive em colônias e carrega folhas."
+  },
+  {
+    "palavra": "abelha",
+    "normalizada": "ABELHA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Inseto que produz mel e poliniza as flores."
+  },
+  {
+    "palavra": "besouro",
+    "normalizada": "BESOURO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Inseto de carapaça dura, com asas protegidas por um estojo rígido."
+  },
+  {
+    "palavra": "cigarra",
+    "normalizada": "CIGARRA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Inseto que canta forte no verão, produzindo som com membranas do corpo."
+  },
+  {
+    "palavra": "grilo",
+    "normalizada": "GRILO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Inseto que canta à noite esfregando as asas."
+  },
+  {
+    "palavra": "aranha",
+    "normalizada": "ARANHA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Animal de oito patas que tece teias para capturar insetos."
+  },
+  {
+    "palavra": "escorpião",
+    "normalizada": "ESCORPIAO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Aracnídeo de cauda arqueada com ferrão venenoso na ponta."
+  },
+  {
+    "palavra": "cobra",
+    "normalizada": "COBRA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Réptil sem patas que rasteja e, em algumas espécies, é peçonhento."
+  },
+  {
+    "palavra": "sapo",
+    "normalizada": "SAPO",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Anfíbio de pele úmida que coaxa perto de lagoas."
+  },
+  {
+    "palavra": "perereca",
+    "normalizada": "PERERECA",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Pequeno anfíbio de dedos com ventosas, que vive em árvores."
+  },
+  {
+    "palavra": "coruja",
+    "normalizada": "CORUJA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Ave noturna de olhos grandes que caça durante a noite."
+  },
+  {
+    "palavra": "morcego",
+    "normalizada": "MORCEGO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Mamífero que voa à noite e se orienta por ecolocalização."
+  },
+  {
+    "palavra": "tartaruga",
+    "normalizada": "TARTARUGA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Réptil de casco duro que vive muitos anos e anda devagar."
+  },
+  {
+    "palavra": "baleia",
+    "normalizada": "BALEIA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Mamífero marinho gigante que respira pelo orifício no alto da cabeça."
+  },
+  {
+    "palavra": "golfinho",
+    "normalizada": "GOLFINHO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Mamífero marinho inteligente que nada em grupos e salta fora da água."
+  },
+  {
+    "palavra": "tubarão",
+    "normalizada": "TUBARAO",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Peixe predador com muitas fileiras de dentes afiados."
+  },
+  {
+    "palavra": "polvo",
+    "normalizada": "POLVO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Molusco de oito braços que solta tinta para se esconder."
+  },
+  {
+    "palavra": "camarão",
+    "normalizada": "CAMARAO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Crustáceo pequeno de corpo curvo, muito usado em moquecas."
+  },
+  {
+    "palavra": "caranguejo",
+    "normalizada": "CARANGUEJO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Crustáceo de patas longas que anda de lado e vive no litoral."
+  },
+  {
+    "palavra": "lagosta",
+    "normalizada": "LAGOSTA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Crustáceo grande, com pinças fortes e carapaça espinhosa."
+  },
+  {
+    "palavra": "minhoca",
+    "normalizada": "MINHOCA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Animal sem ossos que vive debaixo da terra e ajuda a fertilizá-la."
+  },
+  {
+    "palavra": "vaca",
+    "normalizada": "VACA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Mamífero que dá leite e é criado em fazendas."
+  },
+  {
+    "palavra": "anta",
+    "normalizada": "ANTA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Grande mamífero de focinho curto e pequena tromba, que vive em matas."
+  },
+  {
+    "palavra": "zebra",
+    "normalizada": "ZEBRA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Mamífero africano de listras pretas e brancas."
+  },
+  {
+    "palavra": "elefante",
+    "normalizada": "ELEFANTE",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Maior animal terrestre, com tromba longa e grandes orelhas."
+  },
+  {
+    "palavra": "girafa",
+    "normalizada": "GIRAFA",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Animal africano de pescoço longo e manchas no pelo."
+  },
+  {
+    "palavra": "leão",
+    "normalizada": "LEAO",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Felino africano conhecido como o rei da selva."
+  },
+  {
+    "palavra": "tigre",
+    "normalizada": "TIGRE",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Felino listrado originário da Ásia."
+  },
+  {
+    "palavra": "pinguim",
+    "normalizada": "PINGUIM",
+    "categoria": "bichos",
+    "dificuldade": 1,
+    "dica": "Ave que não voa, vive em regiões frias e nada muito bem."
+  },
+  {
+    "palavra": "lontra",
+    "normalizada": "LONTRA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Mamífero aquático de pelagem densa que come peixes e vive em rios."
+  },
+  {
+    "palavra": "pirarucu",
+    "normalizada": "PIRARUCU",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Peixe amazônico gigante, um dos maiores de água doce."
+  },
+  {
+    "palavra": "Recife",
+    "normalizada": "RECIFE",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital pernambucana conhecida como a Veneza brasileira, cortada por pontes e rios."
+  },
+  {
+    "palavra": "Salvador",
+    "normalizada": "SALVADOR",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Primeira capital do Brasil colonial, famosa pelo Pelourinho e pelo carnaval."
+  },
+  {
+    "palavra": "Maceió",
+    "normalizada": "MACEIO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital alagoana conhecida pelas praias de coqueiros e pelo mar de águas claras."
+  },
+  {
+    "palavra": "Teresina",
+    "normalizada": "TERESINA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Capital do Piauí, banhada pelos rios Parnaíba e Poti."
+  },
+  {
+    "palavra": "Natal",
+    "normalizada": "NATAL",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital potiguar famosa pelas dunas e pelo Forte dos Reis Magos."
+  },
+  {
+    "palavra": "Fortaleza",
+    "normalizada": "FORTALEZA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Capital cearense famosa pelas praias e pelas jangadas."
+  },
+  {
+    "palavra": "Belém",
+    "normalizada": "BELEM",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital paraense às margens da Baía do Guajará, com o mercado Ver-o-Peso."
+  },
+  {
+    "palavra": "Manaus",
+    "normalizada": "MANAUS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital amazonense onde dois grandes rios correm lado a lado sem se misturar por vários quilômetros."
+  },
+  {
+    "palavra": "Curitiba",
+    "normalizada": "CURITIBA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital paranaense conhecida pelo planejamento urbano e pelos parques."
+  },
+  {
+    "palavra": "Ilhabela",
+    "normalizada": "ILHABELA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Ilha do litoral paulista, famosa por praias, trilhas e passeios de barco."
+  },
+  {
+    "palavra": "Vitória",
+    "normalizada": "VITORIA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital capixaba com praias, ilhas e a Terceira Ponte sobre a baía."
+  },
+  {
+    "palavra": "Goiânia",
+    "normalizada": "GOIANIA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital de Goiás, fundada em 1933 para substituir Goiás Velho."
+  },
+  {
+    "palavra": "Cuiabá",
+    "normalizada": "CUIABA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital mato-grossense, porta de entrada para o Pantanal."
+  },
+  {
+    "palavra": "Campinas",
+    "normalizada": "CAMPINAS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Cidade paulista com grande universidade pública e aeroporto de Viracopos."
+  },
+  {
+    "palavra": "Santos",
+    "normalizada": "SANTOS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Cidade litorânea paulista que abriga o maior porto da América Latina."
+  },
+  {
+    "palavra": "Niterói",
+    "normalizada": "NITEROI",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade fluminense ligada ao Rio por uma ponte e sede do Museu de Arte Contemporânea."
+  },
+  {
+    "palavra": "Petrópolis",
+    "normalizada": "PETROPOLIS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade serrana fluminense conhecida como cidade imperial."
+  },
+  {
+    "palavra": "Mariana",
+    "normalizada": "MARIANA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Primeira capital de Minas Gerais, cidade colonial com igrejas barrocas."
+  },
+  {
+    "palavra": "Tiradentes",
+    "normalizada": "TIRADENTES",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade mineira de ruas de pedra e casarios coloniais, perto de São João del-Rei."
+  },
+  {
+    "palavra": "Paraty",
+    "normalizada": "PARATY",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Cidade litorânea fluminense de centro histórico colonial, entre montanhas e mar."
+  },
+  {
+    "palavra": "Olinda",
+    "normalizada": "OLINDA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Cidade pernambucana vizinha do Recife, patrimônio mundial, com ladeiras e bonecos gigantes."
+  },
+  {
+    "palavra": "Gramado",
+    "normalizada": "GRAMADO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Cidade gaúcha da serra famosa pelo chocolate e pelos enfeites natalinos."
+  },
+  {
+    "palavra": "Bonito",
+    "normalizada": "BONITO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade do Mato Grosso do Sul famosa pelas águas cristalinas e pelas grutas."
+  },
+  {
+    "palavra": "Brasília",
+    "normalizada": "BRASILIA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 1,
+    "dica": "Capital federal projetada por Lúcio Costa e Oscar Niemeyer."
+  },
+  {
+    "palavra": "Londrina",
+    "normalizada": "LONDRINA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paranaense conhecida como a capital do café."
+  },
+  {
+    "palavra": "Uberlândia",
+    "normalizada": "UBERLANDIA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade mineira do Triângulo, grande polo do agronegócio."
+  },
+  {
+    "palavra": "Juazeiro",
+    "normalizada": "JUAZEIRO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade baiana às margens do Rio São Francisco, vizinha de Petrolina."
+  },
+  {
+    "palavra": "Petrolina",
+    "normalizada": "PETROLINA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade pernambucana do Vale do São Francisco, famosa pela fruticultura."
+  },
+  {
+    "palavra": "Caruaru",
+    "normalizada": "CARUARU",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade pernambucana conhecida pela feira de artesanato e pelo forró."
+  },
+  {
+    "palavra": "Parintins",
+    "normalizada": "PARINTINS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade amazonense famosa pela festa dos bois-bumbás."
+  },
+  {
+    "palavra": "Itacaré",
+    "normalizada": "ITACARE",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade baiana litorânea famosa pelas praias para surfe."
+  },
+  {
+    "palavra": "Ilhéus",
+    "normalizada": "ILHEUS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade baiana que foi centro do cacau e cenário dos romances de Jorge Amado."
+  },
+  {
+    "palavra": "Lençóis",
+    "normalizada": "LENCOIS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade baiana da Chapada Diamantina, porta de entrada para cavernas."
+  },
+  {
+    "palavra": "Blumenau",
+    "normalizada": "BLUMENAU",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade catarinense de colonização alemã, famosa pela Oktoberfest."
+  },
+  {
+    "palavra": "Joinville",
+    "normalizada": "JOINVILLE",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Maior cidade de Santa Catarina, conhecida como cidade das flores e do festival de dança."
+  },
+  {
+    "palavra": "Pelotas",
+    "normalizada": "PELOTAS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade gaúcha conhecida pelos doces e pelo charque."
+  },
+  {
+    "palavra": "Mossoró",
+    "normalizada": "MOSSORO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade potiguar que resistiu ao bando de Lampião em 1927."
+  },
+  {
+    "palavra": "Aracaju",
+    "normalizada": "ARACAJU",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Capital sergipana, cidade de orla cortada pelo rio Sergipe."
+  },
+  {
+    "palavra": "Macapá",
+    "normalizada": "MACAPA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Capital amapaense cortada pela linha do Equador."
+  },
+  {
+    "palavra": "Palmas",
+    "normalizada": "PALMAS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Capital mais nova do Brasil, criada em 1989 no Tocantins."
+  },
+  {
+    "palavra": "Franca",
+    "normalizada": "FRANCA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade paulista famosa pela produção de calçados masculinos."
+  },
+  {
+    "palavra": "Sobral",
+    "normalizada": "SOBRAL",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade cearense do sertão norte, referência em educação básica."
+  },
+  {
+    "palavra": "Canela",
+    "normalizada": "CANELA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade gaúcha da serra com cachoeiras e a Catedral de Pedra."
+  },
+  {
+    "palavra": "Teresópolis",
+    "normalizada": "TERESOPOLIS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade serrana fluminense ao pé da Serra dos Órgãos, famosa pelas trilhas."
+  },
+  {
+    "palavra": "Ubatuba",
+    "normalizada": "UBATUBA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade litorânea paulista de praias e Mata Atlântica preservada."
+  },
+  {
+    "palavra": "Itajaí",
+    "normalizada": "ITAJAI",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade catarinense com um dos maiores portos do Sul do Brasil."
+  },
+  {
+    "palavra": "Maringá",
+    "normalizada": "MARINGA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paranaense planejada, conhecida pela arborização."
+  },
+  {
+    "palavra": "Arapiraca",
+    "normalizada": "ARAPIRACA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade alagoana conhecida como a capital do fumo."
+  },
+  {
+    "palavra": "Sorocaba",
+    "normalizada": "SOROCABA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paulista do interior com forte polo industrial e cortada por rodovias."
+  },
+  {
+    "palavra": "Cascavel",
+    "normalizada": "CASCAVEL",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paranaense do Oeste, referência no agronegócio e na produção de grãos."
+  },
+  {
+    "palavra": "futebol",
+    "normalizada": "FUTEBOL",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte nacional, jogado com os pés e uma bola."
+  },
+  {
+    "palavra": "vôlei",
+    "normalizada": "VOLEI",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte de rede em que a bola deve passar por cima da rede sem cair."
+  },
+  {
+    "palavra": "basquete",
+    "normalizada": "BASQUETE",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte em que se arremessa a bola numa cesta alta."
+  },
+  {
+    "palavra": "natação",
+    "normalizada": "NATACAO",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte aquático com nado livre, costas, peito e borboleta."
+  },
+  {
+    "palavra": "ginástica",
+    "normalizada": "GINASTICA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte com saltos, equilíbrio e acrobacias em aparelhos ou no chão."
+  },
+  {
+    "palavra": "capoeira",
+    "normalizada": "CAPOEIRA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Luta-dança afro-brasileira com golpes e movimentos de roda."
+  },
+  {
+    "palavra": "judô",
+    "normalizada": "JUDO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Arte marcial japonesa que usa quedas e imobilizações."
+  },
+  {
+    "palavra": "karatê",
+    "normalizada": "KARATE",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Arte marcial japonesa que usa golpes com mãos e pés."
+  },
+  {
+    "palavra": "boxe",
+    "normalizada": "BOXE",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte de combate com luvas e rounds."
+  },
+  {
+    "palavra": "surfe",
+    "normalizada": "SURFE",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte praticado em pé numa prancha sobre as ondas."
+  },
+  {
+    "palavra": "tênis",
+    "normalizada": "TENIS",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte com raquetes e uma bola que atravessa uma rede."
+  },
+  {
+    "palavra": "xadrez",
+    "normalizada": "XADREZ",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Jogo de tabuleiro com reis, rainhas e peões."
+  },
+  {
+    "palavra": "handebol",
+    "normalizada": "HANDEBOL",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte de quadra com bola que se joga com as mãos e gols."
+  },
+  {
+    "palavra": "rúgbi",
+    "normalizada": "RUGBI",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de bola oval em que se avança levando a bola."
+  },
+  {
+    "palavra": "beisebol",
+    "normalizada": "BEISEBOL",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de bastão e bola com diamante e rebatedores."
+  },
+  {
+    "palavra": "críquete",
+    "normalizada": "CRIQUETE",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de origem inglesa com bastões e bolas duras, comum na Índia."
+  },
+  {
+    "palavra": "polo",
+    "normalizada": "POLO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Jogo a cavalo com bastões e uma bola pequena."
+  },
+  {
+    "palavra": "esgrima",
+    "normalizada": "ESGRIMA",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de combate com espada, florete ou sabre."
+  },
+  {
+    "palavra": "hipismo",
+    "normalizada": "HIPISMO",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte em que o cavaleiro conduz o animal em provas de salto."
+  },
+  {
+    "palavra": "treino",
+    "normalizada": "TREINO",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Exercícios repetidos para ganhar forma ou preparar um atleta para a competição."
+  },
+  {
+    "palavra": "canoagem",
+    "normalizada": "CANOAGEM",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de remo em barcos pequenos, sentado ou ajoelhado."
+  },
+  {
+    "palavra": "triatlo",
+    "normalizada": "TRIATLO",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Prova combinada de natação, ciclismo e corrida."
+  },
+  {
+    "palavra": "tiro",
+    "normalizada": "TIRO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte de mira com arma, com alvos fixos ou móveis."
+  },
+  {
+    "palavra": "sinuca",
+    "normalizada": "SINUCA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Jogo com bolas coloridas numa mesa verde com buracos."
+  },
+  {
+    "palavra": "bilhar",
+    "normalizada": "BILHAR",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Jogo de mesa com taco e bolas, parente da sinuca."
+  },
+  {
+    "palavra": "estádio",
+    "normalizada": "ESTADIO",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Lugar grande onde acontecem partidas com torcida."
+  },
+  {
+    "palavra": "goleiro",
+    "normalizada": "GOLEIRO",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Jogador que defende o gol e pode usar as mãos dentro da área."
+  },
+  {
+    "palavra": "pênalti",
+    "normalizada": "PENALTI",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Cobrança direta de falta dentro da área, com goleiro e atacante frente a frente."
+  },
+  {
+    "palavra": "escanteio",
+    "normalizada": "ESCANTEIO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Cobrança de bola que sai pela linha de fundo, do lado do gol."
+  },
+  {
+    "palavra": "torcida",
+    "normalizada": "TORCIDA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Grupo de fãs que apoia o time nas arquibancadas."
+  },
+  {
+    "palavra": "campeonato",
+    "normalizada": "CAMPEONATO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Competição com vários jogos até definir o vencedor."
+  },
+  {
+    "palavra": "olimpíada",
+    "normalizada": "OLIMPIADA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Competição mundial de esportes que acontece a cada quatro anos."
+  },
+  {
+    "palavra": "medalha",
+    "normalizada": "MEDALHA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Prêmio dado a quem fica em primeiro, segundo ou terceiro lugar."
+  },
+  {
+    "palavra": "patinação",
+    "normalizada": "PATINACAO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte de deslizar sobre rodas ou lâminas, em pista, rua ou gelo."
+  },
+  {
+    "palavra": "ciclismo",
+    "normalizada": "CICLISMO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte sobre duas rodas, em estradas ou pistas."
+  },
+  {
+    "palavra": "atletismo",
+    "normalizada": "ATLETISMO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Conjunto de provas como corrida, salto e arremesso."
+  },
+  {
+    "palavra": "maratona",
+    "normalizada": "MARATONA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Corrida de longa distância, de cerca de 42 quilômetros."
+  },
+  {
+    "palavra": "golfe",
+    "normalizada": "GOLFE",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte em que se bate numa bolinha até o buraco com poucas tacadas."
+  },
+  {
+    "palavra": "skate",
+    "normalizada": "SKATE",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Esporte com prancha de rodinhas usada em ruas e pistas."
+  },
+  {
+    "palavra": "remo",
+    "normalizada": "REMO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte de barco impulsionado com pás compridas, em grupo ou individual."
+  },
+  {
+    "palavra": "vela",
+    "normalizada": "VELA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte náutico em que o barco é movido pelo vento."
+  },
+  {
+    "palavra": "mergulho",
+    "normalizada": "MERGULHO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte em que se explora o fundo do mar com equipamento de respiração."
+  },
+  {
+    "palavra": "dardos",
+    "normalizada": "DARDOS",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Jogo em que se arremessam pequenas setas num alvo circular."
+  },
+  {
+    "palavra": "ioga",
+    "normalizada": "IOGA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Prática física e mental de posturas e respiração."
+  },
+  {
+    "palavra": "pilates",
+    "normalizada": "PILATES",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Método de exercícios para fortalecer o centro do corpo, com aparelhos ou no tapete."
+  },
+  {
+    "palavra": "futsal",
+    "normalizada": "FUTSAL",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Futebol jogado em quadra fechada, com cinco jogadores de cada lado."
+  },
+  {
+    "palavra": "futevôlei",
+    "normalizada": "FUTEVOLEI",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de areia em que a bola é jogada com os pés sobre uma rede alta."
+  },
+  {
+    "palavra": "hóquei",
+    "normalizada": "HOQUEI",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte de equipe jogado com bastões curvos e um disco."
+  },
+  {
+    "palavra": "parapente",
+    "normalizada": "PARAPENTE",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Voo livre feito com um tecido em forma de asa e um cinto preso ao corpo."
+  },
+  {
+    "palavra": "zagueiro",
+    "normalizada": "ZAGUEIRO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Jogador de defesa que marca os atacantes adversários."
+  },
+  {
+    "palavra": "médico",
+    "normalizada": "MEDICO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Profissional que cuida da saúde e prescreve remédios."
+  },
+  {
+    "palavra": "professor",
+    "normalizada": "PROFESSOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem ensina na escola ou na faculdade, dando aulas."
+  },
+  {
+    "palavra": "engenheiro",
+    "normalizada": "ENGENHEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que projeta pontes, prédios e máquinas."
+  },
+  {
+    "palavra": "advogado",
+    "normalizada": "ADVOGADO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Profissional que defende clientes na Justiça."
+  },
+  {
+    "palavra": "dentista",
+    "normalizada": "DENTISTA",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Profissional que cuida dos dentes e faz restaurações."
+  },
+  {
+    "palavra": "motorista",
+    "normalizada": "MOTORISTA",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem conduz ônibus, táxi ou caminhão para transportar pessoas ou cargas."
+  },
+  {
+    "palavra": "cozinheiro",
+    "normalizada": "COZINHEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem prepara refeições profissionalmente em restaurantes e bufês."
+  },
+  {
+    "palavra": "jornalista",
+    "normalizada": "JORNALISTA",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que escreve reportagens e notícias."
+  },
+  {
+    "palavra": "bombeiro",
+    "normalizada": "BOMBEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem combate incêndios e resgata vítimas de acidentes."
+  },
+  {
+    "palavra": "carteiro",
+    "normalizada": "CARTEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem entrega cartas e encomendas pelas ruas."
+  },
+  {
+    "palavra": "pedreiro",
+    "normalizada": "PEDREIRO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Trabalhador da construção civil que assenta tijolos."
+  },
+  {
+    "palavra": "eletricista",
+    "normalizada": "ELETRICISTA",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que instala e conserta fiações e tomadas."
+  },
+  {
+    "palavra": "farmacêutico",
+    "normalizada": "FARMACEUTICO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que orienta sobre medicamentos e dispensa remédios no balcão."
+  },
+  {
+    "palavra": "arquiteto",
+    "normalizada": "ARQUITETO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem projeta casas e edifícios com plantas e desenhos."
+  },
+  {
+    "palavra": "costureiro",
+    "normalizada": "COSTUREIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem faz e ajusta roupas com linha e agulha."
+  },
+  {
+    "palavra": "barbeiro",
+    "normalizada": "BARBEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Profissional que corta cabelo e faz a barba dos homens."
+  },
+  {
+    "palavra": "garçom",
+    "normalizada": "GARCOM",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem serve os clientes à mesa no restaurante."
+  },
+  {
+    "palavra": "feirante",
+    "normalizada": "FEIRANTE",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Comerciante que monta banca em mercado de rua e vende frutas e verduras."
+  },
+  {
+    "palavra": "sapateiro",
+    "normalizada": "SAPATEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que conserta e faz calçados."
+  },
+  {
+    "palavra": "marceneiro",
+    "normalizada": "MARCENEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que trabalha com madeira fazendo móveis."
+  },
+  {
+    "palavra": "veterinário",
+    "normalizada": "VETERINARIO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que cuida da saúde dos animais."
+  },
+  {
+    "palavra": "delegado",
+    "normalizada": "DELEGADO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Autoridade policial que chefia uma unidade e investiga crimes."
+  },
+  {
+    "palavra": "piloto",
+    "normalizada": "PILOTO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem conduz aviões ou carros de corrida."
+  },
+  {
+    "palavra": "astronauta",
+    "normalizada": "ASTRONAUTA",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem viaja ao espaço em missões de exploração."
+  },
+  {
+    "palavra": "cientista",
+    "normalizada": "CIENTISTA",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Pesquisador que investiga fenômenos da natureza com experimentos e provas."
+  },
+  {
+    "palavra": "padeiro",
+    "normalizada": "PADEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem produz pães na padaria, muitas vezes de madrugada."
+  },
+  {
+    "palavra": "jardineiro",
+    "normalizada": "JARDINEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem cuida de canteiros, plantas e gramados, podando e regando."
+  },
+  {
+    "palavra": "vendedor",
+    "normalizada": "VENDEDOR",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem oferece produtos a clientes nas lojas."
+  },
+  {
+    "palavra": "caminhoneiro",
+    "normalizada": "CAMINHONEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Motorista de veículo pesado que transporta mercadorias por estradas."
+  },
+  {
+    "palavra": "enfermeiro",
+    "normalizada": "ENFERMEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional de saúde que aplica medicamentos e cuida de pacientes."
+  },
+  {
+    "palavra": "pescador",
+    "normalizada": "PESCADOR",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem captura peixes em rios ou mar para sobreviver."
+  },
+  {
+    "palavra": "agricultor",
+    "normalizada": "AGRICULTOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem planta e colhe alimentos na terra."
+  },
+  {
+    "palavra": "ferreiro",
+    "normalizada": "FERREIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem trabalha o metal no fogo para fazer ferramentas."
+  },
+  {
+    "palavra": "oleiro",
+    "normalizada": "OLEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Artesão que molda vasos e tijolos de barro na roda."
+  },
+  {
+    "palavra": "tabelião",
+    "normalizada": "TABELIAO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Oficial que registra escrituras e reconhece firmas em cartório."
+  },
+  {
+    "palavra": "borracheiro",
+    "normalizada": "BORRACHEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que conserta pneus de carros e bicicletas."
+  },
+  {
+    "palavra": "ourives",
+    "normalizada": "OURIVES",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Artesão que trabalha joias de ouro e prata."
+  },
+  {
+    "palavra": "faxineiro",
+    "normalizada": "FAXINEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem limpa e organiza ambientes como escritórios e ruas."
+  },
+  {
+    "palavra": "diarista",
+    "normalizada": "DIARISTA",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Trabalhadora que faz limpeza de casas por dia ou por hora."
+  },
+  {
+    "palavra": "zelador",
+    "normalizada": "ZELADOR",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Responsável pela manutenção e vigilância de um prédio."
+  },
+  {
+    "palavra": "porteiro",
+    "normalizada": "PORTEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Quem fica na entrada de prédios e recebe visitantes."
+  },
+  {
+    "palavra": "contador",
+    "normalizada": "CONTADOR",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Profissional que cuida dos balanços, impostos e registros financeiros de empresas."
+  },
+  {
+    "palavra": "pintor",
+    "normalizada": "PINTOR",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Artista ou trabalhador que aplica tinta em paredes e telas."
+  },
+  {
+    "palavra": "fotógrafo",
+    "normalizada": "FOTOGRAFO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem registra imagens com câmera, em eventos ou para revistas."
+  },
+  {
+    "palavra": "cabeleireiro",
+    "normalizada": "CABELEIREIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que corta, penteia e tinge os fios de quem vai ao salão."
+  },
+  {
+    "palavra": "mecânico",
+    "normalizada": "MECANICO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Profissional que conserta motores e carros."
+  },
+  {
+    "palavra": "funileiro",
+    "normalizada": "FUNILEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que conserta lataria amassada de carros."
+  },
+  {
+    "palavra": "pizzaiolo",
+    "normalizada": "PIZZAIOLO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que abre a massa, recheia e assa no forno a lenha."
+  },
+  {
+    "palavra": "dançarino",
+    "normalizada": "DANCARINO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Artista que se apresenta com movimentos e coreografias."
+  },
+  {
+    "palavra": "juiz",
+    "normalizada": "JUIZ",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Magistrado que julga processos e decide os casos nos tribunais."
+  },
+  {
+    "palavra": "cozinha",
+    "normalizada": "COZINHA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Cômodo onde se preparam as refeições, com fogão e pia."
+  },
+  {
+    "palavra": "quarto",
+    "normalizada": "QUARTO",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Cômodo onde se dorme, com cama e guarda-roupa."
+  },
+  {
+    "palavra": "banheiro",
+    "normalizada": "BANHEIRO",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Cômodo com chuveiro, vaso sanitário e pia."
+  },
+  {
+    "palavra": "sala",
+    "normalizada": "SALA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Cômodo de estar onde se recebem visitas, com sofá e TV."
+  },
+  {
+    "palavra": "varanda",
+    "normalizada": "VARANDA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Área aberta e coberta, geralmente na frente ou nos fundos da casa."
+  },
+  {
+    "palavra": "garagem",
+    "normalizada": "GARAGEM",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Espaço coberto para guardar o carro."
+  },
+  {
+    "palavra": "quintal",
+    "normalizada": "QUINTAL",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Área ao ar livre nos fundos da casa, com plantas e às vezes árvore."
+  },
+  {
+    "palavra": "telhado",
+    "normalizada": "TELHADO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Cobertura inclinada que protege a casa da chuva."
+  },
+  {
+    "palavra": "janela",
+    "normalizada": "JANELA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Abertura na parede com vidro, que deixa entrar luz e ar."
+  },
+  {
+    "palavra": "porta",
+    "normalizada": "PORTA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Peça que abre e fecha a entrada de um cômodo."
+  },
+  {
+    "palavra": "escada",
+    "normalizada": "ESCADA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Conjunto de degraus que liga dois andares."
+  },
+  {
+    "palavra": "armário",
+    "normalizada": "ARMARIO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Móvel com portas e prateleiras para guardar roupas e objetos."
+  },
+  {
+    "palavra": "geladeira",
+    "normalizada": "GELADEIRA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Eletrodoméstico que conserva alimentos em baixa temperatura."
+  },
+  {
+    "palavra": "fogão",
+    "normalizada": "FOGAO",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Eletrodoméstico com bocas para cozinhar, movido a gás."
+  },
+  {
+    "palavra": "parede",
+    "normalizada": "PAREDE",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Muro vertical que separa os cômodos e sustenta o teto."
+  },
+  {
+    "palavra": "panela",
+    "normalizada": "PANELA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Recipiente com cabo usado no fogão para cozinhar."
+  },
+  {
+    "palavra": "vassoura",
+    "normalizada": "VASSOURA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Utensílio com cabo e cerdas para varrer o chão."
+  },
+  {
+    "palavra": "chuveiro",
+    "normalizada": "CHUVEIRO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Aparelho do banheiro que solta água quente sobre o corpo."
+  },
+  {
+    "palavra": "espelho",
+    "normalizada": "ESPELHO",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Superfície de vidro que reflete a imagem de quem se olha."
+  },
+  {
+    "palavra": "travesseiro",
+    "normalizada": "TRAVESSEIRO",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Almofada macia onde apoiamos a cabeça para dormir."
+  },
+  {
+    "palavra": "cortina",
+    "normalizada": "CORTINA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Tecido que cobre a janela e controla a luz do quarto."
+  },
+  {
+    "palavra": "tapete",
+    "normalizada": "TAPETE",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Peça de tecido ou fibra que cobre o chão, geralmente na sala."
+  },
+  {
+    "palavra": "ventilador",
+    "normalizada": "VENTILADOR",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Aparelho que move o ar com pás girando."
+  },
+  {
+    "palavra": "estante",
+    "normalizada": "ESTANTE",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Móvel com prateleiras para livros e objetos."
+  },
+  {
+    "palavra": "cadeira",
+    "normalizada": "CADEIRA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Assento com encosto para uma pessoa."
+  },
+  {
+    "palavra": "mesa",
+    "normalizada": "MESA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Móvel plano sustentado por pernas, usado para refeições."
+  },
+  {
+    "palavra": "sofá",
+    "normalizada": "SOFA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Assento estofado e largo para várias pessoas."
+  },
+  {
+    "palavra": "colchão",
+    "normalizada": "COLCHAO",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Base macia da cama, feita de espuma ou molas."
+  },
+  {
+    "palavra": "lâmpada",
+    "normalizada": "LAMPADA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Objeto que produz luz quando é ligado na tomada."
+  },
+  {
+    "palavra": "interruptor",
+    "normalizada": "INTERRUPTOR",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Botão na parede que liga e desliga a luz."
+  },
+  {
+    "palavra": "tomada",
+    "normalizada": "TOMADA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Encaixe na parede onde se conecta um aparelho elétrico."
+  },
+  {
+    "palavra": "prateleira",
+    "normalizada": "PRATELEIRA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Tábua fixa na parede ou no móvel para apoiar objetos."
+  },
+  {
+    "palavra": "vaso",
+    "normalizada": "VASO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Recipiente de barro ou plástico onde se planta."
+  },
+  {
+    "palavra": "portão",
+    "normalizada": "PORTAO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Entrada gradeada ou de metal no muro da casa."
+  },
+  {
+    "palavra": "muro",
+    "normalizada": "MURO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Parede externa que cerca o terreno."
+  },
+  {
+    "palavra": "telha",
+    "normalizada": "TELHA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Peça de barro ou cimento que cobre o teto e protege da chuva."
+  },
+  {
+    "palavra": "beiral",
+    "normalizada": "BEIRAL",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Parte do telhado que avança além da parede e protege da chuva."
+  },
+  {
+    "palavra": "lixeira",
+    "normalizada": "LIXEIRA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Recipiente para jogar o lixo."
+  },
+  {
+    "palavra": "sabonete",
+    "normalizada": "SABONETE",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Pedaço de sabão usado para limpar o corpo no banho."
+  },
+  {
+    "palavra": "toalha",
+    "normalizada": "TOALHA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Tecido felpudo usado para secar o corpo depois do banho."
+  },
+  {
+    "palavra": "escova",
+    "normalizada": "ESCOVA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Utensílio com cerdas para pentear ou limpar."
+  },
+  {
+    "palavra": "platibanda",
+    "normalizada": "PLATIBANDA",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Mureta no alto da fachada que esconde o telhado."
+  },
+  {
+    "palavra": "fechadura",
+    "normalizada": "FECHADURA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Mecanismo da porta que se abre com chave."
+  },
+  {
+    "palavra": "ladrilho",
+    "normalizada": "LADRILHO",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Peça de cerâmica usada para revestir pisos e paredes."
+  },
+  {
+    "palavra": "sacada",
+    "normalizada": "SACADA",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Pequena varanda projetada para fora do prédio."
+  },
+  {
+    "palavra": "chaminé",
+    "normalizada": "CHAMINE",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Duto alto no telhado por onde sai a fumaça do fogão ou da lareira."
+  },
+  {
+    "palavra": "forno",
+    "normalizada": "FORNO",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Compartimento usado para assar alimentos, dentro do fogão ou separado."
+  },
+  {
+    "palavra": "alpendre",
+    "normalizada": "ALPENDRE",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Cobertura avançada na frente da casa, comum em construções do interior."
+  },
+  {
+    "palavra": "cama",
+    "normalizada": "CAMA",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Móvel onde se deita para dormir, com colchão por cima de um estrado."
+  },
+  {
+    "palavra": "tijolo",
+    "normalizada": "TIJOLO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Bloco de barro cozido usado para levantar paredes."
+  },
+  {
+    "palavra": "montanha",
+    "normalizada": "MONTANHA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Elevação grande do terreno, mais alta que uma colina."
+  },
+  {
+    "palavra": "floresta",
+    "normalizada": "FLORESTA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Área extensa coberta de árvores altas e densas."
+  },
+  {
+    "palavra": "cachoeira",
+    "normalizada": "CACHOEIRA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Queda de água de um rio ou riacho, de certa altura."
+  },
+  {
+    "palavra": "oceano",
+    "normalizada": "OCEANO",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Grande extensão de água salgada que cobre a maior parte da Terra."
+  },
+  {
+    "palavra": "deserto",
+    "normalizada": "DESERTO",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Região muito seca, com pouca chuva e vegetação escassa."
+  },
+  {
+    "palavra": "vulcão",
+    "normalizada": "VULCAO",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Abertura na crosta terrestre que expele lava e cinzas."
+  },
+  {
+    "palavra": "relâmpago",
+    "normalizada": "RELAMPAGO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Descarga elétrica de luz intensa no céu, durante tempestades."
+  },
+  {
+    "palavra": "trovão",
+    "normalizada": "TROVAO",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Som forte que vem depois do relâmpago."
+  },
+  {
+    "palavra": "neblina",
+    "normalizada": "NEBLINA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Nuvem baixa que fica perto do chão e reduz a visibilidade."
+  },
+  {
+    "palavra": "granizo",
+    "normalizada": "GRANIZO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Pedras de gelo que caem junto com a chuva de tempestade."
+  },
+  {
+    "palavra": "nuvem",
+    "normalizada": "NUVEM",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Massa de vapor de água que flutua no céu e às vezes traz chuva."
+  },
+  {
+    "palavra": "geada",
+    "normalizada": "GEADA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Camada de gelo fino que se forma sobre a grama em noites frias."
+  },
+  {
+    "palavra": "praia",
+    "normalizada": "PRAIA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Faixa de areia à beira do mar, onde as pessoas tomam banho de sol."
+  },
+  {
+    "palavra": "savana",
+    "normalizada": "SAVANA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Vegetação aberta de árvores espalhadas e capim alto."
+  },
+  {
+    "palavra": "caatinga",
+    "normalizada": "CAATINGA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Vegetação típica do sertão nordestino, com plantas espinhosas e folhas que caem na seca."
+  },
+  {
+    "palavra": "cerrado",
+    "normalizada": "CERRADO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Bioma brasileiro de árvores tortas e vegetação de savana."
+  },
+  {
+    "palavra": "pantanal",
+    "normalizada": "PANTANAL",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Planície alagável do Centro-Oeste, famosa pelas onças e pelas araras."
+  },
+  {
+    "palavra": "restinga",
+    "normalizada": "RESTINGA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Vegetação de dunas e areia perto do mar."
+  },
+  {
+    "palavra": "manguezal",
+    "normalizada": "MANGUEZAL",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Ecossistema de lama e raízes em regiões litorâneas, berçário de peixes."
+  },
+  {
+    "palavra": "estuário",
+    "normalizada": "ESTUARIO",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Região onde um rio encontra o mar e a água fica salobra."
+  },
+  {
+    "palavra": "lagoa",
+    "normalizada": "LAGOA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Massa de água parada, menor que um lago e às vezes ligada ao mar."
+  },
+  {
+    "palavra": "riacho",
+    "normalizada": "RIACHO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Curso de água pequeno e estreito, menor que um rio."
+  },
+  {
+    "palavra": "nascente",
+    "normalizada": "NASCENTE",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Lugar onde a água de um rio começa a correr."
+  },
+  {
+    "palavra": "vale",
+    "normalizada": "VALE",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Região baixa entre montanhas, percorrida por um rio."
+  },
+  {
+    "palavra": "planície",
+    "normalizada": "PLANICIE",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Terreno plano e extenso, sem grandes elevações."
+  },
+  {
+    "palavra": "penhasco",
+    "normalizada": "PENHASCO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Parede rochosa íngreme à beira do mar ou de um abismo."
+  },
+  {
+    "palavra": "caverna",
+    "normalizada": "CAVERNA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Cavidade natural debaixo da terra ou em rochas."
+  },
+  {
+    "palavra": "gruta",
+    "normalizada": "GRUTA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Caverna pequena e escura formada em rochas."
+  },
+  {
+    "palavra": "estrela",
+    "normalizada": "ESTRELA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Corpo celeste que brilha no céu noturno, como o Sol."
+  },
+  {
+    "palavra": "cometa",
+    "normalizada": "COMETA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Corpo de gelo e poeira com cauda brilhante que orbita o Sol."
+  },
+  {
+    "palavra": "galáxia",
+    "normalizada": "GALAXIA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Conjunto enorme de estrelas, gás e poeira, como a Via Láctea."
+  },
+  {
+    "palavra": "nebulosa",
+    "normalizada": "NEBULOSA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Nuvem de gás e poeira no espaço, onde nascem estrelas."
+  },
+  {
+    "palavra": "eclipse",
+    "normalizada": "ECLIPSE",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Fenômeno em que um astro encobre outro, como a Lua cobrindo o Sol."
+  },
+  {
+    "palavra": "chuva",
+    "normalizada": "CHUVA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Água que cai das nuvens em gotas."
+  },
+  {
+    "palavra": "nevoeiro",
+    "normalizada": "NEVOEIRO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Neblina densa que reduz muito a visibilidade."
+  },
+  {
+    "palavra": "tempestade",
+    "normalizada": "TEMPESTADE",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Mau tempo com vento forte, chuva intensa e raios."
+  },
+  {
+    "palavra": "furacão",
+    "normalizada": "FURACAO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Tempestade tropical giratória de ventos muito fortes."
+  },
+  {
+    "palavra": "tornado",
+    "normalizada": "TORNADO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Coluna de ar girando violentamente que desce das nuvens até o chão."
+  },
+  {
+    "palavra": "terremoto",
+    "normalizada": "TERREMOTO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Abalo súbito do chão, causado por falhas geológicas no subsolo."
+  },
+  {
+    "palavra": "maresia",
+    "normalizada": "MARESIA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Cheiro e brisa carregados de sal que vêm do mar."
+  },
+  {
+    "palavra": "lago",
+    "normalizada": "LAGO",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Grande massa de água doce cercada por terra."
+  },
+  {
+    "palavra": "ilha",
+    "normalizada": "ILHA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Porção de terra cercada de água por todos os lados."
+  },
+  {
+    "palavra": "península",
+    "normalizada": "PENINSULA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Parte de terra que se projeta para o mar e tem água em três lados."
+  },
+  {
+    "palavra": "pedra",
+    "normalizada": "PEDRA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Massa sólida e dura de mineral na natureza."
+  },
+  {
+    "palavra": "areia",
+    "normalizada": "AREIA",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Pequenos grãos de rocha que formam praias e dunas."
+  },
+  {
+    "palavra": "duna",
+    "normalizada": "DUNA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Monte de areia formado pelo vento."
+  },
+  {
+    "palavra": "fóssil",
+    "normalizada": "FOSSIL",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Vestígio de organismo antigo preservado em rocha."
+  },
+  {
+    "palavra": "aurora",
+    "normalizada": "AURORA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Luz que aparece no céu ao amanhecer."
+  },
+  {
+    "palavra": "vento",
+    "normalizada": "VENTO",
+    "categoria": "natureza",
+    "dificuldade": 1,
+    "dica": "Ar em movimento, que pode ser suave ou muito forte."
+  },
+  {
+    "palavra": "meteoro",
+    "normalizada": "METEORO",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Pedra do espaço que atravessa o céu e brilha ao entrar na atmosfera."
+  },
+  {
+    "palavra": "bacana",
+    "normalizada": "BACANA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para algo legal, bonito ou simpático."
+  },
+  {
+    "palavra": "trampo",
+    "normalizada": "TRAMPO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para trabalho ou emprego."
+  },
+  {
+    "palavra": "massa",
+    "normalizada": "MASSA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para algo muito legal ou bom."
+  },
+  {
+    "palavra": "bagunça",
+    "normalizada": "BAGUNCA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Desorganização ou confusão em um lugar."
+  },
+  {
+    "palavra": "chique",
+    "normalizada": "CHIQUE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Elegante, sofisticado, de bom gosto."
+  },
+  {
+    "palavra": "dengo",
+    "normalizada": "DENGO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Carinho manhoso, muito comum entre crianças e namorados."
+  },
+  {
+    "palavra": "xodó",
+    "normalizada": "XODO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Pessoa ou coisa de grande estima e carinho."
+  },
+  {
+    "palavra": "pirraça",
+    "normalizada": "PIRRACA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Teimosia feita de propósito para contrariar alguém."
+  },
+  {
+    "palavra": "cafuné",
+    "normalizada": "CAFUNE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Carinho feito ao passar os dedos suavemente pelo cabelo de alguém."
+  },
+  {
+    "palavra": "arretado",
+    "normalizada": "ARRETADO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Nordestinismo para algo excelente ou muito bom."
+  },
+  {
+    "palavra": "oxente",
+    "normalizada": "OXENTE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Interjeição nordestina de espanto ou surpresa."
+  },
+  {
+    "palavra": "trem",
+    "normalizada": "TREM",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Mineirismo para coisa, objeto ou negócio qualquer."
+  },
+  {
+    "palavra": "tchê",
+    "normalizada": "TCHE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Expressão gaúcha usada para chamar alguém."
+  },
+  {
+    "palavra": "mano",
+    "normalizada": "MANO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para amigo ou irmão, usada entre jovens."
+  },
+  {
+    "palavra": "bobeira",
+    "normalizada": "BOBEIRA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Ato de dizer ou fazer besteira."
+  },
+  {
+    "palavra": "fuleiro",
+    "normalizada": "FULEIRO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Algo de baixa qualidade ou sem valor."
+  },
+  {
+    "palavra": "lerdo",
+    "normalizada": "LERDO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Lento para entender ou para agir."
+  },
+  {
+    "palavra": "chinfrim",
+    "normalizada": "CHINFRIM",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Algo de pouca qualidade ou de má aparência."
+  },
+  {
+    "palavra": "zoeira",
+    "normalizada": "ZOEIRA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gozação, brincadeira barulhenta entre amigos."
+  },
+  {
+    "palavra": "cafona",
+    "normalizada": "CAFONA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para algo de mau gosto ou exagerado."
+  },
+  {
+    "palavra": "brega",
+    "normalizada": "BREGA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gosto popular considerado kitsch e exagerado."
+  },
+  {
+    "palavra": "perrengue",
+    "normalizada": "PERRENGUE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Situação difícil ou complicada, cheia de problemas."
+  },
+  {
+    "palavra": "pindaíba",
+    "normalizada": "PINDAIBA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Falta de dinheiro, estado de pobreza momentânea."
+  },
+  {
+    "palavra": "trambique",
+    "normalizada": "TRAMBIQUE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Golpe ou trapaça para ganhar algo de alguém."
+  },
+  {
+    "palavra": "fofoca",
+    "normalizada": "FOFOCA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Conversa sobre a vida dos outros, muitas vezes sem confirmação."
+  },
+  {
+    "palavra": "furada",
+    "normalizada": "FURADA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para um plano que dá errado ou compromisso que não acontece."
+  },
+  {
+    "palavra": "mutreta",
+    "normalizada": "MUTRETA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Atalho desonesto ou jeitinho para conseguir algo."
+  },
+  {
+    "palavra": "mangar",
+    "normalizada": "MANGAR",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Zombar de alguém em tom de brincadeira."
+  },
+  {
+    "palavra": "pinote",
+    "normalizada": "PINOTE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Pulo brusco ou fuga repentina, feita muitas vezes por cavalo."
+  },
+  {
+    "palavra": "bodega",
+    "normalizada": "BODEGA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Venda pequena de secos e molhados."
+  },
+  {
+    "palavra": "grana",
+    "normalizada": "GRANA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para dinheiro."
+  },
+  {
+    "palavra": "galera",
+    "normalizada": "GALERA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Grupo de amigos ou pessoas reunidas para se divertir."
+  },
+  {
+    "palavra": "balada",
+    "normalizada": "BALADA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Festa noturna dançante em boates e clubes."
+  },
+  {
+    "palavra": "rolê",
+    "normalizada": "ROLE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Passeio ou saída pela cidade para se divertir."
+  },
+  {
+    "palavra": "maneiro",
+    "normalizada": "MANEIRO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Gíria para algo legal ou bacana."
+  },
+  {
+    "palavra": "sovina",
+    "normalizada": "SOVINA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Pessoa que gasta pouco e não gosta de dividir o que tem."
+  },
+  {
+    "palavra": "vacilo",
+    "normalizada": "VACILO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Erro ou descuido que causa problema."
+  },
+  {
+    "palavra": "trocentos",
+    "normalizada": "TROCENTOS",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Número muito grande, uma quantidade enorme."
+  },
+  {
+    "palavra": "chatice",
+    "normalizada": "CHATICE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Coisa ou situação entediante e sem graça."
+  },
+  {
+    "palavra": "cabuloso",
+    "normalizada": "CABULOSO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Algo assustador, estranho ou impressionante, cheio de mistério."
+  },
+  {
+    "palavra": "biscate",
+    "normalizada": "BISCATE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Trabalho informal feito para ganhar um dinheiro extra."
+  },
+  {
+    "palavra": "bico",
+    "normalizada": "BICO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Serviço extra e informal, feito para complementar a renda."
+  },
+  {
+    "palavra": "cuca",
+    "normalizada": "CUCA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Gíria para a cabeça, a mente de alguém."
+  },
+  {
+    "palavra": "agito",
+    "normalizada": "AGITO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Animação intensa numa festa ou num evento."
+  },
+  {
+    "palavra": "lambança",
+    "normalizada": "LAMBANCA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Confusão ou trapalhada feita por descuido."
+  },
+  {
+    "palavra": "barbada",
+    "normalizada": "BARBADA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Algo muito fácil de ganhar ou resolver."
+  },
+  {
+    "palavra": "rango",
+    "normalizada": "RANGO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para comida ou refeição."
+  },
+  {
+    "palavra": "jabá",
+    "normalizada": "JABA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Pagamento por baixo dos panos para divulgar algo na mídia."
+  },
+  {
+    "palavra": "furdunço",
+    "normalizada": "FURDUNCO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Confusão barulhenta ou festa animada e bagunçada."
+  },
+  {
+    "palavra": "pirado",
+    "normalizada": "PIRADO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para alguém maluco ou muito animado."
+  },
+  {
+    "palavra": "samba",
+    "normalizada": "SAMBA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Gênero musical brasileiro de origem africana, marca do carnaval."
+  },
+  {
+    "palavra": "forró",
+    "normalizada": "FORRO",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Ritmo nordestino dançado a dois, com sanfona, zabumba e triângulo."
+  },
+  {
+    "palavra": "baião",
+    "normalizada": "BAIAO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Ritmo nordestino popularizado por Luiz Gonzaga."
+  },
+  {
+    "palavra": "frevo",
+    "normalizada": "FREVO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Ritmo pernambucano acelerado, dançado com guarda-chuva."
+  },
+  {
+    "palavra": "maracatu",
+    "normalizada": "MARACATU",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Manifestação cultural pernambucana com batuque e cortejo de reis e rainhas."
+  },
+  {
+    "palavra": "carimbó",
+    "normalizada": "CARIMBO",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Ritmo paraense de batuque, com saia rodada e tambores."
+  },
+  {
+    "palavra": "lundu",
+    "normalizada": "LUNDU",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança e canto de origem africana, antecessor do samba."
+  },
+  {
+    "palavra": "modinha",
+    "normalizada": "MODINHA",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Canção romântica popular no Brasil colonial e imperial."
+  },
+  {
+    "palavra": "choro",
+    "normalizada": "CHORO",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Gênero instrumental brasileiro com violão, cavaquinho e flauta."
+  },
+  {
+    "palavra": "pagode",
+    "normalizada": "PAGODE",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Estilo de samba de roda, tocado com cavaquinho e pandeiro."
+  },
+  {
+    "palavra": "sertanejo",
+    "normalizada": "SERTANEJO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Gênero musical do interior brasileiro, com duplas que cantam em harmonia."
+  },
+  {
+    "palavra": "violão",
+    "normalizada": "VIOLAO",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Instrumento de seis cordas, usado no samba, na bossa nova e na MPB."
+  },
+  {
+    "palavra": "funk",
+    "normalizada": "FUNK",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Gênero musical de batidas graves surgido nas periferias."
+  },
+  {
+    "palavra": "cordel",
+    "normalizada": "CORDEL",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Poesia popular nordestina impressa em folhetos e vendida em feiras."
+  },
+  {
+    "palavra": "repente",
+    "normalizada": "REPENTE",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Improviso de versos cantados ao som da viola, típico do Nordeste."
+  },
+  {
+    "palavra": "viola",
+    "normalizada": "VIOLA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Instrumento de cordas de caixa abaulada, muito tocado no sertão e no interior."
+  },
+  {
+    "palavra": "sanfona",
+    "normalizada": "SANFONA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Instrumento de fole com teclas e botões que toca forró."
+  },
+  {
+    "palavra": "zabumba",
+    "normalizada": "ZABUMBA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Tambor grande de duas peles que marca o ritmo do forró."
+  },
+  {
+    "palavra": "triângulo",
+    "normalizada": "TRIANGULO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Instrumento de metal aberto em três lados, tocado com uma haste."
+  },
+  {
+    "palavra": "cuíca",
+    "normalizada": "CUICA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Instrumento de percussão que produz som ao friccionar uma haste numa pele esticada."
+  },
+  {
+    "palavra": "pandeiro",
+    "normalizada": "PANDEIRO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Instrumento redondo de pele com pequenos discos de metal nas laterais."
+  },
+  {
+    "palavra": "cavaquinho",
+    "normalizada": "CAVAQUINHO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Pequeno instrumento de quatro cordas, base do samba e do choro."
+  },
+  {
+    "palavra": "tamborim",
+    "normalizada": "TAMBORIM",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Pequeno instrumento de mão, de som agudo, muito usado nas escolas de samba."
+  },
+  {
+    "palavra": "berimbau",
+    "normalizada": "BERIMBAU",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Instrumento de arco com corda de metal, usado na capoeira."
+  },
+  {
+    "palavra": "atabaque",
+    "normalizada": "ATABAQUE",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Tambor alto e estreito tocado com as mãos, usado em rituais afro-brasileiros."
+  },
+  {
+    "palavra": "agogô",
+    "normalizada": "AGOGO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Instrumento de metal com dois sinos tocado com baqueta."
+  },
+  {
+    "palavra": "congada",
+    "normalizada": "CONGADA",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Festa popular afro-brasileira com cortejos, reis e rainhas."
+  },
+  {
+    "palavra": "folia",
+    "normalizada": "FOLIA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Festa popular, geralmente religiosa, com música e cortejo."
+  },
+  {
+    "palavra": "quadrilha",
+    "normalizada": "QUADRILHA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Dança de salão típica das festas juninas, com marcador."
+  },
+  {
+    "palavra": "acalanto",
+    "normalizada": "ACALANTO",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Canção de ninar, cantada para embalar bebês."
+  },
+  {
+    "palavra": "lambada",
+    "normalizada": "LAMBADA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Ritmo dançado a dois, de origem paraense."
+  },
+  {
+    "palavra": "tambor",
+    "normalizada": "TAMBOR",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Instrumento de percussão de corpo oco, tocado com as mãos ou baquetas."
+  },
+  {
+    "palavra": "rabeca",
+    "normalizada": "RABECA",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Instrumento de cordas tocado com arco, muito usado no Nordeste."
+  },
+  {
+    "palavra": "caxambu",
+    "normalizada": "CAXAMBU",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança de roda ao som de tambores, de tradição mineira."
+  },
+  {
+    "palavra": "flauta",
+    "normalizada": "FLAUTA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Instrumento de sopro com furos e chaves, tocado na vertical ou de lado."
+  },
+  {
+    "palavra": "seresta",
+    "normalizada": "SERESTA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Serenata noturna cantada com violão, de tradição romântica."
+  },
+  {
+    "palavra": "batuque",
+    "normalizada": "BATUQUE",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Ritmo de percussão afro-brasileiro, tocado com as mãos."
+  },
+  {
+    "palavra": "canção",
+    "normalizada": "CANCAO",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Composição cantada, com letra e melodia, de qualquer gênero."
+  },
+  {
+    "palavra": "jongo",
+    "normalizada": "JONGO",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança de roda de origem africana, com canto e tambor."
+  },
+  {
+    "palavra": "tropicália",
+    "normalizada": "TROPICALIA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Movimento musical dos anos 1960 que misturou rock, bossa e tradição."
+  },
+  {
+    "palavra": "xote",
+    "normalizada": "XOTE",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Ritmo nordestino de dança a dois, parente do baião."
+  },
+  {
+    "palavra": "xaxado",
+    "normalizada": "XAXADO",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança nordestina de passos marcados, associada ao cangaço."
+  },
+  {
+    "palavra": "coco",
+    "normalizada": "COCO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Ritmo e dança nordestina de roda, com batidas de pés e palmas."
+  },
+  {
+    "palavra": "maxixe",
+    "normalizada": "MAXIXE",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança urbana carioca do século XIX, precursora do samba."
+  },
+  {
+    "palavra": "marchinha",
+    "normalizada": "MARCHINHA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Canção alegre e rítmica de carnaval, muito cantada em bailes."
+  },
+  {
+    "palavra": "bloco",
+    "normalizada": "BLOCO",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Grupo de foliões que desfila pelas ruas no carnaval."
+  },
+  {
+    "palavra": "bateria",
+    "normalizada": "BATERIA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Conjunto de percussão de uma escola de samba ou banda."
+  },
+  {
+    "palavra": "guitarra",
+    "normalizada": "GUITARRA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Instrumento elétrico de seis cordas, muito usado no rock e no blues."
+  },
+  {
+    "palavra": "moda",
+    "normalizada": "MODA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Canção de viola de tema sertanejo, muito ouvida no interior."
+  },
+  {
+    "palavra": "ciranda",
+    "normalizada": "CIRANDA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Dança de roda cantada, muito comum em Pernambuco e no litoral."
+  },
+  {
+    "palavra": "cabeça",
+    "normalizada": "CABECA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Parte superior do corpo onde ficam o cérebro e os olhos."
+  },
+  {
+    "palavra": "coração",
+    "normalizada": "CORACAO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão que bombeia o sangue pelo corpo."
+  },
+  {
+    "palavra": "pulmão",
+    "normalizada": "PULMAO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão que permite a respiração e as trocas gasosas."
+  },
+  {
+    "palavra": "estômago",
+    "normalizada": "ESTOMAGO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão do sistema digestivo onde o alimento é misturado com suco gástrico."
+  },
+  {
+    "palavra": "fígado",
+    "normalizada": "FIGADO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Maior glândula do corpo, que filtra o sangue."
+  },
+  {
+    "palavra": "pâncreas",
+    "normalizada": "PANCREAS",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Órgão que produz insulina e enzimas digestivas."
+  },
+  {
+    "palavra": "cérebro",
+    "normalizada": "CEREBRO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão central do sistema nervoso, localizado dentro do crânio."
+  },
+  {
+    "palavra": "joelho",
+    "normalizada": "JOELHO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Articulação entre a coxa e a perna."
+  },
+  {
+    "palavra": "tornozelo",
+    "normalizada": "TORNOZELO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Articulação que liga a perna ao pé."
+  },
+  {
+    "palavra": "cotovelo",
+    "normalizada": "COTOVELO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Articulação do meio do braço, que dobra quando levamos a mão ao ombro."
+  },
+  {
+    "palavra": "ombro",
+    "normalizada": "OMBRO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Parte do corpo que liga o braço ao tronco."
+  },
+  {
+    "palavra": "pescoço",
+    "normalizada": "PESCOCO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Parte que liga a cabeça ao tronco."
+  },
+  {
+    "palavra": "sobrancelha",
+    "normalizada": "SOBRANCELHA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Pelos acima dos olhos que ajudam a proteger a testa."
+  },
+  {
+    "palavra": "pálpebra",
+    "normalizada": "PALPEBRA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Pele móvel que cobre e protege os olhos."
+  },
+  {
+    "palavra": "bochecha",
+    "normalizada": "BOCHECHA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte macia do rosto abaixo dos olhos, que fica rosada quando se ri."
+  },
+  {
+    "palavra": "calcanhar",
+    "normalizada": "CALCANHAR",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte de trás do pé, logo abaixo do tornozelo."
+  },
+  {
+    "palavra": "panturrilha",
+    "normalizada": "PANTURRILHA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Parte de trás da perna, logo abaixo do joelho."
+  },
+  {
+    "palavra": "antebraço",
+    "normalizada": "ANTEBRACO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Trecho do membro superior entre o cotovelo e o punho."
+  },
+  {
+    "palavra": "costela",
+    "normalizada": "COSTELA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Osso curvo que protege o tórax e os pulmões."
+  },
+  {
+    "palavra": "esqueleto",
+    "normalizada": "ESQUELETO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Conjunto de ossos que dá sustentação ao corpo."
+  },
+  {
+    "palavra": "vértebra",
+    "normalizada": "VERTEBRA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Osso que se empilha com outros para formar a coluna."
+  },
+  {
+    "palavra": "nariz",
+    "normalizada": "NARIZ",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão do rosto usado para respirar e sentir cheiros."
+  },
+  {
+    "palavra": "orelha",
+    "normalizada": "ORELHA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão externo do ouvido, usado para ouvir."
+  },
+  {
+    "palavra": "língua",
+    "normalizada": "LINGUA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão móvel dentro da boca usado para saborear e falar."
+  },
+  {
+    "palavra": "dente",
+    "normalizada": "DENTE",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Estrutura dura na boca usada para mastigar."
+  },
+  {
+    "palavra": "gengiva",
+    "normalizada": "GENGIVA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Tecido rosado que envolve a base dos dentes."
+  },
+  {
+    "palavra": "sangue",
+    "normalizada": "SANGUE",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Líquido vermelho que circula pelas veias e artérias."
+  },
+  {
+    "palavra": "artéria",
+    "normalizada": "ARTERIA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Vaso que leva sangue do coração para o resto do corpo."
+  },
+  {
+    "palavra": "veia",
+    "normalizada": "VEIA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Vaso que leva sangue de volta ao coração."
+  },
+  {
+    "palavra": "pele",
+    "normalizada": "PELE",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão que cobre todo o corpo e protege contra agentes externos."
+  },
+  {
+    "palavra": "unha",
+    "normalizada": "UNHA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Placa dura que cresce na ponta dos dedos."
+  },
+  {
+    "palavra": "cílios",
+    "normalizada": "CILIOS",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Pelinhos finos na borda das pálpebras que protegem os olhos."
+  },
+  {
+    "palavra": "tímpano",
+    "normalizada": "TIMPANO",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Membrana do ouvido que vibra com os sons."
+  },
+  {
+    "palavra": "garganta",
+    "normalizada": "GARGANTA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Parte interna do pescoço por onde passam ar e alimento."
+  },
+  {
+    "palavra": "mandíbula",
+    "normalizada": "MANDIBULA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Osso do rosto que move a boca para mastigar."
+  },
+  {
+    "palavra": "músculo",
+    "normalizada": "MUSCULO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Tecido que se contrai e permite os movimentos do corpo."
+  },
+  {
+    "palavra": "intestino",
+    "normalizada": "INTESTINO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Órgão longo do sistema digestivo, onde se absorvem nutrientes."
+  },
+  {
+    "palavra": "esôfago",
+    "normalizada": "ESOFAGO",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Tubo que leva o alimento da boca ao estômago."
+  },
+  {
+    "palavra": "laringe",
+    "normalizada": "LARINGE",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Órgão da garganta onde ficam as cordas vocais."
+  },
+  {
+    "palavra": "barriga",
+    "normalizada": "BARRIGA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Parte do corpo entre o peito e os quadris, onde fica o umbigo."
+  },
+  {
+    "palavra": "umbigo",
+    "normalizada": "UMBIGO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Marca redonda na barriga, resto do cordão que liga o bebê à mãe."
+  },
+  {
+    "palavra": "cintura",
+    "normalizada": "CINTURA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte mais fina do tronco, entre as costelas e o quadril."
+  },
+  {
+    "palavra": "quadril",
+    "normalizada": "QUADRIL",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte larga do corpo, entre a cintura e as coxas."
+  },
+  {
+    "palavra": "coxa",
+    "normalizada": "COXA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte da perna entre o quadril e o joelho."
+  },
+  {
+    "palavra": "tórax",
+    "normalizada": "TORAX",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Parte do tronco que vai do pescoço ao abdômen, protegida por costelas."
+  },
+  {
+    "palavra": "nuca",
+    "normalizada": "NUCA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte de trás do pescoço, logo abaixo da cabeça."
+  },
+  {
+    "palavra": "testa",
+    "normalizada": "TESTA",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte da frente da cabeça, entre os olhos e o couro cabeludo."
+  },
+  {
+    "palavra": "queixo",
+    "normalizada": "QUEIXO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Parte do rosto abaixo da boca."
+  },
+  {
+    "palavra": "olho",
+    "normalizada": "OLHO",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Órgão da visão, localizado no rosto."
+  },
+  {
+    "palavra": "boca",
+    "normalizada": "BOCA",
+    "categoria": "corpo",
+    "dificuldade": 1,
+    "dica": "Abertura do rosto usada para comer e falar."
+  },
+  {
+    "palavra": "caruru",
+    "normalizada": "CARURU",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Prato baiano de quiabo, camarão e azeite de dendê, servido em festas de santo."
+  },
+  {
+    "palavra": "xinxim",
+    "normalizada": "XINXIM",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Ensopado baiano de galinha com amendoim, castanha e azeite de dendê."
+  },
+  {
+    "palavra": "quindim",
+    "normalizada": "QUINDIM",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Doce amarelo e brilhante feito de gema, coco ralado e açúcar, servido em forminhas."
+  },
+  {
+    "palavra": "tacacá",
+    "normalizada": "TACACA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Caldo amazônico servido quente em cuia, com tucupi, goma e camarão."
+  },
+  {
+    "palavra": "mocotó",
+    "normalizada": "MOCOTO",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Prato feito com pés de boi cozidos por muitas horas, servido com temperos."
+  },
+  {
+    "palavra": "buchada",
+    "normalizada": "BUCHADA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Prato nordestino feito de bucho de bode ou carneiro, recheado e cozido."
+  },
+  {
+    "palavra": "torresmo",
+    "normalizada": "TORRESMO",
+    "categoria": "comida",
+    "dificuldade": 1,
+    "dica": "Pedaço de gordura de porco frito até ficar crocante, servido com cerveja."
+  },
+  {
+    "palavra": "mungunzá",
+    "normalizada": "MUNGUNZA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Canjica nordestina com milho branco e leite de coco, servida no São João."
+  },
+  {
+    "palavra": "maniçoba",
+    "normalizada": "MANICOBA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Prato paraense de folhas de mandioca moídas, cozidas por muitas horas com carne de porco."
+  },
+  {
+    "palavra": "sarapatel",
+    "normalizada": "SARAPATEL",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Guisado de miúdos de porco temperado com sangue e pimenta."
+  },
+  {
+    "palavra": "chimarrão",
+    "normalizada": "CHIMARRAO",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Bebida gaúcha de erva-mate quente, tomada numa cuia com bomba."
+  },
+  {
+    "palavra": "caipirinha",
+    "normalizada": "CAIPIRINHA",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Drinque com limão, açúcar e cachaça, servido com gelo."
+  },
+  {
+    "palavra": "sanduíche",
+    "normalizada": "SANDUICHE",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Lanche de pão com recheio, muitas vezes servido frio ou quente."
+  },
+  {
+    "palavra": "queijadinha",
+    "normalizada": "QUEIJADINHA",
+    "categoria": "comida",
+    "dificuldade": 3,
+    "dica": "Docinho de massa fina com coco ralado, leite e laticínio, comum nas festas."
+  },
+  {
+    "palavra": "cafezinho",
+    "normalizada": "CAFEZINHO",
+    "categoria": "comida",
+    "dificuldade": 2,
+    "dica": "Bebida quente e forte, servida em xícara pequena e muito tomada no fim das refeições."
+  },
+  {
+    "palavra": "lambari",
+    "normalizada": "LAMBARI",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Peixe pequeno de água doce, muito comum em rios e lagoas do Brasil."
+  },
+  {
+    "palavra": "dourado",
+    "normalizada": "DOURADO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Peixe de água doce de cor amarelada e veloz, famoso na pesca esportiva do Pantanal."
+  },
+  {
+    "palavra": "traíra",
+    "normalizada": "TRAIRA",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Peixe carnívoro de água doce que também consegue respirar fora da água."
+  },
+  {
+    "palavra": "surubim",
+    "normalizada": "SURUBIM",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Peixe-gato de rios brasileiros, de couro liso e grande porte."
+  },
+  {
+    "palavra": "carcará",
+    "normalizada": "CARCARA",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Ave de rapina do sertão que se alimenta de carniça e cobras."
+  },
+  {
+    "palavra": "jiboia",
+    "normalizada": "JIBOIA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Cobra de grande porte, que vive em florestas e perto de rios, e se enrola nas presas."
+  },
+  {
+    "palavra": "sucuri",
+    "normalizada": "SUCURI",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Maior serpente do Brasil, que mata as presas por constrição."
+  },
+  {
+    "palavra": "libélula",
+    "normalizada": "LIBELULA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Inseto de asas transparentes e corpo longo, que caça outros insetos em voo."
+  },
+  {
+    "palavra": "vagalume",
+    "normalizada": "VAGALUME",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Inseto que pisca luz na escuridão, visto com frequência em noites de verão."
+  },
+  {
+    "palavra": "lagartixa",
+    "normalizada": "LAGARTIXA",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Réptil pequeno e ágil que corre pelas paredes e caça insetos."
+  },
+  {
+    "palavra": "pirilampo",
+    "normalizada": "PIRILAMPO",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Pequeno besouro noturno que emite luz pelo corpo para atrair parceiros."
+  },
+  {
+    "palavra": "gafanhoto",
+    "normalizada": "GAFANHOTO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Inseto de patas traseiras fortes que salta longas distâncias e come plantas."
+  },
+  {
+    "palavra": "passarinho",
+    "normalizada": "PASSARINHO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Ave pequena de canto variado, comum em quintais e praças."
+  },
+  {
+    "palavra": "periquito",
+    "normalizada": "PERIQUITO",
+    "categoria": "bichos",
+    "dificuldade": 2,
+    "dica": "Papagaio pequeno de cauda longa e cores verdes, muito vendido como ave de estimação."
+  },
+  {
+    "palavra": "tamanduaí",
+    "normalizada": "TAMANDUAI",
+    "categoria": "bichos",
+    "dificuldade": 3,
+    "dica": "Pequeno mamífero arborícola de cauda preênsil, que se alimenta de formigas."
+  },
+  {
+    "palavra": "Jundiaí",
+    "normalizada": "JUNDIAI",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paulista da região de Campinas, famosa pelos vinhedos e pela indústria."
+  },
+  {
+    "palavra": "Marília",
+    "normalizada": "MARILIA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paulista do interior, na região oeste, com forte tradição universitária."
+  },
+  {
+    "palavra": "Guarujá",
+    "normalizada": "GUARUJA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paulista litorânea, famosa pelas praias e pelos prédios à beira-mar."
+  },
+  {
+    "palavra": "Penedo",
+    "normalizada": "PENEDO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade alagoana às margens do Rio São Francisco, com casarios históricos."
+  },
+  {
+    "palavra": "Taubaté",
+    "normalizada": "TAUBATE",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paulista do Vale do Paraíba, terra natal do escritor Monteiro Lobato."
+  },
+  {
+    "palavra": "Santarém",
+    "normalizada": "SANTAREM",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paraense na confluência dos rios Tapajós e Amazonas."
+  },
+  {
+    "palavra": "Dourados",
+    "normalizada": "DOURADOS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Segunda maior cidade do Mato Grosso do Sul, com forte agronegócio."
+  },
+  {
+    "palavra": "Chapecó",
+    "normalizada": "CHAPECO",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade catarinense do Oeste, conhecida pela indústria de alimentos."
+  },
+  {
+    "palavra": "Criciúma",
+    "normalizada": "CRICIUMA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade catarinense do Sul, conhecida como a capital do carvão."
+  },
+  {
+    "palavra": "Piracicaba",
+    "normalizada": "PIRACICABA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade paulista às margens do rio de mesmo nome, com uma famosa escola de agronomia."
+  },
+  {
+    "palavra": "Diamantina",
+    "normalizada": "DIAMANTINA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade mineira colonial, antigo centro de garimpo e patrimônio mundial da Unesco."
+  },
+  {
+    "palavra": "Pirenópolis",
+    "normalizada": "PIRENOPOLIS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade goiana colonial, famosa pelas cavalhadas e pelas festas do Divino."
+  },
+  {
+    "palavra": "Itacoatiara",
+    "normalizada": "ITACOATIARA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade amazonense cujo nome significa pedra pintada, às margens do rio Amazonas."
+  },
+  {
+    "palavra": "Uruguaiana",
+    "normalizada": "URUGUAIANA",
+    "categoria": "cidades-brasil",
+    "dificuldade": 2,
+    "dica": "Cidade gaúcha de fronteira com a Argentina, ligada ao país vizinho por uma ponte internacional."
+  },
+  {
+    "palavra": "Alagoinhas",
+    "normalizada": "ALAGOINHAS",
+    "categoria": "cidades-brasil",
+    "dificuldade": 3,
+    "dica": "Cidade baiana do Litoral Norte, com importante entroncamento rodoviário e ferroviário."
+  },
+  {
+    "palavra": "peteca",
+    "normalizada": "PETECA",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Brinquedo de praia com penas presas a uma base, rebatido com a palma da mão."
+  },
+  {
+    "palavra": "pebolim",
+    "normalizada": "PEBOLIM",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Jogo de mesa com bonecos de madeira que giram em barras para chutar a bola."
+  },
+  {
+    "palavra": "pelada",
+    "normalizada": "PELADA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Partida de futebol informal, jogada sem árbitro e sem uniforme."
+  },
+  {
+    "palavra": "queimada",
+    "normalizada": "QUEIMADA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Brincadeira em que um time tenta acertar o outro com bola para eliminar os jogadores."
+  },
+  {
+    "palavra": "escalada",
+    "normalizada": "ESCALADA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Esporte de subir paredes de pedra ou muro com cordas e equipamentos."
+  },
+  {
+    "palavra": "corrida",
+    "normalizada": "CORRIDA",
+    "categoria": "esportes",
+    "dificuldade": 1,
+    "dica": "Prova em que se percorre uma distância a pé ou de carro, o mais rápido possível."
+  },
+  {
+    "palavra": "rodeio",
+    "normalizada": "RODEIO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Competição com montaria em touros e cavalos bravos, comum no interior."
+  },
+  {
+    "palavra": "boliche",
+    "normalizada": "BOLICHE",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Jogo em que se derrubam pinos com uma bola pesada numa pista de madeira."
+  },
+  {
+    "palavra": "tacada",
+    "normalizada": "TACADA",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Golpe dado com taco para empurrar a bola numa mesa de sinuca ou golfe."
+  },
+  {
+    "palavra": "amarelinha",
+    "normalizada": "AMARELINHA",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Brincadeira infantil de pular numa sequência de casas desenhadas no chão."
+  },
+  {
+    "palavra": "frescobol",
+    "normalizada": "FRESCOBOL",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Jogo de praia em que duas pessoas rebatem uma bolinha com raquetes de madeira."
+  },
+  {
+    "palavra": "vaquejada",
+    "normalizada": "VAQUEJADA",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Competição nordestina em que o peão derruba o boi puxando-o pelo rabo."
+  },
+  {
+    "palavra": "taekwondo",
+    "normalizada": "TAEKWONDO",
+    "categoria": "esportes",
+    "dificuldade": 2,
+    "dica": "Arte marcial coreana que usa chutes e golpes de mão, com faixas coloridas."
+  },
+  {
+    "palavra": "paraquedismo",
+    "normalizada": "PARAQUEDISMO",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte radical de saltar de avião, com queda livre seguida da abertura de um tecido."
+  },
+  {
+    "palavra": "motociclismo",
+    "normalizada": "MOTOCICLISMO",
+    "categoria": "esportes",
+    "dificuldade": 3,
+    "dica": "Esporte de corrida com motos em pistas, estradas ou terra."
+  },
+  {
+    "palavra": "soldado",
+    "normalizada": "SOLDADO",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Militar que integra a tropa e cumpre ordens de um comando."
+  },
+  {
+    "palavra": "policial",
+    "normalizada": "POLICIAL",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Agente da lei que faz patrulha e garante a segurança pública."
+  },
+  {
+    "palavra": "bancário",
+    "normalizada": "BANCARIO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Funcionário de banco que atende clientes e cuida de contas."
+  },
+  {
+    "palavra": "tradutor",
+    "normalizada": "TRADUTOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que passa textos ou falas de uma língua para outra."
+  },
+  {
+    "palavra": "vaqueiro",
+    "normalizada": "VAQUEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Trabalhador que cuida do gado e conduz animais em fazendas do sertão."
+  },
+  {
+    "palavra": "pedagogo",
+    "normalizada": "PEDAGOGO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Especialista em educação que organiza o ensino e o aprendizado."
+  },
+  {
+    "palavra": "pastor",
+    "normalizada": "PASTOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Líder religioso que conduz a comunidade de fiéis."
+  },
+  {
+    "palavra": "tatuador",
+    "normalizada": "TATUADOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Artista que faz desenhos permanentes na pele com agulha e tinta."
+  },
+  {
+    "palavra": "motoboy",
+    "normalizada": "MOTOBOY",
+    "categoria": "profissoes",
+    "dificuldade": 1,
+    "dica": "Motociclista que faz entregas rápidas para lojas e restaurantes."
+  },
+  {
+    "palavra": "encanador",
+    "normalizada": "ENCANADOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que instala e conserta tubulações de água e esgoto."
+  },
+  {
+    "palavra": "marinheiro",
+    "normalizada": "MARINHEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Tripulante de navio que cuida das velas, cordas e da embarcação."
+  },
+  {
+    "palavra": "entregador",
+    "normalizada": "ENTREGADOR",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Quem leva encomendas e mercadorias até a casa dos clientes."
+  },
+  {
+    "palavra": "açougueiro",
+    "normalizada": "ACOUGUEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 2,
+    "dica": "Profissional que corta e vende carnes numa loja especializada."
+  },
+  {
+    "palavra": "confeiteiro",
+    "normalizada": "CONFEITEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que faz bolos, doces e salgadinhos para festas."
+  },
+  {
+    "palavra": "carpinteiro",
+    "normalizada": "CARPINTEIRO",
+    "categoria": "profissoes",
+    "dificuldade": 3,
+    "dica": "Profissional que monta estruturas de madeira, como telhados, portas e vigas."
+  },
+  {
+    "palavra": "balcão",
+    "normalizada": "BALCAO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Móvel comprido e alto da cozinha, onde se preparam alimentos ou se fazem refeições rápidas."
+  },
+  {
+    "palavra": "tanque",
+    "normalizada": "TANQUE",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Recipiente grande de alvenaria na área de serviço, usado para lavar roupas à mão."
+  },
+  {
+    "palavra": "terraço",
+    "normalizada": "TERRACO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Espaço descoberto no alto de um prédio, geralmente com vista para a cidade."
+  },
+  {
+    "palavra": "piscina",
+    "normalizada": "PISCINA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Tanque cheio de água para nadar e se refrescar no verão."
+  },
+  {
+    "palavra": "jardim",
+    "normalizada": "JARDIM",
+    "categoria": "casa",
+    "dificuldade": 1,
+    "dica": "Área com flores, gramados e plantas enfeitando a entrada ou o fundo da casa."
+  },
+  {
+    "palavra": "despensa",
+    "normalizada": "DESPENSA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Pequeno cômodo ou armário onde se guardam mantimentos e alimentos."
+  },
+  {
+    "palavra": "marquise",
+    "normalizada": "MARQUISE",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Cobertura de vidro ou concreto sobre a entrada ou a janela de um prédio."
+  },
+  {
+    "palavra": "caixilho",
+    "normalizada": "CAIXILHO",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Armação que segura o vidro de janelas e portas de uma construção."
+  },
+  {
+    "palavra": "azulejo",
+    "normalizada": "AZULEJO",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Placa de cerâmica esmaltada, com desenhos, que decora paredes e fachadas."
+  },
+  {
+    "palavra": "cafeteira",
+    "normalizada": "CAFETEIRA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Aparelho elétrico que prepara bebida quente a partir de grãos moídos e água."
+  },
+  {
+    "palavra": "lavanderia",
+    "normalizada": "LAVANDERIA",
+    "categoria": "casa",
+    "dificuldade": 2,
+    "dica": "Cômodo ou estabelecimento onde se lavam e passam roupas."
+  },
+  {
+    "palavra": "batente",
+    "normalizada": "BATENTE",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Peça de madeira ou metal que forma o marco lateral de uma porta."
+  },
+  {
+    "palavra": "peitoril",
+    "normalizada": "PEITORIL",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Faixa horizontal na base de uma janela, que pode servir de apoio."
+  },
+  {
+    "palavra": "escrivaninha",
+    "normalizada": "ESCRIVANINHA",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Mesa de trabalho com gavetas, usada para escrever e estudar."
+  },
+  {
+    "palavra": "soleira",
+    "normalizada": "SOLEIRA",
+    "categoria": "casa",
+    "dificuldade": 3,
+    "dica": "Peça de pedra ou madeira no piso, logo abaixo da porta."
+  },
+  {
+    "palavra": "cascata",
+    "normalizada": "CASCATA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Água que despenca de uma pedra em degraus, criando espuma branca."
+  },
+  {
+    "palavra": "litoral",
+    "normalizada": "LITORAL",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Faixa de terra que encontra o mar, com praias e costões."
+  },
+  {
+    "palavra": "rochedo",
+    "normalizada": "ROCHEDO",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Grande bloco de pedra que se destaca no terreno, em praia ou montanha."
+  },
+  {
+    "palavra": "sertão",
+    "normalizada": "SERTAO",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Região interior do Nordeste, de clima seco, com caatinga e pouca chuva."
+  },
+  {
+    "palavra": "bromélia",
+    "normalizada": "BROMELIA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Planta de folhas em roseta que guarda água no centro, comum nas matas."
+  },
+  {
+    "palavra": "orquídea",
+    "normalizada": "ORQUIDEA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Flor delicada, muitas vezes cultivada em vasos, de cores variadas."
+  },
+  {
+    "palavra": "jatobá",
+    "normalizada": "JATOBA",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Árvore de tronco grosso cujo fruto tem polpa farinhenta e doce."
+  },
+  {
+    "palavra": "buriti",
+    "normalizada": "BURITI",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Palmeira de frutos alaranjados, típica de veredas e brejos do Cerrado."
+  },
+  {
+    "palavra": "cratera",
+    "normalizada": "CRATERA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Depressão em forma de bacia no alto de um vulcão ou na superfície de um astro."
+  },
+  {
+    "palavra": "coqueiral",
+    "normalizada": "COQUEIRAL",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Área de palmeiras de coco, comum na beira-mar do Nordeste."
+  },
+  {
+    "palavra": "samambaia",
+    "normalizada": "SAMAMBAIA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Planta sem flor, de folhas recortadas, que cresce em lugares úmidos e sombreados."
+  },
+  {
+    "palavra": "asteroide",
+    "normalizada": "ASTEROIDE",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Corpo rochoso que orbita o Sol, geralmente entre Marte e Júpiter."
+  },
+  {
+    "palavra": "constelação",
+    "normalizada": "CONSTELACAO",
+    "categoria": "natureza",
+    "dificuldade": 3,
+    "dica": "Conjunto de estrelas que forma uma figura imaginária no céu."
+  },
+  {
+    "palavra": "horizonte",
+    "normalizada": "HORIZONTE",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Linha onde o céu parece encontrar a terra ou o mar ao longe."
+  },
+  {
+    "palavra": "mangueira",
+    "normalizada": "MANGUEIRA",
+    "categoria": "natureza",
+    "dificuldade": 2,
+    "dica": "Árvore grande de sombra farta, com frutos suculentos e doces, muito comum em praças."
+  },
+  {
+    "palavra": "pilantra",
+    "normalizada": "PILANTRA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para quem engana os outros ou aplica golpes, sem caráter."
+  },
+  {
+    "palavra": "malandro",
+    "normalizada": "MALANDRO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 1,
+    "dica": "Pessoa esperta que vive de expedientes e foge do trabalho."
+  },
+  {
+    "palavra": "mamata",
+    "normalizada": "MAMATA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para um privilégio ou vantagem obtida sem esforço."
+  },
+  {
+    "palavra": "embromar",
+    "normalizada": "EMBROMAR",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Enrolar alguém com desculpas ou promessas que não se cumprem."
+  },
+  {
+    "palavra": "frescura",
+    "normalizada": "FRESCURA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Exagero ou manha por coisas pequenas, sem necessidade."
+  },
+  {
+    "palavra": "xaveco",
+    "normalizada": "XAVECO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Gíria para cantada ou paquera insistente."
+  },
+  {
+    "palavra": "bolado",
+    "normalizada": "BOLADO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para chateado ou irritado com alguma situação."
+  },
+  {
+    "palavra": "gurizada",
+    "normalizada": "GURIZADA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria gaúcha para um grupo de crianças ou jovens."
+  },
+  {
+    "palavra": "sinistro",
+    "normalizada": "SINISTRO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Gíria para algo muito legal, ótimo ou impressionante."
+  },
+  {
+    "palavra": "gambiarra",
+    "normalizada": "GAMBIARRA",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Solução improvisada e precária para resolver um problema."
+  },
+  {
+    "palavra": "cafajeste",
+    "normalizada": "CAFAJESTE",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Homem de mau caráter que trata mal as mulheres e os amigos."
+  },
+  {
+    "palavra": "enrolação",
+    "normalizada": "ENROLACAO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Conversa longa e vazia para ganhar tempo ou enganar alguém."
+  },
+  {
+    "palavra": "bochincho",
+    "normalizada": "BOCHINCHO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 2,
+    "dica": "Confusão ou algazarra barulhenta entre pessoas numa festa."
+  },
+  {
+    "palavra": "baderneiro",
+    "normalizada": "BADERNEIRO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Quem provoca desordem e arruaça em lugares públicos."
+  },
+  {
+    "palavra": "encrenqueiro",
+    "normalizada": "ENCRENQUEIRO",
+    "categoria": "expressoes-gírias-regionais",
+    "dificuldade": 3,
+    "dica": "Pessoa que gosta de criar confusão e arrumar briga."
+  },
+  {
+    "palavra": "gafieira",
+    "normalizada": "GAFIEIRA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Dança de salão carioca, com samba e passos ensaiados a dois."
+  },
+  {
+    "palavra": "sambista",
+    "normalizada": "SAMBISTA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Pessoa que compõe, canta ou toca samba, muitas vezes ligada a uma escola."
+  },
+  {
+    "palavra": "batucada",
+    "normalizada": "BATUCADA",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Batida forte de percussão, em ritmo animado de samba ou carnaval."
+  },
+  {
+    "palavra": "reisado",
+    "normalizada": "REISADO",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Festa popular do Nordeste que celebra os Reis Magos com cortejo e cantos."
+  },
+  {
+    "palavra": "ponteio",
+    "normalizada": "PONTEIO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Melodia instrumental tocada na viola, sem letra, típica do interior."
+  },
+  {
+    "palavra": "violeiro",
+    "normalizada": "VIOLEIRO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Músico que toca viola caipira ou sertaneja, muito presente no interior."
+  },
+  {
+    "palavra": "trovador",
+    "normalizada": "TROVADOR",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Poeta ou cantor que improvisa versos ao som de instrumento."
+  },
+  {
+    "palavra": "marujada",
+    "normalizada": "MARUJADA",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança folclórica de tradição portuguesa, com cortejo e cantos de devoção."
+  },
+  {
+    "palavra": "catira",
+    "normalizada": "CATIRA",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança caipira com palmas e batidas de pés, comum no interior paulista."
+  },
+  {
+    "palavra": "dança",
+    "normalizada": "DANCA",
+    "categoria": "musica-folclore",
+    "dificuldade": 1,
+    "dica": "Movimento do corpo ao ritmo de uma música, em festas e bailes."
+  },
+  {
+    "palavra": "rasqueado",
+    "normalizada": "RASQUEADO",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Técnica de tocar as cordas com as costas dos dedos, comum no violão sertanejo."
+  },
+  {
+    "palavra": "sanfoneiro",
+    "normalizada": "SANFONEIRO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Músico que toca acordeão nos bailes de forró e nas festas do interior."
+  },
+  {
+    "palavra": "moçambique",
+    "normalizada": "MOCAMBIQUE",
+    "categoria": "musica-folclore",
+    "dificuldade": 3,
+    "dica": "Dança afro-brasileira de cortejo, com cantos e tambores, típica de festas de Minas Gerais."
+  },
+  {
+    "palavra": "forrozinho",
+    "normalizada": "FORROZINHO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Versão acelerada do ritmo nordestino dançado a dois, muito tocada em festas juninas."
+  },
+  {
+    "palavra": "pagodeiro",
+    "normalizada": "PAGODEIRO",
+    "categoria": "musica-folclore",
+    "dificuldade": 2,
+    "dica": "Músico que canta em rodas de samba animadas, com instrumentos de percussão."
+  },
+  {
+    "palavra": "palato",
+    "normalizada": "PALATO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Teto da boca, separado do nariz, que ajuda a mastigar e falar."
+  },
+  {
+    "palavra": "retina",
+    "normalizada": "RETINA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Camada do olho sensível à luz, que envia imagens ao cérebro."
+  },
+  {
+    "palavra": "córnea",
+    "normalizada": "CORNEA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Camada transparente na frente do olho, que protege a íris."
+  },
+  {
+    "palavra": "maxilar",
+    "normalizada": "MAXILAR",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Osso do rosto que sustenta os dentes de cima."
+  },
+  {
+    "palavra": "omoplata",
+    "normalizada": "OMOPLATA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Osso triangular das costas, ligado ao braço e ao ombro."
+  },
+  {
+    "palavra": "tendão",
+    "normalizada": "TENDAO",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Cordão resistente que liga o músculo ao osso."
+  },
+  {
+    "palavra": "epiderme",
+    "normalizada": "EPIDERME",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Camada mais externa da pele, que se renova o tempo todo."
+  },
+  {
+    "palavra": "tireoide",
+    "normalizada": "TIREOIDE",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Glândula do pescoço que regula o metabolismo por meio de hormônios."
+  },
+  {
+    "palavra": "neurônio",
+    "normalizada": "NEURONIO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Célula do sistema nervoso que transmite impulsos elétricos."
+  },
+  {
+    "palavra": "clavícula",
+    "normalizada": "CLAVICULA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Osso fino que liga o esterno ao ombro, em formato de S."
+  },
+  {
+    "palavra": "ligamento",
+    "normalizada": "LIGAMENTO",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Faixa resistente que une dois ossos e estabiliza uma junta."
+  },
+  {
+    "palavra": "cartilagem",
+    "normalizada": "CARTILAGEM",
+    "categoria": "corpo",
+    "dificuldade": 2,
+    "dica": "Tecido flexível e liso que recobre as pontas dos ossos nas juntas."
+  },
+  {
+    "palavra": "articulação",
+    "normalizada": "ARTICULACAO",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Ponto de encontro de dois ossos, que permite dobrar o corpo."
+  },
+  {
+    "palavra": "ventrículo",
+    "normalizada": "VENTRICULO",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Câmara inferior do coração que bombeia sangue para fora do órgão."
+  },
+  {
+    "palavra": "diafragma",
+    "normalizada": "DIAFRAGMA",
+    "categoria": "corpo",
+    "dificuldade": 3,
+    "dica": "Músculo em forma de cúpula, abaixo dos pulmões, que controla a respiração."
+  }
+]

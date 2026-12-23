@@ -33,6 +33,9 @@ struct RootView: View {
     @State private var showingOnboarding = false
     @State private var showingSpy = false
     @State private var showingGeo = false
+    @State private var showingFlags = false
+    @State private var showingHangman = false
+    @State private var showingDailyHangman = false
 
     var body: some View {
         ZStack {
@@ -45,13 +48,18 @@ struct RootView: View {
                     },
                     showCollection: { selectedTab = .collection },
                     spy: { showingSpy = true },
-                    geo: { showingGeo = true }
+                    geo: { showingGeo = true },
+                    flags: { showingFlags = true },
+                    hangman: { showingHangman = true },
+                    dailyHangman: { showingDailyHangman = true }
                 )
             case .categories:
                 CategoryView(
                     onSelect: { activeCategory = $0 },
                     onSpy: { showingSpy = true },
-                    onGeo: { showingGeo = true }
+                    onGeo: { showingGeo = true },
+                    onFlags: { showingFlags = true },
+                    onHangman: { showingHangman = true }
                 )
             case .collection:
                 ProgressViewScreen()
@@ -74,6 +82,15 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingGeo) {
             GeoGameView()
         }
+        .fullScreenCover(isPresented: $showingFlags) {
+            FlagsGameView(onClose: { showingFlags = false })
+        }
+        .fullScreenCover(isPresented: $showingHangman) {
+            HangmanGameView(daily: false, onClose: { showingHangman = false })
+        }
+        .fullScreenCover(isPresented: $showingDailyHangman) {
+            HangmanGameView(daily: true, onClose: { showingDailyHangman = false })
+        }
         .fullScreenCover(isPresented: Binding(
             get: { !completedOnboarding || showingOnboarding },
             set: { if !$0 { showingOnboarding = false } }
@@ -87,11 +104,13 @@ struct RootView: View {
     }
 }
 
-/// Seção "Modos de jogo" da Home: o modo clássico leva à aba Jogar; espião e lugar abrem em tela cheia.
+/// Seção "Modos de jogo" da Home: o modo clássico leva à aba Jogar; os demais abrem em tela cheia.
 private struct HomeModesSection: View {
     let play: () -> Void
     let spy: () -> Void
     let geo: () -> Void
+    let flags: () -> Void
+    let hangman: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
@@ -102,6 +121,10 @@ private struct HomeModesSection: View {
                 .modeEntrance(delay: 0.12)
             GameModeCard(kind: .geo, identifier: "home.geo", action: geo)
                 .modeEntrance(delay: 0.18)
+            GameModeCard(kind: .flags, identifier: "home-card-flags", action: flags)
+                .modeEntrance(delay: 0.24)
+            GameModeCard(kind: .hangman, identifier: "home-card-hangman", action: hangman)
+                .modeEntrance(delay: 0.30)
         }
     }
 }
@@ -148,6 +171,9 @@ struct HomeView: View {
     let showCollection: () -> Void
     let spy: () -> Void
     let geo: () -> Void
+    let flags: () -> Void
+    let hangman: () -> Void
+    let dailyHangman: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -183,7 +209,9 @@ struct HomeView: View {
                         .buttonStyle(DSPrimaryButtonStyle())
                         .accessibilityIdentifier("home.play")
 
-                        HomeModesSection(play: play, spy: spy, geo: geo)
+                        DailyChallengeCard(action: dailyHangman)
+
+                        HomeModesSection(play: play, spy: spy, geo: geo, flags: flags, hangman: hangman)
 
                         if let resume {
                             Button(action: resume) {

@@ -1,6 +1,6 @@
 import XCTest
 
-/// Capturas automáticas dos modos novos (espião e Onde Estou?) e das telas em volta deles.
+/// Capturas automáticas dos modos novos (espião, Onde Estou?, Qual bandeira? e Forca Brasileira) e das telas em volta deles.
 ///
 /// Cada captura vira um XCTAttachment (o CI exporta esses anexos com o manifest.json) e, quando o processo
 /// de teste recebe SCREENSHOT_DIR, também um PNG nesse diretório.
@@ -215,6 +215,110 @@ final class NewModesScreenshots: XCTestCase {
         capture("09b-geo-question", when: asked, reason: "nenhuma pergunta disponível na etapa Perguntas", settle: 2)
     }
 
+    // MARK: Qual bandeira? e Forca Brasileira
+
+    /// 01 menu, 02 primeira bandeira, 03 dica, 04 resposta, 05 segunda bandeira, 06 resposta.
+    /// Partida solo de 2 rodadas: o roteiro não joga as 10 e para na resposta da segunda.
+    /// Cada espera dura até 20 s; sem a tela, anexa `debug-…` e segue.
+    func testCaptureFlagsMode() {
+        launchApp()
+        guard openHomeCard("home-card-flags") else { return }
+
+        let start = button("Começar partida", exact: true)
+        let menuReady = start.waitForExistence(timeout: 10)
+        capture("flags-01-menu", when: menuReady, reason: "menu sem 'Começar partida'", settle: 1)
+        guard menuReady, tap(start, in: .modal, "Começar partida (bandeiras)") else { return }
+
+        guard playFlagsRound(question: "flags-02-rodada-1", hint: "flags-03-dica", answer: "flags-04-resposta-1"),
+              advanceFlags()
+        else { return }
+        _ = playFlagsRound(question: "flags-05-rodada-2", hint: nil, answer: "flags-06-resposta-2")
+    }
+
+    /// 01 menu, 02 palavra no início, 03 letra A, 04 letra E, 05 dica escrita, 06 letra O. Partida solo.
+    /// Cada passo que não acontece vira `debug-…` e o roteiro segue.
+    func testCaptureHangmanMode() {
+        launchApp()
+        guard openHomeCard("home-card-hangman") else { return }
+
+        let start = button("Começar partida", exact: true)
+        let menuReady = start.waitForExistence(timeout: 10)
+        capture("hangman-01-menu", when: menuReady, reason: "menu sem 'Começar partida'", settle: 1)
+        guard menuReady, tap(start, in: .modal, "Começar partida (forca)") else { return }
+
+        guard waitForElement(anyElement(id: "hangman-key-A"), step: "hangman-teclado") else { return }
+        capture("hangman-02-palavra", settle: 1)
+
+        pressHangmanKey("A", shot: "hangman-03-letra-a")
+        pressHangmanKey("E", shot: "hangman-04-letra-e")
+
+        let hint = anyElement(id: "hangman-hint")
+        let hinted = hint.exists && tap(hint, in: .modal, "dica da forca")
+        capture("hangman-05-dica", when: hinted, reason: "botão 'hangman-hint' ausente ou não tocou", settle: 1)
+
+        pressHangmanKey("O", shot: "hangman-06-letra-o")
+    }
+
+    /// Abre um cartão de jogo rápido da aba Início, pelo identificador `home-card-<jogo>`.
+    private func openHomeCard(_ identifier: String) -> Bool {
+        guard tapTab("tab.home") else {
+            log("aba tab.home não tocou")
+            return false
+        }
+        let card = anyElement(id: identifier)
+        guard waitForElement(card, step: identifier) else { return false }
+        return tap(card, in: .rootList, identifier)
+    }
+
+    /// Espera o elemento por 20 s. Sem ele, registra o pulo e anexa `debug-<passo>` com a tela atual.
+    private func waitForElement(_ element: XCUIElement, step: String) -> Bool {
+        if element.waitForExistence(timeout: 20) {
+            return true
+        }
+        skip(step, reason: "elemento não apareceu em 20 s")
+        return false
+    }
+
+    /// Uma rodada de Qual bandeira?: espera a primeira opção e fotografa a pergunta; usa a dica, se houver;
+    /// toca a primeira opção e, se a rodada não acabar (erro não encerra), toca as outras. Devolve true com "flags-next" na tela.
+    private func playFlagsRound(question: String, hint: String?, answer: String) -> Bool {
+        guard waitForElement(anyElement(id: "flags-option-0"), step: question) else { return false }
+        capture(question, settle: 1)
+
+        if let hint = hint {
+            let hintButton = anyElement(id: "flags-hint")
+            let hinted = hintButton.exists && tap(hintButton, in: .modal, "dica da bandeira")
+            capture(hint, when: hinted, reason: "botão 'flags-hint' ausente ou não tocou", settle: 1)
+        }
+
+        let next = anyElement(id: "flags-next")
+        for index in 0..<4 where !next.exists {
+            let option = anyElement(id: "flags-option-\(index)")
+            if option.exists, option.isEnabled {
+                tap(option, in: .modal, "bandeira, opção \(index)")
+                pause(1)
+            }
+        }
+        let ended = next.waitForExistence(timeout: 8)
+        capture(answer, when: ended, reason: "a rodada não terminou (sem 'flags-next')", settle: 1.5)
+        return ended
+    }
+
+    /// Toca "flags-next" e espera a rodada anterior sair da tela, para a próxima não ser lida por engano.
+    private func advanceFlags() -> Bool {
+        let next = anyElement(id: "flags-next")
+        guard tap(next, in: .modal, "próxima rodada (bandeiras)") else { return false }
+        _ = next.waitForNonExistence(timeout: 5)
+        return true
+    }
+
+    /// Toca a tecla `hangman-key-<letra>` e fotografa o resultado. Tecla ausente ou já usada vira `debug-<shot>`.
+    private func pressHangmanKey(_ letter: String, shot: String) {
+        let key = anyElement(id: "hangman-key-\(letter)")
+        let pressed = key.exists && key.isEnabled && tap(key, in: .modal, "tecla \(letter)")
+        capture(shot, when: pressed, reason: "tecla \(letter) ausente ou desabilitada", settle: 1)
+    }
+
     // MARK: Espião
 
     /// Pistas, interrogatório, defesa, votação e resultado. Responde ao que está na tela, até o resultado ou o prazo.
@@ -224,6 +328,7 @@ final class NewModesScreenshots: XCTestCase {
         var lastHumanClue = Date.distantPast
         var voted = false
         var defended = false
+        var interrogationTries = 0
         var lastKnownScreen = Date()
         let deadline = Date().addingTimeInterval(300)
 
@@ -245,8 +350,15 @@ final class NewModesScreenshots: XCTestCase {
                     voted = tap(button("Acusar"), in: .modal, "Acusar (primeiro botão)")
                 }
             } else if staticText("Escolha sua resposta", exact: true).exists {
+                // As três respostas ficam desabilitadas enquanto o bot pergunta ou digita. Cada tentativa espera até 15 s;
+                // três tentativas sem resposta encerram o roteiro com `debug-spy-interrogatorio`.
                 capture("06b-spy-interrogation", settle: 0.8)
-                tap(button("“"), in: .modal, "resposta do interrogatório")
+                interrogationTries += 1
+                if interrogationTries > 3 {
+                    skip("spy-interrogatorio", reason: "nenhuma resposta habilitada em 3 tentativas")
+                    return
+                }
+                answerFirstInterrogationReply(timeout: 15)
             } else if button("Pular interrogatório").exists {
                 tap(button("Pular interrogatório"), in: .modal, "pular interrogatório")
             } else if button("Seguir para a rodada").exists {
@@ -317,6 +429,24 @@ final class NewModesScreenshots: XCTestCase {
         field.typeText("Eu só disse o que me veio à cabeça.")
         pause(0.4)
         return tapDirectly(button("Enviar defesa", exact: true), "enviar defesa")
+    }
+
+    /// Toca a primeira resposta do interrogatório que estiver habilitada. Devolve true se o cartão "Escolha sua resposta"
+    /// sair da tela depois do toque; false se nenhuma ficar habilitada no prazo.
+    @discardableResult
+    private func answerFirstInterrogationReply(timeout: TimeInterval) -> Bool {
+        let header = staticText("Escolha sua resposta", exact: true)
+        let replyButtons = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "“"))
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            if let reply = replyButtons.allElementsBoundByIndex.first(where: { $0.exists && $0.isEnabled }) {
+                guard tap(reply, in: .modal, "primeira resposta do interrogatório") else { return false }
+                return header.waitForNonExistence(timeout: 4)
+            }
+            pause(0.5)
+        } while Date() < end && header.exists
+        log("interrogatório: nenhuma resposta habilitada em \(Int(timeout)) s")
+        return false
     }
 
     /// Espera, de perto, até um bot aparecer digitando na faixa de jogadores. Devolve false se não aparecer no prazo.

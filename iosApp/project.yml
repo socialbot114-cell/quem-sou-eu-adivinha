@@ -18,6 +18,9 @@ targets:
       - path: Resources/KnowledgeBase
         type: folder
         buildPhase: resources
+      - path: Resources/SubGames
+        type: folder
+        buildPhase: resources
       - path: Resources/Characters
         type: folder
         buildPhase: resources
@@ -39,7 +42,7 @@ targets:
         INFOPLIST_FILE: Info.plist
         INFOPLIST_KEY_CFBundleIconName: AppIcon
         CURRENT_PROJECT_VERSION: 45
-        MARKETING_VERSION: 2.1.0
+        MARKETING_VERSION: "2.2.0"
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
         SWIFT_EMIT_LOC_STRINGS: YES
