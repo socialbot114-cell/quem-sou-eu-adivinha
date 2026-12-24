@@ -50,16 +50,24 @@ enum FlagsCatalogError: Error, Equatable {
     case incomplete
 }
 
-/// Carrega iosApp/Resources/SubGames/bandeiras.json do bundle. Decodifica uma vez por chamada; quem precisa guarda o resultado.
+/// Carrega o banco de bandeiras. `override` é o JSON do pacote de conteúdo (ContentPack): se ele não decodificar, vale o do bundle.
+/// Quem precisa guarda o resultado.
 enum FlagsCatalog {
     static let fileName = "bandeiras"
     static let subdirectory = "SubGames"
     static let schemaVersion = 1
 
-    static func load(bundle: Bundle = .main) throws -> [FlagsCountry] {
+    static func load(bundle: Bundle = .main, override: URL? = nil) throws -> [FlagsCountry] {
+        if let override = override, let items = try? decode(at: override) {
+            return items
+        }
         guard let url = bundle.url(forResource: fileName, withExtension: "json", subdirectory: subdirectory) else {
             throw FlagsCatalogError.missingFile
         }
+        return try decode(at: url)
+    }
+
+    private static func decode(at url: URL) throws -> [FlagsCountry] {
         let data: Data
         do {
             data = try Data(contentsOf: url)
@@ -83,5 +91,22 @@ enum FlagsCatalog {
             }
         }
         return file.items
+    }
+}
+
+/// Bandeiras acertadas no jogo normal (o treino não conta). Guardadas em UserDefaults, chave `progress2.flags.mastered`.
+enum FlagsMastery {
+    static let key = "progress2.flags.mastered"
+
+    static func load(defaults: UserDefaults = .standard) -> Set<String> {
+        Set(defaults.stringArray(forKey: key) ?? [])
+    }
+
+    static func markCorrect(_ id: String, defaults: UserDefaults = .standard) {
+        var current = load(defaults: defaults)
+        guard current.insert(id).inserted else {
+            return
+        }
+        defaults.set(Array(current).sorted(), forKey: key)
     }
 }

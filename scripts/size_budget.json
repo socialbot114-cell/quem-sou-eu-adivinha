@@ -1,0 +1,5 @@
+{
+  "descricao": "Orcamento de tamanho do app, lido por scripts/check_app_size.py no ios.yml (item 93 da lista de 100 ideias). Enquanto baseline_bytes for null, o CI so imprime o tamanho e grava no summary do job, sem falhar. Para ativar o limite, grave aqui o tamanho medido no CI de referencia.",
+  "baseline_bytes": null,
+  "max_crescimento_mb": 5
+}

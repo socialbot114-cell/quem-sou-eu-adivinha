@@ -103,6 +103,19 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO
 
+      # Mede o .app gerado pelo build acima (o IPA assinado sai só no ios-release.yml). Sem base em
+      # scripts/size_budget.json, só imprime e grava no summary; com base, falha se crescer > 5 MB.
+      - name: Measure app size
+        run: |
+          set -euo pipefail
+          build_settings="$(xcodebuild -project iosApp/QuemSouEu.xcodeproj -scheme QuemSouEu \
+            -destination 'generic/platform=iOS Simulator' -showBuildSettings CODE_SIGNING_ALLOWED=NO)"
+          build_dir="$(printf '%s\n' "$build_settings" | awk -F' = ' '$1 ~ /^ *TARGET_BUILD_DIR$/ {v=$2} END {print v}')"
+          product_name="$(printf '%s\n' "$build_settings" | awk -F' = ' '$1 ~ /^ *FULL_PRODUCT_NAME$/ {v=$2} END {print v}')"
+          test -n "$build_dir"
+          test -n "$product_name"
+          python3 -I scripts/check_app_size.py "$build_dir/$product_name" scripts/size_budget.json
+
       - name: Run unit tests without signing
         run: |
           set -euo pipefail

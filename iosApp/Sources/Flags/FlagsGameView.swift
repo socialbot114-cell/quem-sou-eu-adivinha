@@ -3,11 +3,16 @@ import UIKit
 
 /// Qual bandeira?: 10 rodadas. A bandeira aparece em emoji; o jogador escolhe entre 4 países.
 /// Regras, distratores e pontuação ficam em FlagsEngine (e SubGameScoring); esta view só mostra o estado.
+/// `training: true` joga sem pontuação e sem progresso. `reviewIDs` põe na partida as bandeiras que o jogador já errou.
 @MainActor
 struct FlagsGameView: View {
+    let training: Bool
+    let reviewIDs: Set<String>
     let onClose: () -> Void
 
-    init(onClose: @escaping () -> Void) {
+    init(training: Bool = false, reviewIDs: Set<String> = [], onClose: @escaping () -> Void) {
+        self.training = training
+        self.reviewIDs = reviewIDs
         self.onClose = onClose
     }
 
@@ -43,9 +48,6 @@ struct FlagsGameView: View {
     @State private var narratorLine = ""
     /// Muda a cada rodada: uma frase do narrador que chega tarde não cai na rodada seguinte.
     @State private var roundToken = 0
-    @State private var successTick = 0
-    @State private var errorTick = 0
-    @State private var hintTick = 0
     /// Altura medida da barra inferior fixa: o fim da rolagem fica acima dela.
     @State private var bottomBarHeight: CGFloat = 0
 
@@ -59,6 +61,15 @@ struct FlagsGameView: View {
 
     private var nextTitle: String {
         isLastRound ? "Ver resultado" : "Próxima rodada"
+    }
+
+    private var skipTitle: String {
+        training ? "Não sei: pular" : "Não sei: pular com 0 pontos"
+    }
+
+    private var headerText: String {
+        let stage = "RODADA \(index + 1) DE \(rounds.count)"
+        return training ? "\(stage) · TREINO" : "\(stage) · \(totalScore) PTS"
     }
 
     private var maxScore: Int {
@@ -75,8 +86,11 @@ struct FlagsGameView: View {
             return nil
         }
         let names = ["Dica 2", "Dica 3", "Primeira letra"]
-        let cost = FlagsEngine.paidHintCosts[paidHints]
         let name = names[paidHints]
+        guard !training else {
+            return (title: name, spoken: name)
+        }
+        let cost = FlagsEngine.paidHintCosts[paidHints]
         return (title: "\(name) · −\(cost) pts", spoken: "\(name), custa \(cost) pontos")
     }
 
@@ -97,7 +111,7 @@ struct FlagsGameView: View {
                 )
             }
             .onPreferenceChange(BottomBarHeightKey.self) { bottomBarHeight = $0 }
-            .navigationTitle("Qual bandeira?")
+            .navigationTitle(training ? "Treino de bandeiras" : "Qual bandeira?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(DS.Color.bgImmersive, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
@@ -113,9 +127,6 @@ struct FlagsGameView: View {
                 startMatch()
             }
         }
-        .sensoryFeedback(.success, trigger: successTick)
-        .sensoryFeedback(.error, trigger: errorTick)
-        .sensoryFeedback(.impact(weight: .light), trigger: hintTick)
     }
 
     // MARK: - Estrutura
@@ -133,13 +144,14 @@ struct FlagsGameView: View {
             }
         case .finished:
             SubGameResultView(
-                title: "Qual bandeira?",
+                title: training ? "Treino de bandeiras" : "Qual bandeira?",
                 score: totalScore,
                 maxScore: maxScore,
                 headline: "Você acertou \(correctCount) de \(rounds.count)",
-                detail: "\(totalScore) de \(maxScore) pontos.",
+                detail: training ? "Treino sem pontuação. Nada entra no progresso." : "\(totalScore) de \(maxScore) pontos.",
                 onNext: { startMatch() },
-                onClose: onClose
+                onClose: onClose,
+                showsScore: !training
             )
         }
     }
@@ -148,7 +160,7 @@ struct FlagsGameView: View {
     @ViewBuilder private var header: some View {
         if phase == .playing || phase == .revealed {
             HStack {
-                Text("RODADA \(index + 1) DE \(rounds.count) · \(totalScore) PTS")
+                Text(headerText)
                     .font(.caption.weight(.semibold))
                     .tracking(0.4)
                     .monospacedDigit()
@@ -168,7 +180,7 @@ struct FlagsGameView: View {
         switch phase {
         case .playing:
             SubGameBottomBar {
-                Button("Não sei: pular com 0 pontos") {
+                Button(skipTitle) {
                     skip()
                 }
                 .buttonStyle(DSGhostButtonStyle())
@@ -316,10 +328,9 @@ struct FlagsGameView: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: DS.Space.s)
-                if let symbol = optionSymbol(state) {
-                    Image(systemName: symbol)
-                        .font(.headline)
-                        .foregroundStyle(optionText(state))
+                if let correct = optionMark(state) {
+                    DSAccessibleMark(correct: correct)
+                        .accessibilityHidden(true)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -371,13 +382,13 @@ struct FlagsGameView: View {
         }
     }
 
-    /// Ícone de acerto ou erro: a cor nunca é o único sinal.
-    private func optionSymbol(_ state: OptionLook) -> String? {
+    /// Marca de acerto (true) ou erro (false) da opção. Nil enquanto a opção não foi decidida.
+    private func optionMark(_ state: OptionLook) -> Bool? {
         switch state {
         case .correct:
-            return "checkmark"
+            return true
         case .wrong:
-            return "xmark"
+            return false
         case .idle, .eliminated, .dimmed:
             return nil
         }
@@ -412,6 +423,7 @@ struct FlagsGameView: View {
                     .foregroundStyle(DS.Color.textSecondaryDark)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            AnswerReportButton(kind: .flags, itemID: country.id)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .dsCard(dark: true)
@@ -423,7 +435,7 @@ struct FlagsGameView: View {
         }
         switch result {
         case .correct:
-            return "Acertou. +\(roundPoints) pontos."
+            return training ? "Acertou." : "Acertou. +\(roundPoints) pontos."
         case .lostOnThirdError:
             return "Errou três vezes. Era \(country.nome)."
         case .skipped:
@@ -443,24 +455,29 @@ struct FlagsGameView: View {
             correctCount += 1
             outcome = .correct
             phase = .revealed
-            successTick += 1
-            announce("Certo. \(roundPoints) pontos.")
+            DSHaptics.success()
+            announce(training ? "Certo." : "Certo. \(roundPoints) pontos.")
+            if !training {
+                FlagsMastery.markCorrect(round.answer.id)
+            }
+            recordRound(round.answer, correct: true)
             narrate(.correct, canonical: canonicalLine(round.answer))
             return
         }
 
         wrongGuesses += 1
         wrongPicks.insert(option.id)
-        errorTick += 1
+        DSHaptics.error()
         if wrongGuesses >= FlagsEngine.wrongGuessLimit {
             roundPoints = SubGameScoring.roundScore(penalty: currentPenalty, correct: false)
             outcome = .lostOnThirdError
             phase = .revealed
             announce("Errado. Era \(round.answer.nome). Rodada encerrada.")
+            recordRound(round.answer, correct: false)
             narrate(.lostOnThirdError, canonical: canonicalLine(round.answer))
         } else {
             let left = FlagsEngine.optionCount - wrongPicks.count
-            announce("Errado. Restam \(left) opções. −\(FlagsEngine.wrongGuessCost) pontos.")
+            announce(training ? "Errado. Restam \(left) opções." : "Errado. Restam \(left) opções. −\(FlagsEngine.wrongGuessCost) pontos.")
         }
     }
 
@@ -469,9 +486,13 @@ struct FlagsGameView: View {
             return
         }
         paidHints += 1
-        hintTick += 1
-        let cost = FlagsEngine.paidHintCosts[paidHints - 1]
-        announce("Nova pista. −\(cost) pontos.")
+        DSHaptics.hint()
+        if training {
+            announce("Nova pista.")
+        } else {
+            let cost = FlagsEngine.paidHintCosts[paidHints - 1]
+            announce("Nova pista. −\(cost) pontos.")
+        }
     }
 
     private func skip() {
@@ -482,7 +503,22 @@ struct FlagsGameView: View {
         outcome = .skipped
         phase = .revealed
         announce("Rodada pulada. Era \(round.answer.nome).")
+        recordRound(round.answer, correct: false)
         narrate(.skipped, canonical: canonicalLine(round.answer))
+    }
+
+    /// Progresso por rodada (fora do treino): alimenta conquistas, missões e a revisão de erros.
+    private func recordRound(_ answer: FlagsCountry, correct: Bool) {
+        guard !training else {
+            return
+        }
+        ProgressHub.shared.record(ProgressEvent.roundFinished(
+            kind: .flags,
+            itemID: answer.id,
+            correct: correct,
+            score: roundPoints,
+            usedHints: paidHints > 0
+        ))
     }
 
     private func nextRound() {
@@ -491,8 +527,12 @@ struct FlagsGameView: View {
         }
         if isLastRound {
             phase = .finished
-            // Uma jogada por partida. "Acerto" da partida = 50% ou mais do máximo (o 2º nível de estrelas do SPECS).
-            SubGameStats.shared.record(kind: .flags, score: totalScore, correct: totalScore * 2 >= maxScore)
+            DSHaptics.win()
+            if !training {
+                // Uma jogada por partida. "Acerto" da partida = 50% ou mais do máximo (o 2º nível de estrelas do SPECS).
+                SubGameStats.shared.record(kind: .flags, score: totalScore, correct: totalScore * 2 >= maxScore)
+                ProgressHub.shared.record(ProgressEvent.gameFinished(kind: .flags, score: totalScore, maxScore: maxScore))
+            }
             return
         }
         index += 1
@@ -503,8 +543,8 @@ struct FlagsGameView: View {
 
     private func startMatch() {
         do {
-            let catalog = try FlagsCatalog.load()
-            let match = FlagsEngine.makeMatch(from: catalog)
+            let catalog = try FlagsCatalog.load(override: ContentPack.url(for: FlagsCatalog.fileName))
+            let match = FlagsEngine.makeMatch(from: catalog, preferring: reviewIDs)
             guard match.count == FlagsEngine.roundCount else {
                 phase = .failed
                 return

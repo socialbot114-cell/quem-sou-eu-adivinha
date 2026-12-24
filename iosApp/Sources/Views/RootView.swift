@@ -27,7 +27,7 @@ private enum AppTab: String, CaseIterable, Identifiable {
 
 struct RootView: View {
     @EnvironmentObject private var progress: ProgressStore
-    @AppStorage("onboarding.completed") private var completedOnboarding = false
+    @AppStorage("onboarding.done.v1") private var onboardingDone = false
     @State private var selectedTab = AppTab.home
     @State private var activeCategory: Category?
     @State private var showingOnboarding = false
@@ -36,6 +36,8 @@ struct RootView: View {
     @State private var showingFlags = false
     @State private var showingHangman = false
     @State private var showingDailyHangman = false
+    @State private var showingSettings = false
+    @State private var showingProgress = false
 
     var body: some View {
         ZStack {
@@ -51,7 +53,9 @@ struct RootView: View {
                     geo: { showingGeo = true },
                     flags: { showingFlags = true },
                     hangman: { showingHangman = true },
-                    dailyHangman: { showingDailyHangman = true }
+                    dailyHangman: { showingDailyHangman = true },
+                    openSettings: { showingSettings = true },
+                    openProgress: { showingProgress = true }
                 )
             case .categories:
                 CategoryView(
@@ -91,12 +95,18 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingDailyHangman) {
             HangmanGameView(daily: true, onClose: { showingDailyHangman = false })
         }
+        .fullScreenCover(isPresented: $showingProgress) {
+            ProgressCenterView(onClose: { showingProgress = false })
+        }
+        .sheet(isPresented: $showingSettings) {
+            SettingsView(onClose: { showingSettings = false })
+        }
         .fullScreenCover(isPresented: Binding(
-            get: { !completedOnboarding || showingOnboarding },
+            get: { !onboardingDone || showingOnboarding },
             set: { if !$0 { showingOnboarding = false } }
         )) {
-            OnboardingView {
-                completedOnboarding = true
+            OnboardingFlowView {
+                onboardingDone = true
                 showingOnboarding = false
                 selectedTab = .categories
             }
@@ -174,18 +184,33 @@ struct HomeView: View {
     let flags: () -> Void
     let hangman: () -> Void
     let dailyHangman: () -> Void
+    let openSettings: () -> Void
+    let openProgress: () -> Void
 
     var body: some View {
         NavigationStack {
             DSLightCanvas {
                 ScrollView {
                     VStack(alignment: .leading, spacing: DS.Space.xl) {
-                        VStack(alignment: .leading, spacing: DS.Space.s) {
-                            DSMicroLabel("Quem sou eu?", color: DS.Color.brandPurple)
-                            Text("Sua próxima investigação começa aqui.")
-                                .font(.system(.title, design: .rounded, weight: .bold))
-                                .foregroundStyle(DesignSystem.Palette.lightInk)
-                                .accessibilityAddTraits(.isHeader)
+                        HStack(alignment: .top, spacing: DS.Space.s) {
+                            VStack(alignment: .leading, spacing: DS.Space.s) {
+                                DSMicroLabel("Quem sou eu?", color: DS.Color.brandPurple)
+                                Text("Sua próxima investigação começa aqui.")
+                                    .font(.system(.title, design: .rounded, weight: .bold))
+                                    .foregroundStyle(DesignSystem.Palette.lightInk)
+                                    .accessibilityAddTraits(.isHeader)
+                            }
+                            Spacer(minLength: 0)
+                            Button(action: openSettings) {
+                                Image(systemName: "gearshape.fill")
+                                    .dsSymbolStyle(.title3)
+                                    .foregroundStyle(DS.Color.brandPurple)
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Ajustes")
+                            .accessibilityIdentifier("home-settings")
                         }
 
                         HStack(spacing: DS.Space.s) {
@@ -245,6 +270,12 @@ struct HomeView: View {
                             .dsCard(dark: false, padding: 16)
                         }
                         .buttonStyle(AnswerButtonStyle())
+
+                        Button(action: openProgress) {
+                            Label("Progresso", systemImage: "chart.bar.fill")
+                        }
+                        .buttonStyle(DSGhostButtonStyle(dark: false))
+                        .accessibilityIdentifier("home-progress")
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
                     .padding(20)

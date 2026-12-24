@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Forca Brasileira. Solo: 5 palavras de categorias diferentes (níveis 1, 1, 2, 2, 3).
 /// `daily: true`: uma palavra por dia de Brasília, igual para todos com o mesmo banco; uma partida por dia por aparelho.
+/// `training: true`: solo sem pontuação e sem progresso; ignora `daily`. `reviewIDs` põe no treino as palavras que o jogador já errou.
 @MainActor
 struct HangmanGameView: View {
     private enum Phase: Equatable {
@@ -14,6 +15,8 @@ struct HangmanGameView: View {
     }
 
     let daily: Bool
+    let training: Bool
+    let reviewIDs: Set<String>
     let onClose: () -> Void
 
     @State private var phase: Phase
@@ -22,20 +25,20 @@ struct HangmanGameView: View {
     @State private var round: HangmanRound?
     @State private var results: [HangmanWordResult] = []
     @State private var showLeaveDialog = false
-    @State private var correctTrigger = 0
-    @State private var wrongTrigger = 0
-    @State private var wonTrigger = 0
-    @State private var lostTrigger = 0
 
-    init(daily: Bool = false, onClose: @escaping () -> Void) {
+    init(daily: Bool = false, training: Bool = false, reviewIDs: Set<String> = [], onClose: @escaping () -> Void) {
         self.daily = daily
+        self.training = training
+        self.reviewIDs = reviewIDs
         self.onClose = onClose
-        let playedToday = daily && HangmanDailyStore.hasPlayed()
         let initial: Phase
-        if !daily {
+        if training {
+            // O treino começa direto na partida; a palavra é sorteada no onAppear.
+            initial = .playing
+        } else if !daily {
             initial = .menu
         } else {
-            initial = playedToday ? .alreadyPlayed : .playing
+            initial = HangmanDailyStore.hasPlayed() ? .alreadyPlayed : .playing
         }
         _phase = State(initialValue: initial)
     }
@@ -46,10 +49,6 @@ struct HangmanGameView: View {
             content
         }
         .privacyShield()
-        .sensoryFeedback(.impact(flexibility: .soft), trigger: correctTrigger)
-        .sensoryFeedback(.impact(flexibility: .rigid), trigger: wrongTrigger)
-        .sensoryFeedback(.success, trigger: wonTrigger)
-        .sensoryFeedback(.error, trigger: lostTrigger)
         .confirmationDialog("Sair da partida?", isPresented: $showLeaveDialog, titleVisibility: .visible) {
             Button("Sair da partida", role: .destructive) {
                 onClose()
@@ -57,7 +56,11 @@ struct HangmanGameView: View {
             Button("Continuar", role: .cancel) {}
         }
         .onAppear {
-            startDailyIfNeeded()
+            if training {
+                startTrainingIfNeeded()
+            } else {
+                startDailyIfNeeded()
+            }
         }
     }
 
@@ -96,7 +99,7 @@ struct HangmanGameView: View {
 
     private var header: some View {
         HStack {
-            DSMicroLabel("Forca Brasileira")
+            DSMicroLabel(training ? "Forca · treino" : "Forca Brasileira")
             Spacer()
             Button {
                 leave()
@@ -231,41 +234,53 @@ struct HangmanGameView: View {
                 Button {
                     useHint()
                 } label: {
-                    clueLabel(current.hintUsed ? "Dica usada" : "Dica escrita", cost: "−20 pts")
+                    clueLabel(current.hintUsed ? "Dica usada" : "Dica escrita", cost: HangmanEngine.hintCost)
                 }
                 .buttonStyle(DSGhostButtonStyle(dark: true))
                 .disabled(current.hintUsed || current.isOver)
-                .accessibilityLabel(current.hintUsed ? "Dica já usada" : "Dica escrita, custa 20 pontos")
+                .accessibilityLabel(current.hintUsed ? "Dica já usada" : spokenCost("Dica escrita", HangmanEngine.hintCost))
                 .accessibilityIdentifier("hangman-hint")
 
                 Button {
                     revealLetter()
                 } label: {
-                    clueLabel(current.revealUsed ? "Letra revelada" : "Revelar uma letra", cost: "−15 pts")
+                    clueLabel(current.revealUsed ? "Letra revelada" : "Revelar uma letra", cost: HangmanEngine.revealCost)
                 }
                 .buttonStyle(DSGhostButtonStyle(dark: true))
                 .disabled(!current.canReveal)
-                .accessibilityLabel(current.revealUsed ? "Letra já revelada" : "Revelar uma letra, custa 15 pontos")
+                .accessibilityLabel(current.revealUsed ? "Letra já revelada" : spokenCost("Revelar uma letra", HangmanEngine.revealCost))
                 .accessibilityIdentifier("hangman-reveal")
             }
         }
     }
 
-    private func clueLabel(_ title: String, cost: String) -> some View {
+    private func clueLabel(_ title: String, cost: Int) -> some View {
         VStack(spacing: 2) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-            Text(cost)
-                .font(.caption.monospacedDigit())
+            if !training {
+                Text("−\(cost) pts")
+                    .font(.caption.monospacedDigit())
+            }
         }
         .frame(maxWidth: .infinity)
     }
 
+    /// Rótulo de VoiceOver de uma pista: diz o custo só fora do treino.
+    private func spokenCost(_ text: String, _ cost: Int) -> String {
+        training ? text : "\(text), custa \(cost) pontos"
+    }
+
     // MARK: - Actions
+
+    /// Banco da Forca: o override do ContentPack quando ele é válido, senão o do bundle.
+    private func bank() -> [HangmanWord] {
+        HangmanBank.load(override: ContentPack.url(for: HangmanBank.fileName))
+    }
 
     private func startSolo() {
         var generator = SystemRandomNumberGenerator()
-        guard let picked = HangmanEngine.soloDeck(from: HangmanBank.load(), generator: &generator),
+        guard let picked = HangmanEngine.soloDeck(from: bank(), preferring: reviewIDs, generator: &generator),
               let first = picked.first else {
             phase = .loadFailed
             return
@@ -277,10 +292,16 @@ struct HangmanGameView: View {
         phase = .playing
     }
 
+    /// Treino: uma partida solo sem pontuação, começada ao abrir a tela.
+    private func startTrainingIfNeeded() {
+        guard training, phase == .playing, round == nil else { return }
+        startSolo()
+    }
+
     /// Palavra do dia: marca o dia ao começar, então sair no meio não libera outra tentativa.
     private func startDailyIfNeeded() {
-        guard daily, phase == .playing, round == nil else { return }
-        guard let word = HangmanEngine.dailyWord(from: HangmanBank.load()) else {
+        guard daily, !training, phase == .playing, round == nil else { return }
+        guard let word = HangmanEngine.dailyWord(from: bank()) else {
             phase = .loadFailed
             return
         }
@@ -306,13 +327,12 @@ struct HangmanGameView: View {
         let outcome = updated.guess(letter)
         guard outcome == .correct || outcome == .wrong else { return }
         round = updated
-        if outcome == .correct {
-            correctTrigger += 1
-        } else {
-            wrongTrigger += 1
-        }
         if updated.isOver {
             finishWord(updated)
+        } else if outcome == .correct {
+            DSHaptics.success()
+        } else {
+            DSHaptics.error()
         }
     }
 
@@ -321,6 +341,7 @@ struct HangmanGameView: View {
         var updated = current
         guard updated.useHint() else { return }
         round = updated
+        DSHaptics.hint()
     }
 
     private func revealLetter() {
@@ -331,6 +352,8 @@ struct HangmanGameView: View {
         round = updated
         if updated.isOver {
             finishWord(updated)
+        } else {
+            DSHaptics.hint()
         }
     }
 
@@ -338,22 +361,44 @@ struct HangmanGameView: View {
         let result = current.result
         results.append(result)
         if result.won {
-            wonTrigger += 1
+            DSHaptics.win()
         } else {
-            lostTrigger += 1
+            DSHaptics.error()
         }
+        recordRound(result)
         if daily || index >= deck.count - 1 {
             recordGame()
         }
         phase = .wordResult
     }
 
+    /// Progresso por palavra (fora do treino). A palavra do dia também marca o dia concluído.
+    private func recordRound(_ result: HangmanWordResult) {
+        guard !training else { return }
+        ProgressHub.shared.record(ProgressEvent.roundFinished(
+            kind: .hangman,
+            itemID: result.word.id,
+            correct: result.won,
+            score: result.points,
+            usedHints: result.hintUsed || result.revealUsed
+        ))
+        if daily {
+            ProgressHub.shared.record(ProgressEvent.dailyCompleted(kind: .hangman))
+        }
+    }
+
     /// Uma jogada por partida. Acerto da partida: pelo menos metade das palavras (no diário, a palavra).
     private func recordGame() {
+        guard !training else { return }
         let wins = results.filter { $0.won }.count
         let total = results.reduce(0) { $0 + $1.points }
         let correct = wins * 2 >= results.count
         SubGameStats.shared.record(kind: .hangman, score: total, correct: correct)
+        ProgressHub.shared.record(ProgressEvent.gameFinished(
+            kind: .hangman,
+            score: total,
+            maxScore: daily ? HangmanEngine.wordMaxScore : HangmanEngine.soloMaxScore
+        ))
     }
 
     private func advance() {
@@ -381,7 +426,10 @@ struct HangmanGameView: View {
                 headline: wordHeadline(last),
                 detail: wordDetail(last),
                 onNext: { advance() },
-                onClose: { onClose() }
+                onClose: { onClose() },
+                showsScore: !training,
+                reportKind: .hangman,
+                reportItemID: last.word.id
             )
         }
     }
@@ -390,20 +438,21 @@ struct HangmanGameView: View {
         let total = results.reduce(0) { $0 + $1.points }
         let wins = results.filter { $0.won }.count
         return SubGameResultView(
-            title: "Resultado final",
+            title: training ? "Treino de forca" : "Resultado final",
             score: total,
             maxScore: HangmanEngine.soloMaxScore,
             headline: "\(wins) de \(results.count) palavras adivinhadas.",
-            detail: "Cada palavra vale até 100 pontos. Erros, dicas e letras reveladas descontam.",
+            detail: training ? "Treino sem pontuação. Nada entra no progresso." : "Cada palavra vale até 100 pontos. Erros, dicas e letras reveladas descontam.",
             onNext: { startSolo() },
-            onClose: { onClose() }
+            onClose: { onClose() },
+            showsScore: !training
         )
     }
 
     private func wordHeadline(_ result: HangmanWordResult) -> String {
         let word = result.word.display.uppercased()
         if result.won {
-            return "Palavra adivinhada! \(word). +\(result.points) pontos."
+            return training ? "Palavra adivinhada! \(word)." : "Palavra adivinhada! \(word). +\(result.points) pontos."
         }
         return "A forca caiu. A palavra era \(word)."
     }

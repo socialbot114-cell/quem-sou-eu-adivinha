@@ -22,6 +22,9 @@ OPCOES = 4
 MIN_DISTRATORES = 4
 MIN_CATEGORIAS_FORCA = 5
 ANO_MIN_FILME = 1900
+PALAVRA_DICA_MIN = 5  # palavra da resposta com 5+ letras nao pode aparecer na dica
+NIVEL_PROP_MIN = 0.15  # aviso (nao erro) se um nivel ficar com menos de 15% ou mais de 50% dos itens
+NIVEL_PROP_MAX = 0.50
 CAMPOS = {
     "id": str,
     "nome": str,
@@ -68,9 +71,13 @@ def e_emoji(token):
 class Relatorio:
     def __init__(self):
         self.erros = []
+        self.avisos = []
 
     def erro(self, msg):
         self.erros.append(msg)
+
+    def aviso(self, msg):
+        self.avisos.append(msg)
 
 
 def carregar(pasta, jogo, rel):
@@ -147,7 +154,11 @@ def checar_comum(jogo, itens, rel):
             if not k:
                 continue
             if k in donos and donos[k] != it["id"]:
-                rel.erro(f"{ref}: '{nome}' colide com o item '{donos[k]}'")
+                # Nome ou alias igual ao de outro item: a resposta ficaria ambigua.
+                if nome == it["nome"]:
+                    rel.erro(f"{ref}: '{nome}' colide com o item '{donos[k]}'")
+                else:
+                    rel.erro(f"{ref}: alias '{nome}' duplica o item '{donos[k]}' (alias duplicado entre itens)")
             else:
                 donos.setdefault(k, it["id"])
 
@@ -264,6 +275,30 @@ def checar_niveis(jogo, itens, rel):
     return presentes
 
 
+def checar_equilibrio_niveis(jogo, presentes, total, rel):
+    """Aviso: cada nivel deveria ficar entre 15% e 50% dos itens. Nao bloqueia o CI."""
+    if not total:
+        return
+    for n in (1, 2, 3):
+        parte = presentes[n] / total
+        if not NIVEL_PROP_MIN <= parte <= NIVEL_PROP_MAX:
+            rel.aviso(f"{jogo}: nivel {n} tem {presentes[n]} de {total} itens ({parte:.0%}); "
+                      f"faixa recomendada {NIVEL_PROP_MIN:.0%} a {NIVEL_PROP_MAX:.0%}")
+
+
+def checar_dica_palavras(jogo, itens, rel):
+    """Dica (bandeiras e filmes) nao pode trazer palavra da resposta com 5+ letras.
+    A Forca ja tem a regra mais forte (trecho de 5 letras) em checar_forca."""
+    for it in itens:
+        dica = it["extras"].get("dica")
+        if type(dica) is not str:
+            continue
+        palavras = {p for p in re.findall(r"[a-z0-9]+", chave(it["nome"])) if len(p) >= PALAVRA_DICA_MIN}
+        expostas = sorted(p for p in palavras if contem_palavra(p, dica))
+        if expostas:
+            rel.erro(f"{jogo}:{it['id']}: dica contem palavra da resposta ({', '.join(expostas)})")
+
+
 def main(argv):
     pasta = pathlib.Path(argv[1]) if len(argv) > 1 else PASTA_PADRAO
     rel = Relatorio()
@@ -276,8 +311,12 @@ def main(argv):
         if not itens:
             continue
         antes = len(rel.erros)
+        antes_avisos = len(rel.avisos)
         checar_comum(jogo, itens, rel)
         niveis = checar_niveis(jogo, itens, rel)
+        checar_equilibrio_niveis(jogo, niveis, len(itens), rel)
+        if jogo in ("bandeiras", "filmes"):
+            checar_dica_palavras(jogo, itens, rel)
         if jogo == "bandeiras":
             checar_bandeiras(itens, rel)
         elif jogo == "forca":
@@ -287,18 +326,23 @@ def main(argv):
         elif jogo == "logos":
             checar_logos(itens, rel)
         erros = len(rel.erros) - antes
+        avisos = len(rel.avisos) - antes_avisos
         status = "OK" if erros == 0 else f"{erros} erro(s)"
+        if avisos:
+            status += f", {avisos} aviso(s)"
         resumo.append(f"{jogo:<10} {len(itens):>4} itens  niveis 1/2/3 = "
                       f"{niveis[1]}/{niveis[2]}/{niveis[3]}  {status}")
 
     for linha in resumo:
         print(linha)
+    for msg in rel.avisos:
+        print(f"AVISO {msg}")
     if rel.erros:
         for msg in rel.erros:
             print(f"ERRO {msg}", file=sys.stderr)
         print(f"validate_subgames: {len(rel.erros)} erro(s)", file=sys.stderr)
         return 1
-    print("validate_subgames: OK")
+    print(f"validate_subgames: OK ({len(rel.avisos)} aviso(s))")
     return 0
 
 

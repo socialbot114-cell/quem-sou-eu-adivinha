@@ -121,6 +121,15 @@ struct HangmanKeyboard: View {
                 .strikethrough(state == .wrong, color: DS.Color.accentCoral)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(HangmanKeyboard.fill(state), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                // Marca de certo ou errado no canto: a forma diz o resultado, a cor só reforça.
+                .overlay(alignment: .topTrailing) {
+                    if state != .unused {
+                        DSAccessibleMark(correct: state == .correct)
+                            .scaleEffect(0.5, anchor: .topTrailing)
+                            .padding(3)
+                            .accessibilityHidden(true)
+                    }
+                }
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled || state != .unused)

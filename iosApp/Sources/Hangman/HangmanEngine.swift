@@ -33,12 +33,14 @@ enum HangmanEngine {
     }
 
     /// Sorteio do solo: uma palavra por nível de `soloLevels`, todas de categorias diferentes. Nil se o banco não cobre o sorteio.
-    static func soloDeck<G: RandomNumberGenerator>(from bank: [HangmanWord], generator: inout G) -> [HangmanWord]? {
+    /// `preferring` (revisão de erros) põe essas palavras na frente do sorteio; vazio é o sorteio normal.
+    static func soloDeck<G: RandomNumberGenerator>(from bank: [HangmanWord], preferring: Set<String> = [], generator: inout G) -> [HangmanWord]? {
         let shuffled = bank.shuffled(using: &generator)
+        let ordered = shuffled.filter { preferring.contains($0.id) } + shuffled.filter { !preferring.contains($0.id) }
         var deck: [HangmanWord] = []
         var categories: Set<String> = []
         for level in soloLevels {
-            guard let pick = shuffled.first(where: { $0.level == level && !categories.contains($0.categoryID) }) else {
+            guard let pick = ordered.first(where: { $0.level == level && !categories.contains($0.categoryID) }) else {
                 return nil
             }
             deck.append(pick)

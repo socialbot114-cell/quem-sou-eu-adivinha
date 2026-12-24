@@ -41,10 +41,23 @@ enum HangmanBank {
     static let folder = "SubGames"
 
     /// Palavras válidas, ordenadas por `id` (a ordem entra no índice da palavra do dia).
-    static func load(bundle: Bundle = .main) -> [HangmanWord] {
+    /// `override` é o JSON do pacote de conteúdo (ContentPack); se ele vier vazio, vale o do bundle.
+    static func load(bundle: Bundle = .main, override: URL? = nil) -> [HangmanWord] {
+        if let override = override {
+            let words = parse(override)
+            if !words.isEmpty {
+                return words
+            }
+        }
         guard let url = bundle.url(forResource: fileName, withExtension: "json", subdirectory: folder)
-                ?? bundle.url(forResource: fileName, withExtension: "json"),
-              let data = try? Data(contentsOf: url),
+                ?? bundle.url(forResource: fileName, withExtension: "json") else {
+            return []
+        }
+        return parse(url)
+    }
+
+    private static func parse(_ url: URL) -> [HangmanWord] {
+        guard let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(HangmanBankFile.self, from: data) else {
             return []
         }

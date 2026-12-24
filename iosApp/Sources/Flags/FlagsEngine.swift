@@ -82,14 +82,15 @@ enum FlagsEngine {
     }
 
     /// Sorteia a partida com o gerador do sistema.
-    static func makeMatch(from catalog: [FlagsCountry]) -> [FlagsRound] {
+    static func makeMatch(from catalog: [FlagsCountry], preferring: Set<String> = []) -> [FlagsRound] {
         var generator = SystemRandomNumberGenerator()
-        return makeMatch(from: catalog, using: &generator)
+        return makeMatch(from: catalog, preferring: preferring, using: &generator)
     }
 
     /// Sorteia a partida: 10 rodadas, 4 opções em cada uma e nenhum país como resposta mais de uma vez.
     /// Os níveis seguem `level(forRound:)`. Com gerador de semente fixa, a partida se repete.
-    static func makeMatch<G: RandomNumberGenerator>(from catalog: [FlagsCountry], using generator: inout G) -> [FlagsRound] {
+    /// `preferring` (revisão de erros) põe essas bandeiras na frente do sorteio de cada nível; vazio é o sorteio normal.
+    static func makeMatch<G: RandomNumberGenerator>(from catalog: [FlagsCountry], preferring: Set<String> = [], using generator: inout G) -> [FlagsRound] {
         var byId: [String: FlagsCountry] = [:]
         for country in catalog where byId[country.id] == nil {
             byId[country.id] = country
@@ -99,9 +100,11 @@ enum FlagsEngine {
         var rounds: [FlagsRound] = []
         for number in 1...roundCount {
             let roundLevel = level(forRound: number)
-            let pool = catalog
+            let fresh = catalog
                 .filter { $0.nivel == roundLevel && !answeredIDs.contains($0.id) }
                 .shuffled(using: &generator)
+            // Bandeiras de `preferring` vêm antes; a ordem sorteada se mantém dentro de cada grupo.
+            let pool = fresh.filter { preferring.contains($0.id) } + fresh.filter { !preferring.contains($0.id) }
 
             var found: (answer: FlagsCountry, wrong: [FlagsCountry])?
             for candidate in pool {
