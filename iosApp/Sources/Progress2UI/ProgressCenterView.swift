@@ -207,18 +207,30 @@ struct ProgressCenterView: View {
             .accessibilityLabel(spoken)
     }
 
+    private func bestGameText(_ record: GameRecord?) -> String {
+        guard let record = record else { return "—" }
+        let name: String
+        switch record.kind {
+        case .flags: name = "Bandeiras"
+        case .hangman: name = "Forca"
+        case .movies: name = "Filmes"
+        case .brands: name = "Marcas"
+        }
+        return "\(name) \(record.score)/\(record.maxScore)"
+    }
+
     private var weekCard: some View {
         let summary = hub.weeklySummary
-        let rate = Int((summary.taxa * 100).rounded())
+        let rate = Int((summary.rate * 100).rounded())
         let columns = [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)]
         return VStack(alignment: .leading, spacing: DS.Space.m) {
             DSMicroLabel("Resumo da semana")
             LazyVGrid(columns: columns, alignment: .leading, spacing: DS.Space.m) {
-                statTile("\(summary.jogos)", "Jogos")
-                statTile("\(summary.acertos)", "Acertos")
+                statTile("\(summary.games)", "Jogos")
+                statTile("\(summary.hits)", "Acertos")
                 statTile("\(rate)%", "Taxa de acerto")
-                statTile("\(summary.melhorJogo)", "Melhor jogo")
-                statTile("\(summary.diasAtivos)", "Dias ativos")
+                statTile(bestGameText(summary.bestGame), "Melhor jogo")
+                statTile("\(summary.activeDays)", "Dias ativos")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
