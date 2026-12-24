@@ -1,0 +1,45 @@
+{
+  "release": "2.4.0",
+  "criado_em": "2026-12-24",
+  "criterio": "alive 1->0 somente com P570 de precisao dia, data <= hoje, humano, e data igual na Wikipedia de origem (intro).",
+  "fixes": [
+    {
+      "id": "warren-buffett",
+      "arquivo": "iosApp/Resources/KnowledgeBase/character-expansion.json",
+      "campo": "attributes.alive",
+      "valor_antigo": 1,
+      "valor_novo": 0,
+      "fonte_wikidata": "wikidata:Q47213 P570=2026-12-01 (precisao 11, humano=True)",
+      "fonte_wikipedia": "en.wikipedia:Warren_Buffett intro_concorda=sim",
+      "concordam": true,
+      "status": "aplicar"
+    },
+    {
+      "id": "clint-eastwood",
+      "arquivo": "iosApp/Resources/KnowledgeBase/character-expansion.json",
+      "campo": "attributes.alive",
+      "valor_antigo": 1,
+      "valor_novo": 0,
+      "fonte_wikidata": "wikidata:Q43203 P570=2026-12-22 (precisao 11, humano=True)",
+      "fonte_wikipedia": "pt.wikipedia:Clint_Eastwood intro_concorda=sim",
+      "concordam": true,
+      "status": "revertido",
+      "motivo": "Wikidata/Wikipedia indicam 2026-12-22, mas buscas na web nao encontram nenhuma noticia de morte e reportam checagens de boato; possivel vandalismo. Mantido vivo."
+    }
+  ],
+  "recalculo_matriz_pendente": [
+    {
+      "claim_id": "warren-buffett--alive",
+      "arquivo": "docs/content/jerv-answer-matrix-input.json",
+      "campo": "answer",
+      "valor_antigo": 1.0,
+      "valor_novo": 0.0,
+      "motivo": "claim JERV de 'Está vivo?' contradiz o app apos o patch; recalcular/revisar (nao aplicado)",
+      "status": "pendente_recalculo"
+    }
+  ],
+  "decisao_humana_csv": [
+    "auditoria-vivo-morto.csv (homonimos por busca de nome)",
+    "auditoria-categoria.csv (casos duvidosos)"
+  ]
+}

@@ -1,0 +1,4 @@
+id,nome,categoria_app,ocupacoes_wikidata,grupo_wikidata,intro_wiki_confirma,intro_wiki_contradiz_categoria,classificacao,aplicado,fonte
+arnaldo-cezar-coelho,Arnaldo Cézar Coelho,TV e novelas,desportista; futebolista; treinador de futebol; árbitro de futebol,FUT,FUT,,duvidosa,nao,wikidata:Q690352 P106; pt.wikipedia:Arnaldo_Cezar_Coelho
+casagrande,Casagrande,TV e novelas,futebolista; jornalista,FUT,FUT,,duvidosa,nao,wikidata:Q1378124 P106; pt.wikipedia:Walter_Casagrande
+caio-ribeiro,Caio Ribeiro,TV e novelas,futebolista; jornalista,FUT,FUT,,duvidosa,nao,wikidata:Q608775 P106; pt.wikipedia:Caio_Ribeiro

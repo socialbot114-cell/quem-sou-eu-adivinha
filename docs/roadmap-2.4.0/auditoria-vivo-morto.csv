@@ -1,0 +1,5 @@
+id,nome,alive_no_app,p570,fonte
+warren-buffett,Warren Buffett,1,2026-12-01,"wikidata:Q47213 P570=2026-12-01 (precisao 11, humano=True); en.wikipedia:Warren_Buffett intro_concorda=sim"
+clint-eastwood,Clint Eastwood,1,2026-12-22,"wikidata:Q43203 P570=2026-12-22 (precisao 11, humano=True); pt.wikipedia:Clint_Eastwood intro_concorda=sim"
+barack-obama,Barack Obama,1,1982-11-24,"wikidata:Q649593 P570=1982-11-24 (precisao 11, humano=True); .wikipedia: intro_concorda=nao; QID obtido por busca de nome (nao verificado): provavel homonimo ou sem Wikipedia de origem; nao aplicado"
+angela-merkel,Angela Merkel,1,2013-00-00,"wikidata:Q94746073 P570=2013-00-00 (precisao 9, humano=True); .wikipedia: intro_concorda=nao; QID obtido por busca de nome (nao verificado): provavel homonimo ou sem Wikipedia de origem; nao aplicado"

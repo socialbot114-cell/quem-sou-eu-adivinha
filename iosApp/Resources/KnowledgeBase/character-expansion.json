@@ -3305,7 +3305,7 @@
       "profession": "Investidor e filantropo",
       "attributes": {
         "brazilian": 0,
-        "alive": 1,
+        "alive": 0,
         "male": 1,
         "born_before_1970": 1,
         "born_before_1990": 1,
