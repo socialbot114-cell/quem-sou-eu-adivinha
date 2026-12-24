@@ -176,4 +176,32 @@ final class FlagsEngineTests: XCTestCase {
         XCTAssertEqual(FlagsEngine.firstLetter(of: "Ilhas Salomão"), "I")
         XCTAssertEqual(FlagsEngine.firstLetter(of: ""), "")
     }
+
+    // MARK: - Resumo parcial (sair no meio)
+
+    func testResumoParcialSemRodadaResolvidaEZero() {
+        let summary = FlagsEngine.partialSummary(results: [])
+        XCTAssertEqual(summary.score, 0)
+        XCTAssertEqual(summary.max, 0)
+        XCTAssertEqual(summary.roundsResolved, 0)
+    }
+
+    func testResumoParcialSomaSoAsRodadasResolvidas() {
+        let results = [
+            FlagsRoundResult(points: 100, correct: true),
+            FlagsRoundResult(points: 0, correct: false),
+            FlagsRoundResult(points: 60, correct: true),
+        ]
+        let summary = FlagsEngine.partialSummary(results: results)
+        XCTAssertEqual(summary.score, 160)
+        XCTAssertEqual(summary.max, 300, "3 rodadas resolvidas x 100")
+        XCTAssertEqual(summary.roundsResolved, 3)
+    }
+
+    func testResumoComDezRodadasBateComOMaximoDaPartida() {
+        let results = Array(repeating: FlagsRoundResult(points: 100, correct: true), count: FlagsEngine.roundCount)
+        let summary = FlagsEngine.partialSummary(results: results)
+        XCTAssertEqual(summary.max, FlagsEngine.roundCount * FlagsEngine.maxRoundScore)
+        XCTAssertEqual(summary.score, summary.max)
+    }
 }

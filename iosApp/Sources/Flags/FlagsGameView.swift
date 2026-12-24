@@ -44,6 +44,10 @@ struct FlagsGameView: View {
     @State private var roundPoints = 0
     @State private var totalScore = 0
     @State private var correctCount = 0
+    /// Rodadas já resolvidas, na ordem. Base do resumo da partida, inclusive quando o jogador sai no meio.
+    @State private var roundResults: [FlagsRoundResult] = []
+    /// A partida já foi gravada (no fim ou ao sair). Impede gravar duas vezes.
+    @State private var matchRecorded = false
     /// Frase do narrador da rodada. Começa com o texto canônico e troca pela IA só se ela chegar a tempo.
     @State private var narratorLine = ""
     /// Muda a cada rodada: uma frase do narrador que chega tarde não cai na rodada seguinte.
@@ -117,7 +121,9 @@ struct FlagsGameView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Sair", action: onClose)
+                    Button("Sair") {
+                        leaveMatch()
+                    }
                 }
             }
         }
@@ -509,6 +515,7 @@ struct FlagsGameView: View {
 
     /// Progresso por rodada (fora do treino): alimenta conquistas, missões e a revisão de erros.
     private func recordRound(_ answer: FlagsCountry, correct: Bool) {
+        roundResults.append(FlagsRoundResult(points: roundPoints, correct: correct))
         guard !training else {
             return
         }
@@ -517,8 +524,29 @@ struct FlagsGameView: View {
             itemID: answer.id,
             correct: correct,
             score: roundPoints,
-            usedHints: paidHints > 0
+            usedHints: paidHints
         ))
+    }
+
+    /// Grava a partida uma vez: no fim, ou ao sair com pelo menos uma rodada resolvida. Treino não grava.
+    private func recordMatch() {
+        guard !training, !matchRecorded else {
+            return
+        }
+        let summary = FlagsEngine.partialSummary(results: roundResults)
+        guard summary.roundsResolved > 0 else {
+            return
+        }
+        matchRecorded = true
+        // Uma jogada por partida. "Acerto" da partida = 50% ou mais do máximo (o 2º nível de estrelas do SPECS).
+        SubGameStats.shared.record(kind: .flags, score: summary.score, correct: summary.score * 2 >= summary.max)
+        ProgressHub.shared.record(ProgressEvent.gameFinished(kind: .flags, score: summary.score, maxScore: summary.max))
+    }
+
+    /// "Sair" a qualquer momento: grava o que já foi resolvido e fecha.
+    private func leaveMatch() {
+        recordMatch()
+        onClose()
     }
 
     private func nextRound() {
@@ -528,11 +556,7 @@ struct FlagsGameView: View {
         if isLastRound {
             phase = .finished
             DSHaptics.win()
-            if !training {
-                // Uma jogada por partida. "Acerto" da partida = 50% ou mais do máximo (o 2º nível de estrelas do SPECS).
-                SubGameStats.shared.record(kind: .flags, score: totalScore, correct: totalScore * 2 >= maxScore)
-                ProgressHub.shared.record(ProgressEvent.gameFinished(kind: .flags, score: totalScore, maxScore: maxScore))
-            }
+            recordMatch()
             return
         }
         index += 1
@@ -553,6 +577,8 @@ struct FlagsGameView: View {
             index = 0
             totalScore = 0
             correctCount = 0
+            roundResults = []
+            matchRecorded = false
             roundToken += 1
             resetRound()
             phase = .playing

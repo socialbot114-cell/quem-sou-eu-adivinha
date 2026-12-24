@@ -252,4 +252,40 @@ final class HangmanEngineTests: XCTestCase {
         XCTAssertTrue(HangmanDailyStore.hasPlayed(today: now, defaults: suite))
         XCTAssertFalse(HangmanDailyStore.hasPlayed(today: now.addingTimeInterval(86_400 * 2), defaults: suite))
     }
+
+    // MARK: - Resumo parcial (sair no meio)
+
+    private func wordResult(_ display: String, won: Bool, points: Int) -> HangmanWordResult {
+        HangmanWordResult(
+            word: word(display),
+            won: won,
+            wrongCount: won ? 0 : 6,
+            hintUsed: false,
+            revealUsed: false,
+            points: points
+        )
+    }
+
+    func testResumoParcialDaForcaSomaSoAsPalavrasResolvidas() {
+        let none = HangmanEngine.partialSummary(results: [])
+        XCTAssertEqual(none.roundsResolved, 0)
+        XCTAssertEqual(none.score, 0)
+        XCTAssertEqual(none.max, 0)
+
+        let results = [
+            wordResult("gato", won: true, points: 100),
+            wordResult("pato", won: false, points: 0),
+        ]
+        let summary = HangmanEngine.partialSummary(results: results)
+        XCTAssertEqual(summary.score, 100)
+        XCTAssertEqual(summary.max, 200, "2 palavras resolvidas x 100")
+        XCTAssertEqual(summary.roundsResolved, 2)
+    }
+
+    func testResumoDoSoloCompletoBateComSoloMaxScore() {
+        let results = (0..<5).map { wordResult("palavra\($0)", won: true, points: 100) }
+        let summary = HangmanEngine.partialSummary(results: results)
+        XCTAssertEqual(summary.max, HangmanEngine.soloMaxScore)
+        XCTAssertEqual(summary.roundsResolved, 5)
+    }
 }

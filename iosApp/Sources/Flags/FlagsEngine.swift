@@ -10,6 +10,12 @@ struct FlagsRound: Equatable {
     let options: [FlagsCountry]
 }
 
+/// Uma rodada já resolvida: pontos ganhos e se foi acerto. Alimenta o resumo da partida, inclusive a parcial.
+struct FlagsRoundResult: Equatable {
+    let points: Int
+    let correct: Bool
+}
+
 /// Regras puras do Qual bandeira?: rodadas, distratores, emoji da bandeira, descrição de cores e pontuação.
 /// Sem UI e sem Bundle. A pontuação final (piso de 10 e zero para erro) fica em SubGameScoring.
 enum FlagsEngine {
@@ -23,6 +29,13 @@ enum FlagsEngine {
     static let wrongGuessLimit = 3
     /// Custo das pistas pagas, na ordem em que aparecem: dica 2, dica 3 e primeira letra.
     static let paidHintCosts = [15, 15, 20]
+
+    /// Resumo das rodadas resolvidas até aqui: pontos somados, máximo (rodadas x 100) e quantas foram resolvidas.
+    /// Sair no meio grava isso; com as 10 rodadas, `max` é o mesmo máximo da partida.
+    static func partialSummary(results: [FlagsRoundResult]) -> (score: Int, max: Int, roundsResolved: Int) {
+        let score = results.reduce(0) { $0 + $1.points }
+        return (score: score, max: results.count * maxRoundScore, roundsResolved: results.count)
+    }
 
     /// Nível da rodada: 1 a 3 é nível 1, 4 a 7 é nível 2 e 8 a 10 é nível 3.
     static func level(forRound number: Int) -> Int {

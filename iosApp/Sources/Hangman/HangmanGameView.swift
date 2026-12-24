@@ -24,6 +24,8 @@ struct HangmanGameView: View {
     @State private var index = 0
     @State private var round: HangmanRound?
     @State private var results: [HangmanWordResult] = []
+    /// A partida já foi gravada (no fim ou ao sair). Impede gravar duas vezes.
+    @State private var matchRecorded = false
     @State private var showLeaveDialog = false
 
     init(daily: Bool = false, training: Bool = false, reviewIDs: Set<String> = [], onClose: @escaping () -> Void) {
@@ -51,7 +53,7 @@ struct HangmanGameView: View {
         .privacyShield()
         .confirmationDialog("Sair da partida?", isPresented: $showLeaveDialog, titleVisibility: .visible) {
             Button("Sair da partida", role: .destructive) {
-                onClose()
+                leaveMatch()
             }
             Button("Continuar", role: .cancel) {}
         }
@@ -107,6 +109,8 @@ struct HangmanGameView: View {
                 Text("Sair da partida")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(DS.Color.accentCoral)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("hangman-leave")
@@ -119,8 +123,14 @@ struct HangmanGameView: View {
         if phase == .playing && round != nil {
             showLeaveDialog = true
         } else {
-            onClose()
+            leaveMatch()
         }
+    }
+
+    /// "Sair da partida": grava o que já foi resolvido e fecha.
+    private func leaveMatch() {
+        recordMatch()
+        onClose()
     }
 
     // MARK: - Menu (solo)
@@ -288,6 +298,7 @@ struct HangmanGameView: View {
         deck = picked
         index = 0
         results = []
+        matchRecorded = false
         round = HangmanRound(word: first)
         phase = .playing
     }
@@ -309,6 +320,7 @@ struct HangmanGameView: View {
         deck = [word]
         index = 0
         results = []
+        matchRecorded = false
         round = HangmanRound(word: word)
     }
 
@@ -367,7 +379,7 @@ struct HangmanGameView: View {
         }
         recordRound(result)
         if daily || index >= deck.count - 1 {
-            recordGame()
+            recordMatch()
         }
         phase = .wordResult
     }
@@ -380,24 +392,27 @@ struct HangmanGameView: View {
             itemID: result.word.id,
             correct: result.won,
             score: result.points,
-            usedHints: result.hintUsed || result.revealUsed
+            usedHints: (result.hintUsed ? 1 : 0) + (result.revealUsed ? 1 : 0)
         ))
         if daily {
             ProgressHub.shared.record(ProgressEvent.dailyCompleted(kind: .hangman))
         }
     }
 
-    /// Uma jogada por partida. Acerto da partida: pelo menos metade das palavras (no diário, a palavra).
-    private func recordGame() {
-        guard !training else { return }
+    /// Grava a partida uma vez: no fim, ou ao sair com pelo menos uma palavra resolvida. Treino não grava.
+    /// Acerto da partida: pelo menos metade das palavras resolvidas (no diário, a palavra).
+    private func recordMatch() {
+        guard !training, !matchRecorded else { return }
+        let summary = HangmanEngine.partialSummary(results: results)
+        guard summary.roundsResolved > 0 else { return }
+        matchRecorded = true
         let wins = results.filter { $0.won }.count
-        let total = results.reduce(0) { $0 + $1.points }
         let correct = wins * 2 >= results.count
-        SubGameStats.shared.record(kind: .hangman, score: total, correct: correct)
+        SubGameStats.shared.record(kind: .hangman, score: summary.score, correct: correct)
         ProgressHub.shared.record(ProgressEvent.gameFinished(
             kind: .hangman,
-            score: total,
-            maxScore: daily ? HangmanEngine.wordMaxScore : HangmanEngine.soloMaxScore
+            score: summary.score,
+            maxScore: summary.max
         ))
     }
 
@@ -426,7 +441,7 @@ struct HangmanGameView: View {
                 headline: wordHeadline(last),
                 detail: wordDetail(last),
                 onNext: { advance() },
-                onClose: { onClose() },
+                onClose: { leaveMatch() },
                 showsScore: !training,
                 reportKind: .hangman,
                 reportItemID: last.word.id

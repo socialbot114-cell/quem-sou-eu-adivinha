@@ -49,6 +49,13 @@ enum HangmanEngine {
         return deck
     }
 
+    /// Resumo das palavras resolvidas até aqui: pontos somados, máximo (palavras x 100) e quantas foram resolvidas.
+    /// Sair no meio grava isso; com as 5 palavras do solo, `max` é `soloMaxScore`.
+    static func partialSummary(results: [HangmanWordResult]) -> (score: Int, max: Int, roundsResolved: Int) {
+        let score = results.reduce(0) { $0 + $1.points }
+        return (score: score, max: results.count * wordMaxScore, roundsResolved: results.count)
+    }
+
     /// Palavra do dia: igual para todos com o mesmo banco, pelo índice de `SubGameScoring.dailyIndex` (dia de Brasília).
     static func dailyWord(from bank: [HangmanWord], date: Date = Date()) -> HangmanWord? {
         guard !bank.isEmpty else { return nil }
