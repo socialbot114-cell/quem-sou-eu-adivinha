@@ -32,9 +32,9 @@ final class ProgressSettingsUITests: XCTestCase {
 
     // MARK: Roteiros
 
-    /// Primeira abertura (`onboarding.completed` = NO): o onboarding aparece, avança uma tela e pode ser pulado.
+    /// Primeira abertura (`onboarding.done.v1` = NO): o onboarding aparece, avança uma tela e pode ser pulado.
     func testOnboardingAppearsOnFirstLaunchAndCanBeSkipped() {
-        app.launchArguments = ["-onboarding.completed", "NO"]
+        app.launchArguments = ["-onboarding.done.v1", "NO"]
         app.launch()
 
         let shown = onboardingSkipButton().waitForExistence(timeout: esperaLonga)
@@ -82,7 +82,7 @@ final class ProgressSettingsUITests: XCTestCase {
     func testProgressWalksFiveTabsWithCaptures() {
         launchWithOnboardingDone()
 
-        let opened = tapTab() && tapWhenHittable(anyElement(id: "home-progress"), "home-progress")
+        let opened = tapTab() && tapAfterSwipingUp(anyElement(id: "home-progress"), "home-progress")
         let primeira = segmentButton(progressTabs[0].titulo)
         let ready = opened && primeira.waitForExistence(timeout: esperaLonga)
         if !ready {
@@ -105,7 +105,8 @@ final class ProgressSettingsUITests: XCTestCase {
     func testFlagsRoundThenProgressResult() {
         launchWithOnboardingDone()
 
-        guard tapTab(), tapWhenHittable(anyElement(id: "home-card-flags"), "cartão Qual bandeira?") else {
+        // O cartão fica na aba Início, na seção "Modos de jogo", abaixo da dobra: rola antes de tocar.
+        guard tapTab(), tapAfterSwipingUp(anyElement(id: "home-card-flags"), "cartão Qual bandeira?") else {
             skip("progresso-bandeira-01-rodada", reason: "não abriu Qual bandeira? pela Início")
             return
         }
@@ -130,7 +131,7 @@ final class ProgressSettingsUITests: XCTestCase {
         // Sai da partida pelo botão "Sair" da barra e volta à Início para abrir o Progresso.
         _ = tapWhenHittable(button("Sair", exact: true), "Sair da partida", timeout: 5)
         pause(1)
-        let opened = tapTab() && tapWhenHittable(anyElement(id: "home-progress"), "home-progress depois da rodada")
+        let opened = tapTab() && tapAfterSwipingUp(anyElement(id: "home-progress"), "home-progress depois da rodada")
         let tabsReady = opened && segmentButton(progressTabs[0].titulo).waitForExistence(timeout: esperaLonga)
         capture("progresso-bandeira-03-depois-da-rodada", when: tabsReady, reason: "Progresso não abriu depois da rodada", settle: 1)
         guard tabsReady else { return }
@@ -206,7 +207,7 @@ final class ProgressSettingsUITests: XCTestCase {
     // MARK: Toques
 
     private func launchWithOnboardingDone() {
-        app.launchArguments = ["-onboarding.completed", "YES"]
+        app.launchArguments = ["-onboarding.done.v1", "YES"]
         app.launch()
         let skipButton = onboardingSkipButton()
         if skipButton.waitForExistence(timeout: 2) {
@@ -238,6 +239,35 @@ final class ProgressSettingsUITests: XCTestCase {
         element.tap()
         log("toquei \(name)")
         return true
+    }
+
+    /// Início: rola para cima, no máximo 5 vezes, até o elemento ficar tocável. Depois toca. Devolve false se não der.
+    /// Os itens da Início ficam abaixo da dobra; rolar para baixo desfaria a rolagem.
+    @discardableResult
+    private func tapAfterSwipingUp(_ element: XCUIElement, _ name: String) -> Bool {
+        guard element.waitForExistence(timeout: esperaLonga) else {
+            log("toque em \(name): o elemento não existe em \(Int(esperaLonga)) s")
+            return false
+        }
+        var rolagens = 0
+        while !isTappableAboveTabBar(element) && rolagens < 5 {
+            app.swipeUp()
+            rolagens += 1
+        }
+        guard isTappableAboveTabBar(element) else {
+            log("toque em \(name): não ficou tocável depois de \(rolagens) rolagens para cima")
+            return false
+        }
+        element.tap()
+        log("toquei \(name) (rolagens para cima: \(rolagens))")
+        return true
+    }
+
+    /// Tocável e com o centro acima do topo da barra de abas: o toque vai para o centro, e embaixo da barra cairia numa aba.
+    private func isTappableAboveTabBar(_ element: XCUIElement) -> Bool {
+        guard element.exists, element.isHittable else { return false }
+        let tabBar = anyElement(id: "tab.home")
+        return !tabBar.exists || element.frame.midY < tabBar.frame.minY
     }
 
     // MARK: Capturas

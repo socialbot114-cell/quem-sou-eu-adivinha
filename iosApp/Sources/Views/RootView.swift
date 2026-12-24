@@ -213,10 +213,19 @@ struct HomeView: View {
                             .accessibilityIdentifier("home-settings")
                         }
 
-                        HStack(spacing: DS.Space.s) {
-                            DSStatChip(asset: .streakFlame, value: "\(progress.streak)", label: "sequência")
-                            DSStatChip(asset: .achievementTrophy, value: "\(progress.wins)", label: "acertos")
+                        Button(action: openProgress) {
+                            HStack(spacing: DS.Space.s) {
+                                DSStatChip(asset: .streakFlame, value: "\(progress.streak)", label: "sequência")
+                                DSStatChip(asset: .achievementTrophy, value: "\(progress.wins)", label: "acertos")
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Abrir progresso")
+                        .accessibilityValue("\(progress.streak) sequência, \(progress.wins) acertos")
+                        .accessibilityIdentifier("home-progress-chips")
 
                         VStack(spacing: DS.Space.s) {
                             DSMascotView(size: 238)

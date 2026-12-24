@@ -3,7 +3,7 @@ import XCTest
 final class QuemSouEuScreenshots: XCTestCase {
     func testRoundCanWinAfterOneContradictoryAnswerInUI() {
         let app = XCUIApplication()
-        app.launchArguments = ["-onboarding.completed", "YES"]
+        app.launchArguments = ["-onboarding.completed", "YES", "-onboarding.done.v1", "YES"]
         app.launch()
 
         let categoriesTab = app.buttons["tab.categories"]
@@ -110,7 +110,7 @@ final class QuemSouEuScreenshots: XCTestCase {
 
     func testUndoLastAnswerReturnsToTheSameQuestion() {
         let app = XCUIApplication()
-        app.launchArguments = ["-onboarding.completed", "YES"]
+        app.launchArguments = ["-onboarding.completed", "YES", "-onboarding.done.v1", "YES"]
         app.launch()
 
         let categoriesTab = app.buttons["tab.categories"]
@@ -150,7 +150,7 @@ final class QuemSouEuScreenshots: XCTestCase {
 
     func testCaptureStoreScreens() {
         let app = XCUIApplication()
-        app.launchArguments = ["-onboarding.completed", "YES"]
+        app.launchArguments = ["-onboarding.completed", "YES", "-onboarding.done.v1", "YES"]
         app.launch()
 
         if app.buttons["Pular"].waitForExistence(timeout: 2) {

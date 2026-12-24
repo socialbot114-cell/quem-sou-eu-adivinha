@@ -572,7 +572,7 @@ final class NewModesScreenshots: XCTestCase {
     // MARK: Toques e rolagem
 
     private func launchApp() {
-        app.launchArguments = ["-onboarding.completed", "YES"]
+        app.launchArguments = ["-onboarding.completed", "YES", "-onboarding.done.v1", "YES"]
         app.launch()
         let skipOnboarding = button("Pular", exact: true)
         if skipOnboarding.waitForExistence(timeout: 2) {
