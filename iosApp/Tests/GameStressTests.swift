@@ -6,8 +6,9 @@ import XCTest
 /// alternating de scripts/evaluate_gameplay.py (scripts/stress_gameplay.py roda a amostra de 300 personagens no Python).
 ///
 /// Critérios, em toda partida: o laço termina antes de `maxSteps`, nenhuma pergunta nem atributo se repete, há no máximo
-/// `GuessPolicy.maximumQuestionLimit` perguntas, e a partida acaba com palpite ou com fallback. O fallback só vale quando
-/// não sobra candidato.
+/// `GuessPolicy.maximumQuestionLimit` perguntas, e a partida acaba com palpite ou com fallback. Respostas absurdas podem
+/// esgotar `GuessPolicy.maximumRejectedGuesses` palpites errados com candidatos ainda ativos: isso também é um fim válido
+/// (GameViews.reject mostra o cartão de derrota). O fallback (sem palpite) só acontece quando não sobra candidato.
 final class GameStressTests: XCTestCase {
     private enum Scenario: CaseIterable {
         case allNo
@@ -28,7 +29,6 @@ final class GameStressTests: XCTestCase {
         var questions = 0
         var guesses: [String] = []
         var fallback = false
-        var fallbackWithCandidates = false
         var hung = false
         var repeated = false
     }
@@ -69,15 +69,10 @@ final class GameStressTests: XCTestCase {
                     file: file,
                     line: line
                 )
+                // Termina em palpite (inclusive o fim por limite de palpites errados, com candidatos ativos) ou em fallback.
                 XCTAssertTrue(
                     !outcome.guesses.isEmpty || outcome.fallback,
                     "Partida sem palpite nem fallback: \(label)",
-                    file: file,
-                    line: line
-                )
-                XCTAssertFalse(
-                    outcome.fallbackWithCandidates,
-                    "Fallback com candidatos ainda ativos: \(label)",
                     file: file,
                     line: line
                 )
@@ -134,17 +129,17 @@ final class GameStressTests: XCTestCase {
             guard shouldGuess else { continue }
 
             guard let guess = engine.bestGuess else {
+                // Fallback: só quando não sobra candidato ativo (bestGuess é nil apenas então).
                 outcome.fallback = true
-                outcome.fallbackWithCandidates = !engine.activePeople.isEmpty
                 break
             }
             outcome.guesses.append(guess.id)
             if guess.id == target.id { break }
             engine.reject(guess)
             rejected += 1
+            // Fim por limite de palpites errados (GameViews.reject): termina com palpites, mesmo com candidatos ativos.
             if rejected >= GuessPolicy.maximumRejectedGuesses || engine.bestGuess == nil {
                 outcome.fallback = engine.bestGuess == nil
-                outcome.fallbackWithCandidates = !engine.activePeople.isEmpty
                 break
             }
         }

@@ -41,7 +41,7 @@ Custo: cerca de 10 minutos de relógio em 12 núcleos (120 minutos de CPU). Em r
 
 Três dos cenários acima (`all_no`, `all_unknown`, `alternating`), com o `GameEngine` e o `GuessPolicy` reais e o mesmo fluxo de `GameViews` (avançar, responder, rejeitar). A amostra são os seis primeiros personagens de "Futebol" e de "Artistas brasileiros", na ordem do catálogo. Roda no `xcodebuild test` do `ios.yml`, sem passo novo.
 
-Verifica, em cada partida: o laço termina, não há pergunta nem atributo repetido, há no máximo `maximumQuestionLimit` perguntas, a partida tem palpite ou fallback, e o fallback só acontece quando não sobra candidato ativo.
+Verifica, em cada partida: o laço termina, não há pergunta nem atributo repetido, há no máximo `maximumQuestionLimit` perguntas, e a partida termina em palpite ou em fallback. O fim por `maximumRejectedGuesses` (8 palpites errados) é um palpite final: pode ocorrer com candidatos ainda ativos, e o teste não o trata como falha. O fallback (sem palpite) só acontece quando não sobra candidato ativo.
 
 ## 3. Acessibilidade com o texto no tamanho máximo (`iosApp/UITests/AccessibilityUITests.swift`)
 
@@ -81,3 +81,19 @@ Diferenças conhecidas (nenhuma muda o motor):
 
 - Nada desta entrega foi compilado nem executado com Swift nesta máquina: `GameStressTests.swift` e `AccessibilityUITests.swift` precisam da primeira execução no CI (`ios.yml` e `ios-screenshots.yml`).
 - `scripts/evaluate_gameplay.py` completo (sem os cenários de estresse) passa de 5 minutos com o catálogo atual; o que a CI usa para as métricas é `scripts/simulate_motor.py`.
+
+## 6. Conclusão: falha de `GameStressTests` no CI
+
+Classificação: (a), suposição errada do teste. O motor não trava e não deixa o jogador sem resposta.
+
+Causa. A asserção "fallback com candidatos ainda ativos" marcava como fallback o fim por limite de palpites errados. `GameViews.reject` (`iosApp/Sources/Views/GameViews.swift:712-713`) termina a partida com `finishLoss(person: engine.bestGuess)` ao 8º palpite errado, mesmo com candidatos ativos. O jogador vê o cartão de derrota (`.lost`, `ResultCard`, `GameViews.swift:573-574` e `981-986`) com "Jogar novamente" e "Escolher outra categoria". O limite é intencional (`GameEngine.swift:13-15`: "Wrong guesses before the game gives up"), e candidatos ativos são esperados quando as respostas são absurdas. Antes da correção, `GameStressTests.swift:147` era a única atribuição de `fallbackWithCandidates = true` nesse ramo. O ramo de `bestGuess == nil` (linhas 136-139) nunca marcava verdadeiro, porque sem palpite não sobra candidato com peso positivo.
+
+Diferença de critério para o Python. `scripts/stress_gameplay.py:84-85` exige só "palpite ou fallback". O espelho `scripts/evaluate_gameplay.py:521-522` marca `fallback=engine.best_guess is None`, então o fim por rejeições não é fallback e o Python passa. O Swift acrescentou a regra "fallback só sem candidato" também ao ramo de rejeições, e foi isso que quebrou.
+
+Reprodução com o espelho Python (verificação pontual, fora do repositório): na amostra do teste (seis primeiros de Futebol e Artistas brasileiros, semente 1234), `all_no` terminou por 8 rejeições com candidatos ativos em 12 de 12 partidas, `alternating` em 11 de 12, e `all_unknown` terminou em acerto em 12 de 12. Por isso o CI falhou só em `all_no` e `alternating`, incluindo "pele" em Futebol.
+
+Correção. Removida `fallbackWithCandidates` de `GameStressTests.swift`. Mantidas as asserções de não travar, de nenhuma pergunta ou atributo repetido, de no máximo 30 perguntas e de "palpite ou fallback". Não houve alteração no motor.
+
+Observação de UX, sem correção nesta entrega: no cartão "Quase!" do fim por 8 rejeições, o app mostra o retrato e o nome do próximo candidato, que o jogador nunca confirmou. Vale decidir se isso é intencional.
+
+Limitação: nada disto foi compilado com Swift nesta máquina. A primeira execução de `GameStressTests` no `ios.yml` é a confirmação.
