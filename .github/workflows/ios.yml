@@ -58,6 +58,12 @@ jobs:
           print("Offline engine evaluation passed:", ideal, errors)
           PY
 
+      # Estresse do motor (espelho Python de GameEngine.swift): 300 personagens x 6 respostas impossíveis ou ruidosas.
+      # Falha se alguma partida travar, repetir pergunta, passar de 30 perguntas ou acabar sem palpite nem fallback.
+      - name: Stress test the game engine
+        timeout-minutes: 20
+        run: python3 scripts/stress_gameplay.py --sample 60
+
       - name: Install XcodeGen
         run: brew install xcodegen
 

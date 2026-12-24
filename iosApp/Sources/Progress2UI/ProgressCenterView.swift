@@ -7,7 +7,7 @@ import SwiftUI
 struct ProgressCenterView: View {
     /// Abas do seletor segmentado, na ordem da tela.
     enum PanelTab: String, CaseIterable, Identifiable {
-        case stats, achievements, map, missions, review
+        case stats, achievements, map, missions, review, ranking
 
         var id: String { rawValue }
 
@@ -18,6 +18,7 @@ struct ProgressCenterView: View {
             case .map: return "Mapa"
             case .missions: return "Missões"
             case .review: return "Revisão"
+            case .ranking: return "Recordes"
             }
         }
     }
@@ -100,6 +101,8 @@ struct ProgressCenterView: View {
             missionsPanel
         case .review:
             reviewPanel
+        case .ranking:
+            LocalRankingView()
         }
     }
 

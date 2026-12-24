@@ -6,11 +6,12 @@ struct DSAccessibleMark: View {
     let correct: Bool
 
     @ScaledMetric(relativeTo: .body) private var size: CGFloat = 28
+    @Environment(\.dsHighContrast) private var highContrast
 
     var body: some View {
         ZStack {
             Circle()
-                .fill(correct ? DS.Color.accentLime : DS.Color.accentCoral)
+                .fill(correct ? DS.Color.lime(highContrast) : DS.Color.coral(highContrast))
             Image(systemName: correct ? "checkmark" : "xmark")
                 .font(.system(size: size * 0.46, weight: .bold))
                 .foregroundStyle(DS.Color.textOnLime)

@@ -13,6 +13,11 @@ struct SettingsView: View {
     @AppStorage("settings.reminderHour") private var reminderHour = 20
     @State private var reminderDenied = false
 
+    @AppStorage(DSContrastPrefs.key) private var highContrast = DSContrastPrefs.systemPrefersHighContrast
+    @AppStorage(ReadingPrefs.trackingKey) private var trackingRaw = 0
+    @AppStorage(ReadingPrefs.leadingKey) private var leadingRaw = 0
+    @AppStorage(ReadingPrefs.roundedKey) private var roundedReading = false
+
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—" }
     private var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—" }
 
@@ -56,6 +61,40 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("Alto contraste", isOn: $highContrast)
+                        .accessibilityIdentifier("settings-high-contrast")
+                    Picker("Espaçamento entre letras", selection: $trackingRaw) {
+                        ForEach(ReadingPrefs.Level.allCases) { level in
+                            Text(level.label).tag(level.rawValue)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    Picker("Entrelinha", selection: $leadingRaw) {
+                        ForEach(ReadingPrefs.Level.allCases) { level in
+                            Text(level.label).tag(level.rawValue)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    Toggle("Fonte arredondada de leitura fácil", isOn: $roundedReading)
+                        .accessibilityIdentifier("settings-reading-rounded")
+                    VStack(alignment: .leading, spacing: DS.Space.s) {
+                        DSMicroLabel("Pré-visualização")
+                        DSReadingText(
+                            "Quem é o impostor? Pense antes de responder, sem entregar a palavra secreta.",
+                            font: .title3.weight(.semibold)
+                        )
+                        .foregroundStyle(DS.Color.textPrimaryDark)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .dsCard(dark: true, padding: DS.Space.m)
+                    .environment(\.dsHighContrast, highContrast)
+                } header: {
+                    Text("Leitura")
+                } footer: {
+                    Text("Sem escolha aqui, o alto contraste segue a opção Escurecer cores do iPhone. O espaçamento e a fonte valem para perguntas e dicas.")
+                }
+
+                Section {
                     LabeledContent("Relatos de resposta errada", value: "\(AnswerReportStore.shared.count)")
                     ShareLink(item: AnswerReportStore.shared.exportText()) {
                         Label("Exportar relatos", systemImage: "square.and.arrow.up")
@@ -69,6 +108,12 @@ struct SettingsView: View {
 
                 Section("Sobre") {
                     LabeledContent("Versão", value: "\(version) (\(build))")
+                    Link(destination: AppStoreLinks.writeReview) {
+                        Label("Avaliar na App Store", systemImage: "star")
+                    }
+                    ShareLink(item: AppStoreLinks.page) {
+                        Label("Compartilhar o app", systemImage: "square.and.arrow.up")
+                    }
                 }
             }
             .navigationTitle("Ajustes")

@@ -127,6 +127,7 @@ final class ProgressHub: ObservableObject {
         state = next
         save()
         refresh()
+        ProgressFeedback.handle(event, at: date)
     }
 
     /// Recalcula o que a tela lê (sequência, missões, resumo e temporadas dependem do dia atual).

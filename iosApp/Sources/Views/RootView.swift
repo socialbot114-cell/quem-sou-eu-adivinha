@@ -40,38 +40,38 @@ struct RootView: View {
     @State private var showingProgress = false
 
     var body: some View {
-        ZStack {
-            switch selectedTab {
-            case .home:
-                HomeView(
-                    play: { selectedTab = .categories },
-                    resume: progress.interruptedRound.map { summary in
-                        { activeCategory = summary.category }
-                    },
-                    showCollection: { selectedTab = .collection },
-                    spy: { showingSpy = true },
-                    geo: { showingGeo = true },
-                    flags: { showingFlags = true },
-                    hangman: { showingHangman = true },
-                    dailyHangman: { showingDailyHangman = true },
-                    openSettings: { showingSettings = true },
-                    openProgress: { showingProgress = true }
-                )
-            case .categories:
-                CategoryView(
-                    onSelect: { activeCategory = $0 },
-                    onSpy: { showingSpy = true },
-                    onGeo: { showingGeo = true },
-                    onFlags: { showingFlags = true },
-                    onHangman: { showingHangman = true }
-                )
-            case .collection:
-                ProgressViewScreen()
-            case .profile:
-                ProfileView(showOnboarding: { showingOnboarding = true })
+        VStack(spacing: 0) {
+            ZStack {
+                switch selectedTab {
+                case .home:
+                    HomeView(
+                        play: { selectedTab = .categories },
+                        resume: progress.interruptedRound.map { summary in
+                            { activeCategory = summary.category }
+                        },
+                        showCollection: { selectedTab = .collection },
+                        spy: { showingSpy = true },
+                        geo: { showingGeo = true },
+                        flags: { showingFlags = true },
+                        hangman: { showingHangman = true },
+                        dailyHangman: { showingDailyHangman = true },
+                        openSettings: { showingSettings = true },
+                        openProgress: { showingProgress = true }
+                    )
+                case .categories:
+                    CategoryView(
+                        onSelect: { activeCategory = $0 },
+                        onSpy: { showingSpy = true },
+                        onGeo: { showingGeo = true },
+                        onFlags: { showingFlags = true },
+                        onHangman: { showingHangman = true }
+                    )
+                case .collection:
+                    ProgressViewScreen()
+                case .profile:
+                    ProfileView(showOnboarding: { showingOnboarding = true })
+                }
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
             BottomNavigation(selected: $selectedTab)
         }
         .fullScreenCover(item: $activeCategory) { category in

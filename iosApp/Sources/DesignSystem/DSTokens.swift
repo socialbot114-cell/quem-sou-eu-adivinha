@@ -29,6 +29,47 @@ enum DS {
         static let textSecondaryDark = SwiftUI.Color(red: 165.0 / 255, green: 158.0 / 255, blue: 192.0 / 255)
         /// White at 8%. Border of dark cards.
         static let borderSubtle = SwiftUI.Color.white.opacity(0.08)
+
+        // MARK: Alto contraste (Ajustes > Alto contraste). Razões WCAG em docs/roadmap-2.4.0/CONTRASTE.md.
+
+        /// White at 40%. Border of cards in high contrast.
+        static let borderStrong = SwiftUI.Color.white.opacity(0.40)
+        /// #D9D4F0. Secondary text in high contrast (12.4:1 on surfaceDark).
+        static let textSecondaryStrong = SwiftUI.Color(red: 217.0 / 255, green: 212.0 / 255, blue: 240.0 / 255)
+        /// #D4FF3D. Lime with more chroma than accentLime (0.76 against 0.53), 14.3:1 on the darkest card.
+        static let accentLimeStrong = SwiftUI.Color(red: 212.0 / 255, green: 255.0 / 255, blue: 61.0 / 255)
+        /// #FF8674. The most saturated coral that keeps 7:1 on every dark surface (7.02:1 on surfaceSpy).
+        /// Normal coral (#FF6B6B) is more saturated still, but only reaches 6.4:1 on surfaceDark.
+        static let accentCoralStrong = SwiftUI.Color(red: 1, green: 134.0 / 255, blue: 116.0 / 255)
+
+        /// Border colour for the current contrast mode.
+        static func border(_ highContrast: Bool) -> SwiftUI.Color {
+            highContrast ? borderStrong : borderSubtle
+        }
+
+        /// Secondary text colour for the current contrast mode.
+        static func secondaryText(_ highContrast: Bool) -> SwiftUI.Color {
+            highContrast ? textSecondaryStrong : textSecondaryDark
+        }
+
+        /// Lime fill or accent for the current contrast mode.
+        static func lime(_ highContrast: Bool) -> SwiftUI.Color {
+            highContrast ? accentLimeStrong : accentLime
+        }
+
+        /// Coral fill or accent for the current contrast mode.
+        static func coral(_ highContrast: Bool) -> SwiftUI.Color {
+            highContrast ? accentCoralStrong : accentCoral
+        }
+
+        /// Swaps a text or accent token for its high-contrast variant. Colours outside the tokens are returned unchanged.
+        static func emphasized(_ color: SwiftUI.Color, _ highContrast: Bool) -> SwiftUI.Color {
+            guard highContrast else { return color }
+            if color == textSecondaryDark { return textSecondaryStrong }
+            if color == accentLime { return accentLimeStrong }
+            if color == accentCoral { return accentCoralStrong }
+            return color
+        }
     }
 
     enum Radius {
@@ -69,6 +110,7 @@ private struct DSPrimaryButtonBody: View {
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dsHighContrast) private var highContrast
 
     private var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous)
@@ -79,8 +121,8 @@ private struct DSPrimaryButtonBody: View {
             .font(.headline)
             .foregroundStyle(DS.Color.textOnLime)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(DS.Color.accentLime, in: shape)
-            .shadow(color: isEnabled ? DS.Color.accentLime.opacity(0.3) : SwiftUI.Color.clear, radius: 16, y: 6)
+            .background(DS.Color.lime(highContrast), in: shape)
+            .shadow(color: isEnabled ? DS.Color.lime(highContrast).opacity(0.3) : SwiftUI.Color.clear, radius: 16, y: 6)
             .brightness(configuration.isPressed ? -0.06 : 0)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .opacity(isEnabled ? 1 : 0.4)
@@ -108,6 +150,7 @@ private struct DSGhostButtonBody: View {
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dsHighContrast) private var highContrast
 
     private var tint: SwiftUI.Color {
         dark ? DS.Color.textPrimaryDark : DS.Color.brandPurple
@@ -122,7 +165,7 @@ private struct DSGhostButtonBody: View {
             .font(.headline)
             .foregroundStyle(tint)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .overlay { shape.strokeBorder(tint.opacity(0.4), lineWidth: 1) }
+            .overlay { shape.strokeBorder(tint.opacity(highContrast ? 1 : 0.4), lineWidth: 1) }
             .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
             .animation(reduceMotion ? nil : DS.Motion.fast, value: configuration.isPressed)
             .contentShape(shape)
@@ -135,6 +178,8 @@ private struct DSSurfaceCardModifier: ViewModifier {
     let dark: Bool
     let padding: CGFloat
 
+    @Environment(\.dsHighContrast) private var highContrast
+
     private var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
     }
@@ -144,7 +189,10 @@ private struct DSSurfaceCardModifier: ViewModifier {
             .padding(padding)
             .background(dark ? DS.Color.surfaceDark : DS.Color.surfaceLight, in: shape)
             .overlay {
-                shape.strokeBorder(dark ? DS.Color.borderSubtle : SwiftUI.Color.black.opacity(0.06), lineWidth: 1)
+                shape.strokeBorder(
+                    dark ? DS.Color.border(highContrast) : SwiftUI.Color.black.opacity(highContrast ? 0.40 : 0.06),
+                    lineWidth: 1
+                )
             }
             .shadow(color: SwiftUI.Color.black.opacity(dark ? 0.25 : 0.06), radius: 2, y: 1)
             .shadow(color: SwiftUI.Color.black.opacity(dark ? 0.35 : 0.10), radius: 20, y: 10)
@@ -165,6 +213,8 @@ struct DSMicroLabel: View {
     private let text: String
     private let color: SwiftUI.Color
 
+    @Environment(\.dsHighContrast) private var highContrast
+
     init(_ text: String, color: SwiftUI.Color = DS.Color.textSecondaryDark) {
         self.text = text
         self.color = color
@@ -174,7 +224,7 @@ struct DSMicroLabel: View {
         Text(text.uppercased())
             .font(.caption.weight(.semibold))
             .tracking(0.4)
-            .foregroundStyle(color)
+            .foregroundStyle(DS.Color.emphasized(color, highContrast))
     }
 }
 
@@ -184,10 +234,16 @@ struct DSChip: View {
     private let systemImage: String?
     private let tint: SwiftUI.Color
 
+    @Environment(\.dsHighContrast) private var highContrast
+
     init(_ text: String, systemImage: String? = nil, tint: SwiftUI.Color = DS.Color.textSecondaryDark) {
         self.text = text
         self.systemImage = systemImage
         self.tint = tint
+    }
+
+    private var ink: SwiftUI.Color {
+        DS.Color.emphasized(tint, highContrast)
     }
 
     var body: some View {
@@ -198,11 +254,11 @@ struct DSChip: View {
             Text(text)
         }
         .font(.caption.weight(.semibold))
-        .foregroundStyle(tint)
+        .foregroundStyle(ink)
         .padding(.horizontal, DS.Space.m)
         .padding(.vertical, 6)
-        .background(tint.opacity(0.12), in: Capsule())
-        .overlay { Capsule().strokeBorder(tint.opacity(0.3), lineWidth: 1) }
+        .background(ink.opacity(0.12), in: Capsule())
+        .overlay { Capsule().strokeBorder(ink.opacity(highContrast ? 0.40 : 0.3), lineWidth: 1) }
     }
 }
 

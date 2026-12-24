@@ -232,3 +232,78 @@ jobs:
           path: ${{ runner.temp }}/ajustes-progresso-capturas
           if-no-files-found: warn
           retention-days: 14
+      # Acessibilidade com o texto no tamanho máximo (AccessibilityXXXL): Início, Qual bandeira?, Forca, Ajustes e Progresso.
+      # Mesmo método do bloco de Ajustes e Progresso: um vídeo por fluxo e as capturas exportadas do xcresult.
+      # Tolerante: um passo que falta vira debug-… nas capturas e o teste segue sem falhar.
+      - name: Record accessibility flows and export their captures
+        if: always()
+        working-directory: iosApp
+        run: |
+          set -uo pipefail
+          videos_dir="$RUNNER_TEMP/acessibilidade-videos"
+          captures_dir="$RUNNER_TEMP/acessibilidade-capturas"
+          mkdir -p "$videos_dir" "$captures_dir"
+          overall=0
+
+          # Grava a tela do simulador enquanto roda só um teste; o gravador para com SIGINT e o vídeo é finalizado.
+          record_flow() {
+            local test_name="$1"
+            local video_path="$videos_dir/$2"
+            local result_path="$RUNNER_TEMP/acessibilidade-$test_name.xcresult"
+            local captures_path="$captures_dir/$test_name"
+            local test_status=0
+
+            xcrun simctl io "$SIMULATOR_UDID" recordVideo --codec=h264 --force "$video_path" &
+            local recorder_pid=$!
+            sleep 3
+            if ! kill -0 "$recorder_pid" 2>/dev/null; then
+              echo "Gravador não iniciou para $test_name"
+              return 1
+            fi
+
+            xcodebuild test \
+              -project QuemSouEu.xcodeproj \
+              -scheme QuemSouEu \
+              -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+              -resultBundlePath "$result_path" \
+              -only-testing:"QuemSouEuUITests/AccessibilityUITests/$test_name" \
+              CODE_SIGNING_ALLOWED=NO || test_status=$?
+
+            kill -INT "$recorder_pid" 2>/dev/null || true
+            wait "$recorder_pid" 2>/dev/null || true
+
+            if [[ -d "$result_path" ]]; then
+              xcrun xcresulttool export attachments \
+                --path "$result_path" \
+                --output-path "$captures_path" || echo "Sem capturas exportadas para $test_name"
+            fi
+
+            if ! test -s "$video_path"; then
+              echo "Vídeo vazio ou ausente: $video_path"
+              return 1
+            fi
+            return "$test_status"
+          }
+
+          record_flow testInicioComTextoMaximo acessibilidade-inicio.mp4 || overall=1
+          record_flow testQualBandeiraComTextoMaximo acessibilidade-bandeira.mp4 || overall=1
+          record_flow testForcaComTextoMaximo acessibilidade-forca.mp4 || overall=1
+          record_flow testAjustesComTextoMaximo acessibilidade-ajustes.mp4 || overall=1
+          record_flow testProgressoComTextoMaximo acessibilidade-progresso.mp4 || overall=1
+          exit "$overall"
+      - name: Upload accessibility videos artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acessibilidade-videos
+          path: ${{ runner.temp }}/acessibilidade-videos
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload accessibility captures artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acessibilidade-capturas
+          path: ${{ runner.temp }}/acessibilidade-capturas
+          if-no-files-found: warn
+          retention-days: 14

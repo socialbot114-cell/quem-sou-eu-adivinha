@@ -794,7 +794,7 @@ struct SpyGameView: View {
                                 .accessibilityHidden(true)
                         }
                     }
-                    .frame(width: 44, height: 40)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -1874,7 +1874,7 @@ struct SpyGameView: View {
                 .padding(.vertical, 6)
                 .background(humanWon ? DS.Color.accentLime : DS.Color.accentCoral, in: Capsule())
             Text(outcome.agentsWin ? "Agentes venceram!" : "O impostor venceu!")
-                .font(.system(size: 32, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -2295,10 +2295,18 @@ private struct SpyDifficultyPicker: View {
                 selection = option.rawValue
             }
         } label: {
-            Text(option.rawValue)
-                .font(.subheadline.weight(.bold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+            HStack(spacing: DS.Space.xs) {
+                // O check marca o escolhido além da cor, para quem não distingue o preenchimento.
+                if selected {
+                    Image(systemName: "checkmark")
+                        .font(.caption.weight(.heavy))
+                        .accessibilityHidden(true)
+                }
+                Text(option.rawValue)
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
                 .foregroundStyle(selected ? DesignSystem.Palette.onBright : SpyTheme.text)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(selected ? SpyTheme.accent : Color.clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -2492,7 +2500,7 @@ private struct SpyRevealBadge: View {
     var body: some View {
         VStack(spacing: 12) {
             Text("IMPOSTOR")
-                .font(.system(size: 12, weight: .heavy, design: .rounded))
+                .font(.system(.caption, design: .rounded, weight: .heavy))
                 .tracking(0.6)
                 .foregroundStyle(DS.Color.textOnLime)
                 .padding(.horizontal, 12)

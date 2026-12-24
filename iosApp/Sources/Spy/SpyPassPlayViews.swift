@@ -30,10 +30,18 @@ struct SpyModeSegmented: View {
                 selection = mode
             }
         } label: {
-            Text(mode.rawValue)
-                .font(.subheadline.weight(.bold))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+            HStack(spacing: DS.Space.xs) {
+                // O check marca o escolhido além da cor, para quem não distingue o preenchimento.
+                if selected {
+                    Image(systemName: "checkmark")
+                        .font(.caption.weight(.heavy))
+                        .accessibilityHidden(true)
+                }
+                Text(mode.rawValue)
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
                 .foregroundStyle(selected ? DS.Color.textOnLime : DS.Color.textPrimaryDark)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(
@@ -278,7 +286,7 @@ private struct SpyHandoffView: View {
             SpyPassAvatar(name: game.displayName(index), size: 104, ring: DS.Color.accentLime, ringWidth: 3, glow: true, colorIndex: index)
                 .padding(.vertical, DS.Space.m)
             Text(game.displayName(index))
-                .font(.system(size: 32, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -551,7 +559,7 @@ private struct SpyAgentFace: View {
                 .foregroundStyle(DS.Color.brandPurple)
                 .accessibilityHidden(true)
             Text(location.name)
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textOnLime)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Dê pistas sutis. Não seja óbvio.")
@@ -576,7 +584,7 @@ private struct SpyImpostorFace: View {
                 .foregroundStyle(DS.Color.accentCoral)
                 .accessibilityHidden(true)
             Text("Você é o impostor")
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Descubra o local sem ser pego.")
@@ -602,7 +610,7 @@ private struct SpyPassPill: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 12, weight: .heavy, design: .rounded))
+            .font(.system(.caption, design: .rounded, weight: .heavy))
             .tracking(0.6)
             .foregroundStyle(textColor)
             .padding(.horizontal, DS.Space.m)
@@ -622,7 +630,7 @@ private struct SpyDiscussionStage: View {
         VStack(spacing: DS.Space.l) {
             DSMicroLabel("Rodada \(game.round) · Discussão")
             Text("Hora de conversar")
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .multilineTextAlignment(.center)
             SpyTimerRing(
@@ -697,7 +705,7 @@ private struct SpyTimerRing: View {
                     .rotationEffect(.degrees(-90))
                 VStack(spacing: 2) {
                     Text("\(SpyTimerRing.twoDigits(seconds / 60)):\(SpyTimerRing.twoDigits(seconds % 60))")
-                        .font(.system(size: 30, weight: .semibold, design: .rounded))
+                        .font(.system(.title, design: .rounded, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(DS.Color.textPrimaryDark)
                     Text(remaining > 0 ? "restantes" : "tempo esgotado")
@@ -734,7 +742,7 @@ private struct SpyVoteStage: View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
             DSMicroLabel("Rodada \(game.round) · Votação")
             Text("Quem é o impostor?")
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -838,7 +846,7 @@ private struct SpyGuessStage: View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
             DSMicroLabel("Última chance")
             Text("\(game.impostorName) era o impostor")
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .font(.system(.title, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -931,7 +939,7 @@ private struct SpyPassResultStage: View {
                 DSMicroLabel("Resultado da rodada")
                 SpyPassStatusBadge(text: status.text, icon: status.icon, tint: status.tint)
                 Text(agentsWin ? "Agentes venceram!" : "O impostor venceu!")
-                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .foregroundStyle(DS.Color.textPrimaryDark)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
@@ -1072,7 +1080,7 @@ private struct SpyPassResultStage: View {
         VStack(alignment: .leading, spacing: DS.Space.xs) {
             DSMicroLabel("Placar da partida")
             Text("Agentes \(game.agentsScore) · Impostor \(game.impostorScore)")
-                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .font(.system(.title2, design: .rounded, weight: .bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .monospacedDigit()
         }

@@ -399,6 +399,129 @@ def run(
     }
 
 
+# ---- Cenários de estresse (2.4.0) ----------------------------------------------------------------------
+# Respostas do usuário que não vêm do personagem sorteado. O motor precisa terminar, não repetir pergunta e
+# sempre oferecer um palpite (ou cair no fallback, sem candidatos) em qualquer sequência, mesmo impossível.
+# A execução da amostra fica em scripts/stress_gameplay.py.
+
+STRESS_SCENARIOS = ("all_no", "all_yes", "all_unknown", "alternating", "contradictory", "noise_20pct")
+STRESS_NOISE_RATE = 0.20
+# Cada passo do laço ou faz uma pergunta (no máximo 30) ou dá um palpite (no máximo 9): 200 só é atingido com laço infinito.
+STRESS_MAX_STEPS = 200
+
+
+def stress_answer(scenario: str, truth: str, question_index: int, rng: random.Random) -> str:
+    """Resposta do usuário em um cenário de estresse.
+
+    `truth` é a resposta que o personagem daria (answer_from_attribute); `question_index` conta as perguntas
+    já respondidas, a partir de zero.
+    - all_no / all_yes / all_unknown: sempre "Não", sempre "Sim", sempre "Não sei";
+    - alternating: "Sim" e "Não" em turnos;
+    - contradictory: o inverso do personagem em toda resposta informativa;
+    - noise_20pct: a resposta do personagem, invertida com 20% de chance.
+    """
+    if scenario == "all_no":
+        return "no"
+    if scenario == "all_yes":
+        return "yes"
+    if scenario == "all_unknown":
+        return "unknown"
+    if scenario == "alternating":
+        return "yes" if question_index % 2 == 0 else "no"
+    if scenario == "contradictory":
+        return truth if truth == "unknown" else invert_answer(truth)
+    if scenario == "noise_20pct":
+        if truth != "unknown" and rng.random() < STRESS_NOISE_RATE:
+            return invert_answer(truth)
+        return truth
+    raise ValueError(f"cenário de estresse desconhecido: {scenario}")
+
+
+def simulate_stress_game(
+    target: dict,
+    people: list[dict],
+    questions: list[dict],
+    scenario: str,
+    seed: int,
+    *,
+    floor: float,
+    guess_confidence: float,
+    margin_threshold: float,
+    policy: str = "adaptive",
+    max_steps: int = STRESS_MAX_STEPS,
+) -> dict:
+    """Uma partida inteira com respostas de estresse, no mesmo fluxo de simulate_game, com guardas.
+
+    Campos extras além dos de game_result:
+    - hung: o laço passou de max_steps (o motor travou);
+    - fallback: acabaram os candidatos sem palpite (a tela mostra o cartão de fallback);
+    - repeatedQuestions: alguma pergunta ou atributo foi perguntado mais de uma vez;
+    - scenario: o cenário jogado.
+    """
+    tie_rng = random.Random(seed)
+    answer_rng = random.Random(seed ^ 0x5DEECE66D)
+    engine = SimulatedEngine(people, questions, floor, tie_rng.choice)
+    available_attributes = len({question["attribute"] for question in questions})
+    question_limit = current_limit(available_attributes, 0, 0, policy, engine.confidence, guess_confidence)
+    question_count = 0
+    unknown_count = 0
+    asked_ids: list[str] = []
+    asked_attributes: list[str] = []
+    guesses: list[str] = []
+    steps = 0
+
+    def finish(*, hung: bool = False, fallback: bool = False) -> dict:
+        success = bool(guesses) and guesses[-1] == target["id"]
+        result = game_result(target["id"], guesses, question_count, success=success, stopped_without_guess=fallback)
+        result.update({
+            "scenario": scenario,
+            "hung": hung,
+            "fallback": fallback,
+            "repeatedQuestions": len(set(asked_ids)) != len(asked_ids) or len(set(asked_attributes)) != len(asked_attributes),
+        })
+        return result
+
+    while True:
+        steps += 1
+        if steps > max_steps:
+            return finish(hung=True)
+        question = engine.next_question() if question_count < question_limit else None
+        if question is not None:
+            truth = answer_from_attribute(target["attributes"].get(question["attribute"]))
+            answer = stress_answer(scenario, truth, question_count, answer_rng)
+            engine.apply(question["attribute"], answer)
+            asked_ids.append(question["id"])
+            asked_attributes.append(question["attribute"])
+            question_count += 1
+            if answer == "unknown":
+                unknown_count += 1
+            question_limit = current_limit(available_attributes, len(engine.rejected), unknown_count, policy, engine.confidence, guess_confidence)
+
+        should_guess = (
+            question is None
+            or question_count >= question_limit
+            or (
+                question_count >= EARLY_GUESS_MIN_ANSWERS
+                and engine.confidence >= guess_confidence
+                and engine.margin >= margin_threshold
+            )
+        )
+        if not should_guess:
+            continue
+
+        guess = engine.best_guess
+        if guess is None:
+            return finish(fallback=True)
+        guesses.append(guess["id"])
+        if guess["id"] == target["id"]:
+            return finish()
+
+        engine.reject(guess["id"])
+        question_limit = current_limit(available_attributes, len(engine.rejected), unknown_count, policy, engine.confidence, guess_confidence)
+        if len(engine.rejected) >= MAX_REJECTED_GUESSES or engine.best_guess is None:
+            return finish(fallback=engine.best_guess is None)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)

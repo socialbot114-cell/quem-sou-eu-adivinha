@@ -226,8 +226,7 @@ struct HangmanGameView: View {
     private func hintCard(_ current: HangmanRound) -> some View {
         VStack(alignment: .leading, spacing: DS.Space.s) {
             DSMicroLabel("Dica escrita")
-            Text(current.word.hint)
-                .font(.body)
+            DSReadingText(current.word.hint, font: .body)
                 .foregroundStyle(DS.Color.textPrimaryDark)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -503,8 +502,7 @@ struct HangmanGameView: View {
                 Text(title)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(DS.Color.textPrimaryDark)
-                Text(text)
-                    .font(.body)
+                DSReadingText(text, font: .body)
                     .foregroundStyle(DS.Color.textSecondaryDark)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

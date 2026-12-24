@@ -931,6 +931,10 @@ private struct ResultCard: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(DesignSystem.Palette.lightInk)
 
+            if let curiosity = curiosityText {
+                CuriosityCard(text: curiosity)
+            }
+
             if let confirm {
                 Button("Acertou!", action: confirm).buttonStyle(DSPrimaryButtonStyle())
                 if let reject {
@@ -954,6 +958,17 @@ private struct ResultCard: View {
             }
         }
         .dsGameCard()
+        .onAppear {
+            // Uma chamada quando o resultado de acerto aparece. O ReviewPrompter aplica as regras de frequência.
+            guard mode == .won else { return }
+            _ = ReviewPrompter.maybeRequest()
+        }
+    }
+
+    /// Só aparece no acerto. Sem fato verificado para o personagem, nenhum cartão.
+    private var curiosityText: String? {
+        guard mode == .won, let person else { return nil }
+        return CuriosityStore.fact(forCharacterID: person.id)
     }
 
     private var assetName: String {
@@ -970,6 +985,26 @@ private struct ResultCard: View {
         case .won: "Descobri em \(questions) pistas. Essa investigação entrou para sua coleção."
         case .lost: "Cada resposta me deixa mais esperta. Vamos tentar outra vez?"
         }
+    }
+}
+
+/// Cartão claro da curiosidade, abaixo da mensagem de acerto.
+private struct CuriosityCard: View {
+    let text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Space.s) {
+            Label("Curiosidade", systemImage: "lightbulb.fill")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(DesignSystem.Palette.lightInkMuted)
+            Text(text)
+                .font(.body)
+                .foregroundStyle(DesignSystem.Palette.lightInk)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard(dark: false, padding: DS.Space.m)
+        .accessibilityElement(children: .combine)
     }
 }
 
