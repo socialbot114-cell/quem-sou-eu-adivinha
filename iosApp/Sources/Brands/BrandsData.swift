@@ -89,7 +89,7 @@ enum BrandsSector {
 
     private static let names: [String: String] = [
         "tecnologia": "tecnologia",
-        "comida": "alimentos",
+        "comida": "alimentos e bebidas",
         "esporte": "esporte",
         "moda": "moda",
         "carros": "automóveis",

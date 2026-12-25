@@ -463,7 +463,7 @@ struct MoviesGameView: View {
             Label(outcomeTitle(film), systemImage: isHit ? "checkmark.circle.fill" : "xmark.circle.fill")
                 .font(.headline)
                 .foregroundStyle(isHit ? DS.Color.accentLime : DS.Color.accentCoral)
-            Text("\(film.nome) (\(film.extras.ano))")
+            Text("\(film.nome) (\(String(film.extras.ano)))")
                 .font(.title3.weight(.bold))
                 .foregroundStyle(DS.Color.textPrimaryDark)
                 .fixedSize(horizontal: false, vertical: true)
@@ -745,7 +745,7 @@ struct MoviesGameView: View {
 
     /// Texto canônico do narrador, usado na hora e como reserva da IA.
     private func canonicalLine(_ film: MoviesFilm) -> String {
-        "Lançado em \(film.extras.ano)."
+        "Lançado em \(String(film.extras.ano))."
     }
 
     /// Mostra o texto canônico já; a frase da IA só substitui se chegar nesta rodada.
