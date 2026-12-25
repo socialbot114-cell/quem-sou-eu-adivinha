@@ -81,6 +81,9 @@ struct SpyPassLobbyForm: View {
             .disabled(game.names.count >= SpyPassPlayGame.maxPlayers)
             .padding(.top, DS.Space.xs)
 
+            SpyDiscussionTimePicker(game: game)
+                .padding(.top, DS.Space.s)
+
             Button {
                 onStart()
             } label: {
@@ -140,6 +143,74 @@ struct SpyPassLobbyForm: View {
     }
 }
 
+/// Tempo da discussão no lobby (7.18): 1, 2 ou 5 minutos, no mesmo desenho do seletor de modo.
+struct SpyDiscussionTimePicker: View {
+    @ObservedObject var game: SpyPassPlayGame
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: DS.Space.xs) {
+            DSMicroLabel("Tempo de discussão")
+            HStack(spacing: DS.Space.xs) {
+                ForEach(SpyPassPlayGame.discussionChoices, id: \.self) { seconds in
+                    option(seconds)
+                }
+            }
+            .padding(DS.Space.xs)
+            .background(DS.Color.surfaceDark, in: RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous)
+                    .strokeBorder(DS.Color.borderSubtle, lineWidth: 1)
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("spy-discussion-time")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func option(_ seconds: TimeInterval) -> some View {
+        let selected = game.discussionSeconds == seconds
+        return Button {
+            withAnimation(reduceMotion ? nil : DS.Motion.fast) {
+                game.chooseDiscussionSeconds(seconds)
+            }
+        } label: {
+            HStack(spacing: DS.Space.xs) {
+                // O check marca o escolhido além da cor, para quem não distingue o preenchimento.
+                if selected {
+                    Image(systemName: "checkmark")
+                        .font(.caption.weight(.heavy))
+                        .accessibilityHidden(true)
+                }
+                Text(Self.minutesText(seconds))
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(selected ? DS.Color.textOnLime : DS.Color.textPrimaryDark)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(
+                selected ? DS.Color.accentLime : Color.clear,
+                in: RoundedRectangle(cornerRadius: DS.Radius.button - 4, style: .continuous)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: DS.Radius.button - 4, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Self.spokenText(seconds))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("spy-discussion-time-\(Int(seconds))")
+    }
+
+    private static func minutesText(_ seconds: TimeInterval) -> String {
+        "\(Int(seconds) / 60) min"
+    }
+
+    private static func spokenText(_ seconds: TimeInterval) -> String {
+        let minutes = Int(seconds) / 60
+        return minutes == 1 ? "1 minuto" : "\(minutes) minutos"
+    }
+}
+
 // MARK: - Partida em tela cheia
 
 /// Partida do modo "Passa o celular". Cada etapa mostra só o que a pessoa da vez pode ver.
@@ -183,6 +254,7 @@ struct SpyPassPlayView: View {
                 DS.Color.bgImmersive.ignoresSafeArea()
             }
         }
+        .spyKeepsScreenAwake()
     }
 
     @ViewBuilder private var stage: some View {
@@ -297,6 +369,21 @@ private struct SpyHandoffView: View {
                 .foregroundStyle(DS.Color.textSecondaryDark)
                 .multilineTextAlignment(.center)
                 .padding(.top, DS.Space.s)
+            if game.showsHandoffRules {
+                // Resumo de regras só na primeira rodada, para quem entra tarde na mesa (7.20).
+                VStack(alignment: .leading, spacing: DS.Space.s) {
+                    ForEach(SpyPassPlayGame.handoffRules, id: \.self) { rule in
+                        Text(rule)
+                            .font(.subheadline)
+                            .foregroundStyle(DS.Color.textSecondaryDark)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .dsCard(dark: true, padding: DS.Space.l)
+                .padding(.top, DS.Space.m)
+                .accessibilityIdentifier("spy-handoff-rules")
+            }
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 game.readyToSee(index)
@@ -635,7 +722,7 @@ private struct SpyDiscussionStage: View {
                 .multilineTextAlignment(.center)
             SpyTimerRing(
                 start: game.discussionStart ?? Date(),
-                duration: SpyPassPlayGame.discussionSeconds
+                duration: game.discussionSeconds
             )
             .padding(.vertical, DS.Space.s)
             askerCard

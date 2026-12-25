@@ -49,13 +49,15 @@ struct CategoryView: View {
     var onGeo: (() -> Void)? = nil
     var onFlags: (() -> Void)? = nil
     var onHangman: (() -> Void)? = nil
+    var onMovies: (() -> Void)? = nil
+    var onBrands: (() -> Void)? = nil
 
     private var categories: [Category] {
         Category.allCases.filter { $0 != .all && count(for: $0) >= 12 }
     }
 
     private var hasOtherModes: Bool {
-        onSpy != nil || onGeo != nil || onFlags != nil || onHangman != nil
+        onSpy != nil || onGeo != nil || onFlags != nil || onHangman != nil || onMovies != nil || onBrands != nil
     }
 
     var body: some View {
@@ -109,6 +111,14 @@ struct CategoryView: View {
             if let onHangman {
                 GameModeCard(kind: .hangman, identifier: "mode.hangman", action: onHangman)
                     .modeEntrance(delay: 0.22)
+            }
+            if let onMovies {
+                GameModeCard(kind: .movies, identifier: "mode.movies", action: onMovies)
+                    .modeEntrance(delay: 0.28)
+            }
+            if let onBrands {
+                GameModeCard(kind: .brands, identifier: "mode.brands", action: onBrands)
+                    .modeEntrance(delay: 0.34)
             }
         }
     }
@@ -231,7 +241,7 @@ private struct CategoryProgressBar: View {
 
 /// Os modos de jogo. Textos e cores ficam aqui para a Home e a aba Jogar não divergirem.
 enum GameModeKind {
-    case classic, spy, geo, flags, hangman
+    case classic, spy, geo, flags, hangman, movies, brands
 
     var title: String {
         switch self {
@@ -240,6 +250,8 @@ enum GameModeKind {
         case .geo: "Onde Estou?"
         case .flags: "Qual bandeira?"
         case .hangman: "Forca Brasileira"
+        case .movies: "Qual o filme?"
+        case .brands: "Qual é a marca?"
         }
     }
 
@@ -250,6 +262,8 @@ enum GameModeKind {
         case .geo: "Qual é o país ou cidade?"
         case .flags: "Reconheça o país pela bandeira."
         case .hangman: "Adivinhe a palavra letra por letra."
+        case .movies: "Adivinhe o título pelos emojis."
+        case .brands: "Descubra a marca pelas pistas."
         }
     }
 
@@ -260,10 +274,12 @@ enum GameModeKind {
         case .geo: "globe.americas.fill"
         case .flags: "flag.fill"
         case .hangman: "textformat.abc"
+        case .movies: "film.fill"
+        case .brands: "tag.fill"
         }
     }
 
-    /// Acento do ícone. Vermelho fica só com o impostor, que é acusação.
+    /// Acento do ícone. Vermelho fica só com o impostor, que é acusação. Verde fica reservado ao sucesso.
     var accent: Color {
         switch self {
         case .classic: DS.Color.brandPurple
@@ -271,6 +287,8 @@ enum GameModeKind {
         case .geo: calmHex(0x0F766E)
         case .flags: calmHex(0x2563EB)
         case .hangman: calmHex(0xB45309)
+        case .movies: calmHex(0xBE185D)
+        case .brands: calmHex(0x0E7490)
         }
     }
 
@@ -1063,13 +1081,19 @@ private struct GameHelpView: View {
                                 symbol: GameModeKind.hangman.symbol,
                                 accent: GameModeKind.hangman.accent,
                                 title: GameModeKind.hangman.title,
-                                text: "Adivinhe a palavra letra por letra. Seis erros e a forca cai."
+                                text: "Adivinhe a palavra letra por letra. Seis erros e a forca cai. Só para um jogador."
                             )
                             HelpModeRow(
-                                symbol: "iphone",
-                                accent: DS.Color.brandPurple,
-                                title: "Passa o celular",
-                                text: "Na Forca, de 2 a 6 jogadores. Quem escreve a palavra vê a tela sozinho e depois passa o celular ao grupo para adivinhar junto."
+                                symbol: GameModeKind.movies.symbol,
+                                accent: GameModeKind.movies.accent,
+                                title: GameModeKind.movies.title,
+                                text: "Adivinhe o título pelos emojis. Digite ou escolha uma sugestão."
+                            )
+                            HelpModeRow(
+                                symbol: GameModeKind.brands.symbol,
+                                accent: GameModeKind.brands.accent,
+                                title: GameModeKind.brands.title,
+                                text: "Descubra a marca pelas pistas. Cada pista extra custa pontos."
                             )
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)

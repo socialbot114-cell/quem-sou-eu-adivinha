@@ -210,6 +210,7 @@ struct SpyGameView: View {
         // O modo é sempre escuro: o fundo noir e os textos claros ficam legíveis nos dois temas do aparelho.
         .preferredColorScheme(.dark)
         .onDisappear { flow?.cancel() }
+        .spyKeepsScreenAwake()
     }
 
     @ViewBuilder private var content: some View {

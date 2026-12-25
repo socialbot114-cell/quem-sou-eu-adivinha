@@ -35,6 +35,8 @@ struct RootView: View {
     @State private var showingGeo = false
     @State private var showingFlags = false
     @State private var showingHangman = false
+    @State private var showingMovies = false
+    @State private var showingBrands = false
     @State private var showingDailyHangman = false
     @State private var showingSettings = false
     @State private var showingProgress = false
@@ -54,6 +56,8 @@ struct RootView: View {
                         geo: { showingGeo = true },
                         flags: { showingFlags = true },
                         hangman: { showingHangman = true },
+                        movies: { showingMovies = true },
+                        brands: { showingBrands = true },
                         dailyHangman: { showingDailyHangman = true },
                         openSettings: { showingSettings = true },
                         openProgress: { showingProgress = true }
@@ -64,7 +68,9 @@ struct RootView: View {
                         onSpy: { showingSpy = true },
                         onGeo: { showingGeo = true },
                         onFlags: { showingFlags = true },
-                        onHangman: { showingHangman = true }
+                        onHangman: { showingHangman = true },
+                        onMovies: { showingMovies = true },
+                        onBrands: { showingBrands = true }
                     )
                 case .collection:
                     ProgressViewScreen()
@@ -91,6 +97,12 @@ struct RootView: View {
         }
         .fullScreenCover(isPresented: $showingHangman) {
             HangmanGameView(daily: false, onClose: { showingHangman = false })
+        }
+        .fullScreenCover(isPresented: $showingMovies) {
+            MoviesGameView(onClose: { showingMovies = false })
+        }
+        .fullScreenCover(isPresented: $showingBrands) {
+            BrandsGameView(onClose: { showingBrands = false })
         }
         .fullScreenCover(isPresented: $showingDailyHangman) {
             HangmanGameView(daily: true, onClose: { showingDailyHangman = false })
@@ -121,6 +133,8 @@ private struct HomeModesSection: View {
     let geo: () -> Void
     let flags: () -> Void
     let hangman: () -> Void
+    let movies: () -> Void
+    let brands: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.m) {
@@ -135,6 +149,10 @@ private struct HomeModesSection: View {
                 .modeEntrance(delay: 0.24)
             GameModeCard(kind: .hangman, identifier: "home-card-hangman", action: hangman)
                 .modeEntrance(delay: 0.30)
+            GameModeCard(kind: .movies, identifier: "home-card-movies", action: movies)
+                .modeEntrance(delay: 0.36)
+            GameModeCard(kind: .brands, identifier: "home-card-brands", action: brands)
+                .modeEntrance(delay: 0.42)
         }
     }
 }
@@ -183,6 +201,8 @@ struct HomeView: View {
     let geo: () -> Void
     let flags: () -> Void
     let hangman: () -> Void
+    let movies: () -> Void
+    let brands: () -> Void
     let dailyHangman: () -> Void
     let openSettings: () -> Void
     let openProgress: () -> Void
@@ -245,7 +265,7 @@ struct HomeView: View {
 
                         DailyChallengeCard(action: dailyHangman)
 
-                        HomeModesSection(play: play, spy: spy, geo: geo, flags: flags, hangman: hangman)
+                        HomeModesSection(play: play, spy: spy, geo: geo, flags: flags, hangman: hangman, movies: movies, brands: brands)
 
                         if let resume {
                             Button(action: resume) {
@@ -287,7 +307,10 @@ struct HomeView: View {
                         .accessibilityIdentifier("home-progress")
                     }
                     .frame(maxWidth: DesignSystem.Metric.contentMaxWidth)
-                    .padding(20)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 20)
+                    // Folga final: ao rolar até o fim, o botão "Progresso" fica inteiro acima da barra de abas.
+                    .padding(.bottom, DS.Space.xxl + DS.Space.l)
                     .frame(maxWidth: .infinity)
                 }
             }

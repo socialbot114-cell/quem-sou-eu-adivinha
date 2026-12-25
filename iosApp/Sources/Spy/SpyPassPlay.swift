@@ -41,8 +41,16 @@ final class SpyPassPlayGame: ObservableObject {
     static let minPlayers = 3
     static let maxPlayers = 8
     static let maxNameLength = 16
-    static let discussionSeconds: TimeInterval = 300
+    /// Tempos de discussão que o lobby oferece (7.18). O padrão continua 300 s.
+    static let discussionChoices: [TimeInterval] = [60, 120, 300]
+    static let defaultDiscussionSeconds: TimeInterval = 300
     static let guessChoiceCount = 8
+    /// Resumo de três linhas de regras na tela de passar o celular (7.20).
+    static let handoffRules: [String] = [
+        "Agentes veem o local e dão pistas. O impostor não vê e precisa disfarçar.",
+        "Perguntem sem entregar o local: pista óbvia ajuda o impostor.",
+        "Acusar um agente dá a vitória ao impostor. Acusar o impostor abre o palpite."
+    ]
 
     /// Etapas da rodada, em ordem. Cada jogador passa por `handoff` e `secret` antes da discussão.
     enum Stage: Hashable {
@@ -68,8 +76,13 @@ final class SpyPassPlayGame: ObservableObject {
     @Published private(set) var outcome: SpyPassOutcome?
     @Published private(set) var agentsScore = 0
     @Published private(set) var impostorScore = 0
+    /// Tempo da discussão desta partida, escolhido no lobby.
+    @Published private(set) var discussionSeconds: TimeInterval = SpyPassPlayGame.defaultDiscussionSeconds
 
     var playerCount: Int { names.count }
+
+    /// O resumo de regras aparece só na primeira rodada.
+    var showsHandoffRules: Bool { round == 1 }
 
     var impostorName: String { displayName(impostorIndex) }
 
@@ -94,6 +107,12 @@ final class SpyPassPlayGame: ObservableObject {
     func removePlayer(at index: Int) {
         guard names.count > Self.minPlayers, names.indices.contains(index) else { return }
         names.remove(at: index)
+    }
+
+    /// Escolhe o tempo de discussão. Valores fora de `discussionChoices` são ignorados.
+    func chooseDiscussionSeconds(_ seconds: TimeInterval) {
+        guard Self.discussionChoices.contains(seconds) else { return }
+        discussionSeconds = seconds
     }
 
     // MARK: Fluxo da rodada
