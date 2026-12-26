@@ -51,15 +51,7 @@ struct ProgressCenterView: View {
             ZStack {
                 DS.Color.bgImmersive.ignoresSafeArea()
                 VStack(spacing: 0) {
-                    Picker("Seção do progresso", selection: $tab) {
-                        ForEach(PanelTab.allCases) { panel in
-                            Text(panel.title).tag(panel)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal, DS.Space.l)
-                    .padding(.vertical, DS.Space.s)
-                    .accessibilityIdentifier("progress-tabs")
+                    tabBar
 
                     ScrollView {
                         panelContent
@@ -87,6 +79,42 @@ struct ProgressCenterView: View {
         .fullScreenCover(isPresented: $showTraining) {
             trainingCover
         }
+    }
+
+    /// Seletor de abas rolável na horizontal, sem indicador: os títulos completos cabem sem cortar.
+    private var tabBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: DS.Space.s) {
+                ForEach(PanelTab.allCases) { panel in
+                    tabButton(panel)
+                }
+            }
+            .padding(.horizontal, DS.Space.l)
+            .padding(.vertical, DS.Space.s)
+        }
+        // Altura do conteúdo, para a barra não disputar espaço com a área de painéis.
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityIdentifier("progress-tabs")
+    }
+
+    private func tabButton(_ panel: PanelTab) -> some View {
+        let selected = tab == panel
+        return Button {
+            tab = panel
+        } label: {
+            Text(panel.title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(selected ? DS.Color.textOnLime : DS.Color.textPrimaryDark)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, DS.Space.m)
+                .frame(minHeight: 44)
+                .background(selected ? DS.Color.accentLime : DS.Color.surfaceDark, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("progress-tab-\(panel.rawValue)")
     }
 
     @ViewBuilder private var panelContent: some View {
@@ -154,17 +182,23 @@ struct ProgressCenterView: View {
                     .font(.largeTitle.weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(DS.Color.textPrimaryDark)
-                Text("dias seguidos")
+                Text(hub.streak.current == 1 ? "dia seguido" : "dias seguidos")
                     .font(.subheadline)
                     .foregroundStyle(DS.Color.textSecondaryDark)
             }
-            Text("Melhor sequência: \(hub.streak.best) dias")
+            Text(bestStreakText)
                 .font(.subheadline)
                 .foregroundStyle(DS.Color.textSecondaryDark)
             streakCalendar
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .dsCard(dark: true)
+    }
+
+    /// "Melhor sequência: 1 dia" ou "Melhor sequência: N dias".
+    private var bestStreakText: String {
+        let best = hub.streak.best
+        return best == 1 ? "Melhor sequência: 1 dia" : "Melhor sequência: \(best) dias"
     }
 
     /// Os últimos 28 dias, do mais antigo ao de hoje. Dia com sequência fica lime.
@@ -190,7 +224,7 @@ struct ProgressCenterView: View {
 
     private func dayCell(_ day: Date, lit: Bool, isToday: Bool) -> some View {
         let number = Calendar.current.component(.day, from: day)
-        let dateText = day.formatted(.dateTime.day().month(.wide))
+        let dateText = day.progressDayMonthWideText
         let todayText = isToday ? ", hoje" : ""
         let stateText = lit ? "com sequência" : "sem sequência"
         let spoken = "\(dateText)\(todayText), \(stateText)"
@@ -277,7 +311,7 @@ struct ProgressCenterView: View {
         let percent = Int((progress * 100).rounded())
         let spoken: String
         if let date = item.unlockedAt {
-            spoken = "\(item.title), desbloqueada em \(date.formatted(date: .abbreviated, time: .omitted)). \(item.detail)"
+            spoken = "\(item.title), desbloqueada em \(date.progressDateText). \(item.detail)"
         } else {
             spoken = "\(item.title), bloqueada, \(percent) por cento. \(item.detail)"
         }
@@ -296,7 +330,7 @@ struct ProgressCenterView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             if let date = item.unlockedAt {
-                Text("Desbloqueada em \(date.formatted(date: .abbreviated, time: .omitted))")
+                Text("Desbloqueada em \(date.progressDateText)")
                     .font(.caption2)
                     .foregroundStyle(DS.Color.textSecondaryDark)
             } else {
@@ -459,7 +493,7 @@ struct ProgressCenterView: View {
 
     private func mistakeRow(_ entry: MistakeEntry) -> some View {
         let name = itemNames["\(entry.kind.rawValue):\(entry.itemID)"] ?? "Item indisponível"
-        let dateText = entry.date.formatted(.dateTime.day().month(.abbreviated))
+        let dateText = entry.date.progressDayMonthText
         return HStack(alignment: .firstTextBaseline, spacing: DS.Space.m) {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text(gameTitle(entry.kind))
@@ -533,5 +567,23 @@ struct ProgressCenterView: View {
 
     private func unit(_ value: Double) -> Double {
         min(max(value, 0), 1)
+    }
+}
+
+/// Datas do Progresso sempre em pt-BR, mesmo com o aparelho em outro idioma.
+private extension Date {
+    /// "25 de dez. de 2026"
+    var progressDateText: String {
+        formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(Locale(identifier: "pt_BR")))
+    }
+
+    /// "25 de dez." (sem ano)
+    var progressDayMonthText: String {
+        formatted(.dateTime.day().month(.abbreviated).locale(Locale(identifier: "pt_BR")))
+    }
+
+    /// "25 de dezembro" (sem ano)
+    var progressDayMonthWideText: String {
+        formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "pt_BR")))
     }
 }
